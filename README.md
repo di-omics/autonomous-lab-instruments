@@ -31,7 +31,7 @@ checks nothing about the instrument. A second reader went back to the sources to
 made".
 
 Of the 270 an agent can call, 184 go through an open driver, 36 through the maker's SDK and 50
-through the maker's remote API. The other 207 have no driver an agent can call: 153 run only through their maker's software, 53 have nothing public and 1 is passive, with nothing to drive.
+through the maker's remote API. The other 207 have no driver an agent can call: 153 run only through their maker's software, for 53 nothing public was found and 1 is passive, with nothing to drive.
 
 1 more passive item, the Opentrons Magnetic Block GEN1, is counted as callable, because the maker's API represents it as a place on the deck,
 though nothing on it can be driven.

@@ -266,8 +266,8 @@
   /* ------------------------------------------------------------------ header and funnel */
   function renderHeader() {
     var c = META.counts || {}, tail = 'Read from code and documents: nothing was run for this report.';
-    $('stamp').textContent = (SHARE ? 'Di Hu. ' : '') + 'Public sources only. ' + (META.generated ? 'Generated ' + META.generated + '. ' : '') +
-      plural(INST.length, 'instrument') + ' mapped in ' + plural(ROWS.length, 'row') + '. ' + tail;
+    $('stamp').textContent = (SHARE ? 'Di Hu. ' : 'Public sources only. ') + (META.generated ? 'Generated ' + META.generated + '. ' : '') +
+      (SHARE ? num(INST.length) + ' instruments, ' + num(ROWS.length) + ' rows.' : plural(INST.length, 'instrument') + ' mapped in ' + plural(ROWS.length, 'row') + '. ' + tail);
     var foot = $('foot');
     clear(foot);
     add(foot, 'Autonomous Lab Instruments. ' + (SHARE ? 'Di Hu. ' : '') + (META.generated ? 'Generated ' + META.generated + ' from public sources. ' : '') +
@@ -303,10 +303,10 @@
     var ncat = count(CATS, function (c) { return count(INST, function (i) { return i.category === c; }) > 0; }), s = (D.real || {}).inst_steps || [], rw = (D.real || {}).row_steps || [], ct = closerTally();
     /* a shared copy shows 1 set of numbers: the chain, where each step also needs every step before it */
     if (SHARE && s.length >= 5) return [
-      { n: s[0], step: [0, 'Mapped'], what: 'instruments mapped', how: 'mostly 1 per maker and model, a few per product family, in ' + plural(ncat, 'category', 'categories') },
-      { n: s[1], step: [1, 'An agent can call it'], what: 'have a driver or maker interface an agent can call', how: 'an open driver, the maker\'s SDK or the maker\'s remote API' + (ct.noDrv ? '. For ' + num(ct.noDrv) + ', the closer read could not confirm a public driver call' : '') },
-      { n: s[2], step: [1, 'Software twin'], what: 'also have a software twin that takes the same calls', how: 'a simulator that takes the driver\'s own calls, for at least 1 operation. The closer read agrees for ' + num(ct.yes) },
-      { n: s[3], step: [2, 'Measured on hardware'], what: 'also have a physical outcome measured independently', how: ct.hwGraded ? 'The closer read graded ' + num(ct.hwGraded) + ' of them and confirmed ' + (ct.hwYes ? num(ct.hwYes) : 'none') : 'checked by a balance, a dye, a camera or a second instrument' },
+      { n: s[0], step: [0, 'Mapped'], what: 'instruments mapped', how: 'in ' + plural(ncat, 'category', 'categories') },
+      { n: s[1], step: [1, 'An agent can call it'], what: 'have a driver or maker interface an agent can call', how: 'an open driver, the maker\'s SDK or the maker\'s remote API' },
+      { n: s[2], step: [1, 'Software twin'], what: 'also have a software twin that takes the same calls', how: 'for at least 1 operation. A stricter read agrees for ' + num(ct.yes) + ' of the ' + num(s[2]) },
+      { n: s[3], step: [2, 'Measured on hardware'], what: 'also have a physical outcome measured independently', how: ct.hwGraded ? 'the stricter read confirmed ' + (ct.hwYes ? num(ct.hwYes) : 'none') + ' of the ' + num(ct.hwGraded) + ' it graded' : 'checked by a balance, a dye, a camera or a second instrument' },
       { n: s[4], step: [2, 'Twin compared'], what: 'also ' + (s[4] === 1 ? 'has' : 'have') + ' the twin compared against the instrument',
         how: rw.length >= 5 && !rw[4] ? 'but no single operation has both the measurement and the comparison' : 'a published comparison, full or partial' }
     ];
@@ -331,8 +331,8 @@
       add(row, add(d, st, n, bar, txt));
     });
     if (SHARE) {
-      add(note, 'Each number also needs every step before it. The counts are the inventory\'s: the first read of all ' + num(INST.length) + ' instruments, shown in the table. The closer read is a stricter read of ' +
-        num(Object.keys(DOSS).length) + ' of them, under Gap to real, and it agrees with fewer. No instrument passes the next step, a sim-to-real gap within a stated tolerance, so none reaches roadmap step 3, a reinforcement learning (RL) environment, or step 4, a fine-tuned policy. Read from public code and documents: nothing was run.');
+      add(note, 'Each number also needs every step before it. The counts are the inventory\'s: the first read of all ' + num(INST.length) + ' instruments. The closer read is a stricter read of ' +
+        num(Object.keys(DOSS).length) + ' of them, under Gap to real, and it agrees with fewer. No instrument passes the next step, a sim-to-real gap within a stated tolerance, so none reaches roadmap step 3, a reinforcement learning (RL) environment, or step 4, a fine-tuned policy.');
       note.hidden = false; W.__funnel = f.map(function (x) { return x.n; });
       return;
     }
@@ -1585,6 +1585,8 @@
       panel.classList.toggle('open', !!on);
       peek.setAttribute('aria-expanded', on ? 'true' : 'false');
       act.textContent = on ? 'Close' : 'Details';
+      /* closed again while neither the hall nor the table is on screen: the sheet steps aside */
+      if (!on && vis && !(vis.hall || vis.inventory)) panel.classList.add('away');
     }
     peek.addEventListener('click', function () { setOpen(!panel.classList.contains('open')); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false); });
@@ -1810,7 +1812,7 @@
       add(tb, x);
     });
     add(w, add(t, thead, tb));
-    return fadeX(add(el('div', 'fadewrap'), w), w);
+    return fadeX(add(el('div', 'fadewrap' + (/\bfit\b/.test(t.className) ? ' fit' : '')), w), w);
   }
 
 
@@ -1999,7 +2001,7 @@
     return det;
   }
   function renderReal() {
-    var RB = D.real, box, ds, ds1, ds2, p, g, list, ck, tot, by = {}, live, tt, rs, cats, trCats, dsCats, nCal, nTune, nNot, nLearned, nYes, nPart, nEcho, nFull, nNo, nNoTwin, nUnk, V2, ops2, t;
+    var RB = D.real, box, ds, ds1, ds2, p, g, list, ck, tot, by = {}, live, tt, rs, cats, trCats, dsCats, nCal, nTune, nNot, nLearned, nYes, nPart, nEcho, nFull, nNo, nNoTwin, nUnk, V2, ops2, t, lvl = '';
     if (!RB || !$('real')) return;
     box = clear($('real-body')); $('real').hidden = false;
     ds = (RB.dossiers || []).filter(function (d) { return d && instById[str(d.inst)]; });
@@ -2017,7 +2019,9 @@
     function catsOf(its) { var o = {}; its.forEach(function (it) { if (it) o[str(it.category)] = 1; }); return Object.keys(o).length; }
     function named(v) { v = lower(v); return !!v && v.indexOf('unknown') !== 0 && v.indexOf('not stated') !== 0 && v.indexOf('none') !== 0 && v !== 'n/a'; }
 
-    para('The prompt asks the same 6 things of every instrument: a backend, a digital twin, what is run, what is missing on a real bench, the sim-to-real gap and how to bridge it. Below: the prompt, where the ' +
+    if (SHARE) para('The closer read asks the same 6 things of ' + plural(ds.length, 'instrument') + ': a backend, a digital twin, what is run, what is missing on a real bench, the sim-to-real gap and how to bridge it. ' +
+      (ds2.length ? num(ds1.length) + ' were read with the first version of the prompt and ' + num(ds2.length) + ' with the second.' : 'All were read with the first version of the prompt.'));
+    else para('The prompt asks the same 6 things of every instrument: a backend, a digital twin, what is run, what is missing on a real bench, the sim-to-real gap and how to bridge it. Below: the prompt, where the ' +
       num(INST.length) + ' mapped instruments stand by the inventory\'s own levels, and ' + (ds2.length ? '2 reading passes on ' + plural(ds.length, 'instrument') + ': ' + num(ds1.length) +
         ' with the first version of the prompt and ' + num(ds2.length) + ' with the second.' : 'a first reading pass on ' + plural(ds.length, 'instrument') + ', done with the first version of the prompt.'));
 
@@ -2030,9 +2034,10 @@
     if (ds.length && rs.length >= 5) {
       add(box, el('h3', 'sub', 'What it shows so far'));
       g = el('ol', 'plainlist');
-      add(g, el('li', null, 'By the inventory\'s own levels, where each step also needs every earlier one: ' + num(rs[0]) + ' mapped. ' + num(rs[1]) + ' with a backend an agent can command. ' + num(rs[2]) +
+      lvl = 'By the inventory\'s own levels, where each step also needs every earlier one: ' + num(rs[0]) + ' mapped. ' + num(rs[1]) + ' with a backend an agent can command. ' + num(rs[2]) +
         ' with a twin that runs the same commands. ' + num(rs[3]) + ' with an outcome measured independently. ' + num(rs[4]) + ' with the twin compared against hardware. 0 with the gap within tolerance. ' +
-        ((RB.row_full || []).length ? plural(RB.row_full.length, 'single operation holds', 'single operations hold') : 'No single operation holds') + ' all of these parts.'));
+        ((RB.row_full || []).length ? plural(RB.row_full.length, 'single operation holds', 'single operations hold') : 'No single operation holds') + ' all of these parts.';
+      if (!SHARE) add(g, el('li', null, lvl));
       add(g, el('li', null, 'Across all ' + plural(ds.length, 'instrument') + ' read closely, not only those the inventory lists with a twin, the twin takes all of the driver\'s calls for ' + num(nYes) + ' and part of them for ' + num(nPart) +
         (nNo ? ', and none for ' + num(nNo) : '') + '.' +
         (SHARE && nPart === closerTally().yes && rs.length >= 3 ? ' This ' + num(nPart) + ' is not the ' + num(nPart) + ' at the top of the page: those are the instruments of the inventory\'s ' + num(rs[2]) + ' where the closer read agrees.' : '') +
@@ -2054,7 +2059,9 @@
     if (SHARE) { p = el('details', 'fold'); add(p, el('summary', null, 'The prompt the readers followed, with its levels and pass tests'), g); add(box, p); }
     else { add(box, el('h3', 'sub', 'The prompt')); add(box, g); }
 
-    add(box, el('h3', 'sub', 'Where the instruments stand'));
+    var realRoot = box, stack;
+    if (SHARE) { box = foldInto(realRoot, 'Where the instruments stand, step by step'); if (lvl) para(lvl); }
+    else add(box, el('h3', 'sub', 'Where the instruments stand'));
     para('Each step keeps only the instruments that also passed every step before it. At instrument level each step may pass on a different operation. The grey line counts single operations, where every step must pass on the same one.');
     para('The counts use the levels the inventory recorded, set against the level names of the prompt. A comparison counts there even when it covers part of an operation or gives no number, and nothing asked for held-out runs or a tolerance. Against the pass tests in the prompt they are upper bounds.');
     g = el('div', 'steps');
@@ -2106,8 +2113,10 @@
 
     if (!ds.length) return;
 
+    box = realRoot;
     if (ds1.length) {
       add(box, el('h3', 'sub', 'First reading pass, with v1 of the prompt'));
+      if (SHARE) box = foldInto(realRoot, 'How this pass was read, and its counts');
       para('This pass used the first version of the prompt. It read each instrument as a whole. It did not ask for a twin tier, and it did not grade whether a result was measured independently.');
       cats = catsOf(INST); list = (RB.tranche || []).map(function (id) { return instById[str(id)]; }).filter(Boolean); trCats = catsOf(list);
       dsCats = catsOf(ds1.map(function (d) { return instById[str(d.inst)]; }));
@@ -2135,11 +2144,13 @@
       para('Sim-to-real gap: ' + spell(by, { measured: 'measured in full', partly_measured: 'where the reader could set twin values against real numbers', not_measured: 'with nothing to compare', no_twin: 'with no twin' },
         ['measured', 'partly_measured', 'not_measured', 'no_twin']) + '. Nobody ran a twin in this pass: a twin value is read from its code or taken from its author\'s own run.');
       para(num(count(ds1, function (d) { return blockers(d) > 0; })) + ' of ' + num(ds1.length) + ' have at least 1 blocker between the public code and a working instrument. A blocker is the reader\'s judgment that the code as it stands cannot reach a working instrument without that item. Severity was not made uniform across readers.');
-      g = el('div'); ds1.forEach(function (d) { add(g, entry(d)); }); add(box, g);
+      box = realRoot;
+      g = el('div'); ds1.forEach(function (d) { add(g, entry(d)); }); add(SHARE ? foldInto(box, 'The ' + plural(ds1.length, 'instrument') + ' of this pass') : box, g);
     }
 
     if (ds2.length) {
       add(box, el('h3', 'sub', 'Second reading pass, with v2 of the prompt'));
+      if (SHARE) box = foldInto(realRoot, 'How this pass was read, and its counts');
       list = (RB.tranche2 || []).map(function (id) { return instById[str(id)]; }).filter(Boolean);
       p = el('p');
       add(p, 'This pass took every instrument the inventory counts with a same-commands twin that the first pass had not read: ' + num(list.length) + ' instruments in ' + plural(catsOf(list), 'category', 'categories') + (ds2.length === list.length ? '. ' : ', of which ' + num(ds2.length) + (ds2.length === 1 ? ' was' : ' were') + ' read. ') +
@@ -2194,9 +2205,12 @@
       by = tallyOf(ds2, function (d) { return (d.sim_to_real || {}).status; });
       para('Sim-to-real gap: ' + spell(by, { measured: 'measured in full', partly_measured: 'where the reader could set twin values against real numbers', not_measured: 'with nothing to compare', no_twin: 'with no twin' },
         ['measured', 'partly_measured', 'not_measured', 'no_twin']) + '. ' + num(count(ds2, function (d) { return blockers(d) > 0; })) + ' of ' + num(ds2.length) + ' have at least 1 blocker between the public code and a working instrument.');
+      box = realRoot;
+      if (SHARE) { add(box, el('p', 'secnote', 'The ' + plural(ds2.length, 'instrument') + ' of this pass, by category. Open a category, then an instrument.')); stack = el('div', 'foldrows'); add(box, stack); }
       CATS.forEach(function (c) {
         var set = ds2.filter(function (d) { return instById[str(d.inst)].category === c; });
         if (!set.length) return;
+        if (SHARE) { g = el('div'); set.forEach(function (d) { add(g, entry(d)); }); add(foldInto(stack, catName(c) + ' (' + num(set.length) + ')', 'row'), g); return; }
         add(box, el('h4', 'catline', catName(c) + ' (' + num(set.length) + ')'));
         g = el('div'); set.forEach(function (d) { add(g, entry(d)); }); add(box, g);
       });
@@ -2225,19 +2239,37 @@
   /* what an agent can drive today: the answer in 1 paragraph and 1 table by category, all computed from the inventory */
   /* a passive item has nothing to drive: no electronics and no interface of its own */
   function isPassive(it) { return it.backend === 'none_found' && it._rows.some(function (r) { return /^none \((passive|unpowered|no electronics)/i.test(str(r.backend.interface)); }); }
+  /* a shared copy keeps long text 1 tap away: a folded block that takes the content added to it */
+  function foldInto(box, title, cls) { var d = el('details', 'fold' + (cls ? ' ' + cls : '')), b = el('div', 'foldbody'); add(d, el('summary', null, title), b); add(box, d); return b; }
   function isPassiveCallable(it) { return CAN_COMMAND[it.backend] === 1 && /^passive\b/i.test(str(it.device_type)); }
   function renderAnswer() {
-    var sec = $('answer'), box, rows = [], tot = [0, 0, 0, 0, 0], nCan, nTw, nSoft, nNone, own, sc, o, rs, RB = D.real || {}, ds = Object.keys(DOSS).map(function (k) { return DOSS[k]; }), pas, full, it, d, split, nums, t, sa, ct = closerTally(), pasCall;
+    var sec = $('answer'), box, rows = [], tot = [0, 0, 0, 0, 0], nCan, nTw, nSoft, nNone, own, sc, o, rs, RB = D.real || {}, ds = Object.keys(DOSS).map(function (k) { return DOSS[k]; }), pas, full, it, d, split, nums, t, sa, ct = closerTally(), pasCall, into, s5;
     function can(x) { return CAN_COMMAND[x.backend] === 1; }
     function lv(k) { return count(INST, function (x) { return x.backend === k; }); }
     if (!sec || !$('answer-body')) return;
     box = clear($('answer-body')); sec.hidden = false;
     nCan = count(INST, can); nTw = count(INST, function (x) { return can(x) && x.twin === 'same_commands'; });
     nSoft = lv('vendor_software_only'); pas = INST.filter(isPassive); nNone = INST.length - nCan - nSoft - pas.length;
-    add(box, el('p', null, 'An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments today: ' + num(lv('open_driver')) + ' through an open driver, ' + num(lv('vendor_sdk')) +
+    into = box;
+    if (SHARE) {
+      t = el('ul', 'plainlist wide');
+      add(t, el('li', null, 'An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments: ' + num(lv('open_driver')) + ' through an open driver, ' + num(lv('vendor_sdk')) + ' through the maker\'s SDK and ' +
+        num(lv('vendor_remote_api')) + ' through the maker\'s remote API.'));
+      add(t, el('li', null, num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation. A stricter read of ' + plural(ds.length, 'instrument') + ', the closer read, agrees for ' + num(ct.yes) + ' of the ' + num(nTw) +
+        (ct.echo ? ', and ' + num(ct.echo) + ' of those ' + num(ct.yes) + ' twins only echo the call: they log it and return a canned reply, with little or no device state behind it, so they check nothing about the instrument' : '') + '.' +
+        (ct.noDrv ? ' Among the instruments it read, it could not confirm a public driver call for ' + num(ct.noDrv) + '.' : '')));
+      add(t, el('li', null, 'The other ' + num(INST.length - nCan) + ' have no driver an agent can call: ' + num(nSoft) + ' run only through their maker\'s software, for ' + num(nNone) + ' nothing public was found' +
+        (pas.length ? ' and ' + num(pas.length) + (pas.length === 1 ? ' is' : ' are') + ' passive, with nothing to drive' : '') + '.'));
+      s5 = RB.inst_steps || [];
+      if (s5.length >= 5) add(t, el('li', null, 'On hardware, ' + num(s5[3]) + ' of the ' + num(s5[2]) + ' are listed with an outcome measured independently' +
+        (ct.hwGraded ? ', and the closer read confirmed ' + (ct.hwYes ? num(ct.hwYes) : 'none') + ' of the ' + num(ct.hwGraded) + ' it graded' : '') + '. None has a sim-to-real gap within a stated tolerance.'));
+      add(box, t);
+      into = foldInto(box, 'The detail behind these counts');
+    }
+    add(into, el('p', null, 'An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments today: ' + num(lv('open_driver')) + ' through an open driver, ' + num(lv('vendor_sdk')) +
       ' through the maker\'s SDK and ' + num(lv('vendor_remote_api')) + ' through the maker\'s remote API.' +
       (ct.noDrv ? ' That is the inventory\'s count: for ' + num(ct.noDrv) + ' of them, the closer read could not confirm a public driver call.' : '')));
-    add(box, el('p', null, 'For ' + num(nTw) + ' of those, the inventory lists a software twin that takes the same calls for at least 1 operation, so those calls could run with no instrument attached. The closer read agrees for ' + num(ct.yes) +
+    add(into, el('p', null, 'For ' + num(nTw) + ' of those, the inventory lists a software twin that takes the same calls for at least 1 operation, so those calls could run with no instrument attached. The closer read agrees for ' + num(ct.yes) +
       (ct.echo ? ', and ' + num(ct.echo) + ' of those twins only echo the call: they log it and return a canned reply, with little or no device state behind it, so they check nothing about the instrument' : '') +
       '. Nobody ran any of them for this report.'));
     t = el('p');
@@ -2249,11 +2281,11 @@
         (pasCall.length === 1 ? 'it' : 'them') + ' as a place on the deck, though nothing on the device can be driven: ');
       pasCall.forEach(function (x, i) { if (i) add(t, ', '); add(t, instButton(x, gName(x))); }); add(t, '.');
     }
-    add(box, t);
+    add(into, t);
     sc = ds.filter(function (x) { var i = instById[str(x.inst)]; return i && i.twin === 'same_commands' && can(i); });
     if (sc.length) {
       o = {}; sc.forEach(function (x) { var k = gSame(x); o[k] = (o[k] || 0) + 1; });
-      add(box, el('p', null, 'The closer read covers ' + plural(ds.length, 'instrument') + (sc.length === nTw ? ', including all ' + num(nTw) + ' of those' : ', and ' + num(sc.length) + ' of them are among those ' + num(nTw)) + '. Read against each driver\'s whole call list, the twin takes all of the calls for ' +
+      add(into, el('p', null, 'The closer read covers ' + plural(ds.length, 'instrument') + (sc.length === nTw ? ', including all ' + num(nTw) + ' of those' : ', and ' + num(sc.length) + ' of them are among those ' + num(nTw)) + '. Read against each driver\'s whole call list, the twin takes all of the calls for ' +
         num(o.yes || 0) + ', part of them for ' + num(o.partly || 0) + (o.no || o.none_exists ? ' and none of them for ' + num((o.no || 0) + (o.none_exists || 0)) : '') + '.' +
         (o.unknown ? ' For the other ' + num(o.unknown) + ', a second reader could not confirm the answer.' : '') +
         (sc.length === nTw && (o.yes || 0) + (o.partly || 0) > ct.yes ? ' Of the ' + num((o.yes || 0) + (o.partly || 0)) + ' where it takes all or part of them, ' + num((o.yes || 0) + (o.partly || 0) - ct.yes) +
@@ -2271,10 +2303,10 @@
         t += 'Of those ' + num(rs[3]) + ', only the ' + gName(it) + ' also has a published comparison of twin and instrument' + (split ? ', but on a different operation from its measured outcome' : '') +
           (nums === 0 ? (split ? ', and' : ', but') + ' the closer read found no numbers to set against each other' : '') + '. ';
       } else t += (rs[4] ? plural(rs[4], 'has', 'have') : 'None has') + ' a published comparison of twin and instrument. ';
-      add(box, el('p', null, t + 'None has a gap within a stated tolerance.'));
+      add(into, el('p', null, t + 'None has a gap within a stated tolerance.'));
     }
     own = count(INST, function (x) { return ownOnly(x, 'backend'); });
-    if (own) add(box, el('p', null, 'For ' + plural(own, 'instrument') + ', the only driver an agent can call is in the author\'s own public repositories. Those links are marked.'));
+    if (own) add(into, el('p', null, 'For ' + plural(own, 'instrument') + ', the only driver an agent can call is in the author\'s own public repositories. Those links are marked.'));
     CATS.forEach(function (c) {
       var its = INST.filter(function (x) { return x.category === c; }), r;
       if (!its.length) return;
@@ -2290,15 +2322,14 @@
     /* the 2-line answer under the title of a shared copy */
     sa = $('shortanswer');
     if (SHARE && sa) {
-      sa.textContent = 'Short answer: not yet. An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments today. ' + num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation. A stricter read of ' + plural(ds.length, 'instrument') + ', called the closer read below, agrees for ' + num(ct.yes) + ' of the ' + num(nTw) + '. ' +
-        num(INST.length - nCan - pas.length) + ' still need a driver' + (pas.length ? ', and ' + (pas.length === 1 ? '1 is' : num(pas.length) + ' are') + ' passive, with nothing to drive' : '') +
-        '. This is a reading of public code and documents: nothing was run.';
+      sa.textContent = 'This report maps ' + num(INST.length) + ' of them. An agent can call ' + num(nCan) + ' today. ' + num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation (a simulator that runs with no instrument attached), and a stricter read agrees for ' + num(ct.yes) + '. ' +
+        'None of the twins has been shown to match its instrument within a stated tolerance (the sim-to-real gap). Everything was read from public code and documents: nothing was run.';
       sa.hidden = false;
     }
   }
   /* the benchmark draft in the proposal format of the OpenRSI Index (D.real.benchmark) */
   function renderBenchmark() {
-    var B = (D.real || {}).benchmark, pool = ((D.real || {}).v2 || {}).pool || {}, box, t, tb, sec = '', ol, det, tally = {}, order = [], plrSc, vals, pasPool;
+    var B = (D.real || {}).benchmark, pool = ((D.real || {}).v2 || {}).pool || {}, box, t, tb, sec = '', ol, det, tally = {}, order = [], plrSc, vals, pasPool, bRoot;
     if (!B || !$('benchmark')) return;
     // 2 counts the draft quotes are taken from the rows, so they cannot go stale
     plrSc = ROWS.filter(function (r) { var st = str((r.plr || {}).status); return st && st !== 'not_in_plr' && str((r.twin || {}).level) === 'same_commands'; });
@@ -2307,7 +2338,9 @@
     function fill(x) { return str(x).replace(/\{(\w+)\}/g, function (m, k) { return vals[k] !== undefined ? vals[k] : m; }); }
     box = clear($('benchmark-body')); $('benchmark').hidden = false;
     add(box, el('p', 'status', str(B.status)));
-    (B.lede || []).forEach(function (x) { add(box, el('p', null, fill(x))); });
+    bRoot = box;
+    (B.lede || []).forEach(function (x, i) { if (SHARE && i === 2) box = foldInto(bRoot, 'What it covers, and the task pool today'); add(box, el('p', null, fill(x))); });
+    if (SHARE && box === bRoot) box = foldInto(bRoot, 'What it covers, and the task pool today');
     if (pool.ops) {
       /* the passive items in the pool, by the pool's own rule (tools/assemble.py) */
       pasPool = Object.keys(DOSS).map(function (k) { return DOSS[k]; }).filter(function (d) {
@@ -2323,6 +2356,7 @@
         ' These are readings of the code: nobody started a twin.'));
     }
     add(box, el('p', null, fill(B.card)));
+    box = bRoot;
     t = el('table', 'prop'); tb = el('tbody');
     (B.rows || []).forEach(function (r) {
       var th;
@@ -2340,11 +2374,13 @@
       el('p', null, fill(B.gates_note)), add(t, tb));
     add(box, det);
     if ((B.principles || []).length) {
-      add(box, el('h3', 'sub', str(B.principles_title) || 'Principles'));
+      if (SHARE) box = foldInto(bRoot, (str(B.principles_title) || 'Principles') + ' (' + num(B.principles.length) + ')');
+      else add(box, el('h3', 'sub', str(B.principles_title) || 'Principles'));
       add(box, add(el('p', 'secnote'), fill(B.principles_note), safeUrl(B.principles_url) ? ' ' : null, safeUrl(B.principles_url) ? link(B.principles_url, 'The conversation') : null, safeUrl(B.principles_url) ? '.' : null));
       ol = el('ul', 'plainlist wide');
       B.principles.forEach(function (x) { add(ol, add(el('li'), el('span', 'pl-lead', str(x[0]) + ' '), fill(x[1]))); });
       add(box, ol);
+      box = bRoot;
     }
     add(box, el('h3', 'sub', 'Open choices'));
     ol = el('ol', 'plainlist'); (B.open || []).forEach(function (x) { add(ol, el('li', null, fill(x))); }); add(box, ol);
@@ -2449,6 +2485,7 @@
     if (Q.pscroll) $('panel-body').scrollTop = parseFloat(Q.pscroll) || 0;
     if (Q.find) { $('find').value = Q.find; $('find').focus(); $('find').dispatchEvent(new W.Event('input')); }
     if (Q.open) Array.prototype.forEach.call(doc.querySelectorAll('details.cat'), function (d, i) { if (i < (parseInt(Q.open, 10) || 1)) d.open = true; });
+      if (Q.folds) Array.prototype.forEach.call(doc.querySelectorAll('details.fold'), function (d) { d.open = true; });
     /* test only: gopen=<n>,<n> opens those entries of the Gap to real section, counted from 0 */
     if (Q.gopen) Q.gopen.split(',').forEach(function (k) { var d = doc.querySelectorAll('#real details.gap')[parseInt(k, 10)]; if (d) d.open = true; });
     if (Q.scroll && $(Q.scroll)) W.setTimeout(function () {
