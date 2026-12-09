@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Can an agent drive every lab instrument?</title>
-<meta name="description" content="Can an agent drive every instrument in a drug discovery lab? Not yet. A map of 477 instruments: 270 have a driver or maker interface an agent can call, 107 of those are listed with a software twin that takes the same calls for at least 1 operation, and 207 have no driver an agent can call. With a 3D hall of drawn instrument models, a benchmark draft and 3 lab worlds. Read from public code and documents: nothing was run.">
+<meta name="description" content="477 lab instruments mapped. 270 have a documented driver or API, and 107 of those are listed with a software twin.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can an agent drive every lab instrument?">
-<meta property="og:description" content="Can an agent drive every instrument in a drug discovery lab? Not yet. A map of 477 instruments: 270 have a driver or maker interface an agent can call, 107 of those are listed with a software twin that takes the same calls for at least 1 operation, and 207 have no driver an agent can call. With a 3D hall of drawn instrument models, a benchmark draft and 3 lab worlds. Read from public code and documents: nothing was run.">
+<meta property="og:description" content="477 lab instruments mapped. 270 have a documented driver or API, and 107 of those are listed with a software twin.">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/">
 <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/hall.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -317,6 +317,7 @@ details.fold.row > summary { padding: 9px 0 9px 16px; font-size: 14px; }
 details.fold:not(.row) + details.fold:not(.row) { margin-top: -17px; }
 .foldbody .steps .lv { min-height: 2.6em; }
 #answer-body table.small { max-width: 860px; }
+#funnelfold { margin: 14px 0 0; max-width: 860px; }
 .lede.short { margin-top: 10px; color: var(--ink); }
 .pl-lead { font-weight: 400; }
 .call { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; margin-top: 2px; overflow-wrap: anywhere; }
@@ -509,7 +510,7 @@ footer.wrap { margin-top: 72px; }
 
 <section class="wrap block" id="hall" aria-labelledby="hall-h">
   <div class="sechead"><h2 id="hall-h">The hall</h2></div>
-  <p class="secnote" id="hall-note">Every instrument stands at its relative size, 1 aisle per category, in the order a compound travels through discovery. The models are drawings sized from published or estimated dimensions. They are not simulators.</p>
+  <p class="secnote" id="hall-note">Pick an instrument to see its driver, documented operations, and proposed test. Models are drawn to published or estimated dimensions.</p>
   <div class="controls">
     <div class="seg" id="colourby" role="radiogroup" aria-label="Colour the floor tiles by"><span class="ctl-label" aria-hidden="true">Colour by</span></div>
     <div class="find">
@@ -534,7 +535,7 @@ footer.wrap { margin-top: 72px; }
       </div>
       <div class="under">
         <div class="legend" id="legend" aria-live="polite"></div>
-        <div class="hint" id="hint">Drag to orbit. Click the hall once, then scroll to zoom. Click an instrument to select it, double click to fly to it.</div>
+        <div class="hint" id="hint">Drag to orbit. Select an instrument for details. Double-click to zoom in.</div>
       </div>
     </div>
     <aside class="panel" id="panel" aria-label="Selected instrument">
@@ -567,7 +568,7 @@ footer.wrap { margin-top: 72px; }
 
 <section class="wrap block" id="worlds" aria-labelledby="wd-h" hidden>
   <div class="sechead"><h2 id="wd-h">Lab worlds</h2></div>
-  <p class="secnote">The drawn models from the hall, laid out as 3 workflows from what arrives to what leaves. Each step names the instrument, the operation and the driver call, or its method name where the driver gives no example.</p>
+  <p class="secnote">Follow a plate through three illustrated workflows. Each step shows the instrument and its driver call or method name.</p>
   <div id="worlds-body"></div>
 </section>
 
@@ -578,7 +579,7 @@ footer.wrap { margin-top: 72px; }
 
 <section class="wrap block" id="inventory" aria-labelledby="inv-h">
   <div class="sechead"><h2 id="inv-h">Inventory</h2></div>
-  <p class="secnote">1 row per instrument and operation. A model has several rows when its evidence differs between operations. Click a row to see the instrument in the hall and that operation in the panel.</p>
+  <p class="secnote">Select a row to see the instrument, operation, and supporting sources.</p>
   <div class="tfilters" id="tfilters"></div>
   <div class="fadewrap" id="tw-outer">
     <div class="tablewrap" id="tablewrap" tabindex="0" aria-label="Inventory table, scrollable">

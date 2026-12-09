@@ -305,7 +305,7 @@
     if (SHARE && s.length >= 5) return [
       { n: s[0], step: [0, 'Mapped'], what: 'instruments mapped', how: 'in ' + plural(ncat, 'category', 'categories') },
       { n: s[1], step: [1, 'An agent can call it'], what: 'have a driver or maker interface an agent can call', how: 'an open driver, the maker\'s SDK or the maker\'s remote API' },
-      { n: s[2], step: [1, 'Software twin'], what: 'also have a software twin that takes the same calls', how: 'for at least 1 operation. A stricter read agrees for ' + num(ct.yes) + ' of the ' + num(s[2]) },
+      { n: s[2], step: [1, 'Software twin'], what: 'also have a software twin that takes the same calls', how: 'a simulator that takes the driver\'s own calls, for at least 1 operation. A stricter read agrees for ' + num(ct.yes) + ' of the ' + num(s[2]) },
       { n: s[3], step: [2, 'Measured on hardware'], what: 'also have a physical outcome measured independently', how: ct.hwGraded ? 'the stricter read confirmed ' + (ct.hwYes ? num(ct.hwYes) : 'none') + ' of the ' + num(ct.hwGraded) + ' it graded' : 'checked by a balance, a dye, a camera or a second instrument' },
       { n: s[4], step: [2, 'Twin compared'], what: 'also ' + (s[4] === 1 ? 'has' : 'have') + ' the twin compared against the instrument',
         how: rw.length >= 5 && !rw[4] ? 'but no single operation has both the measurement and the comparison' : 'a published comparison, full or partial' }
@@ -331,9 +331,14 @@
       add(row, add(d, st, n, bar, txt));
     });
     if (SHARE) {
-      add(note, 'Each number also needs every step before it. The counts are the inventory\'s: the first read of all ' + num(INST.length) + ' instruments. The closer read is a stricter read of ' +
-        num(Object.keys(DOSS).length) + ' of them, under Gap to real, and it agrees with fewer. No instrument passes the next step, a sim-to-real gap within a stated tolerance, so none reaches roadmap step 3, a reinforcement learning (RL) environment, or step 4, a fine-tuned policy.');
-      note.hidden = false; W.__funnel = f.map(function (x) { return x.n; });
+      var fd = $('funnelfold'), fb = el('div', 'foldbody');
+      if (fd) fd.parentNode.removeChild(fd);
+      fd = el('details', 'fold'); fd.id = 'funnelfold';
+      add(fb, el('p', 'fnote', 'Each number also needs every step before it. The counts are the inventory\'s: the first read of all ' + num(INST.length) + ' instruments. The closer read is a stricter read of ' +
+        num(Object.keys(DOSS).length) + ' of them, under Gap to real, and it agrees with fewer. No instrument passes the next step, a sim-to-real gap within a stated tolerance, so none reaches roadmap step 3, a reinforcement learning (RL) environment, or step 4, a fine-tuned policy.'));
+      add(fd, el('summary', null, 'How to read these numbers'), fb);
+      note.parentNode.insertBefore(fd, note);
+      note.hidden = true; W.__funnel = f.map(function (x) { return x.n; });
       return;
     }
     add(note, '"Needed for step N" is a precondition; "Step N" is what that step has today. Steps 3 and 4 are not counted here; each row lists what a policy would need');
@@ -2256,7 +2261,7 @@
       add(t, el('li', null, 'An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments: ' + num(lv('open_driver')) + ' through an open driver, ' + num(lv('vendor_sdk')) + ' through the maker\'s SDK and ' +
         num(lv('vendor_remote_api')) + ' through the maker\'s remote API.'));
       add(t, el('li', null, num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation. A stricter read of ' + plural(ds.length, 'instrument') + ', the closer read, agrees for ' + num(ct.yes) + ' of the ' + num(nTw) +
-        (ct.echo ? ', and ' + num(ct.echo) + ' of those ' + num(ct.yes) + ' twins only echo the call: they log it and return a canned reply, with little or no device state behind it, so they check nothing about the instrument' : '') + '.' +
+        (ct.echo ? ', and ' + num(ct.echo) + ' of those ' + num(ct.yes) + ' twins only echo the call: they log it and return a canned reply' : '') + '.' +
         (ct.noDrv ? ' Among the instruments it read, it could not confirm a public driver call for ' + num(ct.noDrv) + '.' : '')));
       add(t, el('li', null, 'The other ' + num(INST.length - nCan) + ' have no driver an agent can call: ' + num(nSoft) + ' run only through their maker\'s software, for ' + num(nNone) + ' nothing public was found' +
         (pas.length ? ' and ' + num(pas.length) + (pas.length === 1 ? ' is' : ' are') + ' passive, with nothing to drive' : '') + '.'));
@@ -2322,8 +2327,7 @@
     /* the 2-line answer under the title of a shared copy */
     sa = $('shortanswer');
     if (SHARE && sa) {
-      sa.textContent = 'This report maps ' + num(INST.length) + ' of them. An agent can call ' + num(nCan) + ' today. ' + num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation (a simulator that runs with no instrument attached), and a stricter read agrees for ' + num(ct.yes) + '. ' +
-        'None of the twins has been shown to match its instrument within a stated tolerance (the sim-to-real gap). Everything was read from public code and documents: nothing was run.';
+      sa.textContent = 'This report maps ' + num(INST.length) + ' of them from public code and documents. Nothing was run.';
       sa.hidden = false;
     }
   }
