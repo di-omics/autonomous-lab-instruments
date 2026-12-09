@@ -1,0 +1,160 @@
+{
+  "key": "analytical",
+  "title": "Sample to LC",
+  "lede": "Coded sample tubes are read, drops are moved from their source plate into an empty plate by sound, solvent is added to every well and the LC runs the sample.",
+  "in": "1 rack of coded sample tubes, 1 Echo source plate made from them, 1 empty plate, solvent",
+  "out": "1 run plate and its LC data",
+  "waste": "spent solvent, LC eluent",
+  "view": {
+    "az": 18,
+    "el": 26,
+    "pad": 1.04,
+    "narrow": {
+      "az": -30,
+      "el": 34,
+      "pad": 1.08
+    }
+  },
+  "mover": null,
+  "stations": [
+    {
+      "id": "micronic-rd235",
+      "role": "tube code reader",
+      "x": -1.2,
+      "z": 0.19,
+      "ry": 0.0,
+      "dock": {
+        "at": [
+          0.0,
+          0.1205,
+          0.0875
+        ]
+      },
+      "front": [
+        0.0,
+        0.1205,
+        0.41
+      ]
+    },
+    {
+      "id": "beckman-coulter-life-sciences-echo-650",
+      "role": "acoustic transfer",
+      "x": -0.45,
+      "z": 0.0,
+      "ry": 0.0,
+      "dock": {
+        "part": "dst_flip",
+        "at": [
+          0.108,
+          0.3816,
+          0.4425
+        ]
+      },
+      "front": [
+        0.108,
+        0.3816,
+        0.6
+      ]
+    },
+    {
+      "id": "thermo-fisher-scientific-multidrop-combi",
+      "role": "bulk dispenser",
+      "x": 0.35,
+      "z": 0.2,
+      "ry": 0.0,
+      "dock": {
+        "part": "carrier",
+        "at": [
+          0.104,
+          0.1126,
+          -0.022
+        ]
+      },
+      "front": [
+        0.104,
+        0.1126,
+        0.4
+      ]
+    },
+    {
+      "id": "agilent-1290-infinity-ii-lc",
+      "role": "liquid chromatograph",
+      "x": 1.05,
+      "z": 0.145,
+      "ry": 0.0,
+      "dock": {
+        "part": "drawer_1_2a",
+        "at": [
+          -0.0925,
+          0.21,
+          0.266
+        ]
+      },
+      "front": [
+        -0.0925,
+        0.21,
+        0.455
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "station": "micronic-rd235",
+      "op": "Read the rack label",
+      "call": "MicronicRD235.scan_rack_id",
+      "call_from": "backend.commands_covered",
+      "twin": "No software twin exists; the unit tests stand in a fake serial port for the side reader.",
+      "seconds": 6,
+      "plate": false
+    },
+    {
+      "station": "micronic-rd235",
+      "op": "Read all 96 tube codes",
+      "call": "MicronicRD235.scan_rack",
+      "call_from": "backend.commands_covered",
+      "twin": "No software twin takes this call; the nearest offline path decodes a stored rack image.",
+      "seconds": 6,
+      "plate": false
+    },
+    {
+      "station": "beckman-coulter-life-sciences-echo-650",
+      "op": "Survey the source wells",
+      "call": "survey_plate",
+      "call_from": "backend.commands_covered",
+      "twin": "The software twin takes the same call and replays a captured Echo 525 reply that holds 1 well.",
+      "seconds": 7
+    },
+    {
+      "station": "beckman-coulter-life-sciences-echo-650",
+      "op": "Move small drops into the plate",
+      "call": "transfer_wells",
+      "call_from": "backend.commands_covered",
+      "twin": "The software twin returns a fixed transfer report trimmed to 3 wells and models no motion.",
+      "seconds": 7
+    },
+    {
+      "station": "thermo-fisher-scientific-multidrop-combi",
+      "op": "Set the solvent volume",
+      "call": "set_column_volume",
+      "call_from": "backend.commands_covered",
+      "twin": "The software twin prints the call; it keeps no state and checks no ranges.",
+      "seconds": 6
+    },
+    {
+      "station": "thermo-fisher-scientific-multidrop-combi",
+      "op": "Add solvent to every well",
+      "call": "dispense",
+      "call_from": "backend.commands_covered",
+      "twin": "The software twin prints the call; it keeps no state and checks no ranges.",
+      "seconds": 6
+    },
+    {
+      "station": "agilent-1290-infinity-ii-lc",
+      "op": "Start the run and record",
+      "call": "Controller.run_sample_acquisition",
+      "call_from": "backend.commands_covered",
+      "twin": "The software twin, swapped in under the controller, starts the run at once and returns no chromatogram.",
+      "seconds": 7
+    }
+  ]
+}

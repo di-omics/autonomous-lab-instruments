@@ -1,0 +1,222 @@
+{
+ "key": "assay",
+ "title": "Plate assay cell",
+ "lede": "A sealed compound plate is peeled, filled with cells, incubated and given reagent. Up to there it is carried by hand. Then 1 arm takes it to be mixed, spun and read.",
+ "in": "1 sealed compound plate, cells, detection reagent",
+ "out": "1 read plate and its readings",
+ "waste": "the peeled seal, used tips, the spent plate",
+ "view": {
+  "az": 20,
+  "el": 32,
+  "pad": 1.04
+ },
+ "mover": "brooks-automation-preciseflex-400",
+ "stations": [
+  {
+   "id": "azenta-life-sciences-xpeel-automated-plate-seal-remover",
+   "role": "seal remover",
+   "x": -1.3,
+   "z": 1.02,
+   "ry": 0.6,
+   "dock": {
+    "at": [
+     -0.024,
+     0.0886,
+     0.0835
+    ]
+   }
+  },
+  {
+   "id": "thermo-fisher-scientific-multidrop-combi",
+   "role": "cell dispenser",
+   "x": -1.5,
+   "z": 0.42,
+   "ry": 0.35,
+   "dock": {
+    "part": "carrier",
+    "at": [
+     0.104,
+     0.1126,
+     -0.022
+    ]
+   }
+  },
+  {
+   "id": "liconic-stx220",
+   "role": "incubator",
+   "x": -1.55,
+   "z": -0.78,
+   "ry": 0,
+   "dock": {
+    "at": [
+     0.208,
+     0.883,
+     0.33
+    ]
+   }
+  },
+  {
+   "id": "hamilton-microlab-star",
+   "role": "reagent addition",
+   "x": 0.325,
+   "z": -0.708,
+   "ry": 0,
+   "dock": {
+    "at": [
+     -0.135,
+     0.2,
+     0.134
+    ]
+   },
+   "front": [
+    -0.55,
+    0.2,
+    0.45
+   ]
+  },
+  {
+   "id": "brooks-automation-preciseflex-400",
+   "role": "plate mover",
+   "x": 0,
+   "z": 0,
+   "ry": -1.571,
+   "dock": {
+    "part": "item",
+    "at": [
+     -0.312,
+     0.286,
+     0.228
+    ]
+   },
+   "front": [
+    -0.312,
+    0.286,
+    0.228
+   ]
+  },
+  {
+   "id": "hamilton-hamilton-heater-shaker",
+   "role": "heater shaker",
+   "x": -0.237,
+   "z": 0.379,
+   "ry": 2.618,
+   "dock": {
+    "part": "stage",
+    "at": [
+     0.0,
+     0.067,
+     0.0
+    ]
+   },
+   "features": {
+    "plate": "none"
+   }
+  },
+  {
+   "id": "agilent-vspin",
+   "role": "plate centrifuge",
+   "x": -0.702,
+   "z": -0.063,
+   "ry": 1.033,
+   "dock": {
+    "at": [
+     0.0,
+     0.062,
+     0.27
+    ]
+   }
+  },
+  {
+   "id": "bmg-labtech-clariostar-plus",
+   "role": "plate reader",
+   "x": 0.784,
+   "z": 0.078,
+   "ry": -1.355,
+   "dock": {
+    "part": "drawer",
+    "at": [
+     -0.012,
+     0.104,
+     0.313
+    ]
+   },
+   "features": {
+    "stacker": false
+   }
+  }
+ ],
+ "steps": [
+  {
+   "station": "azenta-life-sciences-xpeel-automated-plate-seal-remover",
+   "op": "Peel the seal",
+   "call": "await XPeel(port='/dev/ttyUSB0').peel(begin_location=0, fast=False, adhere_time=2.5)",
+   "call_from": "first_test.call",
+   "twin": "The software twin does not take this call. It takes SiLA calls, and its own peel call gets a fixed ready reply at once.",
+   "seconds": 6
+  },
+  {
+   "station": "thermo-fisher-scientific-multidrop-combi",
+   "op": "Dispense cells into every well",
+   "call": "await bd.dispense()",
+   "call_from": "first_test.call",
+   "twin": "The software twin prints the call; it keeps no state and checks no ranges.",
+   "seconds": 6
+  },
+  {
+   "station": "liconic-stx220",
+   "op": "Take the plate in to incubate",
+   "call": "await incubator.take_in_plate(rack.sites[0])",
+   "call_from": "first_test.call",
+   "twin": "The software twin, written for the STX44, answers this call for 1 plate and finishes the move at once.",
+   "seconds": 7
+  },
+  {
+   "station": "liconic-stx220",
+   "op": "Bring the plate out",
+   "call": "await incubator.fetch_plate_to_loading_tray(plate.name)",
+   "call_from": "first_test.call",
+   "twin": "The same twin answers this call too; its temperature stays at a fixed value.",
+   "seconds": 7
+  },
+  {
+   "station": "hamilton-microlab-star",
+   "op": "Add detection reagent",
+   "call": "dispense",
+   "call_from": "backend.commands_covered",
+   "twin": "The software twin takes the same call, logs the firmware string it builds and tracks the channels.",
+   "seconds": 7
+  },
+  {
+   "station": "brooks-automation-preciseflex-400",
+   "op": "Pick up the plate",
+   "call": "pick_up_at_location",
+   "call_from": "backend.commands_covered",
+   "twin": "The software twin refuses this call: its grasp commands raise a not implemented error.",
+   "seconds": 6
+  },
+  {
+   "station": "hamilton-hamilton-heater-shaker",
+   "op": "Shake to mix the reagent",
+   "call": "shake",
+   "call_from": "backend.commands_covered",
+   "twin": "The software twin prints the call and takes a speed only; it models no motion.",
+   "seconds": 6
+  },
+  {
+   "station": "agilent-vspin",
+   "op": "Spin 60 s at 500 g",
+   "call": "await vspin.spin(g=500, duration=60, acceleration=0.8, deceleration=0.8)",
+   "call_from": "first_test.call",
+   "twin": "No software twin takes this call; the nearest one keeps door, bucket and rotor state behind its own commands.",
+   "seconds": 6
+  },
+  {
+   "station": "bmg-labtech-clariostar-plus",
+   "op": "Read luminescence",
+   "call": "luminescence.measure",
+   "call_from": "backend.commands_covered",
+   "twin": "The software twin returns random values that ignore what is in the wells.",
+   "seconds": 7
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+  "key": "open_bench",
+  "title": "Open bench",
+  "lede": "An empty plate is tared on a balance, filled with dye on a small pipetting robot, weighed again, shaken and read, and a small arm carries it between them.",
+  "in": "1 empty plate, dye, tips",
+  "out": "1 read plate, its weight and its absorbance readings",
+  "waste": "used tips, the spent plate",
+  "view": {
+    "az": 15,
+    "el": 30,
+    "pad": 1.04
+  },
+  "mover": "ufactory-xarm-6",
+  "stations": [
+    {
+      "id": "opentrons-flex",
+      "role": "pipetting robot",
+      "x": -0.909,
+      "z": -0.363,
+      "ry": 0.785,
+      "dock": {
+        "at": [
+          0.246,
+          0.125,
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "ufactory-xarm-6",
+      "role": "plate mover",
+      "x": -0.168,
+      "z": 0.196,
+      "ry": 0.15,
+      "dock": {
+        "part": "item",
+        "at": [
+          -0.3298,
+          0.086,
+          0.2297
+        ]
+      },
+      "front": [
+        -0.3298,
+        0.086,
+        0.2297
+      ]
+    },
+    {
+      "id": "mettler-toledo-wxs205sdu-15",
+      "role": "balance",
+      "x": 0.382,
+      "z": 0.0,
+      "ry": -1.571,
+      "dock": {
+        "at": [
+          0.0,
+          0.1,
+          0.03
+        ]
+      }
+    },
+    {
+      "id": "qinstruments-bioshake-q1",
+      "role": "plate shaker",
+      "x": 0.117,
+      "z": 0.451,
+      "ry": -2.531,
+      "dock": {
+        "part": "stage",
+        "at": [
+          0.0,
+          0.0907,
+          0.0
+        ]
+      },
+      "features": {
+        "plate": "none"
+      }
+    },
+    {
+      "id": "tecan-infinite-200-pro",
+      "role": "plate reader",
+      "x": -0.129,
+      "z": -0.908,
+      "ry": -1.571,
+      "dock": {
+        "part": "drawer",
+        "at": [
+          0.268,
+          0.104,
+          0.069
+        ]
+      },
+      "front": [
+        0.45,
+        0.104,
+        0.069
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "station": "mettler-toledo-wxs205sdu-15",
+      "op": "Tare the empty plate",
+      "call": "tare",
+      "call_from": "backend.commands_covered",
+      "twin": "The software twin prints the call; its dummy weight ignores the tare.",
+      "seconds": 5
+    },
+    {
+      "station": "opentrons-flex",
+      "op": "Pick up tips",
+      "call": "await flex.right.pick_up_tips(tip_rack, column=0)",
+      "call_from": "first_test.call",
+      "twin": "The software twin serves the same HTTP run commands once its config mounts an 8-channel pipette on the right; tip state is a stored flag.",
+      "seconds": 6
+    },
+    {
+      "station": "opentrons-flex",
+      "op": "Dispense dye into the plate",
+      "call": "dispense",
+      "call_from": "backend.commands_covered",
+      "twin": "The same twin takes the run command; its moves jump to the target and it returns no measurement.",
+      "seconds": 7
+    },
+    {
+      "station": "ufactory-xarm-6",
+      "op": "Pick up the plate",
+      "call": "pick_up_at_location",
+      "call_from": "backend.commands_covered",
+      "twin": "The software twin handles position and gripper calls; poses jump to the target and the gripper always reads 0.",
+      "seconds": 6
+    },
+    {
+      "station": "mettler-toledo-wxs205sdu-15",
+      "op": "Weigh the filled plate",
+      "call": "await scale.read_weight()",
+      "call_from": "first_test.call",
+      "twin": "The software twin prints the call and returns a fixed dummy weight, whatever is on the pan.",
+      "seconds": 6
+    },
+    {
+      "station": "qinstruments-bioshake-q1",
+      "op": "Lock the plate",
+      "call": "await bs.lock_plate()",
+      "call_from": "first_test.call",
+      "twin": "The software twin answers the same serial commands, but no driver call reaches it without an adapter.",
+      "seconds": 5
+    },
+    {
+      "station": "qinstruments-bioshake-q1",
+      "op": "Shake 30 s to mix",
+      "call": "await bs.shake(speed=200, duration=30)",
+      "call_from": "first_test.call",
+      "twin": "The same twin keeps the speed target; it models no motion.",
+      "seconds": 6
+    },
+    {
+      "station": "tecan-infinite-200-pro",
+      "op": "Read absorbance at 450 nm",
+      "call": "await pr.read_absorbance(wavelength=450, wells=plate.get_items([\"A1\", \"A2\", \"B1\", \"B2\"]), use_new_return_type=True)",
+      "call_from": "first_test.call",
+      "twin": "The software twin prints the call and returns 0.0 for every requested well.",
+      "seconds": 7
+    }
+  ]
+}
