@@ -276,9 +276,18 @@
     void c;
   }
   var REPO = 'https://github.com/di-omics/autonomous-lab-instruments';   /* where the public copy lives */
-  /* the closer read set against the inventory's counts, with the same tests the instrument card uses (driveBlock) */
+  /* the instruments added on 10 Dec 2026: the private data names their source file, a shared copy keeps only the date */
+  var ADDED_DAY = '2026-12-10';
+  function isAdded(it) { return str(it.added) === ADDED_DAY; }
+  /* why n instruments have no closer read, when nNew of them were added on 10 Dec 2026 */
+  function addedWhy(n, nNew) {
+    return !nNew ? '' : nNew === n ? ', because ' + (n === 1 ? 'it was' : 'they were') + ' added on 10 Dec 2026' : ': ' + num(nNew) + ' of them ' + (nNew === 1 ? 'was' : 'were') + ' added on 10 Dec 2026';
+  }
+  function unreadLine(ct, nStep) { return 'The other ' + num(ct.unread) + ' of the ' + num(nStep) + ' listed with that twin' + (ct.unread === 1 ? ' has' : ' have') + ' no closer read' + addedWhy(ct.unread, ct.unreadNew) + '.'; }
+  /* the closer read set against the inventory's counts, with the same tests the instrument card uses (driveBlock).
+     An agreement needs a closer read; an instrument at the same-commands step with none is counted as unread. */
   function closerTally() {
-    var t = { yes: 0, echo: 0, noDrv: 0, hwGraded: 0, hwYes: 0 };
+    var t = { yes: 0, echo: 0, noDrv: 0, hwGraded: 0, hwYes: 0, unread: 0, unreadNew: 0 };
     INST.forEach(function (it) {
       var d = DOSS[it.id], sm, opOk, nd;
       if (CAN_COMMAND[it.backend] !== 1) return;
@@ -287,9 +296,10 @@
       nd = !!d && (/^\s*none\b/i.test(str((d.backend || {}).driver)) || (d.pass === 2 && (d.operations || []).length > 0 && !count(d.operations, function (o) { return str(o.backend_1a) === 'yes'; })));
       if (nd) t.noDrv++;
       if (it.twin !== 'same_commands') return;
-      if (!nd && !(d && (sm === 'no' || sm === 'none_exists' || sm === 'unknown' || opOk === false))) {
+      if (!d) { t.unread++; if (isAdded(it)) t.unreadNew++; }
+      if (d && !nd && !(sm === 'no' || sm === 'none_exists' || sm === 'unknown' || opOk === false)) {
         t.yes++;
-        if (d && (str((d.twin || {}).how_it_runs) === 'echo_only' || str((d.twin || {}).tier) === 'echo')) t.echo++;   /* the same test as nEcho in renderReal */
+        if (str((d.twin || {}).how_it_runs) === 'echo_only' || str((d.twin || {}).tier) === 'echo') t.echo++;   /* the same test as nEcho in renderReal */
       }
       if (it.hardware === 'outcome_measured' && d && d.pass === 2) {
         t.hwGraded++;
@@ -305,7 +315,8 @@
     if (SHARE && s.length >= 5) return [
       { n: s[0], step: [0, 'Mapped'], what: 'instruments mapped', how: 'in ' + plural(ncat, 'category', 'categories') },
       { n: s[1], step: [1, 'An agent can call it'], what: 'have a driver or maker interface an agent can call', how: 'an open driver, the maker\'s SDK or the maker\'s remote API' },
-      { n: s[2], step: [1, 'Software twin'], what: 'also have a software twin that takes the same calls', how: 'a simulator that takes the driver\'s own calls, for at least 1 operation. A stricter read agrees for ' + num(ct.yes) + ' of the ' + num(s[2]) },
+      { n: s[2], step: [1, 'Software twin'], what: 'also have a software twin that takes the same calls', how: 'a simulator that takes the driver\'s own calls, for at least 1 operation. A stricter read agrees for ' + num(ct.yes) + ' of the ' + num(s[2] - ct.unread) +
+        (ct.unread ? ' it read. ' + unreadLine(ct, s[2]).replace(/\.$/, '') : '') },
       { n: s[3], step: [2, 'Measured on hardware'], what: 'also have a physical outcome measured independently', how: ct.hwGraded ? 'the stricter read confirmed ' + (ct.hwYes ? num(ct.hwYes) : 'none') + ' of the ' + num(ct.hwGraded) + ' it graded' : 'checked by a balance, a dye, a camera or a second instrument' },
       { n: s[4], step: [2, 'Twin compared'], what: 'also ' + (s[4] === 1 ? 'has' : 'have') + ' the twin compared against the instrument',
         how: rw.length >= 5 && !rw[4] ? 'but no single operation has both the measurement and the comparison' : 'a published comparison, full or partial' }
@@ -1448,6 +1459,7 @@
     } else if (can && tw) a = 'Yes, as read from the code. ' + via + ' A twin takes the same calls for at least 1 operation. Nothing was run for this report.';
     else if (can) a = 'In part. ' + via + ' No twin takes the same calls, so nothing can be rehearsed in software yet.';
     else if (it.backend === 'vendor_software_only') a = 'Not yet. It runs only through its maker\'s software, so a driver has to be written.';
+    else if (isNoInterface(it)) a = 'Not directly. It has no computer interface, so an agent can reach it only through another instrument, a switched outlet or a robot.';
     else a = 'Not yet. No public driver was found, so the interface has to be reverse engineered.';
     add(b, el('div', 'q', 'Can an agent drive it?'), el('div', 'a', a));
     open = drv && (str(drv.kind) === 'open_source' || str(drv.kind) === 'community');
@@ -1477,7 +1489,7 @@
         else if (str(c.verdict) === 'unproven') line('Not confirmed', str(c.claim));
       });
       line('Status', 'Proposed. Not run in a twin or on hardware.');
-    } else add(b, el('p', 'grey', isPassive(it) ? 'None: it has nothing to drive.' : d ? 'The closer read proposed no test.' : can && tw ? 'Not written yet: this instrument has not been read closely.' : can ? 'Needs a twin first.' : 'Needs a driver first.'));
+    } else add(b, el('p', 'grey', isPassive(it) ? 'None: it has nothing to drive.' : isNoInterface(it) ? 'None: it has no computer interface.' : d ? 'The closer read proposed no test.' : can && tw ? 'Not written yet: this instrument has not been read closely.' : can ? 'Needs a twin first.' : 'Needs a driver first.'));
     if (d) add(b, gapEntry(d, { title: 'The closer read', panel: true }));
     return b;
   }
@@ -2039,8 +2051,10 @@
     if (ds.length && rs.length >= 5) {
       add(box, el('h3', 'sub', 'What it shows so far'));
       g = el('ol', 'plainlist');
+      /* the instruments read closely and the instruments at the same-commands step are different sets, even when the 2 counts are equal */
+      var stepRead = count(ds, function (d) { var i = instById[str(d.inst)]; return i.twin === 'same_commands' && CAN_COMMAND[i.backend] === 1; });
       lvl = 'By the inventory\'s own levels, where each step also needs every earlier one: ' + num(rs[0]) + ' mapped. ' + num(rs[1]) + ' with a backend an agent can command. ' + num(rs[2]) +
-        ' with a twin that runs the same commands. ' + num(rs[3]) + ' with an outcome measured independently. ' + num(rs[4]) + ' with the twin compared against hardware. 0 with the gap within tolerance. ' +
+        ' with a twin that runs the same commands' + (stepRead !== ds.length || stepRead !== rs[2] ? ', not the same set as the ' + num(ds.length) + ' read closely' : '') + '. ' + num(rs[3]) + ' with an outcome measured independently. ' + num(rs[4]) + ' with the twin compared against hardware. 0 with the gap within tolerance. ' +
         ((RB.row_full || []).length ? plural(RB.row_full.length, 'single operation holds', 'single operations hold') : 'No single operation holds') + ' all of these parts.';
       if (!SHARE) add(g, el('li', null, lvl));
       add(g, el('li', null, 'Across all ' + plural(ds.length, 'instrument') + ' read closely, not only those the inventory lists with a twin, the twin takes all of the driver\'s calls for ' + num(nYes) + ' and part of them for ' + num(nPart) +
@@ -2107,11 +2121,13 @@
     (function () {
       /* the closer read, both passes together, against the inventory's own count of same-commands twins */
       var all = INST.filter(function (it) { return it.twin === 'same_commands'; }), sc = ds.filter(function (d) { var i = instById[str(d.inst)]; return i.twin === 'same_commands' && CAN_COMMAND[i.backend] === 1; }),
-        cmp = ds.filter(function (d) { var s = instById[str(d.inst)].s2r; return s === 'partial' || s === 'yes'; }), o = tallyOf(sc, same), rest;
+        cmp = ds.filter(function (d) { var s = instById[str(d.inst)].s2r; return s === 'partial' || s === 'yes'; }), o = tallyOf(sc, same), rest,
+        step = all.filter(function (it) { return CAN_COMMAND[it.backend] === 1; }), un = step.filter(function (it) { return !DOSS[it.id]; });
       if (!sc.length) return;
       rest = sc.length - (o.yes || 0) - (o.partly || 0) - (o.no || 0) - (o.unknown || 0);
-      para('The closer read is stricter than the inventory. The inventory counts ' + plural(all.length, 'instrument') + ' with a same-commands twin, as soon as 1 operation passes. The reading ' + (ds2.length ? 'passes have' : 'pass has') +
-        ' covered ' + num(sc.length) + ' of those that also have a backend. Read against the driver\'s whole call list, the twin takes all of the calls for ' + num(o.yes || 0) + ', part of them for ' + num(o.partly || 0) +
+      para('The closer read is stricter than the inventory. The inventory counts ' + plural(all.length, 'instrument') + ' with a same-commands twin, as soon as 1 operation passes, and ' + num(step.length) +
+        ' of them also have a backend an agent can command. The reading ' + (ds2.length ? 'passes have' : 'pass has') + ' covered ' + num(sc.length) + ' of those ' + num(step.length) + '.' +
+        (un.length ? ' The other ' + num(un.length) + (un.length === 1 ? ' was' : ' were') + ' not read closely' + addedWhy(un.length, count(un, isAdded)) + '.' : '') + ' Read against the driver\'s whole call list, the twin takes all of the calls for ' + num(o.yes || 0) + ', part of them for ' + num(o.partly || 0) +
         (o.no ? ' and none of them for ' + num(o.no) : '') + (rest ? ' (' + num(rest) + ' other)' : '') + '.' + (o.unknown ? ' For the other ' + num(o.unknown) + ', the second reader could not confirm the answer.' : '') +
         (cmp.length ? ' Of the ' + num(cmp.length) + ' read instruments the inventory marks as compared with hardware, the closer read found numbers to set against each other for ' + num(count(cmp, function (d) { return gapNums(d) > 0; })) + '.' : ''));
     }());
@@ -2158,7 +2174,7 @@
       if (SHARE) box = foldInto(realRoot, 'How this pass was read, and its counts');
       list = (RB.tranche2 || []).map(function (id) { return instById[str(id)]; }).filter(Boolean);
       p = el('p');
-      add(p, 'This pass took every instrument the inventory counts with a same-commands twin that the first pass had not read: ' + num(list.length) + ' instruments in ' + plural(catsOf(list), 'category', 'categories') + (ds2.length === list.length ? '. ' : ', of which ' + num(ds2.length) + (ds2.length === 1 ? ' was' : ' were') + ' read. ') +
+      add(p, 'This pass took every instrument the inventory counted with a same-commands twin on 8 Dec 2026 that the first pass had not read: ' + num(list.length) + ' instruments in ' + plural(catsOf(list), 'category', 'categories') + (ds2.length === list.length ? '. ' : ', of which ' + num(ds2.length) + (ds2.length === 1 ? ' was' : ' were') + ' read. ') +
         'It used the second version of the prompt, which asks operation by operation and adds the twin tier, the exact match, an independent measurement and the ways a run fails at the bench. ');
       (RB.skipped || []).forEach(function (sk) { var it = instById[str(sk.id)]; if (it && (RB.tranche2 || []).indexOf(sk.id) >= 0) add(p, 'The ' + nameOf(it) + ' was not read: ' + str(sk.why) + '. '); });
       add(box, p);
@@ -2244,26 +2260,31 @@
   /* what an agent can drive today: the answer in 1 paragraph and 1 table by category, all computed from the inventory */
   /* a passive item has nothing to drive: no electronics and no interface of its own */
   function isPassive(it) { return it.backend === 'none_found' && it._rows.some(function (r) { return /^none \((passive|unpowered|no electronics)/i.test(str(r.backend.interface)); }); }
+  /* a device with no data port at all: there is no interface to work out, and an agent reaches it only through another instrument, a switched outlet or a robot */
+  function isNoInterface(it) {
+    return it.backend === 'none_found' && !isPassive(it) && it._rows.some(function (r) { return str(r.backend.level) === 'none_found' && str(r.backend.interface).indexOf('none (no computer interface: ') === 0; });
+  }
   /* a shared copy keeps long text 1 tap away: a folded block that takes the content added to it */
   function foldInto(box, title, cls) { var d = el('details', 'fold' + (cls ? ' ' + cls : '')), b = el('div', 'foldbody'); add(d, el('summary', null, title), b); add(box, d); return b; }
   function isPassiveCallable(it) { return CAN_COMMAND[it.backend] === 1 && /^passive\b/i.test(str(it.device_type)); }
   function renderAnswer() {
-    var sec = $('answer'), box, rows = [], tot = [0, 0, 0, 0, 0], nCan, nTw, nSoft, nNone, own, sc, o, rs, RB = D.real || {}, ds = Object.keys(DOSS).map(function (k) { return DOSS[k]; }), pas, full, it, d, split, nums, t, sa, ct = closerTally(), pasCall, into, s5;
+    var sec = $('answer'), box, rows = [], tot = [0, 0, 0, 0, 0], nCan, nTw, nSoft, nNone, own, sc, o, rs, RB = D.real || {}, ds = Object.keys(DOSS).map(function (k) { return DOSS[k]; }), pas, full, it, d, split, nums, t, sa, ct = closerTally(), pasCall, into, s5, noIf, nOff, nIn;
     function can(x) { return CAN_COMMAND[x.backend] === 1; }
     function lv(k) { return count(INST, function (x) { return x.backend === k; }); }
     if (!sec || !$('answer-body')) return;
     box = clear($('answer-body')); sec.hidden = false;
     nCan = count(INST, can); nTw = count(INST, function (x) { return can(x) && x.twin === 'same_commands'; });
-    nSoft = lv('vendor_software_only'); pas = INST.filter(isPassive); nNone = INST.length - nCan - nSoft - pas.length;
+    nSoft = lv('vendor_software_only'); pas = INST.filter(isPassive); noIf = INST.filter(isNoInterface); nNone = INST.length - nCan - nSoft - pas.length - noIf.length;
     into = box;
     if (SHARE) {
       t = el('ul', 'plainlist wide');
       add(t, el('li', null, 'An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments: ' + num(lv('open_driver')) + ' through an open driver, ' + num(lv('vendor_sdk')) + ' through the maker\'s SDK and ' +
         num(lv('vendor_remote_api')) + ' through the maker\'s remote API.'));
-      add(t, el('li', null, num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation. A stricter read of ' + plural(ds.length, 'instrument') + ', the closer read, agrees for ' + num(ct.yes) + ' of the ' + num(nTw) +
-        (ct.echo ? ', and ' + num(ct.echo) + ' of those ' + num(ct.yes) + ' twins only echo the call: they log it and return a canned reply' : '') + '.' +
-        (ct.noDrv ? ' Among the instruments it read, it could not confirm a public driver call for ' + num(ct.noDrv) + '.' : '')));
+      add(t, el('li', null, num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation. A stricter read of ' + plural(ds.length, 'instrument') + ', the closer read, agrees for ' + num(ct.yes) + ' of the ' + num(nTw - ct.unread) +
+        (ct.unread ? ' it read' : '') + (ct.echo ? ', and ' + num(ct.echo) + ' of those ' + num(ct.yes) + ' twins only echo the call: they log it and return a canned reply' : '') + '.' +
+        (ct.unread ? ' ' + unreadLine(ct, nTw) : '') + (ct.noDrv ? ' Among the instruments it read, it could not confirm a public driver call for ' + num(ct.noDrv) + '.' : '')));
       add(t, el('li', null, 'The other ' + num(INST.length - nCan) + ' have no driver an agent can call: ' + num(nSoft) + ' run only through their maker\'s software, for ' + num(nNone) + ' nothing public was found' +
+        (noIf.length ? (pas.length ? ', ' : ' and ') + num(noIf.length) + (noIf.length === 1 ? ' has' : ' have') + ' no computer interface' : '') +
         (pas.length ? ' and ' + num(pas.length) + (pas.length === 1 ? ' is' : ' are') + ' passive, with nothing to drive' : '') + '.'));
       s5 = RB.inst_steps || [];
       if (s5.length >= 5) add(t, el('li', null, 'On hardware, ' + num(s5[3]) + ' of the ' + num(s5[2]) + ' are listed with an outcome measured independently' +
@@ -2275,10 +2296,15 @@
       ' through the maker\'s SDK and ' + num(lv('vendor_remote_api')) + ' through the maker\'s remote API.' +
       (ct.noDrv ? ' That is the inventory\'s count: for ' + num(ct.noDrv) + ' of them, the closer read could not confirm a public driver call.' : '')));
     add(into, el('p', null, 'For ' + num(nTw) + ' of those, the inventory lists a software twin that takes the same calls for at least 1 operation, so those calls could run with no instrument attached. The closer read agrees for ' + num(ct.yes) +
+      (ct.unread ? ' of the ' + num(nTw - ct.unread) + ' it read' : '') +
       (ct.echo ? ', and ' + num(ct.echo) + ' of those twins only echo the call: they log it and return a canned reply, with little or no device state behind it, so they check nothing about the instrument' : '') +
-      '. Nobody ran any of them for this report.'));
+      '.' + (ct.unread ? ' ' + unreadLine(ct, nTw) : '') + ' Nobody ran any of them for this report.'));
     t = el('p');
     add(t, 'The other ' + num(INST.length - nCan) + ' have no driver an agent can call. ' + num(nSoft) + ' run only through their maker\'s software. For ' + num(nNone) + ' nothing public was found, so the interface has to be reverse engineered.');
+    if (noIf.length) {
+      add(t, ' ' + (noIf.length === 1 ? '1 has' : num(noIf.length) + ' have') + ' no computer interface, so an agent can reach ' + (noIf.length === 1 ? 'it' : 'them') + ' only through another instrument, a switched outlet or a robot: ');
+      noIf.forEach(function (x, i) { if (i) add(t, ', '); add(t, instButton(x, gName(x))); }); add(t, '.');
+    }
     if (pas.length) { add(t, ' ' + (pas.length === 1 ? '1 is' : num(pas.length) + ' are') + ' passive, with nothing to drive: '); pas.forEach(function (x, i) { if (i) add(t, ', '); add(t, instButton(x, gName(x))); }); add(t, '.'); }
     pasCall = INST.filter(isPassiveCallable);
     if (pasCall.length) {
@@ -2290,10 +2316,16 @@
     sc = ds.filter(function (x) { var i = instById[str(x.inst)]; return i && i.twin === 'same_commands' && can(i); });
     if (sc.length) {
       o = {}; sc.forEach(function (x) { var k = gSame(x); o[k] = (o[k] || 0) + 1; });
-      add(into, el('p', null, 'The closer read covers ' + plural(ds.length, 'instrument') + (sc.length === nTw ? ', including all ' + num(nTw) + ' of those' : ', and ' + num(sc.length) + ' of them are among those ' + num(nTw)) + '. Read against each driver\'s whole call list, the twin takes all of the calls for ' +
+      nOff = ds.length - sc.length; nIn = (o.yes || 0) + (o.partly || 0);
+      /* 2 different sets: the instruments read closely, and the instruments at the same-commands step; name each count for what it counts */
+      add(into, el('p', null, 'The closer read covers ' + plural(ds.length, 'instrument') +
+        (nOff ? ': ' + (sc.length === nTw ? 'all ' : num(sc.length) + ' of ') + 'the ' + num(nTw) + ' that an agent can call with a twin that takes the same calls, and ' + num(nOff) + ' others' :
+          sc.length === nTw ? ', including all ' + num(nTw) + ' of those' : ', all of them among the ' + num(nTw) + ' with a twin that takes the same calls') + '. ' +
+        (ct.unread ? 'Of the ' + num(nTw) + ' that an agent can call with that twin, ' + num(ct.unread) + (ct.unread === 1 ? ' was' : ' were') + ' not read closely' + addedWhy(ct.unread, ct.unreadNew) + '. ' : '') +
+        (nOff || ct.unread ? 'For the ' + num(sc.length) + ' of them that it read, set' : 'Read') + ' against each driver\'s whole call list, the twin takes all of the calls for ' +
         num(o.yes || 0) + ', part of them for ' + num(o.partly || 0) + (o.no || o.none_exists ? ' and none of them for ' + num((o.no || 0) + (o.none_exists || 0)) : '') + '.' +
         (o.unknown ? ' For the other ' + num(o.unknown) + ', a second reader could not confirm the answer.' : '') +
-        (sc.length === nTw && (o.yes || 0) + (o.partly || 0) > ct.yes ? ' Of the ' + num((o.yes || 0) + (o.partly || 0)) + ' where it takes all or part of them, ' + num((o.yes || 0) + (o.partly || 0) - ct.yes) +
+        (sc.length === nTw - ct.unread && nIn > ct.yes ? ' Of the ' + num(nIn) + ' where it takes all or part of them, ' + num(nIn - ct.yes) +
           ' have no operation, among those read closely, whose driver call the twin also takes. That leaves ' + num(ct.yes) + '.' : '')));
     }
     rs = RB.inst_steps || [];
@@ -2323,7 +2355,8 @@
     add(box, smallTable([['Category', 'Category'], ['Instruments', 'All'], ['Agent can call', 'Call'], ['Twin takes the same calls', 'Twin'], ['Maker software only', 'Maker'], ['Nothing public', 'None']], rows, ['All'].concat(tot)));
     add(box, el('p', 'fnote', (isNarrow() ? 'All: instruments. Call: an agent can call it. Twin: a twin takes the same calls. Maker: maker software only. None: nothing public. ' : '') +
       'Counted by instrument. "Twin takes the same calls" also needs a backend an agent can call, and holds as soon as 1 operation passes.' +
-      (pas.length ? ' The passive ' + (pas.length === 1 ? 'item is' : 'items are') + ' counted under "Nothing public".' : '') + ' Click any instrument in the hall or the table for its driver, its operations and its test.'));
+      (pas.length ? ' The passive ' + (pas.length === 1 ? 'item is' : 'items are') + ' counted under "Nothing public".' : '') +
+      (noIf.length ? ' So ' + (noIf.length === 1 ? 'is the instrument' : 'are the ' + num(noIf.length) + ' instruments') + ' with no computer interface.' : '') + ' Click any instrument in the hall or the table for its driver, its operations and its test.'));
     /* the 2-line answer under the title of a shared copy */
     sa = $('shortanswer');
     if (SHARE && sa) {
@@ -2409,7 +2442,7 @@
     var box = clear($('limits-body')), ch = META.checks || {}, RB = D.real || {}, ds = (RB.dossiers || []).filter(function (d) { return d && instById[str(d.inst)]; }), ul = el('ul', 'plainlist wide'),
       checked = (ch.rows_confirmed || 0) + (ch.rows_corrected || 0) + (ch.rows_unconfirmed || 0), pub = count(INST, function (it) { return str(specFor(it).dims_status) === 'published'; }),
       c1 = RB.checks || {}, c2 = RB.checks2 || {}, tot = function (c) { return (c.confirmed || 0) + (c.wrong || 0) + (c.unproven || 0); }, own = GUARD.ownInst,
-      nVer = count(ds, function (d) { return !!d.verify; }), dl, det, fam, over, s3,
+      nVer = count(ds, function (d) { return !!d.verify; }), dl, det, fam, over, s3, nAdd,
       turned = count(INST, function (it) { var s = specFor(it); return s.dims_corrected === true && str(s.dims_status) !== 'published' && str((it.physical || {}).dims_status) === 'published'; });
     $('limits').hidden = false;
     function li(t) { add(ul, el('li', null, t)); }
@@ -2417,7 +2450,10 @@
     li('The readers were AI agents working under the author\'s rules. The closer read used the prompt shown under Gap to real, and each second reader was a separate agent that went back to the sources.');
     if (ch.rows > 0) li('A second, independent reader rechecked ' + (checked === ch.rows ? 'all ' + num(ch.rows) + ' rows' : num(checked) + ' of the ' + num(ch.rows) + ' rows') + ' against the sources: ' + num(ch.rows_confirmed || 0) +
       ' confirmed, ' + num(ch.rows_corrected || 0) + ' corrected and ' + num(ch.rows_unconfirmed || 0) + ' not confirmed. The table shows the corrected values, and a row that could not be confirmed says so.');
-    li('Open web search was limited while the rows were mapped. Most rows rely on GitHub, maker pages, the PyLabRobot source and paper databases, and "none found" means not found there. It does not mean that none exists.');
+    li('Open web search was limited while the rows were first mapped, on 8 Dec 2026. Most rows rely on GitHub, maker pages, the PyLabRobot source and paper databases, and "none found" means not found there. It does not mean that none exists.');
+    nAdd = count(INST, isAdded);
+    if (nAdd) li(plural(nAdd, 'instrument was', 'instruments were') + ' added on 10 Dec 2026. ' + (nAdd === 1 ? 'It was read by 2 readers and was not run. It has no closer read of its driver or simulator' :
+      'Each was read by 2 readers and none was run. None of them has a closer read of their drivers or simulators') + ', so "none found" there is weak evidence.');
     if (ds.length) li(plural(ds.length, 'instrument was', 'instruments were') + ' read closely. A second reader re-opened the sources for ' + num(tot(c1) + tot(c2)) + ' claims on ' + (nVer === ds.length ? 'all of them' : num(nVer) + ' of them') + ': ' +
       num((c1.confirmed || 0) + (c2.confirmed || 0)) + ' confirmed, ' + num((c1.wrong || 0) + (c2.wrong || 0)) + ' corrected and ' + num((c1.unproven || 0) + (c2.unproven || 0)) + ' not confirmed.' +
       (RB.overrides ? ' ' + num(RB.overrides) + ' of the confirmed items ' + (RB.overrides === 1 ? 'was' : 'were') + ' corrected afterwards, when the report was compiled.' : '') +

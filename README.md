@@ -6,7 +6,7 @@ Can an agent drive every instrument in a drug discovery lab? Short answer: not y
 
 [![The instrument hall: drawn 3D models of the mapped instruments, 1 aisle per category](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/)
 
-This report maps 477 lab instruments in 630 rows. For each one it says which driver or maker interface an agent
+This report maps 553 lab instruments in 706 rows. For each one it says which driver or maker interface an agent
 can call, if any, whether a software twin takes the same calls (a simulator that runs with no instrument attached),
 and what is still missing. A benchmark draft proposes how to test agents on these drivers.
 
@@ -14,14 +14,14 @@ Everything here was read from public code and documents. Nothing was run.
 
 ## The result
 
-The counts below come from the inventory: the first read of all 477 instruments. 112 of them then got a closer,
+The counts below come from the inventory: the first read of all 553 instruments. 112 of them then got a closer,
 stricter read (the closer read), 91 of them operation by operation. Each step also needs every step before it.
 
 | Step | Instruments | What the closer read adds |
 | --- | ---: | --- |
-| Mapped | 477 | |
-| An agent can call it: an open driver, the maker's SDK or the maker's remote API | 270 | it could not confirm a public driver call for 2 of them |
-| A software twin also takes the same calls, for at least 1 operation | 107 | it agrees for 72; 31 of those twins only echo the call |
+| Mapped | 553 | |
+| An agent can call it: an open driver, the maker's SDK or the maker's remote API | 279 | it could not confirm a public driver call for 2 of them |
+| A software twin also takes the same calls, for at least 1 operation | 112 | it agrees for 72 of the 107 it read; 31 of those twins only echo the call; the other 5 of the 112 listed with that twin have no closer read, because they were added on 10 Dec 2026 |
 | A physical outcome was also measured independently on hardware | 9 | it graded 5 operation by operation and confirmed none |
 | The twin was also compared against the instrument | 1 | on a different operation from the measured outcome, and it found no numbers to compare |
 | The sim-to-real gap is within a stated tolerance | 0 | |
@@ -30,8 +30,8 @@ A twin that only echoes a call logs it and returns a canned reply, with little o
 checks nothing about the instrument. A second reader went back to the sources to check both reads: see "How it was
 made".
 
-Of the 270 an agent can call, 184 go through an open driver, 36 through the maker's SDK and 50
-through the maker's remote API. The other 207 have no driver an agent can call: 153 run only through their maker's software, for 53 nothing public was found and 1 is passive, with nothing to drive.
+Of the 279 an agent can call, 192 go through an open driver, 36 through the maker's SDK and 51
+through the maker's remote API. The other 274 have no driver an agent can call: 203 run only through their maker's software, for 68 nothing public was found, 2 have no computer interface and 1 is passive, with nothing to drive.
 
 1 more passive item, the Opentrons Magnetic Block GEN1, is counted as callable, because the maker's API represents it as a place on the deck,
 though nothing on it can be driven.
@@ -47,14 +47,14 @@ though nothing on it can be driven.
 - **Gap to real.** The closer read of 112 instruments: backend, twin, run records, what is missing, the
   sim-to-real gap and how to bridge it. A second reader re-opened the sources for 762 claims: 663
   confirmed, 52 corrected and 47 not confirmed. 1 of the confirmed items was corrected afterwards, when the report was compiled.
-- **The table.** All 630 rows with their sources. An instrument has more than 1 row when its evidence differs
+- **The table.** All 706 rows with their sources. An instrument has more than 1 row when its evidence differs
   between operations.
 
 ## How it was made
 
 - The readers were AI agents working under the author's rules. Each instrument was read from public code and
-  documents. A second, separate reader then went back to the sources: all 630 rows of the inventory
-  (339 confirmed, 265 corrected, 26 not confirmed), then 762 claims of the closer read.
+  documents. A second, separate reader then went back to the sources: all 706 rows of the inventory
+  (360 confirmed, 320 corrected, 26 not confirmed), then 762 claims of the closer read.
 - The closer read used the prompt shown on the page under Gap to real.
 - PyLabRobot was read at commit [7570815](https://github.com/PyLabRobot/pylabrobot/tree/757081535b9897dc0de94cd946c90e6ee9ab6d18) of 5 Dec 2026.
 
@@ -68,7 +68,7 @@ though nothing on it can be driven.
 | `js/three.min.js` | three.js r128, the only library. See `THIRD_PARTY.md` |
 | `data/inventory.json` | the data, minified |
 
-`data/inventory.json` has 4 top-level keys: `meta`, `instruments` (477), `rows` (630, each with its sources
+`data/inventory.json` has 4 top-level keys: `meta`, `instruments` (553), `rows` (706, each with its sources
 and the second reader's verdict) and `real` (the closer reads under `dossiers`, the reading prompt and the benchmark
 draft). To read it:
 
@@ -85,11 +85,11 @@ browsers do not let a page on disk load its data files.
 
 - Nobody installed or ran any third-party code, a twin or an instrument, so every level is a reading and not a test
   result.
-- The 3D models and the motion in the lab worlds are drawings. None of it is a simulation. 153 models are sized
-  from published dimensions, 4 from published dimensions with the axes reordered, and 320 from estimates.
+- The 3D models and the motion in the lab worlds are drawings. None of it is a simulation. 183 models are sized
+  from published dimensions, 4 from published dimensions with the axes reordered, and 366 from estimates.
 - "None found" means no public evidence was found. It does not mean that none exists.
 - Most entries are 1 maker and model. A few are a product family or control software. 3 of them are a product
-  family listed next to 2 of its own models, so the counts 477 and 270 each include 3 extra entries, and 107 includes 1.
+  family listed next to 2 of its own models, so the counts 553 and 279 each include 3 extra entries, and 112 includes 1.
 - 7 operations were split into 2 rows by a second reader's correction, and each row carries the operation's checks.
   Counting check tags in the data therefore gives 772 (665 confirmed, 59 corrected, 47 not confirmed and 1 corrected afterwards), 10 more than
   the 762 claims the page counts (663, 52 and 47).
@@ -102,4 +102,4 @@ also MIT: see `THIRD_PARTY.md`. Quoted lines and linked sources stay with their 
 
 Found a mistake? Please open an issue.
 
-Di Hu, 8 Dec 2026.
+Di Hu, 10 Dec 2026.
