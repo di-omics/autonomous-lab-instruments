@@ -2,13 +2,14 @@
 <html lang="en" data-mode="share">
 <head>
 <meta charset="utf-8">
-<title>Can an agent drive every lab instrument?</title>
-<meta name="description" content="553 lab instruments mapped. 279 have a documented driver or API, and 112 of those are listed with a software twin.">
+<title>Instrument Hall | OpenRSI</title>
+<meta name="description" content="Explore 669 instrument entries across drug discovery. Search model-level interface sources, inspect the 3D hall and compare synthetic reference tasks.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Can an agent drive every lab instrument?">
-<meta property="og:description" content="553 lab instruments mapped. 279 have a documented driver or API, and 112 of those are listed with a software twin.">
+<meta property="og:title" content="Instrument Hall | OpenRSI">
+<meta property="og:description" content="Explore 669 instrument entries across drug discovery. Search model-level interface sources, inspect the 3D hall and compare synthetic reference tasks.">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/">
 <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/hall.png">
+<meta property="og:image:alt" content="OpenRSI instrument hall with 669 catalog entries arranged by instrument category">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -467,6 +468,48 @@ footer.wrap { margin-top: 72px; }
   .panel { transition: none; }
   html { scroll-behavior: auto; }
 }
+/* Directory and record typography */
+.series { font-weight: 550; font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin: 0 0 3px; }
+.titleblock h1 { font-size: clamp(38px, 4vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -.055em; }
+.topline { align-items: end; }
+.top .lede { font-size: clamp(15px, 1.3vw, 18px); max-width: 58em; }
+.funnel { gap: 12px 24px; }
+.funnel .fn { display:flex; flex-direction:column; align-items:start; gap:3px; border-left: 1px solid var(--hair); padding-left: 16px; }
+.funnel .fn:first-child { border-left: 0; padding-left: 0; }
+.funnel .step { font-size: 12px; letter-spacing: .005em; text-transform: none; font-weight: 500; color: var(--ink); }
+.funnel .num { order:-1; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+#funnel-row .bar, #funnel-row .pct { display: none; }
+.access-card { margin-top: 14px; padding: 14px 16px; background: #f1f6f4; border-left: 2px solid var(--accent); }
+.access-card h4, .fixture h4 { font-size: 15px; font-weight: 500; line-height: 1.4; }
+.access-card p, .fixture p, .access-card li { margin-top: 5px; font-size: 13px; }
+.access-card ul { padding-left: 16px; }
+.fixture { margin: 12px 0; padding: 12px 0; border-block: 1px solid var(--hair); }
+.permalink { display: inline-block; margin-top: 4px; font-size: 13px; }
+.register-note { margin: 8px 0; color: var(--grey); }
+.find input { min-height: 34px; }
+@media(max-width: 900px) {
+ .funnel { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--hair); gap:8px; padding-top:10px; }
+ .funnel .fn .step { white-space:normal; line-height:1.18; font-size:11.5px; overflow-wrap:anywhere; }
+ #hall .controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; }
+ #colourby { grid-column:1/-1; grid-row:2; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; scrollbar-width:thin; }
+ #colourby button { flex-shrink:0; }
+ #colourby .ctl-label { margin-right:0; }
+ #hall .find { grid-row:1; }
+ #hall .textbtn { grid-row:1; }
+ #hall .controls { padding-top:4px; }
+ #hall .stage { min-height:320px; height:52vh; }
+ section#hall.block { margin-top:18px; }
+ .funnel .fn { display:flex; flex-flow:column; border:0; padding:0; gap:1px; }
+ .funnel .fn:first-child { grid-column:auto; }
+ .funnel .fn:first-child .step { order:2; }
+ .funnel .fn:first-child .txt { display:none; }
+ .funnel .fn .num { order:-1; font-size:27px; line-height:1.05; }
+ .funnel .fn .step { padding:0; }
+ .funnel .fn .txt { display:none; }
+ .top .stamp { font-size:12px; }
+ .topline { align-items:start; }
+ .find { min-width:0; }
+}
 </style>
 </head>
 <body>
@@ -474,34 +517,23 @@ footer.wrap { margin-top: 72px; }
 
 <header class="wrap top" id="top">
   <div class="topline">
-    <h1>Autonomous Lab Instruments</h1>
+    <div class="titleblock"><p class="series">OpenRSI · Drug discovery</p><h1>Instrument Hall</h1></div>
     <nav class="nav" aria-label="Sections">
       <a href="#hall">Hall</a>
-      <a href="#answer">Today</a>
-      <a href="#benchmark">Benchmark</a>
+      <a href="#answer">Interfaces</a>
+      <a href="#benchmark">Reference tasks</a>
       <a href="#worlds">Worlds</a>
       <a href="#real">Gap to real</a>
       <a href="#inventory">Table</a>
       <a href="#limits">Limits</a>
     </nav>
   </div>
-  <p class="lede">Can an agent drive every instrument in a drug discovery lab? Not yet.</p>
-  <p class="lede short" id="shortanswer" hidden></p>
+  <p class="lede">Explore instrument interfaces, simulation evidence and the work still needed at the bench.</p>
   <p class="stamp" id="stamp"></p>
-  <div class="roadline">
-  <span class="rl-l" id="road-l">Roadmap</span>
-  <ol class="road" aria-labelledby="road-l">
-    <li class="here" aria-current="step"><span class="d"></span><span class="n">0</span>All instruments<span class="where">this page</span></li>
-    <li><span class="d"></span><span class="n">1</span>Simulation</li>
-    <li><span class="d"></span><span class="n">2</span>Close the sim-to-real gap</li>
-    <li><span class="d"></span><span class="n">3</span>RL environment</li>
-    <li><span class="d"></span><span class="n">4</span>Fine-tuned policy</li>
-  </ol>
-  </div>
 </header>
 
 <main>
-<section class="wrap" id="funnel" aria-label="Coverage in 5 numbers">
+<section class="wrap" id="funnel" aria-label="Catalog and interface coverage">
   <div class="funnel" id="funnel-row"></div>
   <p class="fnote" id="funnel-note" hidden></p>
   <div class="loaderr" id="loaderr" hidden></div>
@@ -510,7 +542,7 @@ footer.wrap { margin-top: 72px; }
 
 <section class="wrap block" id="hall" aria-labelledby="hall-h">
   <div class="sechead"><h2 id="hall-h">The hall</h2></div>
-  <p class="secnote" id="hall-note">Pick an instrument to see its driver, documented operations, and proposed test. Models are drawn to published or estimated dimensions.</p>
+  <p class="secnote" id="hall-note">Select a model to see its interface sources and synthetic reference task.</p>
   <div class="controls">
     <div class="seg" id="colourby" role="radiogroup" aria-label="Colour the floor tiles by"><span class="ctl-label" aria-hidden="true">Colour by</span></div>
     <div class="find">
@@ -557,12 +589,12 @@ footer.wrap { margin-top: 72px; }
 </section>
 
 <section class="wrap block" id="answer" aria-labelledby="ans-h" hidden>
-  <div class="sechead"><h2 id="ans-h">What an agent can drive today</h2></div>
+  <div class="sechead"><h2 id="ans-h">Instrument access</h2></div>
   <div class="prose wideprose" id="answer-body"></div>
 </section>
 
 <section class="wrap block" id="benchmark" aria-labelledby="bm-h" hidden>
-  <div class="sechead"><h2 id="bm-h">The benchmark</h2></div>
+  <div class="sechead"><h2 id="bm-h">Synthetic reference tasks</h2></div>
   <div class="prose" id="benchmark-body"></div>
 </section>
 
@@ -573,13 +605,13 @@ footer.wrap { margin-top: 72px; }
 </section>
 
 <section class="wrap block" id="real" aria-labelledby="real-h" hidden>
-  <div class="sechead"><h2 id="real-h">Gap to real</h2></div>
+  <div class="sechead"><h2 id="real-h">Original sim-to-real evidence review</h2></div>
   <div class="prose" id="real-body"></div>
 </section>
 
 <section class="wrap block" id="inventory" aria-labelledby="inv-h">
   <div class="sechead"><h2 id="inv-h">Inventory</h2></div>
-  <p class="secnote">Select a row to see the instrument, operation, and supporting sources.</p>
+  <p class="secnote">Filter by model-level access or by the evidence for an individual operation. Selecting a row opens its record.</p>
   <div class="tfilters" id="tfilters"></div>
   <div class="fadewrap" id="tw-outer">
     <div class="tablewrap" id="tablewrap" tabindex="0" aria-label="Inventory table, scrollable">

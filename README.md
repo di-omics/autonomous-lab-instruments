@@ -1,105 +1,59 @@
 # Autonomous Lab Instruments
 
-Can an agent drive every instrument in a drug discovery lab? Short answer: not yet.
+Search **669 catalog entries across 17 aisles** to see which interfaces are documented for an instrument, which operations they cover, and where the evidence ends. The inventory has **822 evidence rows**. An entry can describe a model, a family, a controller or a passive accessory. [Explore the instrument hall](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
-**Open the report: https://di-omics.github.io/autonomous-lab-instruments/**
+[![The instrument hall, a schematic view of the catalog arranged by laboratory function](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
-[![The instrument hall: drawn 3D models of the mapped instruments, 1 aisle per category](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/)
+## What the additions cover
 
-This report maps 553 lab instruments in 706 rows. For each one it says which driver or maker interface an agent
-can call, if any, whether a software twin takes the same calls (a simulator that runs with no instrument attached),
-and what is still missing. A benchmark draft proposes how to test agents on these drivers.
+The 116 new entries cover 38 chemistry instruments, 35 biophysics instruments, 25 imaging systems, 10 temperature circulators, seven monitoring systems and one flow cytometer. Each has a searchable record, an interface assessment with public evidence, and a labeled schematic in the hall. A device’s product page can establish its identity even when the maker has only documented a software interface for the broader product family.
 
-Everything here was read from public code and documents. Nothing was run.
+The model-level access register classifies the best supported interface for each entry. A device route can require licensed software or vendor access. A readback provides a narrower observation. Reading an exported file or retrieving a stored result provides evidence about data access. The record identifies when live control of the device remains unresolved.
 
-## The result
-
-The counts below come from the inventory: the first read of all 553 instruments. 112 of them then got a closer,
-stricter read (the closer read), 91 of them operation by operation. Each step also needs every step before it.
-
-| Step | Instruments | What the closer read adds |
+| Model-level access | Entries | What the record supports |
 | --- | ---: | --- |
-| Mapped | 553 | |
-| An agent can call it: an open driver, the maker's SDK or the maker's remote API | 279 | it could not confirm a public driver call for 2 of them |
-| A software twin also takes the same calls, for at least 1 operation | 112 | it agrees for 72 of the 107 it read; 31 of those twins only echo the call; the other 5 of the 112 listed with that twin have no closer read, because they were added on 10 Dec 2026 |
-| A physical outcome was also measured independently on hardware | 9 | it graded 5 operation by operation and confirmed none |
-| The twin was also compared against the instrument | 1 | on a different operation from the measured outcome, and it found no numbers to compare |
-| The sim-to-real gap is within a stated tolerance | 0 | |
+| Documented device route | 282 | At least one operation has a programmatic route described in the cited evidence. |
+| Limited device readback | 4 | An interface exposes a specific device reading. |
+| Standalone device interface unresolved | 379 | 199 maker-software-only, 118 unverified, 18 possible family matches, 18 licensed integrations, 13 unpublished contracts, six results APIs, five file readers, one monitoring API and one host exchange. |
+| No native interface | 4 | Passive equipment or accessories with no native command interface. |
 
-A twin that only echoes a call logs it and returns a canned reply, with little or no device state behind it, so it
-checks nothing about the instrument. A second reader went back to the sources to check both reads: see "How it was
-made".
+Of the 116 additions, 31 have a documented device route. The remainder comprise 61 unverified interfaces, nine maker-software-only entries, nine possible family matches, four results APIs, one unpublished contract and one file reader. The [Octet RH16 record](https://di-omics.github.io/autonomous-lab-instruments/?inst=sartorius-octet-rh16#hall) illustrates how a maker's model page and automation datasheet support different parts of the record.
 
-Of the 279 an agent can call, 192 go through an open driver, 36 through the maker's SDK and 51
-through the maker's remote API. The other 274 have no driver an agent can call: 203 run only through their maker's software, for 68 nothing public was found, 2 have no computer interface and 1 is passive, with nothing to drive.
+## How to read the evidence
 
-1 more passive item, the Opentrons Magnetic Block GEN1, is counted as callable, because the maker's API represents it as a place on the deck,
-though nothing on it can be driven.
+- **3D drawing.** Select an instrument or use the hall search. Each addition uses a representative instrument-class drawing. The shape and size of those 116 schematics are illustrative. Of the 553 earlier drawings, 183 use published dimensions, four use published dimensions with axes reordered, and 366 use estimates.
+- **Synthetic reference task.** Each entry has a synthetic inspection task. These tasks share 91 fixture families. The evidence tracks whether a scripted policy accepts a ready fixture, rechecks a temporary discrepancy or holds a persistent fault. The fleet reference passed 32,112 of 32,112 seeded episodes across the catalog. Two simpler policies each passed 21,408. This scorecard contains zero physical runs. A separate Studio 45 case study documents nine dye-and-water starts on one Flex, including six completions and three stops. [Physical Flex replay](https://di-omics.github.io/flex-assay-bench/sim-to-real/)
+- **Driver and hardware evidence.** The inventory links sources for the documented scope. Some older records include a hardware claim or a measured operation. They retain their original evidence and scope. A bench test of the named unit, interface, and operation would be needed to qualify the driver for that setting.
+- **Lab worlds.** The three existing illustrated workflows show instrument placement, plate movement and the proposed interface at each step. The benchmark section describes the original proposal for evaluating an agent.
 
-## What is in it
+## Earlier inventory and closer reads
 
-- **The hall.** A 3D room of drawn models at relative size, 1 aisle per category. Click an instrument for its driver,
-  its operations and its proposed test.
-- **What an agent can drive today.** The counts above, by category, with their caveats.
-- **The benchmark.** A draft in the proposal format of the
-  [OpenRSI Index](https://github.com/OpenRSI-Foundation/OpenRSI-Index). Not submitted. Nothing has been run.
-- **Lab worlds.** 3 workflows laid out from what arrives to what leaves, with the driver call of each step.
-- **Gap to real.** The closer read of 112 instruments: backend, twin, run records, what is missing, the
-  sim-to-real gap and how to bridge it. A second reader re-opened the sources for 762 claims: 663
-  confirmed, 52 corrected and 47 not confirmed. 1 of the confirmed items was corrected afterwards, when the report was compiled.
-- **The table.** All 706 rows with their sources. An instrument has more than 1 row when its evidence differs
-  between operations.
+The first inventory covered 553 entries in 706 rows. Its broad access taxonomy identified 279 entries with an open driver (192), maker SDK (36) or maker remote API (51). The model-level register applies different criteria to all 669 entries, including model matching, readback-only interfaces and licensed integrations. The earlier 279 is a historical result for its original cohort. [Pinned 553-entry inventory](https://github.com/di-omics/autonomous-lab-instruments/blob/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json)
 
-## How it was made
+| Earlier evidence step | Original entries | Scope of the closer read |
+| --- | ---: | --- |
+| Documented callable interface | 279 | A closer read could not confirm a public driver call for two entries. |
+| Same driver calls accepted by a software twin | 112 | Of 107 reread, 72 supported the stateful assessment and 31 only echoed calls. Five entries added later were outside the closer read. |
+| Independently measured physical outcome in the same evidence ladder | 9 | Five were graded operation by operation. None of those five met that test. |
+| Comparison of twin and instrument | 1 | The measured outcome and the comparison concerned different operations. The review found no comparison numbers. |
+| Sim-to-real gap within a stated tolerance | 0 | The historical cohort supplied no passing result. |
 
-- The readers were AI agents working under the author's rules. Each instrument was read from public code and
-  documents. A second, separate reader then went back to the sources: all 706 rows of the inventory
-  (360 confirmed, 320 corrected, 26 not confirmed), then 762 claims of the closer read.
-- The closer read used the prompt shown on the page under Gap to real.
-- PyLabRobot was read at commit [7570815](https://github.com/PyLabRobot/pylabrobot/tree/757081535b9897dc0de94cd946c90e6ee9ab6d18) of 5 Dec 2026.
+A second reader reviewed all 706 original rows, recording 360 confirmed, 320 corrected and 26 unconfirmed. The closer read covered 112 entries, including 91 evaluated operation by operation. Its 762 claim checks comprised 663 confirmed, 52 corrected and 47 unconfirmed. One confirmed item was later corrected. Seven split operations duplicate some check tags when counted directly in the underlying records. Two Cytation readers also have imaging rows. A category filter in the operation table can therefore include entries filed under a different instrument aisle. The earlier reviews used PyLabRobot at [7570815](https://github.com/PyLabRobot/pylabrobot/tree/757081535b9897dc0de94cd946c90e6ee9ab6d18).
 
-## Files
+Three legacy family records sit beside two named models in each family. One passive Opentrons Magnetic Block was counted as callable under the historical taxonomy because its deck position was addressable. Counts refer to catalog entries, and a source marked unverified can change as documentation becomes available.
 
-| Path | What it is |
+## Files and local preview
+
+| File | Contents |
 | --- | --- |
-| `index.html`, `js/page.js` | the page |
-| `js/twins.js`, `data/twins.json` | the drawn 3D models and their sizes. In these file names "twins" means the drawings, not the software twins the report counts |
-| `js/worlds.js`, `data/worlds/` | the 3 lab worlds |
-| `js/three.min.js` | three.js r128, the only library. See `THIRD_PARTY.md` |
-| `data/inventory.json` | the data, minified |
+| [data/inventory.json](data/inventory.json) | Entries, evidence rows, public citations, catalog metadata, and the original closer-read dossiers and benchmark draft. |
+| [data/twins.json](data/twins.json) and [js/twins.js](js/twins.js) | The original drawing specifications and 3D drawing library. Each addition selects an illustrative instrument class at runtime. |
+| [data/worlds/](data/worlds/) and [js/worlds.js](js/worlds.js) | Three illustrated workflows. |
+| [index.html](index.html) and [js/page.js](js/page.js) | Search, instrument details, filters and 3D hall. |
+| [js/three.min.js](js/three.min.js) | Vendored three.js r128, used for the 3D view. [Third-party license](THIRD_PARTY.md) |
 
-`data/inventory.json` has 4 top-level keys: `meta`, `instruments` (553), `rows` (706, each with its sources
-and the second reader's verdict) and `real` (the closer reads under `dossiers`, the reading prompt and the benchmark
-draft). To read it:
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local hall](http://127.0.0.1:8000/#hall). A direct instrument link uses `?inst=<catalog-id>#hall`. The table and search also work without WebGL.
 
-    python3 -m json.tool data/inventory.json | less
+The code and compiled data use the [MIT license](LICENSE). Linked and quoted sources retain their authors’ rights. Corrections with model-specific citations are welcome through repository issues.
 
-## Open it locally
-
-    python3 -m http.server 8000
-
-Then open http://localhost:8000/ in a browser. Opening `index.html` straight from disk does not work, because
-browsers do not let a page on disk load its data files.
-
-## Limits
-
-- Nobody installed or ran any third-party code, a twin or an instrument, so every level is a reading and not a test
-  result.
-- The 3D models and the motion in the lab worlds are drawings. None of it is a simulation. 183 models are sized
-  from published dimensions, 4 from published dimensions with the axes reordered, and 366 from estimates.
-- "None found" means no public evidence was found. It does not mean that none exists.
-- Most entries are 1 maker and model. A few are a product family or control software. 3 of them are a product
-  family listed next to 2 of its own models, so the counts 553 and 279 each include 3 extra entries, and 112 includes 1.
-- 7 operations were split into 2 rows by a second reader's correction, and each row carries the operation's checks.
-  Counting check tags in the data therefore gives 772 (665 confirmed, 59 corrected, 47 not confirmed and 1 corrected afterwards), 10 more than
-  the 762 claims the page counts (663, 52 and 47).
-- The benchmark is a draft. It has not been submitted, and no task in it has been run.
-
-## License
-
-MIT for the code and the compiled data: see `LICENSE`. `js/three.min.js` is three.js r128 by the three.js authors,
-also MIT: see `THIRD_PARTY.md`. Quoted lines and linked sources stay with their authors.
-
-Found a mistake? Please open an issue.
-
-Di Hu, 10 Dec 2026.
+Di Hu, December 11, 2026.

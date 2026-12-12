@@ -77,8 +77,8 @@
   var MEASURES = [
     { key: 'plr', label: 'PyLabRobot support', col: 'PyLabRobot', levels: [
       ['full', 'full', 'c0'], ['mostly', 'mostly', 'c1'], ['basic', 'basic', 'c2'], ['wip', 'wip', 'c3'],
-      ['source_only', 'source only', 'c3'], ['not_in_plr', 'not in PyLabRobot', 'n']] },
-    { key: 'backend', label: 'Backend', col: 'Backend', levels: [
+      ['source_only', 'source only', 'c3'], ['not_in_plr', 'not in PyLabRobot', 'n'], ['not_checked', 'not assessed', 'n']] },
+    { key: 'backend', label: 'Operation backend', col: 'Operation backend', levels: [
       ['open_driver', 'open driver', 'c0'], ['vendor_sdk', 'vendor SDK', 'c1'], ['vendor_remote_api', 'vendor remote API', 'c2'],
       ['vendor_software_only', 'vendor software only', 'c3'], ['none_found', 'none found', 'n']] },
     { key: 'twin', label: 'Simulation', col: 'Simulation', levels: [
@@ -90,6 +90,25 @@
     { key: 's2r', label: 'Sim against real', col: 'Sim against real', levels: [
       ['yes', 'compared', 'c0'], ['partial', 'partly', 'c1'], ['none_found', 'none found', 'n']] }
   ];
+  var ACCESS_NAMES = {
+    device_route_listed: 'Documented device route', device_readback: 'Limited device readback',
+    interface_unverified: 'Interface unverified', model_match_required: 'Exact model match needed',
+    licensed_integration: 'Licensed integration', vendor_software_only: 'Maker software only',
+    contract_unpublished: 'Unpublished command contract', results_api: 'Results API',
+    result_file_only: 'Export file only', monitoring_api: 'Monitoring API',
+    host_exchange: 'Host-controlled exchange', no_native_interface: 'No native interface'
+  };
+  function accessLabel(status) { return ACCESS_NAMES[status] || 'Interface unverified'; }
+  function accessGroup(status) {
+    if (status === 'device_route_listed') return 'route';
+    if (status === 'device_readback') return 'readback';
+    if (status === 'no_native_interface') return 'passive';
+    return 'unresolved';
+  }
+  MEASURES.unshift({ key: 'availability', label: 'Model access', col: 'Model access', levels: [
+    ['route', 'documented route', 'c0'], ['readback', 'limited readback', 'c1'],
+    ['unresolved', 'standalone interface unresolved', 'c3'], ['passive', 'no native interface', 'n']
+  ] });
   if (SHARE) MEASURES.forEach(function (m) { m.levels.forEach(function (l) { l[1] = l[1].replace(/^vendor /, 'maker '); }); });
   var MEASURE = {}, LV = {};
   MEASURES.forEach(function (m) {
@@ -124,7 +143,7 @@
   var INST = [], ROWS = [], instById = {}, rowById = {}, specById = {};
   var CATS = [], catIndex = {};
   var GUARD = { s2rRows: [], s2rInst: [], twinFlagRows: 0, twinFlagInst: 0, ownRows: 0, ownInst: 0 };
-  var S = { sel: null, row: null, measure: 'backend' };
+  var S = { sel: null, row: null, measure: 'availability' };
   var DOSS = {};                /* closer reads by instrument id (D.real.dossiers) */
   var listeners = { select: [], measure: [] };
   function emit(name, a, b) { listeners[name].forEach(function (fn) { try { fn(a, b); } catch (e) { if (W.console) W.console.error(e); } }); }
@@ -151,7 +170,9 @@
       instById[it.id] = it;
       it._rows = (it.rows || []).map(function (id) { return rowById[id]; }).filter(Boolean);
       it._name = (str(it.manufacturer) + ' ' + str(it.model)).trim() || it.id;
-      it._search = lower([it.manufacturer, it.model, it.model_family, it.device_type, it.id, catName(it.category)].join(' '));
+      it.availability = accessGroup((it.access || {}).status);
+      it._search = lower([it.manufacturer, it.model, it.model_family, it.device_type, it.id, catName(it.category),
+        accessLabel((it.access || {}).status), (it.fixture || {}).operation].join(' '));
     });
     INST.sort(function (a, b) {
       return cmp(catIndex[a.category], catIndex[b.category]) || cmp(lower(a.manufacturer), lower(b.manufacturer)) || cmp(lower(a.model), lower(b.model)) || cmp(a.id, b.id);
@@ -164,7 +185,7 @@
       r._inst = it || null;
       r._name = (str(r.manufacturer) + ' ' + str(r.model)).trim();
       r._key = (it ? it._order : 1e6) * 1000 + (it ? it._rows.indexOf(r) : i % 1000);
-      r._search = lower([r.manufacturer, r.model, r.model_family, r.device_type, r.operation, r.id, catName(r.category), r.rl.to_build].join(' '));
+      r._search = lower([it && it._search, r.manufacturer, r.model, r.model_family, r.device_type, r.operation, r.id, catName(r.category), r.rl.to_build].join(' '));
     });
   }
 
@@ -224,6 +245,12 @@
   }
 
   /* the spec the kit draws from: twins.json first, else the row's physical description, else a placeholder */
+  // Nominal drawing scale for category models. These values never enter the physical specifications.
+  var DRAWING_MM = {
+    chem_benchtop: [560, 560, 540], lc_stack: [530, 650, 1240], benchtop_analyzer: [620, 580, 520],
+    microscope: [540, 620, 760], hcs_imager: [770, 740, 680], imaging_cabinet: [700, 670, 790],
+    flow_cytometer: [660, 650, 630], small_utility: [320, 440, 420], enclosed_workcell: [1250, 940, 1520]
+  };
   function specFor(it) {
     var s = specById[it.id], p = it.physical || null, out;
     if (s && s.dims_mm && s.dims_mm.w > 0 && s.dims_mm.d > 0 && s.dims_mm.h > 0) return s;
@@ -232,7 +259,8 @@
     if (p && p.w_mm > 0 && p.d_mm > 0 && p.h_mm > 0) {
       out.dims_mm = { w: p.w_mm, d: p.d_mm, h: p.h_mm }; out.dims_status = p.dims_status || 'estimated'; out.dims_source_url = p.dims_source_url || null;
     } else {
-      out.dims_mm = { w: 500, d: 500, h: 500 }; out.dims_status = 'unknown'; out.no_dims = true;
+      var size = it.origin === 'catalog_addition' && DRAWING_MM[out.archetype] || [500, 500, 500];
+      out.dims_mm = { w: size[0], d: size[1], h: size[2] }; out.dims_status = 'unknown'; out.no_dims = true;
     }
     return out;
   }
@@ -243,6 +271,13 @@
     if (!instById[id]) return;
     var changed = S.sel !== id, row = (o.row && rowById[o.row] && rowById[o.row].inst === id) ? o.row : null;
     S.sel = id; S.row = row;
+    if (o.from && o.from !== 'history' && W.history.replaceState) {
+      var url = new URL(W.location.href);
+      url.searchParams.set('inst', id);
+      if (row) url.searchParams.set('row', row); else url.searchParams.delete('row');
+      url.hash = 'hall';
+      W.history.replaceState(W.history.state, '', url);
+    }
     emit('select', instById[id], { changed: changed, fly: !!o.fly, from: o.from || '', open: !!o.open, row: row });
   }
   function setMeasure(k) {
@@ -265,15 +300,10 @@
 
   /* ------------------------------------------------------------------ header and funnel */
   function renderHeader() {
-    var c = META.counts || {}, tail = 'Read from code and documents: nothing was run for this report.';
-    $('stamp').textContent = (SHARE ? 'Di Hu. ' : 'Public sources only. ') + (META.generated ? 'Generated ' + META.generated + '. ' : '') +
-      (SHARE ? num(INST.length) + ' instruments, ' + num(ROWS.length) + ' rows.' : plural(INST.length, 'instrument') + ' mapped in ' + plural(ROWS.length, 'row') + '. ' + tail);
-    var foot = $('foot');
-    clear(foot);
-    add(foot, 'Autonomous Lab Instruments. ' + (SHARE ? 'Di Hu. ' : '') + (META.generated ? 'Generated ' + META.generated + ' from public sources. ' : '') +
-      'Every 3D model on this page is a drawing, not a simulator.');
-    if (SHARE) add(foot, ' ', link(REPO, 'Source and data on GitHub'), '. MIT license. Drawn with three.js r128.');
-    void c;
+    $('stamp').textContent = 'Di Hu · ' + num(INST.length) + ' entries · ' + num(CATS.length) + ' categories' +
+      (META.generated ? ' · Updated ' + META.generated : '');
+    var foot = clear($('foot'));
+    add(foot, 'OpenRSI Instrument Hall · Di Hu · ', link(REPO, 'Source and data on GitHub'), ' · MIT license. 3D drawings use three.js r128.');
   }
   var REPO = 'https://github.com/di-omics/autonomous-lab-instruments';   /* where the public copy lives */
   /* the instruments added on 10 Dec 2026: the private data names their source file, a shared copy keeps only the date */
@@ -310,23 +340,13 @@
   }
   /* each funnel number informs 1 step of the roadmap; steps 3 and 4 are not counted on this page */
   function funnelNumbers() {
-    var ncat = count(CATS, function (c) { return count(INST, function (i) { return i.category === c; }) > 0; }), s = (D.real || {}).inst_steps || [], rw = (D.real || {}).row_steps || [], ct = closerTally();
-    /* a shared copy shows 1 set of numbers: the chain, where each step also needs every step before it */
-    if (SHARE && s.length >= 5) return [
-      { n: s[0], step: [0, 'Mapped'], what: 'instruments mapped', how: 'in ' + plural(ncat, 'category', 'categories') },
-      { n: s[1], step: [1, 'An agent can call it'], what: 'have a driver or maker interface an agent can call', how: 'an open driver, the maker\'s SDK or the maker\'s remote API' },
-      { n: s[2], step: [1, 'Software twin'], what: 'also have a software twin that takes the same calls', how: 'a simulator that takes the driver\'s own calls, for at least 1 operation. A stricter read agrees for ' + num(ct.yes) + ' of the ' + num(s[2] - ct.unread) +
-        (ct.unread ? ' it read. ' + unreadLine(ct, s[2]).replace(/\.$/, '') : '') },
-      { n: s[3], step: [2, 'Measured on hardware'], what: 'also have a physical outcome measured independently', how: ct.hwGraded ? 'the stricter read confirmed ' + (ct.hwYes ? num(ct.hwYes) : 'none') + ' of the ' + num(ct.hwGraded) + ' it graded' : 'checked by a balance, a dye, a camera or a second instrument' },
-      { n: s[4], step: [2, 'Twin compared'], what: 'also ' + (s[4] === 1 ? 'has' : 'have') + ' the twin compared against the instrument',
-        how: rw.length >= 5 && !rw[4] ? 'but no single operation has both the measurement and the comparison' : 'a published comparison, full or partial' }
-    ];
+    function group(k) { return count(INST, function (it) { return it.availability === k; }); }
     return [
-      { n: INST.length, step: [0, 'Step 0'], what: 'instruments mapped', how: 'mostly 1 per maker and model, a few per product family, in ' + plural(ncat, 'category', 'categories') },
-      { n: count(INST, function (i) { return CAN_COMMAND[i.backend] === 1; }), step: [1, 'Needed for step 1'], what: 'with a backend an agent can command', how: 'open driver, vendor SDK or vendor remote API' },
-      { n: count(INST, function (i) { return i.twin === 'same_commands'; }), step: [1, 'Step 1'], what: 'with a simulator that runs the same commands', how: 'for at least 1 operation, the simulator takes the calls the driver takes' },
-      { n: count(INST, function (i) { return i.hardware === 'outcome_measured'; }), step: [2, 'Needed for step 2'], what: 'with a physical outcome independently measured', how: 'checked by a balance, a dye, a camera or a second instrument' },
-      { n: count(INST, function (i) { return i.s2r === 'yes' || i.s2r === 'partial'; }), step: [2, 'Step 2'], what: 'with simulation compared against hardware', how: 'a published comparison, full or partial, on a row with a hardware record' }
+      { n: INST.length, step: [0, 'Catalog entries'], what: 'Maker and model or product family', how: '' },
+      { n: group('route'), step: [1, 'Device routes listed'], what: 'A source identifies a device interface', how: '' },
+      { n: group('readback'), step: [1, 'Limited readbacks'], what: 'A documented device reading', how: '' },
+      { n: group('unresolved'), step: [1, 'Interfaces unresolved'], what: 'Standalone device access needs evidence', how: '' },
+      { n: group('passive'), step: [1, 'No native interface'], what: 'Passive or host-operated hardware', how: '' }
     ];
   }
   function trainItems() { return Array.isArray(D.train_today) ? D.train_today.filter(function (x) { return x && (str(x.title) || str(x.body)); }) : []; }
@@ -345,8 +365,7 @@
       var fd = $('funnelfold'), fb = el('div', 'foldbody');
       if (fd) fd.parentNode.removeChild(fd);
       fd = el('details', 'fold'); fd.id = 'funnelfold';
-      add(fb, el('p', 'fnote', 'Each number also needs every step before it. The counts are the inventory\'s: the first read of all ' + num(INST.length) + ' instruments. The closer read is a stricter read of ' +
-        num(Object.keys(DOSS).length) + ' of them, under Gap to real, and it agrees with fewer. No instrument passes the next step, a sim-to-real gap within a stated tolerance, so none reaches roadmap step 3, a reinforcement learning (RL) environment, or step 4, a fine-tuned policy.'));
+      add(fb, el('p', 'fnote', 'Each catalog entry has one model-level access status. The four access groups add up to the catalog total. A documented route identifies an interface whose commands, licensing and supported models still need checking before bench use. Individual operation labels are available in each record.'));
       add(fd, el('summary', null, 'How to read these numbers'), fb);
       note.parentNode.insertBefore(fd, note);
       note.hidden = true; W.__funnel = f.map(function (x) { return x.n; });
@@ -1158,7 +1177,7 @@
   /* the search box above the hall */
   function wireFind() {
     var input = $('find'), list = $('find-list'), cur = [], active = -1;
-    function close() { list.className = ''; input.setAttribute('aria-expanded', 'false'); active = -1; }
+    function close() { list.className = ''; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; cur = []; }
     function show() {
       var q = lower(input.value).split(/\s+/).filter(Boolean), out = [];
       clear(list);
@@ -1166,7 +1185,7 @@
       INST.forEach(function (it) {
         var s = it._search, nm = lower(it._name), i, score = 0;
         for (i = 0; i < q.length; i++) if (s.indexOf(q[i]) < 0) return;
-        if (nm.indexOf(q.join(' ')) === 0) score = 3; else if (lower(it.model).indexOf(q[0]) === 0) score = 2; else if (nm.indexOf(q[0]) >= 0) score = 1;
+        if (it.id === q.join(' ') || nm === q.join(' ')) score = 4; else if (nm.indexOf(q.join(' ')) === 0) score = 3; else if (lower(it.model).indexOf(q[0]) === 0) score = 2; else if (nm.indexOf(q[0]) >= 0) score = 1;
         out.push([score, it]);
       });
       out.sort(function (a, b) { return b[0] - a[0] || a[1]._order - b[1]._order; });
@@ -1175,7 +1194,8 @@
       cur.forEach(function (it, i) {
         var li = el('li'); li.setAttribute('role', 'option'); li.id = 'find-o' + i; li.setAttribute('aria-selected', 'false');
         add(li, it._name, el('small', null, str(it.device_type) + (it.device_type ? ', ' : '') + catName(it.category)));
-        li.addEventListener('mousedown', function (e) { e.preventDefault(); pick(it); });
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        li.addEventListener('click', function () { pick(it); });
         add(list, li);
       });
       if (out.length > cur.length) add(list, el('li', 'none', num(out.length - cur.length) + ' more. Keep typing.'));
@@ -1185,7 +1205,7 @@
       Array.prototype.forEach.call(list.querySelectorAll('li[role="option"]'), function (li, i) { li.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
       if (active >= 0) input.setAttribute('aria-activedescendant', 'find-o' + active); else input.removeAttribute('aria-activedescendant');
     }
-    function pick(it) { input.value = it._name; close(); select(it.id, { fly: true, from: 'find' }); }
+    function pick(it) { input.value = it._name; close(); select(it.id, { fly: true, from: 'find', open: true }); }
     input.addEventListener('input', show);
     input.addEventListener('focus', function () { if (input.value) show(); });
     input.addEventListener('blur', function () { W.setTimeout(close, 120); });
@@ -1255,7 +1275,8 @@
     if (plain) { v.active = []; v.setTime(0); }
     else if (Q.t !== undefined) { v.active = []; v.setTime(parseFloat(Q.t) || 0); }
     else v.active = MINI.playing ? [root] : [];
-    if (root.userData.fallback) note.textContent = 'Plain box: this shape is not drawn yet.';
+    if (it.origin === 'catalog_addition') note.textContent = 'Generic class illustration · illustrative scale';
+    else if (root.userData.fallback) note.textContent = 'Plain box: this shape is not drawn yet.';
     else if (spec.no_dims) note.textContent = 'Placeholder size.';
     v.dirty = true;
   }
@@ -1263,6 +1284,7 @@
   function fact(dl, k, v) { if (v === null || v === undefined || v === '') return; add(dl, el('dt', null, k), add(el('dd'), v)); }
   function sizeLine(it) {
     var p = it.physical, f = doc.createDocumentFragment(), st;
+    if (it.origin === 'catalog_addition' && (!p || !(p.w_mm > 0 && p.d_mm > 0 && p.h_mm > 0))) { add(f, 'Unverified. The class drawing uses illustrative dimensions.'); return f; }
     if (!p || !(p.w_mm > 0 && p.d_mm > 0 && p.h_mm > 0)) { add(f, 'No size found. The drawing uses a 500 mm placeholder.'); return f; }
     st = str(p.dims_status) === 'published' ? 'published' : 'estimated';
     add(f, num(p.w_mm) + ' x ' + num(p.d_mm) + ' x ' + num(p.h_mm) + ' mm (W x D x H), ' + st);
@@ -1460,7 +1482,7 @@
     else if (can) a = 'In part. ' + via + ' No twin takes the same calls, so nothing can be rehearsed in software yet.';
     else if (it.backend === 'vendor_software_only') a = 'Not yet. It runs only through its maker\'s software, so a driver has to be written.';
     else if (isNoInterface(it)) a = 'Not directly. It has no computer interface, so an agent can reach it only through another instrument, a switched outlet or a robot.';
-    else a = 'Not yet. No public driver was found, so the interface has to be reverse engineered.';
+    else a = 'The original source review did not identify a standalone driver for the operation.';
     add(b, el('div', 'q', 'Can an agent drive it?'), el('div', 'a', a));
     open = drv && (str(drv.kind) === 'open_source' || str(drv.kind) === 'community');
     if (drv) line(isPassive(it) ? 'Labware definition' : !can ? 'Software' : open ? 'Driver' : 'Maker interface', '', add(el('span'), link(drv.url, str(drv.name) || 'code'), ' ', ownTag(drv.url)));
@@ -1493,20 +1515,72 @@
     if (d) add(b, gapEntry(d, { title: 'The closer read', panel: true }));
     return b;
   }
+  function accessCard(it) {
+    var ac = it.access || {}, card = el('section', 'access-card'), routes = ac.routes || [];
+    add(card, el('h4', null, accessLabel(ac.status)), el('p', null, str(ac.scope)));
+    if (safeUrl(ac.source_url)) add(card, add(el('p'), link(ac.source_url, 'Instrument reference · ' + host(ac.source_url))));
+    if (routes.length) {
+      var fold = el('details', 'fold'), list = el('ul');
+      routes.forEach(function (r) {
+        var item = el('li');
+        add(item, link(r.url, str(r.name) || 'Interface source'));
+        if (str(r.scope)) add(item, el('p', null, r.scope));
+        if (str(r.access)) add(item, el('p', 'grey', r.access));
+        if (str(r.transport) || (str(r.license) && r.license !== 'Not stated in indexed source.')) {
+          var info = el('dl', 'facts');
+          fact(info, 'Transport', str(r.transport));
+          if (r.license !== 'Not stated in indexed source.') fact(info, 'License', str(r.license));
+          add(item, info);
+        }
+        add(list, item);
+      });
+      add(card, add(fold, el('summary', null, plural(routes.length, 'interface reference')), list));
+    }
+    return card;
+  }
+  function fixtureCard(it) {
+    var f = it.fixture;
+    if (!f) return null;
+    return add(el('section', 'fixture'), el('h4', null, 'Synthetic reference task'),
+      el('p', null, str(f.operation)),
+      el('p', 'grey', 'Fixture family · ' + str(f.family).split('/').pop().replace(/_/g, ' ')),
+      el('p', null, num(f.passed) + ' of ' + num(f.seeded_episodes) + ' seeded episodes passed with the scripted reference. ' +
+        plural(f.hardware_runs, 'hardware run') + ' in this test.'));
+  }
+  function recordLink(it) {
+    var a = el('a', 'permalink', 'Link to this record');
+    a.href = '?inst=' + encodeURIComponent(it.id) + '#hall';
+    return a;
+  }
   function renderDetail(it) {
     var box = clear($('detail')), rows = it._rows, f = el('dl', 'facts'), lvls = el('dl', 'd-levels'), p = it.physical || {}, h, reg, pl, rlKeys = {}, rlList = [], unk = [], seen = {}, ul, idx;
     add(box, el('h3', 'd-name', str(it.model) || it._name));
     add(box, el('p', 'd-sub', tagText([str(it.manufacturer), str(it.device_type)])));
+    add(box, recordLink(it), accessCard(it));
     fact(f, 'Maker', str(it.manufacturer));
     fact(f, 'Type', str(it.device_type));
     fact(f, 'Aisle', aisleNo(it.category) + ' ' + catName(it.category));
+    if (it.origin === 'catalog_addition') fact(f, 'Hall drawing', 'Generic ' + str(p.archetype).replace(/_/g, ' ') + ' illustration');
     fact(f, 'Outer size', sizeLine(it));
     if (p.weight_kg > 0) fact(f, 'Weight', num(p.weight_kg) + ' kg');
     fact(f, 'Model family', str(it.model_family));
     add(box, f);
     /* an entry whose own description says it is software: say so, it is still counted as 1 instrument */
     if (/^software\b/i.test(str(p.appearance))) add(box, el('p', 'grey swnote', 'This entry is software, not a device. It is counted as 1 of the ' + num(INST.length) + ' instruments; the drawing shows the hardware it runs on or drives.'));
-    add(box, driveBlock(it));
+    add(box, fixtureCard(it));
+    if (it.origin === 'catalog_addition') {
+      rows.forEach(function (r) {
+        var sec = el('section', 'op'); sec.id = 'op-' + r.id;
+        add(sec, el('h4', 'd-h', 'Supporting sources'));
+        var list = el('ul', 'plainlist');
+        (r.sources || []).filter(safeUrl).forEach(function (url) { add(list, add(el('li'), link(url, host(url)))); });
+        add(box, add(sec, list));
+      });
+      finishDetail(it);
+      return;
+    }
+    var oldReview = el('details', 'fold');
+    add(box, add(oldReview, el('summary', null, 'Original operation review'), driveBlock(it)));
 
     pl = doc.createDocumentFragment();
     add(pl, chip('plr', it.plr));
@@ -1575,8 +1649,11 @@
     add(box, el('p', 'd-foot', 'The 3D model is a drawing sized from the dimensions above. It is not a simulator. This entry was ' + (VERIFY[str(it.verified)] || VERIFY.not_checked) + '.'));
     h = el('p', 'd-back'); var a = el('a', null, 'Back to the table'); a.href = '#inventory'; add(h, a); add(box, h);
 
+    finishDetail(it);
+  }
+  function finishDetail(it) {
     $('peek-name').textContent = it._name;
-    $('peek-sub').textContent = tagText([lv('backend', it.backend).word === 'none found' ? 'no backend found' : lv('backend', it.backend).word, str(it.device_type)]);
+    $('peek-sub').textContent = tagText([accessLabel((it.access || {}).status), str(it.device_type)]);
     $('panel-body').scrollTop = 0;
     panelMore();
   }
@@ -1632,7 +1709,7 @@
       }
     });
     if (Q.shot) panel.style.transition = 'none';
-    if (Q.sheet === 'open') setOpen(true);
+    if (Q.sheet === 'open' || (isNarrow() && Q.inst && instById[Q.inst])) setOpen(true);
   }
 
   /* a white fade on the right edge of a box that scrolls sideways, while more lies to the right */
@@ -1647,9 +1724,10 @@
 
   /* ------------------------------------------------------------------ the inventory table: 1 row per inventory row,
      drawn as a window of fixed-height rows over the filtered and sorted list */
-  var TB = { view: [], sort: null, dir: 1, q: '', f: { cat: '', plr: '', backend: '', twin: '', hardware: '', s2r: '' }, rh: 62, first: -1, last: -1 };
+  var TB = { view: [], sort: null, dir: 1, q: '', f: { cat: '', access: '', origin: '', plr: '', backend: '', twin: '', hardware: '', s2r: '' }, rh: 62, first: -1, last: -1 };
   var COLS = [
     { k: 'inst', w: 196, label: 'Instrument', text: function (r) { return lower(str(r.model) + ' ' + str(r.manufacturer)); } },
+    { k: 'access', w: 154, label: 'Model access', text: function (r) { return accessLabel(r._inst.access.status); } },
     { k: 'cat', w: 124, label: 'Category', num: function (r) { var i = catIndex[r.category]; return i === undefined ? 999 : i; } },
     { k: 'op', w: 190, label: 'Operation', text: function (r) { return lower(r.operation); } },
     { k: 'plr', w: 124, label: 'PyLabRobot', level: 'plr', val: function (r) { return r.plr.status; } },
@@ -1667,7 +1745,7 @@
   var VIEWCOLS = COLS;
   function viewCols() {
     if (!isNarrow()) return COLS;
-    return ['inst', 'plr', 'backend', 'twin', 'hardware', 's2r', 'op', 'rl'].map(function (k) { var c = Object.create(COL[k]); if (k === 'inst') c.w = 150; return c; });
+    return ['inst', 'access', 'plr', 'backend', 'twin', 'hardware', 's2r', 'op', 'rl'].map(function (k) { var c = Object.create(COL[k]); if (k === 'inst') c.w = 150; return c; });
   }
   function levelOf(c, r) { return str(c.val(r)) || 'none_found'; }
 
@@ -1675,6 +1753,8 @@
     var q = lower(TB.q).split(/\s+/).filter(Boolean), f = TB.f, c = TB.sort ? COL[TB.sort] : null, dir = TB.dir, insts = {}, n = 0, cnt = $('tcount'), any;
     TB.view = ROWS.filter(function (r) {
       var i;
+      if (f.access && r._inst.access.status !== f.access) return false;
+      if (f.origin && r._inst.origin !== f.origin) return false;
       if (f.cat && r.category !== f.cat) return false;
       if (f.plr && levelOf(COL.plr, r) !== f.plr) return false;
       if (f.backend && levelOf(COL.backend, r) !== f.backend) return false;
@@ -1695,7 +1775,7 @@
       return d || a._key - b._key;
     });
     TB.view.forEach(function (r) { if (!insts[r.inst]) { insts[r.inst] = 1; n++; } });
-    any = TB.q || f.cat || f.plr || f.backend || f.twin || f.hardware || f.s2r;
+    any = TB.q || f.access || f.origin || f.cat || f.plr || f.backend || f.twin || f.hardware || f.s2r;
     cnt.textContent = (any ? 'Showing ' + num(TB.view.length) + ' of ' + plural(ROWS.length, 'row') : plural(ROWS.length, 'row')) + ', ' + plural(n, 'instrument');
     $('tclear').hidden = !any;
     Array.prototype.forEach.call($('inv-head').children, function (th) {
@@ -1719,7 +1799,8 @@
         if (r._own) { mk.title = "This row cites a repository of the author's own account."; add(mk, el('span', 'ownmk', " (author's repository cited)")); }
         add(d, b, mk, el('span', 'mk2 dt', str(r.device_type)), el('span', 'mk2 opx', str(r.operation) || 'all operations'));
         d.style.display = 'block';
-      } else if (c.k === 'cat') add(cell(), catName(r.category));
+      } else if (c.k === 'access') add(cell(), accessLabel(r._inst.access.status));
+      else if (c.k === 'cat') add(cell(), catName(r.category));
       else if (c.k === 'op') { d = cell(); d.textContent = str(r.operation); d.title = str(r.operation); }
       else if (c.k === 'rl') { d = cell(); d.textContent = str(r.rl.to_build) || 'not recorded'; d.title = str(r.rl.to_build); }
       else add(cell('lv'), chip(c.level, levelOf(c, r)));
@@ -1774,6 +1855,8 @@
       add(filt, add(l, label, s));
     }
     sel('cat', 'Category', CATS.map(function (c) { return [c, catName(c)]; }).filter(function (o) { return count(ROWS, function (r) { return r.category === o[0]; }) > 0; }));
+    sel('access', 'Model access', Object.keys(ACCESS_NAMES).map(function (k) { return [k, accessLabel(k)]; }));
+    sel('origin', 'Catalog group', [['public_hall', 'Original review'], ['catalog_addition', 'December expansion']]);
     ['plr', 'backend', 'twin', 'hardware', 's2r'].forEach(function (k) {
       var c = COL[k], seen = {}, opts = [];
       MEASURE[k].levels.forEach(function (l) { seen[l[0]] = 1; opts.push([l[0], l[1]]); });
@@ -2036,6 +2119,7 @@
     function catsOf(its) { var o = {}; its.forEach(function (it) { if (it) o[str(it.category)] = 1; }); return Object.keys(o).length; }
     function named(v) { v = lower(v); return !!v && v.indexOf('unknown') !== 0 && v.indexOf('not stated') !== 0 && v.indexOf('none') !== 0 && v !== 'n/a'; }
 
+    if (SHARE) para('The original ' + num(rs[0]) + '-entry inventory supplied the evidence reviewed in this section. Its operation and hardware counts refer to the source review.');
     if (SHARE) para('The closer read asks the same 6 things of ' + plural(ds.length, 'instrument') + ': a backend, a digital twin, what is run, what is missing on a real bench, the sim-to-real gap and how to bridge it. ' +
       (ds2.length ? num(ds1.length) + ' were read with the first version of the prompt and ' + num(ds2.length) + ' with the second.' : 'All were read with the first version of the prompt.'));
     else para('The prompt asks the same 6 things of every instrument: a backend, a digital twin, what is run, what is missing on a real bench, the sim-to-real gap and how to bridge it. Below: the prompt, where the ' +
@@ -2059,7 +2143,7 @@
       if (!SHARE) add(g, el('li', null, lvl));
       add(g, el('li', null, 'Across all ' + plural(ds.length, 'instrument') + ' read closely, not only those the inventory lists with a twin, the twin takes all of the driver\'s calls for ' + num(nYes) + ' and part of them for ' + num(nPart) +
         (nNo ? ', and none for ' + num(nNo) : '') + '.' +
-        (SHARE && nPart === closerTally().yes && rs.length >= 3 ? ' This ' + num(nPart) + ' is not the ' + num(nPart) + ' at the top of the page: those are the instruments of the inventory\'s ' + num(rs[2]) + ' where the closer read agrees.' : '') +
+
         (nNoTwin ? ' ' + plural(nNoTwin, 'has', 'have') + ' no twin.' : '') + (nUnk ? ' For ' + num(nUnk) + ', a second reader could not confirm the answer.' : '') +
         ' ' + num(nEcho) + ' of the ' + num(nYes + nPart) + ' twins that take calls only echo them: they log the call and return a canned reply, with little or no device state behind it. ' + (nFull ? plural(nFull, 'sim-to-real gap was', 'sim-to-real gaps were') : 'No sim-to-real gap was') +
         ' measured in full. Nothing was run: these are readings of code and documents.'));
@@ -2268,116 +2352,43 @@
   function foldInto(box, title, cls) { var d = el('details', 'fold' + (cls ? ' ' + cls : '')), b = el('div', 'foldbody'); add(d, el('summary', null, title), b); add(box, d); return b; }
   function isPassiveCallable(it) { return CAN_COMMAND[it.backend] === 1 && /^passive\b/i.test(str(it.device_type)); }
   function renderAnswer() {
-    var sec = $('answer'), box, rows = [], tot = [0, 0, 0, 0, 0], nCan, nTw, nSoft, nNone, own, sc, o, rs, RB = D.real || {}, ds = Object.keys(DOSS).map(function (k) { return DOSS[k]; }), pas, full, it, d, split, nums, t, sa, ct = closerTally(), pasCall, into, s5, noIf, nOff, nIn;
-    function can(x) { return CAN_COMMAND[x.backend] === 1; }
-    function lv(k) { return count(INST, function (x) { return x.backend === k; }); }
-    if (!sec || !$('answer-body')) return;
-    box = clear($('answer-body')); sec.hidden = false;
-    nCan = count(INST, can); nTw = count(INST, function (x) { return can(x) && x.twin === 'same_commands'; });
-    nSoft = lv('vendor_software_only'); pas = INST.filter(isPassive); noIf = INST.filter(isNoInterface); nNone = INST.length - nCan - nSoft - pas.length - noIf.length;
-    into = box;
-    if (SHARE) {
-      t = el('ul', 'plainlist wide');
-      add(t, el('li', null, 'An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments: ' + num(lv('open_driver')) + ' through an open driver, ' + num(lv('vendor_sdk')) + ' through the maker\'s SDK and ' +
-        num(lv('vendor_remote_api')) + ' through the maker\'s remote API.'));
-      add(t, el('li', null, num(nTw) + ' of those are listed with a software twin that takes the same calls for at least 1 operation. A stricter read of ' + plural(ds.length, 'instrument') + ', the closer read, agrees for ' + num(ct.yes) + ' of the ' + num(nTw - ct.unread) +
-        (ct.unread ? ' it read' : '') + (ct.echo ? ', and ' + num(ct.echo) + ' of those ' + num(ct.yes) + ' twins only echo the call: they log it and return a canned reply' : '') + '.' +
-        (ct.unread ? ' ' + unreadLine(ct, nTw) : '') + (ct.noDrv ? ' Among the instruments it read, it could not confirm a public driver call for ' + num(ct.noDrv) + '.' : '')));
-      add(t, el('li', null, 'The other ' + num(INST.length - nCan) + ' have no driver an agent can call: ' + num(nSoft) + ' run only through their maker\'s software, for ' + num(nNone) + ' nothing public was found' +
-        (noIf.length ? (pas.length ? ', ' : ' and ') + num(noIf.length) + (noIf.length === 1 ? ' has' : ' have') + ' no computer interface' : '') +
-        (pas.length ? ' and ' + num(pas.length) + (pas.length === 1 ? ' is' : ' are') + ' passive, with nothing to drive' : '') + '.'));
-      s5 = RB.inst_steps || [];
-      if (s5.length >= 5) add(t, el('li', null, 'On hardware, ' + num(s5[3]) + ' of the ' + num(s5[2]) + ' are listed with an outcome measured independently' +
-        (ct.hwGraded ? ', and the closer read confirmed ' + (ct.hwYes ? num(ct.hwYes) : 'none') + ' of the ' + num(ct.hwGraded) + ' it graded' : '') + '. None has a sim-to-real gap within a stated tolerance.'));
-      add(box, t);
-      into = foldInto(box, 'The detail behind these counts');
-    }
-    add(into, el('p', null, 'An agent can call ' + num(nCan) + ' of the ' + num(INST.length) + ' instruments today: ' + num(lv('open_driver')) + ' through an open driver, ' + num(lv('vendor_sdk')) +
-      ' through the maker\'s SDK and ' + num(lv('vendor_remote_api')) + ' through the maker\'s remote API.' +
-      (ct.noDrv ? ' That is the inventory\'s count: for ' + num(ct.noDrv) + ' of them, the closer read could not confirm a public driver call.' : '')));
-    add(into, el('p', null, 'For ' + num(nTw) + ' of those, the inventory lists a software twin that takes the same calls for at least 1 operation, so those calls could run with no instrument attached. The closer read agrees for ' + num(ct.yes) +
-      (ct.unread ? ' of the ' + num(nTw - ct.unread) + ' it read' : '') +
-      (ct.echo ? ', and ' + num(ct.echo) + ' of those twins only echo the call: they log it and return a canned reply, with little or no device state behind it, so they check nothing about the instrument' : '') +
-      '.' + (ct.unread ? ' ' + unreadLine(ct, nTw) : '') + ' Nobody ran any of them for this report.'));
-    t = el('p');
-    add(t, 'The other ' + num(INST.length - nCan) + ' have no driver an agent can call. ' + num(nSoft) + ' run only through their maker\'s software. For ' + num(nNone) + ' nothing public was found, so the interface has to be reverse engineered.');
-    if (noIf.length) {
-      add(t, ' ' + (noIf.length === 1 ? '1 has' : num(noIf.length) + ' have') + ' no computer interface, so an agent can reach ' + (noIf.length === 1 ? 'it' : 'them') + ' only through another instrument, a switched outlet or a robot: ');
-      noIf.forEach(function (x, i) { if (i) add(t, ', '); add(t, instButton(x, gName(x))); }); add(t, '.');
-    }
-    if (pas.length) { add(t, ' ' + (pas.length === 1 ? '1 is' : num(pas.length) + ' are') + ' passive, with nothing to drive: '); pas.forEach(function (x, i) { if (i) add(t, ', '); add(t, instButton(x, gName(x))); }); add(t, '.'); }
-    pasCall = INST.filter(isPassiveCallable);
-    if (pasCall.length) {
-      add(t, ' ' + (pasCall.length === 1 ? '1 more passive item is' : num(pasCall.length) + ' more passive items are') + ' counted as callable, because the maker\'s API represents ' +
-        (pasCall.length === 1 ? 'it' : 'them') + ' as a place on the deck, though nothing on the device can be driven: ');
-      pasCall.forEach(function (x, i) { if (i) add(t, ', '); add(t, instButton(x, gName(x))); }); add(t, '.');
-    }
-    add(into, t);
-    sc = ds.filter(function (x) { var i = instById[str(x.inst)]; return i && i.twin === 'same_commands' && can(i); });
-    if (sc.length) {
-      o = {}; sc.forEach(function (x) { var k = gSame(x); o[k] = (o[k] || 0) + 1; });
-      nOff = ds.length - sc.length; nIn = (o.yes || 0) + (o.partly || 0);
-      /* 2 different sets: the instruments read closely, and the instruments at the same-commands step; name each count for what it counts */
-      add(into, el('p', null, 'The closer read covers ' + plural(ds.length, 'instrument') +
-        (nOff ? ': ' + (sc.length === nTw ? 'all ' : num(sc.length) + ' of ') + 'the ' + num(nTw) + ' that an agent can call with a twin that takes the same calls, and ' + num(nOff) + ' others' :
-          sc.length === nTw ? ', including all ' + num(nTw) + ' of those' : ', all of them among the ' + num(nTw) + ' with a twin that takes the same calls') + '. ' +
-        (ct.unread ? 'Of the ' + num(nTw) + ' that an agent can call with that twin, ' + num(ct.unread) + (ct.unread === 1 ? ' was' : ' were') + ' not read closely' + addedWhy(ct.unread, ct.unreadNew) + '. ' : '') +
-        (nOff || ct.unread ? 'For the ' + num(sc.length) + ' of them that it read, set' : 'Read') + ' against each driver\'s whole call list, the twin takes all of the calls for ' +
-        num(o.yes || 0) + ', part of them for ' + num(o.partly || 0) + (o.no || o.none_exists ? ' and none of them for ' + num((o.no || 0) + (o.none_exists || 0)) : '') + '.' +
-        (o.unknown ? ' For the other ' + num(o.unknown) + ', a second reader could not confirm the answer.' : '') +
-        (sc.length === nTw - ct.unread && nIn > ct.yes ? ' Of the ' + num(nIn) + ' where it takes all or part of them, ' + num(nIn - ct.yes) +
-          ' have no operation, among those read closely, whose driver call the twin also takes. That leaves ' + num(ct.yes) + '.' : '')));
-    }
-    rs = RB.inst_steps || [];
-    if (rs.length >= 5) {
-      full = (RB.inst_full || []).map(function (id) { return instById[str(id)]; }).filter(Boolean);
-      t = 'On hardware, the inventory lists a physical outcome that was measured independently for ' + num(rs[3]) + ' of the ' + num(rs[2]) + '. ' +
-        (ct.hwGraded ? 'That is an upper bound: the closer read graded ' + num(ct.hwGraded) + ' of them operation by operation and confirmed an independent measurement for ' + (ct.hwYes ? num(ct.hwYes) : 'none') + '. ' : '');
-      if (rs[4] === 1 && full.length === 1) {
-        it = full[0]; d = DOSS[it.id];
-        split = !(RB.row_full || []).some(function (id) { return rowById[id] && rowById[id].inst === it.id; });
-        nums = d ? count((d.sim_to_real || {}).numbers || [], function (x) { return !gDead(x); }) : -1;
-        t += 'Of those ' + num(rs[3]) + ', only the ' + gName(it) + ' also has a published comparison of twin and instrument' + (split ? ', but on a different operation from its measured outcome' : '') +
-          (nums === 0 ? (split ? ', and' : ', but') + ' the closer read found no numbers to set against each other' : '') + '. ';
-      } else t += (rs[4] ? plural(rs[4], 'has', 'have') : 'None has') + ' a published comparison of twin and instrument. ';
-      add(into, el('p', null, t + 'None has a gap within a stated tolerance.'));
-    }
-    own = count(INST, function (x) { return ownOnly(x, 'backend'); });
-    if (own) add(into, el('p', null, 'For ' + plural(own, 'instrument') + ', the only driver an agent can call is in the author\'s own public repositories. Those links are marked.'));
-    CATS.forEach(function (c) {
-      var its = INST.filter(function (x) { return x.category === c; }), r;
-      if (!its.length) return;
-      r = [its.length, count(its, can), count(its, function (x) { return can(x) && x.twin === 'same_commands'; }), count(its, function (x) { return x.backend === 'vendor_software_only'; })];
-      r.push(r[0] - r[1] - r[3]);
-      r.forEach(function (v, i) { tot[i] += v; });
-      rows.push([isNarrow() ? aisleNo(c) + ' ' + shortCat(c) : aisleNo(c) + ' ' + catName(c)].concat(r));
+    var box = clear($('answer-body')), totals = [0, 0, 0, 0, 0], groups = ['route','readback','unresolved','passive'];
+    $('answer').hidden = false;
+    add(box, el('p', null, 'The register records the strongest interface supported for each catalog entry. A readback is limited to the recorded signal. Some entries expose files, monitoring data or integrations while their standalone device interface remains unresolved.'));
+    var rows = CATS.map(function (c) {
+      var instruments = INST.filter(function (it) { return it.category === c; });
+      var numbers = [instruments.length].concat(groups.map(function (g) {
+        return count(instruments, function (it) { return it.availability === g; });
+      }));
+      numbers.forEach(function (n, i) { totals[i] += n; });
+      return [catName(c)].concat(numbers);
     });
-    add(box, smallTable([['Category', 'Category'], ['Instruments', 'All'], ['Agent can call', 'Call'], ['Twin takes the same calls', 'Twin'], ['Maker software only', 'Maker'], ['Nothing public', 'None']], rows, ['All'].concat(tot)));
-    add(box, el('p', 'fnote', (isNarrow() ? 'All: instruments. Call: an agent can call it. Twin: a twin takes the same calls. Maker: maker software only. None: nothing public. ' : '') +
-      'Counted by instrument. "Twin takes the same calls" also needs a backend an agent can call, and holds as soon as 1 operation passes.' +
-      (pas.length ? ' The passive ' + (pas.length === 1 ? 'item is' : 'items are') + ' counted under "Nothing public".' : '') +
-      (noIf.length ? ' So ' + (noIf.length === 1 ? 'is the instrument' : 'are the ' + num(noIf.length) + ' instruments') + ' with no computer interface.' : '') + ' Click any instrument in the hall or the table for its driver, its operations and its test.'));
-    /* the 2-line answer under the title of a shared copy */
-    sa = $('shortanswer');
-    if (SHARE && sa) {
-      sa.textContent = 'This report maps ' + num(INST.length) + ' of them from public code and documents. Nothing was run.';
-      sa.hidden = false;
-    }
+    add(box, smallTable([['Category','Category'],['All entries','All'],['Device routes','Routes'],['Limited readbacks','Read'],['Unresolved','Open'],['No native interface','Passive']], rows, ['All'].concat(totals)));
+    add(box, el('p', 'fnote', 'Counts are catalog entries. An operation row can carry a different label when its source covers only one instrument function.'));
   }
   /* the benchmark draft in the proposal format of the OpenRSI Index (D.real.benchmark) */
   function renderBenchmark() {
     var B = (D.real || {}).benchmark, pool = ((D.real || {}).v2 || {}).pool || {}, box, t, tb, sec = '', ol, det, tally = {}, order = [], plrSc, vals, pasPool, bRoot;
     if (!B || !$('benchmark')) return;
     // 2 counts the draft quotes are taken from the rows, so they cannot go stale
-    plrSc = ROWS.filter(function (r) { var st = str((r.plr || {}).status); return st && st !== 'not_in_plr' && str((r.twin || {}).level) === 'same_commands'; });
+    plrSc = ROWS.filter(function (r) { var st = str((r.plr || {}).status); return st && st !== 'not_in_plr' && st !== 'not_checked' && str((r.twin || {}).level) === 'same_commands'; });
     vals = { plr_twin_ops: num(plrSc.length), plr_fail_full: num(count(plrSc, function (r) { return str(((r.twin || {}).models || {}).failure_behavior) === 'yes'; })),
       plr_fail_part: num(count(plrSc, function (r) { return str(((r.twin || {}).models || {}).failure_behavior) === 'partial'; })) };
     function fill(x) { return str(x).replace(/\{(\w+)\}/g, function (m, k) { return vals[k] !== undefined ? vals[k] : m; }); }
     box = clear($('benchmark-body')); $('benchmark').hidden = false;
-    add(box, el('p', 'status', str(B.status)));
-    bRoot = box;
-    (B.lede || []).forEach(function (x, i) { if (SHARE && i === 2) box = foldInto(bRoot, 'What it covers, and the task pool today'); add(box, el('p', null, fill(x))); });
-    if (SHARE && box === bRoot) box = foldInto(bRoot, 'What it covers, and the task pool today');
+    var runs = 0, passed = 0, hardware = 0, families = new Set();
+    var tested = INST.filter(function (it) { return !!it.fixture; });
+    tested.forEach(function (it) {
+      runs += it.fixture.seeded_episodes; passed += it.fixture.passed; hardware += it.fixture.hardware_runs; families.add(it.fixture.family);
+    });
+    add(box, el('p', null, 'The scripted reference passed ' + num(passed) + ' of ' + num(runs) + ' seeded episodes across ' +
+      num(tested.length) + ' catalog entries. These entries share ' + plural(families.size, 'fixture family', 'fixture families') + '. The tests used synthetic data and recorded ' + plural(hardware, 'hardware run') + '.'));
+    add(box, add(el('p'), 'A separate Studio 45 case study records nine dye-and-water starts on one physical Flex. Six finished and three stopped. ',
+      link('https://di-omics.github.io/flex-assay-bench/sim-to-real/', 'Replay the physical Flex runs')));
+    bRoot = foldInto(box, 'Original benchmark proposal and task pool');
+    box = bRoot;
+    add(box, el('p', 'status', 'Historical draft from the original source review.'));
+    (B.lede || []).forEach(function (x) { add(box, el('p', null, fill(x))); });
     if (pool.ops) {
       /* the passive items in the pool, by the pool's own rule (tools/assemble.py) */
       pasPool = Object.keys(DOSS).map(function (k) { return DOSS[k]; }).filter(function (d) {
@@ -2446,7 +2457,7 @@
       turned = count(INST, function (it) { var s = specFor(it); return s.dims_corrected === true && str(s.dims_status) !== 'published' && str((it.physical || {}).dims_status) === 'published'; });
     $('limits').hidden = false;
     function li(t) { add(ul, el('li', null, t)); }
-    li('Everything here was read from public code and documents' + (META.generated ? ', up to ' + META.generated : '') + '. Nobody installed or ran any third-party code, a twin or an instrument, so every level is a reading and not a test result.');
+    li('The model-level access register cites source documentation. The original operation review recorded evidence from code and documents. The synthetic task results use separate shared fixtures, with zero hardware runs in that evaluation.');
     li('The readers were AI agents working under the author\'s rules. The closer read used the prompt shown under Gap to real, and each second reader was a separate agent that went back to the sources.');
     if (ch.rows > 0) li('A second, independent reader rechecked ' + (checked === ch.rows ? 'all ' + num(ch.rows) + ' rows' : num(checked) + ' of the ' + num(ch.rows) + ' rows') + ' against the sources: ' + num(ch.rows_confirmed || 0) +
       ' confirmed, ' + num(ch.rows_corrected || 0) + ' corrected and ' + num(ch.rows_unconfirmed || 0) + ' not confirmed. The table shows the corrected values, and a row that could not be confirmed says so.');
@@ -2464,8 +2475,8 @@
       alone = !count(ds, function (d) { return instById[str(d.inst)].category === it.category; });
       li('The ' + gName(it) + ' was picked for the closer read but not read: ' + str(sk.why) + '.' + (alone ? ' No other instrument in its category, ' + catName(it.category) + ', was read closely.' : ''));
     });
-    li('The 3D models are drawings. ' + num(pub) + ' are sized from published dimensions' + (turned ? ', ' + num(turned) + ' from published dimensions with the axes reordered,' : '') + ' and ' + num(INST.length - pub - turned) +
-      ' from estimates. The motion in the lab worlds is drawn too. None of it is a simulation.');
+    var generic = count(INST, function (it) { return it.origin === 'catalog_addition'; });
+    li('The original drawings include ' + num(pub) + ' with published dimensions. The ' + num(generic) + ' additions use generic class illustrations at illustrative scale. The hall and workflow animations visualize the catalog. The separate reference tasks run on synthetic data.');
     if (own) li(plural(own, 'instrument cites', 'instruments cite') + ' the author\'s own public repositories. Those links are marked, since they are not independent of this report.');
     /* a family entry that sits next to its own models is counted twice at every step that it and 1 of its models both pass */
     fam = [['opentrons-magnetic-module', 'opentrons-magnetic-module-gen1', 'opentrons-magnetic-module-gen2'], ['inheco-mtc-stc-control-box', 'inheco-multi-tec-control-mtc', 'inheco-single-tec-control-stc'],
@@ -2479,7 +2490,7 @@
         (over[0] === over[1] ? 'the counts ' + num(s3[0]) + ' and ' + num(s3[1]) + ' each include ' + plural(over[0], 'extra entry', 'extra entries') :
           num(s3[0]) + ' includes ' + plural(over[0], 'extra entry', 'extra entries') + ' and ' + num(s3[1]) + ' includes ' + num(over[1])) + (over[2] ? ', and ' + num(s3[2]) + ' includes ' + num(over[2]) : '') + '.');
     }
-    li('The benchmark is a draft. It has not been submitted, and no task in it has been run.');
+    li('The original benchmark proposal is archived under Synthetic reference tasks. Its proposed operator evaluation is separate from the scripted fixture results.');
     add(box, ul);
     /* what each level means, folded away */
     det = el('details', 'fold'); dl = el('dl', 'kv');
@@ -2543,6 +2554,8 @@
     var def;
     prepare(inv, tw);
     if (!INST.length) { fail('The inventory file holds no instruments.'); return; }
+    var hashId = W.location.hash.slice(1);
+    if (!Q.inst && instById[hashId]) { Q.inst = hashId; if (!Q.scroll) Q.scroll = 'hall'; }
     if (MEASURE[Q.colour || Q.color]) S.measure = Q.colour || Q.color;
     def = instById[Q.inst] || (rowById[Q.row] && instById[rowById[Q.row].inst]) || defaultInstrument() || INST[0];
     S.sel = def.id;
