@@ -4,6 +4,23 @@ Search **669 catalog entries across 17 aisles** to see which interfaces are docu
 
 [![The instrument hall, a schematic view of the catalog arranged by laboratory function](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
+## Driver coverage
+
+[![669 catalog entries grouped by aisle. 159 have a device adapter, 49 have a data reader only and 461 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
+
+[Explore the drivers](https://di-omics.github.io/autonomous-lab-instruments/drivers/) · [Source and tests](instrument-twins/) · [Coverage by model](instrument-twins/fleet/results/adapter_coverage.tsv) · [Release checks](instrument-twins/fleet/results/release-check.json) · [Reference trials](instrument-twins/fleet/results/scorecard.json)
+
+The December 12 release covers **208 entries with dedicated code**. Some share an implementation. Device adapters range from a cached identity check to more extensive interfaces. Data readers parse files or results. The other 461 entries accept standardized observations and still need dedicated adapters.
+
+**Simulation only.** All 713 adapter checks passed. A separate scripted policy passed 32,112 reference trials across 669 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
+
+To replay the release from this repository, use Python 3.9 or newer. No device, API key or vendor SDK is needed.
+
+```sh
+cd instrument-twins
+python3 -B -I tools/check_release.py
+```
+
 ## Run a benchmark
 
 Can an agent tell when a pipetting head should be held for inspection? One of the nine tasks in the companion [lab automation evaluation suite](https://github.com/di-omics/lab-automation-evals/tree/4a268cf9e4488ea89807d547cd14e8be8645b979) asks it to make that decision from a simulated dye plate and identify the failing channels. A whole-plate mean can hide a bad channel. The [task files](https://github.com/di-omics/lab-automation-evals/tree/4a268cf9e4488ea89807d547cd14e8be8645b979/evals/la05_dye_qc/workspace) contain the readings and the acceptance criteria.

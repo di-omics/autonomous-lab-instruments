@@ -1,0 +1,993 @@
+[
+ {
+  "id": "s_stable",
+  "kind": "exchange",
+  "command": "S",
+  "reply": "S S     100.00 g",
+  "meaning": "stable weight 100.00 g",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 223, S - Stable weight value, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_read_stable_weight",
+   "args": [],
+   "parse": "parse_weight",
+   "ids": [
+    "S"
+   ],
+   "expect": {
+    "grams": 100.0,
+    "stable": true
+   }
+  }
+ },
+ {
+  "id": "s_stable_format",
+  "kind": "reply",
+  "command": "S",
+  "reply": "S S     14.256 g",
+  "meaning": "general weight reply format: 10-character right-aligned value",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 8, 2.1.2.1 Format of responses with weight value, Example"
+  },
+  "status": "document",
+  "test": {
+   "parse": "parse_weight",
+   "ids": [
+    "S"
+   ],
+   "expect": {
+    "grams": 14.256,
+    "stable": true
+   }
+  }
+ },
+ {
+  "id": "si_dynamic",
+  "kind": "exchange",
+  "command": "SI",
+  "reply": "S D     129.07 g",
+  "meaning": "dynamic (unstable) weight 129.07 g",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 225, SI - Weight value immediately, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_read_weight_value_immediately",
+   "args": [],
+   "parse": "parse_weight",
+   "ids": [
+    "S"
+   ],
+   "expect": {
+    "grams": 129.07,
+    "stable": false
+   }
+  }
+ },
+ {
+  "id": "sc_stable",
+  "kind": "exchange",
+  "command": "SC 500",
+  "reply": "S S     100.00 g",
+  "meaning": "stable value within 500 ms",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 224, SC - Send stable weight value or dynamic value after timeout, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_read_dynamic_weight",
+   "args": [
+    0.5
+   ],
+   "parse": "parse_weight",
+   "ids": [
+    "S"
+   ],
+   "expect": {
+    "grams": 100.0,
+    "stable": true
+   }
+  }
+ },
+ {
+  "id": "sc_dynamic",
+  "kind": "reply",
+  "command": "SC 500",
+  "reply": "S D     103.04 g",
+  "meaning": "no stability within 500 ms: dynamic value",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 224, SC, Example (second reply)"
+  },
+  "status": "document",
+  "test": {
+   "parse": "parse_weight",
+   "ids": [
+    "S"
+   ],
+   "expect": {
+    "grams": 103.04,
+    "stable": false
+   }
+  }
+ },
+ {
+  "id": "z_done",
+  "kind": "exchange",
+  "command": "Z",
+  "reply": "Z A",
+  "meaning": "zero setting performed",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 272, Z - Zero, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_zero_stable",
+   "args": [],
+   "parse": "parse_status_only",
+   "ids": [
+    "Z"
+   ],
+   "ok": [
+    "A"
+   ],
+   "expect": "A"
+  }
+ },
+ {
+  "id": "zi_dynamic",
+  "kind": "exchange",
+  "command": "ZI",
+  "reply": "ZI D",
+  "meaning": "re-zero performed under non-stable conditions",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 274, ZI - Zero immediately, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_zero_immediately",
+   "args": [],
+   "parse": "parse_status_only",
+   "ids": [
+    "ZI"
+   ],
+   "ok": [
+    "S",
+    "D"
+   ],
+   "expect": "D"
+  }
+ },
+ {
+  "id": "t_done",
+  "kind": "exchange",
+  "command": "T",
+  "reply": "T S     100.00 g",
+  "meaning": "tared; 100.00 g in the tare memory",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 252, T - Tare, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_tare_stable",
+   "args": [],
+   "parse": "parse_weight",
+   "ids": [
+    "T"
+   ],
+   "expect": {
+    "grams": 100.0,
+    "stable": true
+   }
+  }
+ },
+ {
+  "id": "ti_dynamic",
+  "kind": "exchange",
+  "command": "TI",
+  "reply": "TI D     117.57 g",
+  "meaning": "tare memory holds a dynamic value 117.57 g",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 257, TI - Tare immediately, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_tare_immediately",
+   "args": [],
+   "parse": "parse_weight",
+   "ids": [
+    "TI"
+   ],
+   "expect": {
+    "grams": 117.57,
+    "stable": false
+   }
+  }
+ },
+ {
+  "id": "ta_query",
+  "kind": "command",
+  "command": "TA",
+  "reply": "",
+  "meaning": "query of the current tare weight value",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 253, TA - Tare weight value, Syntax: Commands"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_request_tare_weight",
+   "args": []
+  }
+ },
+ {
+  "id": "ta_reply",
+  "kind": "reply",
+  "command": "TA 100.00 g",
+  "reply": "TA A     100.00 g",
+  "meaning": "100.00 g in the tare memory (reply format of TA)",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 253, TA, Example"
+  },
+  "status": "document",
+  "test": {
+   "parse": "parse_tare_weight",
+   "expect": 100.0
+  }
+ },
+ {
+  "id": "tac_done",
+  "kind": "exchange",
+  "command": "TAC",
+  "reply": "TAC A",
+  "meaning": "tare value cleared, 0 in the tare memory",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 254, TAC - Clear tare weight value, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_clear_tare",
+   "args": [],
+   "parse": "parse_status_only",
+   "ids": [
+    "TAC"
+   ],
+   "ok": [
+    "A"
+   ],
+   "expect": "A"
+  }
+ },
+ {
+  "id": "reset",
+  "kind": "exchange",
+  "command": "@",
+  "reply": "I4 A \"B021002593\"",
+  "meaning": "reset; the reply is the I4 serial number",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 16, @ - Cancel, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_reset",
+   "args": [],
+   "parse": "parse_string_reply",
+   "ids": [
+    "I4"
+   ],
+   "expect": "B021002593"
+  }
+ },
+ {
+  "id": "i4",
+  "kind": "exchange",
+  "command": "I4",
+  "reply": "I4 A \"B021002593\"",
+  "meaning": "serial number",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 100, I4 - Serial number, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_request_serial_number",
+   "args": [],
+   "parse": "parse_string_reply",
+   "ids": [
+    "I4"
+   ],
+   "expect": "B021002593"
+  }
+ },
+ {
+  "id": "i2",
+  "kind": "exchange",
+  "command": "I2",
+  "reply": "I2 A \"WMS404C-L WMS-Bridge 410.0090 g\"",
+  "meaning": "type and capacity in 1 string",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 98, I2 - Device data (Type and capacity), Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_request_device_data",
+   "args": [],
+   "parse": "parse_device_data",
+   "expect": [
+    "WMS404C-L WMS-Bridge",
+    410.009
+   ]
+  }
+ },
+ {
+  "id": "i3",
+  "kind": "exchange",
+  "command": "I3",
+  "reply": "I3 A \"2.10 10.28.0.493.142\"",
+  "meaning": "software version and type definition number",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 99, I3 - Software version number and type definition number, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_request_firmware_version",
+   "args": [],
+   "parse": "parse_string_reply",
+   "ids": [
+    "I3"
+   ],
+   "expect": "2.10 10.28.0.493.142"
+  }
+ },
+ {
+  "id": "i11",
+  "kind": "exchange",
+  "command": "I11",
+  "reply": "I11 A \"WMS404C-L/10\"",
+  "meaning": "model designation",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 103, I11 - Model designation, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_request_model_designation",
+   "args": [],
+   "parse": "parse_string_reply",
+   "ids": [
+    "I11"
+   ],
+   "expect": "WMS404C-L/10"
+  }
+ },
+ {
+  "id": "i0",
+  "kind": "exchange",
+  "command": "I0",
+  "reply": "I0 B 0 \"I0\" | I0 B 0 \"@\" | I0 B 1 \"D\" | I0 A 3 \"SM4\"",
+  "meaning": "command list, B lines then a final A line (the example's elided lines are left out)",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 96, I0 - Currently available MT-SICS commands, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_request_supported_commands",
+   "args": [],
+   "parse": "parse_supported_commands",
+   "expect": [
+    [
+     0,
+     "I0"
+    ],
+    [
+     0,
+     "@"
+    ],
+    [
+     1,
+     "D"
+    ],
+    [
+     3,
+     "SM4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "c_cancel",
+  "kind": "exchange",
+  "command": "C",
+  "reply": "C B | C A",
+  "meaning": "cancel started, then done",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 23, C - Cancel all commands, Example"
+  },
+  "status": "document",
+  "test": {
+   "build": "build_cancel_all",
+   "args": [],
+   "parse": "parse_status_only_last",
+   "ids": [
+    "C"
+   ],
+   "expect": "A"
+  }
+ },
+ {
+  "id": "error_es",
+  "kind": "error",
+  "command": "",
+  "reply": "ES",
+  "meaning": "syntax error: command not recognized or not allowed",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 11, 2.1.3.2 General error messages, Parameters"
+  },
+  "status": "document",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "S"
+  }
+ },
+ {
+  "id": "error_et",
+  "kind": "error",
+  "command": "",
+  "reply": "ET",
+  "meaning": "transmission error: faulty command, e.g. parity error or interface break",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 11, 2.1.3.2 General error messages, Parameters"
+  },
+  "status": "document",
+  "test": {
+   "raises": "TransmissionError",
+   "code": "ET",
+   "sent": "S"
+  }
+ },
+ {
+  "id": "error_el",
+  "kind": "error",
+  "command": "",
+  "reply": "EL",
+  "meaning": "logical error: the command can not be executed",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 11, 2.1.3.2 General error messages, Parameters"
+  },
+  "status": "document",
+  "test": {
+   "raises": "LogicalError",
+   "code": "EL",
+   "sent": "S"
+  }
+ },
+ {
+  "id": "si_overload",
+  "kind": "error",
+  "command": "SI",
+  "reply": "S +",
+  "meaning": "overload; no weight value available",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 10, 2.1.3.1 Command-specific error messages, Example"
+  },
+  "status": "document",
+  "test": {
+   "raises": "Overload",
+   "code": "+",
+   "sent": "SI"
+  }
+ },
+ {
+  "id": "s_underload",
+  "kind": "error",
+  "command": "S",
+  "reply": "S -",
+  "meaning": "balance in underload range",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 223, S, Responses"
+  },
+  "status": "document",
+  "test": {
+   "raises": "Underload",
+   "code": "-",
+   "sent": "S"
+  }
+ },
+ {
+  "id": "s_not_executable",
+  "kind": "error",
+  "command": "S",
+  "reply": "S I",
+  "meaning": "understood but not executable now (busy, or no stability before the timeout)",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 223, S, Responses"
+  },
+  "status": "document",
+  "test": {
+   "raises": "NotExecutable",
+   "code": "I",
+   "sent": "S"
+  }
+ },
+ {
+  "id": "s_parameter",
+  "kind": "error",
+  "command": "S",
+  "reply": "S L",
+  "meaning": "understood but not executable (incorrect parameter)",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 223, S, Responses"
+  },
+  "status": "document",
+  "test": {
+   "raises": "ParameterError",
+   "code": "L",
+   "sent": "S"
+  }
+ },
+ {
+  "id": "upd_parameter",
+  "kind": "error",
+  "command": "UPD 290",
+  "reply": "UPD L",
+  "meaning": "parameter outside the valid range (status L on any command)",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 10, 2.1.3.1, Example"
+  },
+  "status": "document",
+  "test": {
+   "raises": "ParameterError",
+   "code": "L",
+   "sent": "UPD"
+  }
+ },
+ {
+  "id": "z_upper",
+  "kind": "error",
+  "command": "Z",
+  "reply": "Z +",
+  "meaning": "upper limit of the zero setting range exceeded",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 272, Z, Responses"
+  },
+  "status": "document",
+  "test": {
+   "raises": "ZeroRangeExceeded",
+   "code": "+",
+   "sent": "Z"
+  }
+ },
+ {
+  "id": "z_timeout",
+  "kind": "error",
+  "command": "Z",
+  "reply": "Z I",
+  "meaning": "not executable: e.g. timeout as stability was not reached",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 272, Z, Responses"
+  },
+  "status": "document",
+  "test": {
+   "raises": "NotExecutable",
+   "code": "I",
+   "sent": "Z"
+  }
+ },
+ {
+  "id": "t_lower",
+  "kind": "error",
+  "command": "T",
+  "reply": "T -",
+  "meaning": "lower limit of the taring range exceeded",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 252, T, Responses"
+  },
+  "status": "document",
+  "test": {
+   "raises": "TareRangeExceeded",
+   "code": "-",
+   "sent": "T"
+  }
+ },
+ {
+  "id": "weight_error_10b",
+  "kind": "error",
+  "command": "SI",
+  "reply": "S S  Error 10b",
+  "meaning": "EEPROM error from the electronics; the weight field is replaced",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 12, 2.1.3.3 Specific error messages on weight response, Examples (section starts on printed page 11)"
+  },
+  "status": "document",
+  "test": {
+   "raises": "WeightResponseError",
+   "code": "10b",
+   "sent": "SI"
+  }
+ },
+ {
+  "id": "weight_error_1t",
+  "kind": "error",
+  "command": "SIR",
+  "reply": "S S   Error 1t",
+  "meaning": "boot error from the terminal",
+  "source": {
+   "title": "MT-SICS Interface Command Set for Automated Precision Weigh Modules, Reference Manual",
+   "url": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf",
+   "revision": "11781363 N (PDF dated 2023-12-08)",
+   "where": "printed page 12, 2.1.3.3, Examples"
+  },
+  "status": "document",
+  "test": {
+   "raises": "WeightResponseError",
+   "code": "1t",
+   "sent": "SI"
+  }
+ },
+ {
+  "id": "wxs_i2",
+  "kind": "reply",
+  "command": "I2",
+  "reply": "I2 A \"WXS205SDU WXA-Bridge 220.00900 g\"",
+  "meaning": "I2 reply recorded from 1 WXS205SDU WXA-Bridge",
+  "source": {
+   "title": "PyLabRobot MT-SICS protocol notes",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/protocol.md#L121",
+   "where": "protocol.md line 121",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "parse": "parse_device_data",
+   "expect": [
+    "WXS205SDU WXA-Bridge",
+    220.009
+   ],
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "I2"
+   }
+  }
+ },
+ {
+  "id": "wxs_i3",
+  "kind": "reply",
+  "command": "I3",
+  "reply": "I3 A \"1.10 18.6.4.1361.772\"",
+  "meaning": "I3 value recorded from 1 WXS205SDU (reply line rebuilt in the I3 format of printed page 99)",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L34",
+   "where": "mt_sics_commands.md line 34",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "parse": "parse_string_reply",
+   "ids": [
+    "I3"
+   ],
+   "expect": "1.10 18.6.4.1361.772",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "I3"
+   }
+  }
+ },
+ {
+  "id": "wxs_i11",
+  "kind": "reply",
+  "command": "I11",
+  "reply": "I11 A \"WXS205SDU\"",
+  "meaning": "I11 value recorded from 1 WXS205SDU (reply line rebuilt in the I11 format of printed page 103)",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L69",
+   "where": "mt_sics_commands.md line 69",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "parse": "parse_string_reply",
+   "ids": [
+    "I11"
+   ],
+   "expect": "WXS205SDU",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "I11"
+   }
+  }
+ },
+ {
+  "id": "wxs_refuses_c",
+  "kind": "exchange",
+  "command": "C",
+  "reply": "ES",
+  "meaning": "the WXS205SDU bridge does not list C in I0 and answers ES",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L15",
+   "where": "mt_sics_commands.md line 15",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "C",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "C"
+   }
+  }
+ },
+ {
+  "id": "wxs_refuses_sc",
+  "kind": "exchange",
+  "command": "SC 500",
+  "reply": "ES",
+  "meaning": "the WXS205SDU bridge does not list SC in I0 and answers ES",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L15",
+   "where": "mt_sics_commands.md line 15",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "SC",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "SC 500"
+   }
+  }
+ },
+ {
+  "id": "wxs_refuses_zc",
+  "kind": "exchange",
+  "command": "ZC 1000",
+  "reply": "ES",
+  "meaning": "the WXS205SDU bridge does not list ZC in I0 and answers ES",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L15",
+   "where": "mt_sics_commands.md line 15",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "ZC",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "ZC 1000"
+   }
+  }
+ },
+ {
+  "id": "wxs_refuses_tc",
+  "kind": "exchange",
+  "command": "TC 1000",
+  "reply": "ES",
+  "meaning": "the WXS205SDU bridge does not list TC in I0 and answers ES",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L15",
+   "where": "mt_sics_commands.md line 15",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "TC",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "TC 1000"
+   }
+  }
+ },
+ {
+  "id": "wxs_refuses_d",
+  "kind": "exchange",
+  "command": "D \"x\"",
+  "reply": "ES",
+  "meaning": "the WXS205SDU bridge does not list D in I0 and answers ES",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L15",
+   "where": "mt_sics_commands.md line 15",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "D",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "D \"x\""
+   }
+  }
+ },
+ {
+  "id": "wxs_refuses_dw",
+  "kind": "exchange",
+  "command": "DW",
+  "reply": "ES",
+  "meaning": "the WXS205SDU bridge does not list DW in I0 and answers ES",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L15",
+   "where": "mt_sics_commands.md line 15",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "DW",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "DW"
+   }
+  }
+ },
+ {
+  "id": "wxs_refuses_i50",
+  "kind": "exchange",
+  "command": "I50",
+  "reply": "ES",
+  "meaning": "the WXS205SDU bridge does not list I50 in I0 and answers ES",
+  "source": {
+   "title": "PyLabRobot MT-SICS command reference",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/mt_sics_commands.md#L15",
+   "where": "mt_sics_commands.md line 15",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "raises": "SyntaxErrorReply",
+   "code": "ES",
+   "sent": "I50",
+   "twin": {
+    "model": "WXS205SDU",
+    "send": "I50"
+   }
+  }
+ },
+ {
+  "id": "s_command_name",
+  "kind": "command",
+  "command": "S",
+  "reply": "",
+  "meaning": "read_stable_weight sends S",
+  "source": {
+   "title": "PyLabRobot MTSICSDriver.read_stable_weight",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/driver.py#L640",
+   "where": "driver.py line 640",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "build": "build_read_stable_weight",
+   "args": []
+  }
+ },
+ {
+  "id": "sc_ms",
+  "kind": "command",
+  "command": "SC 1500",
+  "reply": "",
+  "meaning": "read_dynamic_weight sends SC with int(seconds * 1000) ms",
+  "source": {
+   "title": "PyLabRobot MTSICSDriver.read_dynamic_weight",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/driver.py#L653",
+   "where": "driver.py line 653",
+   "revision": "commit 757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "test": {
+   "build": "build_read_dynamic_weight",
+   "args": [
+    1.5
+   ]
+  }
+ }
+]

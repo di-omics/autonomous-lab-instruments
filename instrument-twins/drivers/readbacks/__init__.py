@@ -1,0 +1,132 @@
+"""Additional readbacks indexed by exact Hall ID. Selecting a route performs no I/O."""
+
+from dataclasses import dataclass
+from inspect import iscoroutinefunction
+from typing import Callable, Optional
+
+from . import camera_identity, fcs_identity, gen5_identity, image_metadata
+from . import extra_identity, hettich_identity, fleet_identity, module_identity, potentiostat_identity, reader_identity, robot_identity
+from . import plr_status, sevenexcellence, spectrum_metadata, trios_identity
+from . import highres_identity, inheco_status, serial_identity, softmax_status
+from . import ufactory_identity, vantastar_status
+from . import bmg_status, palmsens_identity, preciseflex_identity
+from . import ot2_modules, ziath_identity
+
+
+DEVICE_KINDS = frozenset({"sdk_readback", "serial_readback", "tcp_readback"})
+
+
+@dataclass(frozen=True)
+class Binding:
+    kind: str
+    operation: Callable
+    scope: str
+    source_function: Callable
+
+    def describe(self):
+        fn = self.source_function
+        return {"kind": self.kind, "name": f"{fn.__module__}.{fn.__name__}",
+                "scope": self.scope, "notes": f"notes/{fn.__module__.split('.')[-1]}.md",
+                "async": iscoroutinefunction(self.operation)}
+
+
+_BINDINGS = {}
+_INVENTORY = {}
+
+
+def _register(key, kind, fn, scope, bind=True, *, inventory=False):
+    table = _INVENTORY if inventory else _BINDINGS
+    if key in table:
+        raise ValueError(f"duplicate readback for {key}")
+    if not bind:
+        operation = fn
+    elif iscoroutinefunction(fn):
+        async def operation(*args, **kwargs):
+            return await fn(*args, hall_id=key, **kwargs)
+    else:
+        def operation(*args, **kwargs):
+            return fn(*args, hall_id=key, **kwargs)
+    table[key] = Binding(kind, operation, scope, fn)
+
+
+for _module in (extra_identity, hettich_identity, fleet_identity, module_identity, reader_identity, robot_identity):
+    for _key, _q in _module.MODELS.items():
+        _register(_key, "sdk_readback", _module.read_identity, _q.scope, inventory=True)
+for _key in potentiostat_identity.MODELS:
+    _register(_key, "sdk_readback", potentiostat_identity.read_identity,
+              "PyPalmSens serial and device-family check on an existing host-confirmed unit or channel.",
+              inventory=True)
+for _key, _q in plr_status.MODELS.items():
+    _register(_key, "sdk_readback", plr_status.read_status,
+              f"PyLabRobot {_q.method} on an operator-confirmed handle. Returns {_q.field}.")
+for _key, _q in inheco_status.MODELS.items():
+    _register(_key, "sdk_readback", inheco_status.read_status, _q.scope)
+for _key, _q in palmsens_identity.MODELS.items():
+    _register(_key, "sdk_readback", palmsens_identity.read_identity, _q.scope)
+for _key in ot2_modules.MODELS:
+    _register(_key, "sdk_readback", ot2_modules.read_identity,
+              "PyLabRobot OT-2 connected module inventory. Compare type, generation and unique label serial.")
+for _key, _model in ziath_identity.MODELS.items():
+    _register(_key, "tcp_readback", ziath_identity.read_identity,
+              f"Ziath {_model} scanner type via DataPaq 3.18. Host confirms model, variant and unit. "
+              "Requires one attached scanner. No claim for Express 2 or a DP5-only deployment.")
+for _key, _model in bmg_status.MODELS.items():
+    _register(_key, "sdk_readback", bmg_status.read_status,
+              f"{_model} ActiveX GetInfoV status on a preselected pywin32 handle. "
+              "Host verifies control and dispatch interface GUID. Ready or Busy only.")
+for _key, _model in preciseflex_identity.MODELS.items():
+    _register(_key, "tcp_readback", preciseflex_identity.read_version,
+              f"Brooks {_model} TCS version (reviewed builds 3.0D4/D5). "
+              "Host confirms model and unit on an exclusive idle TCP session. No unit ID in reply.")
+for _key in ufactory_identity.MODELS:
+    _register(_key, "sdk_readback", ufactory_identity.read_identity,
+              "UFACTORY get_robot_sn on a connected arm. Check model, axes and independently supplied serial.")
+for _key in highres_identity.MODELS:
+    _register(_key, "sdk_readback", highres_identity.read_version,
+              "PyLabRobot storage controller version. Require model, product and serial to match.")
+for _key in softmax_status.MODELS:
+    _register(_key, "sdk_readback", softmax_status.read_status,
+              "SoftMax Pro GetInstrumentStatus on an exclusive client. Host must confirm reader and model token.")
+_register(vantastar_status.HALL_ID, "sdk_readback", vantastar_status.read_status,
+          "PyLabRobot VANTAstar status flags only. Refused requests can still return flags. No readiness claim.")
+for _key, (_article, _minimum) in serial_identity.Q_MODELS.items():
+    _register(_key, "serial_readback", serial_identity.read_serial,
+              f"QInstruments getSerial comparison. Host confirms article {_article}, firmware >= "
+              f"{_minimum[0]}.{_minimum[1]} and an independent serial.")
+_register(serial_identity.KEYENCE, "serial_readback", serial_identity.read_motor_state,
+          "KEYENCE BL-600HA motor status only on a host-confirmed carriage-return channel.")
+_register(serial_identity.LINE_SCANNER, "serial_readback", serial_identity.match_label,
+          "Passive line input compared to a known test label. Cannot identify the scanner.")
+for _key in gen5_identity._READER_TYPES:
+    _register(_key, "sdk_readback", gen5_identity.read_biotek_serial, "PyLabRobot reader serial check.")
+_register("agilent-biotek-epoch-2", "sdk_readback", gen5_identity.read_epoch2_status,
+          "Gen5 status only. The host must confirm the active reader.", False)
+_register("basler-ace-2", "sdk_readback", camera_identity.read_basler_ace2,
+          "Read identity on four allowlisted ace 2 variants via an open pypylon handle.", False)
+_register("intel-realsense-d435i", "sdk_readback", camera_identity.read_realsense_d435i,
+          "Read model, serial, firmware and product ID via pyrealsense2.", False)
+_register(sevenexcellence.HALL_ID, "captured_result", sevenexcellence.read_result,
+          "Conditional SevenExcellence XML result. Host must confirm S470 compatibility, "
+          "full measurement group and local time. Model and units require separate evidence.")
+for _models, _fn, _scope in (
+        (fcs_identity.MODELS, fcs_identity.read_identity, "FCS 3.1 primary metadata"),
+        (spectrum_metadata.MODELS, spectrum_metadata.read_identity, "mzML default instrument header"),
+        (image_metadata.MODELS, image_metadata.read_ome_metadata, "OME 2016-06 image metadata"),
+        (trios_identity.MODELS, trios_identity.read_identity, "TRIOS JSON instrument metadata")):
+    for _key in _models:
+        _register(_key, "export_identity", _fn,
+                  f"Conditional {_scope} check. Requires a matching host export. No device access.")
+
+
+def binding_for(hall_id: str) -> Optional[Binding]:
+    """Return only an explicitly supported additional binding, or None."""
+    return _BINDINGS.get(hall_id) or _INVENTORY.get(hall_id)
+
+
+def inventory_for(hall_id: str) -> Optional[Binding]:
+    """Explicit SDK inventory route. Never retry it after a failed primary read."""
+    return _INVENTORY.get(hall_id)
+
+
+def supported_ids():
+    return tuple(sorted(_BINDINGS.keys() | _INVENTORY.keys()))

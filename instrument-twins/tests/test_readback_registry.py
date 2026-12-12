@@ -1,0 +1,64 @@
+import json
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import AsyncMock
+
+from drivers.readbacks import binding_for, supported_ids
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Bindings(unittest.IsolatedAsyncioTestCase):
+    def test_registry_and_catalog(self):
+        data = json.loads((ROOT / "fleet/interfaces/catalog.json").read_text())["instruments"]
+        self.assertIsNone(binding_for("missing"))
+        self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
+        self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
+                         {"sdk_readback": 101, "serial_readback": 11, "tcp_readback": 8,
+                          "export_identity": 41, "captured_result": 1})
+        for key in supported_ids():
+            with self.subTest(key=key):
+                binding = binding_for(key)
+                self.assertIn(key, data)
+                if binding.kind in ("sdk_readback", "serial_readback", "tcp_readback"):
+                    # The Express host must confirm the scanner variant separately.
+                    expected = ("model_match_required" if key == "ziath-datapaq-express-dp5-express"
+                                else "device_route_listed")
+                    self.assertEqual(data[key]["interface_status"], expected)
+                self.assertTrue(callable(binding.operation))
+                description = binding.describe()
+                self.assertTrue((ROOT / description["notes"]).is_file())
+                self.assertTrue(json.dumps(description))
+
+    def test_inventory_selection_is_explicit(self):
+        from fleet.backends import BackendRegistry
+        registry = BackendRegistry()
+        stats = registry.check()
+        self.assertEqual((stats["inventory_readbacks"], stats["alternate_inventory_routes"]), (68, 49))
+        cube = "qinstruments-bioshake-3000"
+        self.assertEqual(registry.readback(cube).kind, "serial_readback")
+        self.assertEqual(registry.readback(cube, inventory=True).kind, "sdk_readback")
+        self.assertIs(registry.adapter(cube), registry.readback(cube).operation)
+        self.assertIs(registry.readback("highres-biosolutions-microspin"),
+                      registry.readback("highres-biosolutions-microspin", inventory=True))
+        with self.assertRaises(LookupError):
+            registry.readback("opentrons-flex", inventory=True)
+        with self.assertRaises(ValueError):
+            registry.readback(cube, inventory="no")
+
+    async def test_selector_does_not_allow_rebinding(self):
+        robot = type("Flex", (), {"__module__": "pylabrobot.opentrons.flex.flex"})()
+        robot.get_health = AsyncMock(return_value=SimpleNamespace(
+            model="OT-3 Standard", serial_number="A001", software_version="10.1.0"))
+        b = binding_for("opentrons-flex")
+        args = dict(expected_serial="A001", host_confirmed_hall_id="opentrons-flex")
+        with self.assertRaises(TypeError):
+            await b.operation(robot, hall_id="opentrons-ot-2", **args)
+        robot.get_health.assert_not_awaited()
+        resp = await b.operation(robot, **args)
+        self.assertEqual(resp["hall_id"], "opentrons-flex")
+        self.assertTrue(b.describe()["async"])
+        with self.assertRaises(TypeError):
+            binding_for("zeiss-lightsheet-7").operation(b"x", hall_id="zeiss-lattice-lightsheet-7")

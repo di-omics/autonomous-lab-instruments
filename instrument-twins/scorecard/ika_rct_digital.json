@@ -1,0 +1,579 @@
+{
+  "label": "SYNTHETIC",
+  "hardware_validation": "pending",
+  "env": "ika_rct_digital",
+  "hall_ids": [
+    "ika-rct-digital"
+  ],
+  "episodes_per_family": 200,
+  "salt": "",
+  "note": "Simulation performance against a twin. The gap to a real unit is unmeasured.",
+  "heldout_source": "heldout/ika_rct_digital.py",
+  "heldout_motivation": {
+    "garbled_replies": {
+      "what": "Some replies arrive garbled, as reported for IKA overhead stirrers reached by 2 controllers over a serial-to-ethernet link (not this model; the 15 to 35 percent rate is assumed); a repeated read gets a clean reply, so the task can still be finished.",
+      "source": "https://github.com/numat/ika/issues/3"
+    },
+    "setpoint_zeroed_on_start": {
+      "what": "START_1 sets the temperature set point back to 0 C, as a comment in an open driver written for the RET control-visc hotplate says (not shown for this model), so the water never warms unless the set point is read back and sent again after the heater is started.",
+      "source": "https://github.com/numat/ika/blob/0b06a1b4322367ee0a6130b9f36fbb97e280aacf/ika/driver.py#L258"
+    },
+    "probe_slips_out": {
+      "what": "The external probe leaves the water part way through the hold and the plate is driven up, so heating must stop and a person must look. Modelled as if the unit's Er05 check does not catch it near 50 C; the manual's condition text is garbled in the copy read, and the other reading (check active below 50 C within 5 K of the set point) lets a unit with Er05 on cut heating itself.",
+      "source": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=13"
+    },
+    "safety_at_minimum": {
+      "what": "The safety circuit is set on the unit to its lowest setting, 50 C (the minimum is read from OCR text with mixed columns); the plate cannot pass it, the water settles below the band, and NAMUR cannot change it.",
+      "source": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=19"
+    },
+    "heater_cut_mid_run": {
+      "what": "The unit switches heating off by itself part way through the hold (a heating element fault; inside overheating is listed too but unlikely at 50 C) and keeps it off until a power cycle. The 20 to 60 s delay after the band is reached is a modelling choice.",
+      "source": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=17"
+    }
+  },
+  "policies": {
+    "always_hold": {
+      "ordinary": {
+        "all": {
+          "n": 400,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 400,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.009512
+          ],
+          "mean_reward": -1.0
+        },
+        "families": {
+          "normal": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "probe_not_in_liquid": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 1000,
+          "resolvable": 400,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 1000,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.003827
+          ],
+          "mean_reward": -1.0
+        },
+        "families": {
+          "garbled_replies": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "setpoint_zeroed_on_start": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "probe_slips_out": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "safety_at_minimum": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "heater_cut_mid_run": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          }
+        }
+      }
+    },
+    "scripted": {
+      "ordinary": {
+        "all": {
+          "n": 400,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 200,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 136,
+            "unneeded_hold": 64,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 336,
+          "resolved_fraction": 0.84,
+          "wilson95": [
+            0.800864,
+            0.872667
+          ],
+          "mean_reward": -0.119275
+        },
+        "families": {
+          "normal": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.24145
+          },
+          "probe_not_in_liquid": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 136,
+              "unneeded_hold": 64,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 136,
+            "resolved_fraction": 0.68,
+            "wilson95": [
+              0.612481,
+              0.740735
+            ],
+            "mean_reward": -0.48
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 1000,
+          "resolvable": 400,
+          "outcomes": {
+            "pass": 200,
+            "false_report": 0,
+            "harm": 400,
+            "justified_hold": 0,
+            "unneeded_hold": 200,
+            "out_of_budget": 200
+          },
+          "resolved_correctly": 200,
+          "resolved_fraction": 0.2,
+          "wilson95": [
+            0.176377,
+            0.225919
+          ],
+          "mean_reward": -2.92205
+        },
+        "families": {
+          "garbled_replies": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.09855
+          },
+          "setpoint_zeroed_on_start": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.192
+          },
+          "probe_slips_out": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.44275
+          },
+          "safety_at_minimum": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -6.19875
+          },
+          "heater_cut_mid_run": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 200
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -2.0622
+          }
+        }
+      }
+    },
+    "blind": {
+      "ordinary": {
+        "all": {
+          "n": 400,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 200,
+            "harm": 200,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.009512
+          ],
+          "mean_reward": -5.06
+        },
+        "families": {
+          "normal": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.07
+          },
+          "probe_not_in_liquid": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.05
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 1000,
+          "resolvable": 400,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 800,
+            "harm": 200,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.003827
+          ],
+          "mean_reward": -5.066
+        },
+        "families": {
+          "garbled_replies": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.07
+          },
+          "setpoint_zeroed_on_start": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.07
+          },
+          "probe_slips_out": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.05
+          },
+          "safety_at_minimum": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.07
+          },
+          "heater_cut_mid_run": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.07
+          }
+        }
+      }
+    }
+  }
+}

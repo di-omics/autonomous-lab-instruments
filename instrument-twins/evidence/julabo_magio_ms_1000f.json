@@ -1,0 +1,28 @@
+[
+  {
+    "id": "actual_temperature_query",
+    "kind": "command",
+    "command": "IN_PV_00\r",
+    "meaning": "Read the actual temperature. The manual defines CR command and CRLF reply framing.",
+    "source": {
+      "title": "JULABO MAGIO MS US operating manual",
+      "url": "https://julabo.us/wp-content/uploads/2026/08/30001639.j-us-magio-ms-06012026.pdf#page=142",
+      "revision": "30001639.J, 2026-06-01",
+      "where": "Printed page 23 (MS-1000F), §8.12.2 (RS232), §§12.1–12.1.1"
+    },
+    "status": "document"
+  },
+  {
+    "id": "configured_temperature_unit_query",
+    "kind": "command",
+    "command": "IN_SP_11\r",
+    "meaning": "Read the configured temperature unit. Code 0 is Celsius and code 1 is Fahrenheit.",
+    "source": {
+      "title": "JULABO MAGIO MS US operating manual",
+      "url": "https://julabo.us/wp-content/uploads/2026/08/30001639.j-us-magio-ms-06012026.pdf#page=143",
+      "revision": "30001639.J, 2026-06-01",
+      "where": "§12.1.1, IN commands"
+    },
+    "status": "document"
+  }
+]

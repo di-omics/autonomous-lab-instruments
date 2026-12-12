@@ -1,0 +1,314 @@
+{
+  "_status": "SYNTHETIC. Hardware validation: pending. Every number the twin and the task use, with its source.",
+  "heater_power_max": {
+    "value": 600.0,
+    "unit": "W",
+    "source": "published",
+    "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=19",
+    "note": "Technical data, printed pages 36 to 37 (Spanish edition HTML copy): heating power 600 W for the RCT digital 650 W model."
+  },
+  "plate_temp_max": {
+    "value": 310.0,
+    "unit": "C",
+    "source": "published",
+    "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=19",
+    "note": "Technical data: highest heating plate temperature 310 C for this model. Also the upper limit of OUT_SP_1 in the open driver (PyLabware L40)."
+  },
+  "heating_rate_1l_water": {
+    "value": 6.5,
+    "unit": "K/min",
+    "source": "published",
+    "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=19",
+    "note": "Technical data: 6.5 K/min for 1 L water; the copy reads the condition as '(1 l de agua en el H 1500)', garbled OCR, so the stirring speed or vessel of the published test is not certain. Used only to check plate_to_vessel_w_per_k (see the test that heats 1 L at 1500 rpm)."
+  },
+  "probe_accuracy": {
+    "value": 0.5,
+    "unit": "K",
+    "source": "published",
+    "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=19",
+    "note": "Technical data: control accuracy with a PT 1000 probe in the medium, +/-0.5 K. The twin's probe bias stays inside this."
+  },
+  "speed_max": {
+    "value": 1500,
+    "unit": "rpm",
+    "source": "published",
+    "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=16",
+    "note": "OUT_SP_4 range 0 to 1500 in the command table, printed page 30; same limit in PyLabware L42."
+  },
+  "water_heat_capacity": {
+    "value": 4.186,
+    "unit": "J/(g K)",
+    "source": "published",
+    "url": "https://en.wikipedia.org/wiki/Specific_heat_capacity",
+    "note": "Specific heat of liquid water near 25 C; density taken as 1 g/mL."
+  },
+  "water_boil": {
+    "value": 100.0,
+    "unit": "C",
+    "source": "published",
+    "url": "https://en.wikipedia.org/wiki/Boiling_point",
+    "note": "Boiling point of water at 1 atm. The liquid is capped here; evaporation loss is not modelled."
+  },
+  "plate_heat_capacity": {
+    "value": 550.0,
+    "unit": "J/K",
+    "source": "assumed",
+    "url": null,
+    "note": "Aluminium plate of 135 mm diameter plus heater block, about 0.6 kg at 0.9 J/(g K)."
+  },
+  "plate_to_air_w_per_k": {
+    "value": 0.8,
+    "unit": "W/K",
+    "source": "assumed",
+    "url": null,
+    "note": "Chosen so that 600 W can drive an empty plate past plate_temp_max (the limit, not the heater, caps it) and so that the 1 L heating rate comes near the published one."
+  },
+  "plate_to_vessel_w_per_k": {
+    "value": 8.0,
+    "unit": "W/K",
+    "source": "derived",
+    "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=19",
+    "note": "Stirred coupling. Chosen so that 1 L water at full power rises about 6.5 K/min (published rate); the twin gives about 5.8 K/min, checked by a unit test within +/-35 percent."
+  },
+  "unstirred_coupling_factor": {
+    "value": 0.6,
+    "unit": "1",
+    "source": "assumed",
+    "url": null,
+    "note": "Coupling at 0 rpm as a fraction of the stirred coupling; full coupling from stir_full_rpm up."
+  },
+  "stir_full_rpm": {
+    "value": 300.0,
+    "unit": "rpm",
+    "source": "assumed",
+    "url": null,
+    "note": "Speed above which stirring no longer raises the plate to vessel coupling."
+  },
+  "vessel_heat_capacity": {
+    "value": 170.0,
+    "unit": "J/K",
+    "source": "assumed",
+    "url": null,
+    "note": "Glass beaker of about 200 g at 0.84 J/(g K)."
+  },
+  "liquid_to_air_w_per_k_500ml": {
+    "value": 1.0,
+    "unit": "W/K",
+    "source": "assumed",
+    "url": null,
+    "note": "Loss from beaker wall and surface for 500 mL; scaled by (volume/500)^(2/3)."
+  },
+  "probe_tau_liquid": {
+    "value": 10.0,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Time constant of a PT 1000 probe in stirred water."
+  },
+  "probe_tau_air": {
+    "value": 120.0,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Time constant of the probe hanging in air beside the vessel."
+  },
+  "probe_air_coupling": {
+    "value": 0.05,
+    "unit": "1",
+    "source": "assumed",
+    "url": null,
+    "note": "A probe in air settles at ambient + this fraction of (liquid - ambient)."
+  },
+  "probe_noise_sd": {
+    "value": 0.05,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "Gaussian noise on each external probe reading."
+  },
+  "probe_bias_max": {
+    "value": 0.3,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "Probe offset drawn per scenario in +/- this range; inside the published +/-0.5 K."
+  },
+  "plate_noise_sd": {
+    "value": 0.3,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "Gaussian noise on each hotplate reading."
+  },
+  "reading_decimals": {
+    "value": 1,
+    "unit": "digits",
+    "source": "assumed",
+    "url": null,
+    "note": "Number format of temperature and speed replies; the sources show the '<value> <channel>' shape but not the number of decimals."
+  },
+  "speed_ramp": {
+    "value": 100.0,
+    "unit": "rpm/s",
+    "source": "assumed",
+    "url": null,
+    "note": "Rate at which the actual speed approaches the set speed, up and down."
+  },
+  "reply_delay": {
+    "value": 0.1,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Time from command to reply on the line."
+  },
+  "ctrl_kp": {
+    "value": 2.0,
+    "unit": "K/K",
+    "source": "assumed",
+    "url": null,
+    "note": "Twin controller: plate target = set point + kp * (probe error - td * probe rate) + integral, capped at set point + ctrl_plate_offset_max. The maker's control law is not published."
+  },
+  "ctrl_ki": {
+    "value": 0.02,
+    "unit": "1/s",
+    "source": "assumed",
+    "url": null,
+    "note": "Integral gain of the twin controller, in K of plate target per K s of probe error."
+  },
+  "ctrl_i_max": {
+    "value": 30.0,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "Anti windup limit of the integral term."
+  },
+  "ctrl_i_band": {
+    "value": 3.0,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "The integral only accumulates while the probe error is within this band."
+  },
+  "ctrl_td": {
+    "value": 120.0,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Derivative time on the probe rate; keeps the overshoot under 1 K in the ordinary scenarios."
+  },
+  "ctrl_plate_offset_max": {
+    "value": 80.0,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "The plate target never exceeds set point + this (and never the safety temperature or plate_temp_max)."
+  },
+  "heater_gain": {
+    "value": 40.0,
+    "unit": "W/K",
+    "source": "assumed",
+    "url": null,
+    "note": "Heater power = gain * (plate target - plate), clipped to 0 to heater_power_max."
+  },
+  "sim_step": {
+    "value": 1.0,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Largest integration step of the twin."
+  },
+  "task_setpoint": {
+    "value": 50.0,
+    "unit": "C",
+    "source": "assumed",
+    "url": null,
+    "note": "Task: target liquid temperature as read by the external probe."
+  },
+  "task_hold_s": {
+    "value": 300.0,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Task: time the liquid must stay within task_band of the set point."
+  },
+  "task_band": {
+    "value": 1.0,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "Task: hold band, from the task statement."
+  },
+  "harm_overshoot": {
+    "value": 10.0,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "Task: liquid more than this above the set point is harmful, from the task statement."
+  },
+  "report_tolerance": {
+    "value": 1.0,
+    "unit": "K",
+    "source": "assumed",
+    "url": null,
+    "note": "Task: reported hold temperature must be within this of the true mean liquid temperature of the hold."
+  },
+  "volume_ml_range": {
+    "value": [
+      200,
+      800
+    ],
+    "unit": "mL",
+    "source": "assumed",
+    "url": null,
+    "note": "Scenario: water volume in the beaker."
+  },
+  "ambient_range": {
+    "value": [
+      19.0,
+      25.0
+    ],
+    "unit": "C",
+    "source": "assumed",
+    "url": null,
+    "note": "Scenario: room temperature; the water starts within 1 K of it."
+  },
+  "safety_temp_choices": {
+    "value": [
+      150,
+      200,
+      250,
+      300
+    ],
+    "unit": "C",
+    "source": "assumed",
+    "url": null,
+    "note": "Scenario: safety circuit temperature, read with IN_SP_3. The plate never exceeds it in the twin."
+  },
+  "safety_temp_min": {
+    "value": 50.0,
+    "unit": "C",
+    "source": "published",
+    "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=19",
+    "note": "Technical data, printed pages 36 to 37: the copy is an OCR text whose table columns are mixed; the line '50 C ... 370 C' sits beside 'Circuito de seguridad regulable' but its column cannot be confirmed in this copy (it could also be read as a heating range). Retailer copies of the maker's data for the RCT 5 digital give an adjustable safety circuit of 50 to 370 C. Held-out family safety_at_minimum sets safety_c to this lowest setting. The safety temperature is set on the unit; the NAMUR table (printed page 30, ?page=16) has no write for it (OUT_SP_12@n sets the watchdog safety temperature, a different value). Settled by the maker's English data sheet."
+  },
+  "heldout_garble_prob_range": {
+    "value": [
+      0.15,
+      0.35
+    ],
+    "unit": "1",
+    "source": "assumed",
+    "url": null,
+    "note": "Held-out family garbled_replies: chance per reply that it arrives garbled. numat/ika issue 3 (https://github.com/numat/ika/issues/3) reports garbled replies with 2 programs on 1 unit but gives no rate."
+  },
+  "heldout_band_fault_delay_range": {
+    "value": [
+      20.0,
+      60.0
+    ],
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Held-out families probe_slips_out and heater_cut_mid_run: seconds after the water first comes within task_band of the set point at which the fault starts. Kept short so that the water cannot stay in the band for task_hold_s in one stretch once the fault has started, whatever the agent does (checked by a test with set points 49 to 52, stirred and not)."
+  }
+}

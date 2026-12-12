@@ -1,0 +1,36 @@
+[
+  {
+    "id": "sbi_print_weight",
+    "kind": "command",
+    "command": "\u001bP\r\n",
+    "meaning": "Request one printout. The operator selects the on-demand stability profile and grams on the balance.",
+    "source": {
+      "title": "Sartorius Entris II Description of the Interface",
+      "url": "https://www.sartorius.hr/media/dypfvdsn/entris-ii-technical-note-en-sartorius.pdf#page=4",
+      "where": "Pages 4 and 5, command format and on-demand printing"
+    },
+    "status": "document"
+  },
+  {
+    "id": "sbi_net_weight",
+    "kind": "response",
+    "meaning": "The readback is a 16-character displayed weight or 22-character identified net weight and includes CRLF. Both formats can carry status text.",
+    "source": {
+      "title": "Sartorius Entris II Description of the Interface",
+      "url": "https://www.sartorius.hr/media/dypfvdsn/entris-ii-technical-note-en-sartorius.pdf#page=2",
+      "where": "Pages 2 and 3, data output formats, typical gram reading and status fields"
+    },
+    "status": "document"
+  },
+  {
+    "id": "manual_after_stability",
+    "kind": "configuration",
+    "meaning": "Select IND.AFTR on Essential Line so manual data output waits for instrument stability.",
+    "source": {
+      "title": "Sartorius Entris II Essential Line Operating Instructions",
+      "url": "https://assets.fishersci.com/TFS-Assets/ANZ/manuals/sartorius-entris-II-essential-line-operating-instructions.pdf#page=23",
+      "where": "Section 7.3.6 COM. SBI"
+    },
+    "status": "document"
+  }
+]

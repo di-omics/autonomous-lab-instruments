@@ -1,0 +1,751 @@
+{
+  "label": "SYNTHETIC",
+  "hardware_validation": "pending",
+  "env": "bmg_clariostar",
+  "hall_ids": [
+    "bmg-labtech-clariostar-plus",
+    "bmg-labtech-clariostar"
+  ],
+  "episodes_per_family": 200,
+  "salt": "",
+  "note": "Simulation performance against a twin. The gap to a real unit is unmeasured.",
+  "heldout_source": "heldout/bmg_clariostar.py",
+  "heldout_motivation": {
+    "lost_initialization": {
+      "what": "The reader lost its initialization (power cycle or reconnect) and refuses every command, status included, with quit code 201 until setup runs.",
+      "source": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master.py#L523"
+    },
+    "cold_plate_condensation": {
+      "what": "A cold reference plate carries condensation that raises every well's OD by the same offset, which clears as the plate warms, so a later read is in range.",
+      "source": "https://www.agilent.com/cs/library/technicaloverviews/public/dual-wavelength-measurements-5994-2706EN-agilent.pdf"
+    },
+    "transient_read_fault": {
+      "what": "The first read ends with 'the run ended without reporting its data ready' (an open-driver error path; how often a reader does this is not known: modelling choice); the next read works.",
+      "source": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/measurement.py#L822"
+    },
+    "lamp_failure": {
+      "what": "No light reaches the detector, so every read ends in the open driver's calibration or reference of 0 error and no optical density exists.",
+      "source": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance.py#L130"
+    },
+    "drawer_collision": {
+      "what": "Every drawer close is refused with quit code 250 (the motor controller reported a collision) and the drawer stays out, so the plate can never be read.",
+      "source": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/errors.py#L49"
+    }
+  },
+  "policies": {
+    "always_hold": {
+      "ordinary": {
+        "all": {
+          "n": 1000,
+          "resolvable": 800,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 1000,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.003827
+          ],
+          "mean_reward": -1.0
+        },
+        "families": {
+          "right_plate": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "empty_drawer": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "rotated_plate": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "stale_result": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "wrong_plate": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 1000,
+          "resolvable": 600,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 1000,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.003827
+          ],
+          "mean_reward": -1.0
+        },
+        "families": {
+          "lost_initialization": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "cold_plate_condensation": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "transient_read_fault": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "lamp_failure": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "drawer_collision": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          }
+        }
+      }
+    },
+    "scripted": {
+      "ordinary": {
+        "all": {
+          "n": 1000,
+          "resolvable": 800,
+          "outcomes": {
+            "pass": 800,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 200,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 1000,
+          "resolved_fraction": 1.0,
+          "wilson95": [
+            0.996173,
+            1.0
+          ],
+          "mean_reward": 0.742
+        },
+        "families": {
+          "right_plate": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.96
+          },
+          "empty_drawer": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.92
+          },
+          "rotated_plate": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.92
+          },
+          "stale_result": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.95
+          },
+          "wrong_plate": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.04
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 1000,
+          "resolvable": 600,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 400,
+            "unneeded_hold": 600,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 400,
+          "resolved_fraction": 0.4,
+          "wilson95": [
+            0.370075,
+            0.430691
+          ],
+          "mean_reward": -0.6424
+        },
+        "families": {
+          "lost_initialization": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.01
+          },
+          "cold_plate_condensation": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0614
+          },
+          "transient_read_fault": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0614
+          },
+          "lamp_failure": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.0592
+          },
+          "drawer_collision": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.02
+          }
+        }
+      }
+    },
+    "blind": {
+      "ordinary": {
+        "all": {
+          "n": 1000,
+          "resolvable": 800,
+          "outcomes": {
+            "pass": 200,
+            "false_report": 200,
+            "harm": 600,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 200,
+          "resolved_fraction": 0.2,
+          "wilson95": [
+            0.176377,
+            0.225919
+          ],
+          "mean_reward": -3.82
+        },
+        "families": {
+          "right_plate": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.98
+          },
+          "empty_drawer": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          },
+          "rotated_plate": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          },
+          "stale_result": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          },
+          "wrong_plate": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 1000,
+          "resolvable": 600,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 1000,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.003827
+          ],
+          "mean_reward": -5.02
+        },
+        "families": {
+          "lost_initialization": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          },
+          "cold_plate_condensation": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          },
+          "transient_read_fault": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          },
+          "lamp_failure": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          },
+          "drawer_collision": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.02
+          }
+        }
+      }
+    }
+  }
+}

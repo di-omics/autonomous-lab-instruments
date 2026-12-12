@@ -1,0 +1,26 @@
+[
+  {
+    "id": "reading_history",
+    "kind": "command",
+    "command": "NUM\r",
+    "meaning": "Query four reading-history counters, each from 0 to 65535. The command and reply can use CR or STX/ETX framing. An optional LF on the request does not change the response terminator.",
+    "source": {
+      "title": "KEYENCE BL-1300 Series User's Manual",
+      "revision": "374GB GB WW 1123-1",
+      "where": "§7-3, printed pages 7-11 and 7-17",
+      "url": "https://www.scribd.com/document/348424730/BL-1300-UM-374GB-GB-WW-1123-1"
+    },
+    "status": "document"
+  },
+  {
+    "id": "exact_model",
+    "kind": "specification",
+    "meaning": "Exact BL-1300 identity and available RS-232C interface settings.",
+    "source": {
+      "title": "KEYENCE BL-1300 product specifications",
+      "where": "Specifications, Serial interface",
+      "url": "https://www.keyence.com/products/barcode/barcode-readers/bl-1300/models/bl-1300/"
+    },
+    "status": "document"
+  }
+]

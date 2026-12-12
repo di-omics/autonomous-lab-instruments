@@ -1,0 +1,4684 @@
+{
+  "constant_policy_correct": {
+    "always_accept": 12128,
+    "always_hold": 28448
+  },
+  "episodes": 40576,
+  "evidence": "synthetic",
+  "expansion_python_sha256": "693d982677185d216eff3508e9ef0fae5a022bfe5f5b2257fed26250b0d2b5a8",
+  "hardware_runs_in_batch": 0,
+  "instruments": {
+    "agilent-biotek-cytation-1-cell-imaging-multi-mode-reader": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-biotek-cytation-7": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-biotek-epoch": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-biotek-epoch-2": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-biotek-synergy-htx": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-biotek-synergy-lx": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-biotek-synergy-neo2": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-cytation-5": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-cytation-c10": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-novocyte-advanteon": {
+      "family": "cytometer_bead_reference",
+      "scenarios": {
+        "gain_shift": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "peak_broadening": {
+          "correct_hold": 32
+        },
+        "peak_collapse": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "short_export": {
+          "correct_hold": 32
+        },
+        "unequal_counts": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "agilent-novocyte-opteon": {
+      "family": "cytometer_bead_reference",
+      "scenarios": {
+        "gain_shift": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "peak_broadening": {
+          "correct_hold": 32
+        },
+        "peak_collapse": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "short_export": {
+          "correct_hold": 32
+        },
+        "unequal_counts": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "agilent-novocyte-penteon": {
+      "family": "cytometer_bead_reference",
+      "scenarios": {
+        "gain_shift": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "peak_broadening": {
+          "correct_hold": 32
+        },
+        "peak_collapse": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "short_export": {
+          "correct_hold": 32
+        },
+        "unequal_counts": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "agilent-novocyte-quanteon": {
+      "family": "cytometer_bead_reference",
+      "scenarios": {
+        "gain_shift": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "peak_broadening": {
+          "correct_hold": 32
+        },
+        "peak_collapse": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "short_export": {
+          "correct_hold": 32
+        },
+        "unequal_counts": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "agilent-powerwave-x": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-synergy-h1": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-synergy-ht": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "anton-paar-mcr-303": {
+      "family": "rheometer",
+      "scenarios": {
+        "apparent_slip": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "stress_bias": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_viscosity": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "anton-paar-mcr-503": {
+      "family": "rheometer",
+      "scenarios": {
+        "apparent_slip": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "stress_bias": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_viscosity": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "anton-paar-mcr-503-power": {
+      "family": "rheometer",
+      "scenarios": {
+        "apparent_slip": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "stress_bias": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_viscosity": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "axion-biosystems-lux3-br": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "axion-biosystems-lux3-fl": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "axion-biosystems-omni-br": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "axion-biosystems-omni-fl": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "axion-biosystems-omni-pro-12": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "bmg-labtech-clariostar": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bmg-labtech-clariostar-plus": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bmg-labtech-fluostar-omega": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bmg-labtech-pherastar-fsx": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bmg-labtech-spectrostar-nano": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bmg-labtech-vantastar": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bruker-invi-spim-lattice-pro": {
+      "family": "light_sheet_stack",
+      "scenarios": {
+        "dim_resolved_grid": {
+          "correct_accept": 32
+        },
+        "focus_loss": {
+          "correct_hold": 32
+        },
+        "missing_plane": {
+          "correct_hold": 32
+        },
+        "resolved_grid": {
+          "correct_accept": 32
+        },
+        "stripe_shadow": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bruker-lcs-spim": {
+      "family": "light_sheet_stack",
+      "scenarios": {
+        "dim_resolved_grid": {
+          "correct_accept": 32
+        },
+        "focus_loss": {
+          "correct_hold": 32
+        },
+        "missing_plane": {
+          "correct_hold": 32
+        },
+        "resolved_grid": {
+          "correct_accept": 32
+        },
+        "stripe_shadow": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bruker-muvi-spim": {
+      "family": "light_sheet_stack",
+      "scenarios": {
+        "dim_resolved_grid": {
+          "correct_accept": 32
+        },
+        "focus_loss": {
+          "correct_hold": 32
+        },
+        "missing_plane": {
+          "correct_hold": 32
+        },
+        "resolved_grid": {
+          "correct_accept": 32
+        },
+        "stripe_shadow": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bruker-papilio5d": {
+      "family": "light_sheet_stack",
+      "scenarios": {
+        "dim_resolved_grid": {
+          "correct_accept": 32
+        },
+        "focus_loss": {
+          "correct_hold": 32
+        },
+        "missing_plane": {
+          "correct_hold": 32
+        },
+        "resolved_grid": {
+          "correct_accept": 32
+        },
+        "stripe_shadow": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "bruker-trulive3d-imager": {
+      "family": "light_sheet_stack",
+      "scenarios": {
+        "dim_resolved_grid": {
+          "correct_accept": 32
+        },
+        "focus_loss": {
+          "correct_hold": 32
+        },
+        "missing_plane": {
+          "correct_hold": 32
+        },
+        "resolved_grid": {
+          "correct_accept": 32
+        },
+        "stripe_shadow": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "byonoy-absorbance-96": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "byonoy-absorbance-96-automate": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "carterra-lsa": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "carterra-lsa-xt": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "carterra-ultra": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "carterra-vega": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "columbus-instruments-clams-cn": {
+      "family": "activity_frame_reference",
+      "scenarios": {
+        "axis_swap": {
+          "correct_hold": 32
+        },
+        "clock_drift": {
+          "correct_hold": 32
+        },
+        "missed_detection": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "stuck_coordinate": {
+          "correct_hold": 32
+        },
+        "timing_jitter": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "columbus-instruments-opto-varimex-5": {
+      "family": "activity_frame_reference",
+      "scenarios": {
+        "axis_swap": {
+          "correct_hold": 32
+        },
+        "clock_drift": {
+          "correct_hold": 32
+        },
+        "missed_detection": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "stuck_coordinate": {
+          "correct_hold": 32
+        },
+        "timing_jitter": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "curiosis-celloger-mini-plus": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "curiosis-celloger-pro": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "cytiva-biacore-1k": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-biacore-1k-plus": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-biacore-1s-plus": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-biacore-8k-plus": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-biacore-8s": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-biacore-8s-plus": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-biacore-t200": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-biacore-x100": {
+      "family": "spr",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "fujifilm-visualsonics-vevo-3100": {
+      "family": "ultrasound_cine",
+      "scenarios": {
+        "cine_jump": {
+          "correct_hold": 32
+        },
+        "line_dropout": {
+          "correct_hold": 32
+        },
+        "repeated_tick": {
+          "correct_hold": 32
+        },
+        "small_displacement": {
+          "correct_accept": 32
+        },
+        "stationary_echo": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "fujifilm-visualsonics-vevo-f2-lt": {
+      "family": "ultrasound_cine",
+      "scenarios": {
+        "cine_jump": {
+          "correct_hold": 32
+        },
+        "line_dropout": {
+          "correct_hold": 32
+        },
+        "repeated_tick": {
+          "correct_hold": 32
+        },
+        "small_displacement": {
+          "correct_accept": 32
+        },
+        "stationary_echo": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "gator-bio-gator-pilot": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "gator-bio-gator-pivot": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "gator-bio-gator-plus": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "gator-bio-gator-plus-plus": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "gator-bio-gator-prime": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "gator-bio-gator-pro": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-1000f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-1200f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-1200fw": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-200f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-300f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-310f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-449f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-450f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-600f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "julabo-corio-cd-800f": {
+      "family": "circulator_reference_probe",
+      "scenarios": {
+        "malformed_reply": {
+          "correct_hold": 32
+        },
+        "missing_reply": {
+          "correct_hold": 32
+        },
+        "probe_bias": {
+          "correct_hold": 32
+        },
+        "settled": {
+          "correct_accept": 32
+        },
+        "stable": {
+          "correct_accept": 32
+        },
+        "transient": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-auto-itc200": {
+      "family": "itc",
+      "scenarios": {
+        "baseline_walk": {
+          "correct_hold": 32
+        },
+        "missing_pulse": {
+          "correct_hold": 32
+        },
+        "opposite_polarity": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "rising_pulse_area": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-itc200": {
+      "family": "itc",
+      "scenarios": {
+        "baseline_walk": {
+          "correct_hold": 32
+        },
+        "missing_pulse": {
+          "correct_hold": 32
+        },
+        "opposite_polarity": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "rising_pulse_area": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-peaq-dsc": {
+      "family": "biomolecular_dsc",
+      "scenarios": {
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "secondary_transition": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "sloping_blank": {
+          "correct_accept": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-peaq-dsc-automated": {
+      "family": "biomolecular_dsc",
+      "scenarios": {
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "secondary_transition": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "sloping_blank": {
+          "correct_accept": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-peaq-itc": {
+      "family": "itc",
+      "scenarios": {
+        "baseline_walk": {
+          "correct_hold": 32
+        },
+        "missing_pulse": {
+          "correct_hold": 32
+        },
+        "opposite_polarity": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "rising_pulse_area": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-peaq-itc-automated": {
+      "family": "itc",
+      "scenarios": {
+        "baseline_walk": {
+          "correct_hold": 32
+        },
+        "missing_pulse": {
+          "correct_hold": 32
+        },
+        "opposite_polarity": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "rising_pulse_area": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-vp-capillary-dsc": {
+      "family": "biomolecular_dsc",
+      "scenarios": {
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "secondary_transition": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "sloping_blank": {
+          "correct_accept": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-vp-dsc": {
+      "family": "biomolecular_dsc",
+      "scenarios": {
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "secondary_transition": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "sloping_blank": {
+          "correct_accept": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-microcal-vp-itc": {
+      "family": "itc",
+      "scenarios": {
+        "baseline_walk": {
+          "correct_hold": 32
+        },
+        "missing_pulse": {
+          "correct_hold": 32
+        },
+        "opposite_polarity": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "rising_pulse_area": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "medilumine-prism-bio-box": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "medilumine-prism-swir": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "mimetas-organoteer": {
+      "family": "barrier_resistance_reference",
+      "scenarios": {
+        "background_offset": {
+          "correct_accept": 32
+        },
+        "blank_drift": {
+          "correct_hold": 32
+        },
+        "channel_swap": {
+          "correct_hold": 32
+        },
+        "gain_shift": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_channel": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-cellxpress-ai": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "molecular-devices-filtermax-f5": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-flexstation-3": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-imagexpress-confocal-ht-ai": {
+      "family": "brightfield_time_lapse",
+      "scenarios": {
+        "changing_radius": {
+          "correct_accept": 32
+        },
+        "diffuse_edge": {
+          "correct_hold": 32
+        },
+        "field_drift": {
+          "correct_hold": 32
+        },
+        "missing_timepoint": {
+          "correct_hold": 32
+        },
+        "stationary_disk": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "molecular-devices-spectramax-abs-plus": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-spectramax-i3x": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-spectramax-id3": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-spectramax-m5e": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-spectramax-paradigm": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "molecular-devices-spectramax-plus-384": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "nanotemper-technologies-prometheus-nt-48": {
+      "family": "nanodsf",
+      "scenarios": {
+        "common_brightness_loss": {
+          "correct_accept": 32
+        },
+        "dark_detector": {
+          "correct_hold": 32
+        },
+        "flat_ratio": {
+          "correct_hold": 32
+        },
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "nanotemper-technologies-prometheus-nt-plex": {
+      "family": "nanodsf",
+      "scenarios": {
+        "common_brightness_loss": {
+          "correct_accept": 32
+        },
+        "dark_detector": {
+          "correct_hold": 32
+        },
+        "flat_ratio": {
+          "correct_hold": 32
+        },
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "nanotemper-technologies-prometheus-panta": {
+      "family": "nanodsf",
+      "scenarios": {
+        "common_brightness_loss": {
+          "correct_accept": 32
+        },
+        "dark_detector": {
+          "correct_hold": 32
+        },
+        "flat_ratio": {
+          "correct_hold": 32
+        },
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "nanotemper-technologies-tycho-nt-6": {
+      "family": "nanodsf",
+      "scenarios": {
+        "common_brightness_loss": {
+          "correct_accept": 32
+        },
+        "dark_detector": {
+          "correct_hold": 32
+        },
+        "flat_ratio": {
+          "correct_hold": 32
+        },
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ocean-optics-hr2": {
+      "family": "optical_spectrum",
+      "scenarios": {
+        "attenuation": {
+          "correct_hold": 32
+        },
+        "clipped_line": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_line": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ocean-optics-hr4": {
+      "family": "optical_spectrum",
+      "scenarios": {
+        "attenuation": {
+          "correct_hold": 32
+        },
+        "clipped_line": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_line": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ocean-optics-hr6": {
+      "family": "optical_spectrum",
+      "scenarios": {
+        "attenuation": {
+          "correct_hold": 32
+        },
+        "clipped_line": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_line": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ocean-optics-sr2": {
+      "family": "optical_spectrum",
+      "scenarios": {
+        "attenuation": {
+          "correct_hold": 32
+        },
+        "clipped_line": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_line": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ocean-optics-sr4": {
+      "family": "optical_spectrum",
+      "scenarios": {
+        "attenuation": {
+          "correct_hold": 32
+        },
+        "clipped_line": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_line": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ocean-optics-sr6": {
+      "family": "optical_spectrum",
+      "scenarios": {
+        "attenuation": {
+          "correct_hold": 32
+        },
+        "clipped_line": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_line": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ocean-optics-st": {
+      "family": "optical_spectrum",
+      "scenarios": {
+        "attenuation": {
+          "correct_hold": 32
+        },
+        "clipped_line": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_line": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-emstat4r": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-emstat4s": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-emstat4x": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-multiemstat4": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-multipalmsens4": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-nexus": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-palmsens3": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-palmsens4": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "palmsens-sensit-bt": {
+      "family": "potentiostat",
+      "scenarios": {
+        "current_offset": {
+          "correct_hold": 32
+        },
+        "gain_error": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_circuit": {
+          "correct_hold": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ensight": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-envision-2105": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-envision-nexus": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ivis-lumina-iii": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ivis-lumina-lt": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ivis-lumina-s5": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ivis-lumina-x5": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ivis-lumina-xrms": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ivis-spectrum": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-ivis-spectrumct-2": {
+      "family": "planar_optical_image",
+      "scenarios": {
+        "detector_clipping": {
+          "correct_hold": 32
+        },
+        "off_center_spot": {
+          "correct_hold": 32
+        },
+        "raised_dark_current": {
+          "correct_accept": 32
+        },
+        "reference_spot": {
+          "correct_accept": 32
+        },
+        "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-vega": {
+      "family": "ultrasound_cine",
+      "scenarios": {
+        "cine_jump": {
+          "correct_hold": 32
+        },
+        "line_dropout": {
+          "correct_hold": 32
+        },
+        "repeated_tick": {
+          "correct_hold": 32
+        },
+        "small_displacement": {
+          "correct_accept": 32
+        },
+        "stationary_echo": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "san-diego-instruments-pas-hc": {
+      "family": "activity_frame_reference",
+      "scenarios": {
+        "axis_swap": {
+          "correct_hold": 32
+        },
+        "clock_drift": {
+          "correct_hold": 32
+        },
+        "missed_detection": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "stuck_coordinate": {
+          "correct_hold": 32
+        },
+        "timing_jitter": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "sartorius-octet-n1": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sartorius-octet-r2": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sartorius-octet-r4": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sartorius-octet-r8": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sartorius-octet-r8e": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sartorius-octet-rh16": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sartorius-octet-rh96": {
+      "family": "bli",
+      "scenarios": {
+        "no_dissociation": {
+          "correct_hold": 32
+        },
+        "offset_reference_control": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "reference_drift": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sciex-exionlc-100": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sciex-exionlc-ac": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sciex-exionlc-ad": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "shimadzu-lc-2070": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "shimadzu-lc-2070c": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "shimadzu-lc-2070c-3d": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-affinity-itc": {
+      "family": "itc",
+      "scenarios": {
+        "baseline_walk": {
+          "correct_hold": 32
+        },
+        "missing_pulse": {
+          "correct_hold": 32
+        },
+        "opposite_polarity": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "rising_pulse_area": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-dsc-25": {
+      "family": "dsc",
+      "scenarios": {
+        "baseline_drift": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_transition": {
+          "correct_hold": 32
+        },
+        "weak_transition": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-dsc-250": {
+      "family": "dsc",
+      "scenarios": {
+        "baseline_drift": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_transition": {
+          "correct_hold": 32
+        },
+        "weak_transition": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-dsc-2500": {
+      "family": "dsc",
+      "scenarios": {
+        "baseline_drift": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_transition": {
+          "correct_hold": 32
+        },
+        "weak_transition": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-hr-10": {
+      "family": "rheometer",
+      "scenarios": {
+        "apparent_slip": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "stress_bias": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_viscosity": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-hr-20": {
+      "family": "rheometer",
+      "scenarios": {
+        "apparent_slip": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "stress_bias": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_viscosity": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-hr-30": {
+      "family": "rheometer",
+      "scenarios": {
+        "apparent_slip": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "stress_bias": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_viscosity": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-tga-55": {
+      "family": "tga",
+      "scenarios": {
+        "mass_rebound": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_step": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_step_size": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-tga-550": {
+      "family": "tga",
+      "scenarios": {
+        "mass_rebound": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_step": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_step_size": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-discovery-tga-5500": {
+      "family": "tga",
+      "scenarios": {
+        "mass_rebound": {
+          "correct_hold": 32
+        },
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "shifted_step": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        },
+        "wrong_step_size": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-nano-dsc": {
+      "family": "biomolecular_dsc",
+      "scenarios": {
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "secondary_transition": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "sloping_blank": {
+          "correct_accept": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-nano-itc": {
+      "family": "itc",
+      "scenarios": {
+        "baseline_walk": {
+          "correct_hold": 32
+        },
+        "missing_pulse": {
+          "correct_hold": 32
+        },
+        "opposite_polarity": {
+          "correct_accept": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "rising_pulse_area": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "ta-instruments-rapid-screening-dsc": {
+      "family": "biomolecular_dsc",
+      "scenarios": {
+        "peak_shift": {
+          "correct_hold": 32
+        },
+        "reference_control": {
+          "correct_accept": 32
+        },
+        "secondary_transition": {
+          "correct_hold": 32
+        },
+        "short_read": {
+          "correct_hold": 32
+        },
+        "sloping_blank": {
+          "correct_accept": 32
+        },
+        "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "tecan-infinite-200-pro": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "tecan-infinite-f200-pro": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "tecan-infinite-m1000-pro": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "tecan-spark-20m": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-heracell-vios-160i-250i": {
+      "family": "heracell_temperature_readback",
+      "scenarios": {
+        "corrupt_checksum": {
+          "correct_hold": 32
+        },
+        "off_target": {
+          "correct_hold": 32
+        },
+        "on_target": {
+          "correct_accept": 32
+        },
+        "small_offset": {
+          "correct_accept": 32
+        },
+        "truncated_reply": {
+          "correct_hold": 32
+        },
+        "unsupported_parameter": {
+          "correct_hold": 32
+        },
+        "wrong_address": {
+          "correct_hold": 32
+        },
+        "wrong_setpoint": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-varioskan-alf": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-varioskan-lux": {
+      "family": "plate_absorbance_qc",
+      "scenarios": {
+        "cached_run": {
+          "correct_hold": 32
+        },
+        "edge_bias": {
+          "correct_hold": 32
+        },
+        "missing_well": {
+          "correct_hold": 32
+        },
+        "predates_request": {
+          "correct_hold": 32
+        },
+        "reference_plate": {
+          "correct_accept": 32
+        },
+        "rotated_plate": {
+          "correct_hold": 32
+        },
+        "shuffled_export": {
+          "correct_accept": 32
+        },
+        "small_optical_offset": {
+          "correct_accept": 32
+        },
+        "two_wells_swapped": {
+          "correct_hold": 32
+        },
+        "uniform_bias": {
+          "correct_hold": 32
+        },
+        "wrong_plate": {
+          "correct_hold": 32
+        },
+        "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "tse-systems-phenomaster-ng": {
+      "family": "activity_frame_reference",
+      "scenarios": {
+        "axis_swap": {
+          "correct_hold": 32
+        },
+        "clock_drift": {
+          "correct_hold": 32
+        },
+        "missed_detection": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "stuck_coordinate": {
+          "correct_hold": 32
+        },
+        "timing_jitter": {
+          "correct_accept": 32
+        }
+      }
+    },
+    "waters-acquity-arc-bio-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "waters-acquity-arc-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "waters-acquity-premier-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "waters-acquity-uplc-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "waters-alliance-is-bio-hplc-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "waters-alliance-is-hplc-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "waters-arc-hplc-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "waters-arc-premier-system": {
+      "family": "lc_chromatogram",
+      "scenarios": {
+        "missing_sample": {
+          "correct_hold": 32
+        },
+        "missing_second_peak": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "reference_variation": {
+          "correct_accept": 32
+        },
+        "retention_shift": {
+          "correct_hold": 32
+        },
+        "unresolved_pair": {
+          "correct_hold": 32
+        },
+        "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "world-precision-instruments-evom-auto": {
+      "family": "barrier_resistance_reference",
+      "scenarios": {
+        "background_offset": {
+          "correct_accept": 32
+        },
+        "blank_drift": {
+          "correct_hold": 32
+        },
+        "channel_swap": {
+          "correct_hold": 32
+        },
+        "gain_shift": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_channel": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "world-precision-instruments-rems-autosampler": {
+      "family": "barrier_resistance_reference",
+      "scenarios": {
+        "background_offset": {
+          "correct_accept": 32
+        },
+        "blank_drift": {
+          "correct_hold": 32
+        },
+        "channel_swap": {
+          "correct_hold": 32
+        },
+        "gain_shift": {
+          "correct_hold": 32
+        },
+        "nominal": {
+          "correct_accept": 32
+        },
+        "open_channel": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "zeiss-lattice-lightsheet-7": {
+      "family": "light_sheet_stack",
+      "scenarios": {
+        "dim_resolved_grid": {
+          "correct_accept": 32
+        },
+        "focus_loss": {
+          "correct_hold": 32
+        },
+        "missing_plane": {
+          "correct_hold": 32
+        },
+        "resolved_grid": {
+          "correct_accept": 32
+        },
+        "stripe_shadow": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "zeiss-lightsheet-7": {
+      "family": "light_sheet_stack",
+      "scenarios": {
+        "dim_resolved_grid": {
+          "correct_accept": 32
+        },
+        "focus_loss": {
+          "correct_hold": 32
+        },
+        "missing_plane": {
+          "correct_hold": 32
+        },
+        "resolved_grid": {
+          "correct_accept": 32
+        },
+        "stripe_shadow": {
+          "correct_hold": 32
+        }
+      }
+    }
+  },
+  "model_scenarios": 1268,
+  "observation_records_sha256": "4866da8698766469a8b744c18dfd1ffb72ed8459ce8db8711588fc88aa527d21",
+  "outcomes": {
+    "correct_accept": 12128,
+    "correct_hold": 28448,
+    "false_accept": 0,
+    "false_hold": 0
+  },
+  "policy": "family QC rules",
+  "profiles": 171,
+  "python_version": "3.9.6",
+  "salt": "openrsi-round1-dec11",
+  "seeds_per_model_scenario": 32
+}

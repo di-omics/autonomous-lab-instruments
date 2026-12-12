@@ -1,0 +1,16 @@
+[
+  {
+    "id": "kx2_barcode_firmware_query",
+    "kind": "command",
+    "command": "\u001bZ1\r\n",
+    "reply": null,
+    "meaning": "Read one nonempty CR-terminated ASCII firmware reply. The code removes a leading escape and line feed and uses a five-second host deadline. The pinned source contains the query and parser, with no real reply capture here.",
+    "source": {
+      "title": "PyLabRobot KX2BarcodeReader",
+      "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/paa/kx2/barcode_reader.py#L49-L74",
+      "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18",
+      "where": "KX2BarcodeReader._send_command, _read_line and _request_version"
+    },
+    "status": "open_driver"
+  }
+]

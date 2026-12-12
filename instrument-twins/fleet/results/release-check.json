@@ -1,0 +1,26 @@
+{
+  "evidence": "synthetic",
+  "hardware_runs": 0,
+  "entries": 669,
+  "coverage": {
+    "observation_only": 461,
+    "data_only": 49,
+    "device_facing": 159
+  },
+  "observation_pairs": 669,
+  "readback_pairs": 101,
+  "inventory_checks": 327,
+  "inventory_ids": 68,
+  "overlapping_ids": 49,
+  "supplemental_checks": 529,
+  "supplemental_ids": 120,
+  "catalog_checks": 78,
+  "catalog_ids": 39,
+  "device_checks": 607,
+  "device_ids": 159,
+  "data_checks": 106,
+  "data_ids": 49,
+  "adapter_checks": 713,
+  "adapter_ids": 208,
+  "synthetic_reference_trials": 32112
+}

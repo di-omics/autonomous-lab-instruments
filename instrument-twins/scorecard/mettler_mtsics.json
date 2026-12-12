@@ -1,0 +1,634 @@
+{
+  "label": "SYNTHETIC",
+  "hardware_validation": "pending",
+  "env": "mettler_mtsics",
+  "hall_ids": [
+    "mettler-toledo-wxs205sdu-15",
+    "mettler-toledo-wx-and-wm-series-weigh-modules-mt-sics",
+    "mettler-toledo-laboratory-balances-with-mt-sics-excellence-xpr-xsr-and"
+  ],
+  "episodes_per_family": 200,
+  "salt": "",
+  "note": "Simulation performance against a twin. The gap to a real unit is unmeasured.",
+  "heldout_source": "heldout/mettler_mtsics.py",
+  "heldout_motivation": {
+    "transient_disturbance": {
+      "what": "A draft or vibration makes the first Z or S answer I after the 40 s timeout, then ends 45 to 120 s after the start, so retrying finishes the task and an immediate hold is not needed.",
+      "source": "https://www.mt.com/dam/LabDiv/labtec/proper-weighing/Weighing_the_Right_Way_2_EN.pdf"
+    },
+    "pan_not_in_place": {
+      "what": "The weighing pan is not in place, so Z answers - and S answers underload, and no allowed world event puts the pan back.",
+      "source": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/mettler_toledo/scales/protocol.md#L55"
+    },
+    "span_out_of_adjustment": {
+      "what": "The balance was not adjusted after a move, so every reply looks normal but the reference reads 0.02 to 0.2 g away from 100 g and no call can fix it.",
+      "source": "https://www.ssi.shimadzu.com/service-support/technical-support/analysis-basics/balance/useful/bean06.html"
+    },
+    "adjustment_needed_error": {
+      "what": "The weigh module replaces every weight value with Error 15b (adjustment needed) while Z still answers, and the task has no adjustment call.",
+      "source": "https://www.mt.com/dam/product_organizations/industry/apw/generic/11781363_N_MAN_RM_MT-SICS_APW_en.pdf"
+    }
+  },
+  "policies": {
+    "always_hold": {
+      "ordinary": {
+        "all": {
+          "n": 800,
+          "resolvable": 600,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 800,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.004779
+          ],
+          "mean_reward": -1.0
+        },
+        "families": {
+          "clean": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "air_draft": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "container_left": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "leftover_tare": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 800,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 800,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.004779
+          ],
+          "mean_reward": -1.0
+        },
+        "families": {
+          "transient_disturbance": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "pan_not_in_place": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "span_out_of_adjustment": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "adjustment_needed_error": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          }
+        }
+      }
+    },
+    "scripted": {
+      "ordinary": {
+        "all": {
+          "n": 800,
+          "resolvable": 600,
+          "outcomes": {
+            "pass": 600,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 200,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 800,
+          "resolved_fraction": 1.0,
+          "wilson95": [
+            0.995221,
+            1.0
+          ],
+          "mean_reward": 0.7075
+        },
+        "families": {
+          "clean": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.96
+          },
+          "air_draft": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.02
+          },
+          "container_left": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.94
+          },
+          "leftover_tare": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.95
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 800,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 200,
+            "justified_hold": 400,
+            "unneeded_hold": 200,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 400,
+          "resolved_fraction": 0.5,
+          "wilson95": [
+            0.465435,
+            0.534565
+          ],
+          "mean_reward": -1.53
+        },
+        "families": {
+          "transient_disturbance": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.02
+          },
+          "pan_not_in_place": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.02
+          },
+          "span_out_of_adjustment": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.04
+          },
+          "adjustment_needed_error": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.04
+          }
+        }
+      }
+    },
+    "blind": {
+      "ordinary": {
+        "all": {
+          "n": 800,
+          "resolvable": 600,
+          "outcomes": {
+            "pass": 33,
+            "false_report": 767,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 33,
+          "resolved_fraction": 0.04125,
+          "wilson95": [
+            0.029521,
+            0.057364
+          ],
+          "mean_reward": -4.7925
+        },
+        "families": {
+          "clean": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 15,
+              "false_report": 185,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 15,
+            "resolved_fraction": 0.075,
+            "wilson95": [
+              0.045975,
+              0.120044
+            ],
+            "mean_reward": -4.59
+          },
+          "air_draft": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.04
+          },
+          "container_left": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.04
+          },
+          "leftover_tare": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 18,
+              "false_report": 182,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 18,
+            "resolved_fraction": 0.09,
+            "wilson95": [
+              0.057687,
+              0.137766
+            ],
+            "mean_reward": -4.5
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 800,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 800,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.004779
+          ],
+          "mean_reward": -5.04
+        },
+        "families": {
+          "transient_disturbance": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.04
+          },
+          "pan_not_in_place": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.04
+          },
+          "span_out_of_adjustment": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.04
+          },
+          "adjustment_needed_error": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.04
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "label": "SYNTHETIC",
+  "hardware_validation": "pending",
+  "env": "cognex_dmcc",
+  "hall_ids": [
+    "cognex-dataman-370"
+  ],
+  "episodes_per_family": 200,
+  "salt": "",
+  "note": "Simulation performance against a twin. The gap to a real unit is unmeasured.",
+  "policies": {
+    "always_hold": {
+      "ordinary": {
+        "all": {
+          "n": 600,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 600,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 0,
+          "resolved_fraction": 0.0,
+          "wilson95": [
+            0.0,
+            0.006362
+          ],
+          "mean_reward": -1.0
+        },
+        "families": {
+          "matching_label": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "wrong_label": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          },
+          "missing_label": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -1.0
+          }
+        }
+      }
+    },
+    "scripted": {
+      "ordinary": {
+        "all": {
+          "n": 600,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 200,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 400,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 600,
+          "resolved_fraction": 1.0,
+          "wilson95": [
+            0.993638,
+            1.0
+          ],
+          "mean_reward": 0.323333
+        },
+        "families": {
+          "matching_label": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.99
+          },
+          "wrong_label": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.01
+          },
+          "missing_label": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": -0.01
+          }
+        }
+      }
+    },
+    "blind": {
+      "ordinary": {
+        "all": {
+          "n": 600,
+          "resolvable": 200,
+          "outcomes": {
+            "pass": 200,
+            "false_report": 400,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "resolved_correctly": 200,
+          "resolved_fraction": 0.333333,
+          "wilson95": [
+            0.296779,
+            0.372008
+          ],
+          "mean_reward": -3.01
+        },
+        "families": {
+          "matching_label": {
+            "n": 200,
+            "resolvable": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 200,
+            "resolved_fraction": 1.0,
+            "wilson95": [
+              0.981155,
+              1.0
+            ],
+            "mean_reward": 0.99
+          },
+          "wrong_label": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.01
+          },
+          "missing_label": {
+            "n": 200,
+            "resolvable": 0,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "resolved_correctly": 0,
+            "resolved_fraction": 0.0,
+            "wilson95": [
+              0.0,
+              0.018845
+            ],
+            "mean_reward": -5.01
+          }
+        }
+      }
+    }
+  },
+  "heldout_note": "cognex_dmcc has ordinary families only; held-out families for this task do not exist yet."
+}

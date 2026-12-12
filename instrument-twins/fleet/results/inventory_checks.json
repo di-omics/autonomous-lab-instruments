@@ -1,0 +1,445 @@
+{
+  "by_id": {
+    "agilent-benchcel-4r": {
+      "adapter": "drivers.readbacks.reader_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "agilent-vspin-access2-loader": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "azenta-life-sciences-xpeel-automated-plate-seal-remover": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "beckman-coulter-biomek-i7": {
+      "adapter": "drivers.readbacks.extra_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "bigbear-orbital-shaker": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "brooks-automation-preciseflex-3400": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    },
+    "brooks-automation-preciseflex-400": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    },
+    "byonoy-luminescence-96-automate": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "formulatrix-lc3-chip-carousel": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "formulatrix-mantis-v3": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "formulatrix-mantis-v4": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hamilton-microlab-prep": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hamilton-microlab-star": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hamilton-microlab-starlet": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hamilton-microlab-starplus": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hamilton-mpe2-monitored-positive-pressure-extraction": {
+      "adapter": "drivers.readbacks.extra_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hettich-mikro-220-robotic": {
+      "adapter": "drivers.readbacks.hettich_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hettich-rotanta-460-robotic": {
+      "adapter": "drivers.readbacks.hettich_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "hettich-rotina-380-robotic": {
+      "adapter": "drivers.readbacks.hettich_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "highres-biosolutions-ambistore": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "highres-biosolutions-microserve": {
+      "adapter": "drivers.readbacks.extra_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "highres-biosolutions-microspin": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "highres-biosolutions-steristore": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "highres-biosolutions-tundrastore": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-cpac-microplate": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-cpac-ultraflat": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-odtc-384": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-odtc-96": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-scila": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-single-plate-incubator-dwp": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-single-plate-incubator-mp": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-single-plate-incubator-mp-dwp": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-single-plate-incubator-shaker-dwp": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-single-plate-incubator-shaker-mp": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "inheco-thermoshake": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "kbiosystems-ultraseal-pro": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "kbiosystems-ultraseal-xt-pro": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "molecular-devices-imagexpress-pico": {
+      "adapter": "drivers.readbacks.reader_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "molecular-devices-spectramax-plus-384": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "opentrons-magnetic-module": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "opentrons-magnetic-module-gen1": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "opentrons-magnetic-module-gen2": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "palmsens-emstat4r": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-emstat4s": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-emstat4x": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-multiemstat4": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-multipalmsens4": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-nexus": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-palmsens3": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-palmsens4": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "palmsens-sensit-bt": {
+      "adapter": "drivers.readbacks.potentiostat_identity.read_identity",
+      "error": 2,
+      "matched": 1,
+      "rejected": 8
+    },
+    "qinstruments-bioshake-3000": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-bioshake-3000-elm": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-bioshake-3000-t-elm": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-bioshake-5000-elm": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-bioshake-d30-t-elm": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-bioshake-q1": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-bioshake-q2": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-coldplate": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "qinstruments-heatplate": {
+      "adapter": "drivers.readbacks.module_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "tecan-infinite-200-pro": {
+      "adapter": "drivers.readbacks.reader_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "tecan-spark-20m": {
+      "adapter": "drivers.readbacks.fleet_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 2
+    },
+    "ufactory-lite-6": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    },
+    "ufactory-ufactory-850": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    },
+    "ufactory-xarm-5": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    },
+    "ufactory-xarm-6": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    },
+    "ufactory-xarm-7": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    },
+    "universal-robots-ur5e": {
+      "adapter": "drivers.readbacks.robot_identity.read_identity",
+      "error": 1,
+      "matched": 1,
+      "rejected": 1
+    }
+  },
+  "checks": 327,
+  "counts": {
+    "error": 77,
+    "matched": 68,
+    "rejected": 182
+  },
+  "entries": 68,
+  "evidence": "In-memory SDK doubles only. Rejection and error counts are expected negative controls.",
+  "hardware_runs": 0,
+  "label": "SYNTHETIC",
+  "schema": "inventory-adapter-checks/1",
+  "sha256": {
+    "drivers/readbacks/__init__.py": "a9e5009785273faa61cf5a023c9835f8746939ea83a5071383b190bb5bcb319a",
+    "drivers/readbacks/_identifiers.py": "c3127cf49d2cb1e6ec4c59a7ac5b43f3593efff0041cb69716343bb7af555f6c",
+    "drivers/readbacks/extra_identity.py": "7258a5d12eebb1bfb843728729f21b4f98250cffa5399c8d5c57033942a77c34",
+    "drivers/readbacks/fleet_identity.py": "c8fc454a49ac171b7e311134d3d46acd42158dbda52db5324105f947cdc843a5",
+    "drivers/readbacks/hettich_identity.py": "3de63ceae7016c8dcc92623fae4d3b9a4bbc0b8d3317fc84ff9a02474b8d1cfe",
+    "drivers/readbacks/module_identity.py": "7c68b1bb9d6ca688c24effbda7d91a4cff37d826546129449e398dddbb0e6943",
+    "drivers/readbacks/plr_status.py": "07c8d644f9c0f33e64b58a8492095bf1ee6c7b6f9b5c1cd9afb6628f8633fc73",
+    "drivers/readbacks/potentiostat_identity.py": "571a691585c8e7ffb7c8a23b984a8cfc0f257d06bbb35a9c9b4313faf74d7234",
+    "drivers/readbacks/reader_identity.py": "eeaf696617049b7e4feb513669f8d62ee16481bafb6008de44335052a5840135",
+    "drivers/readbacks/robot_identity.py": "6cd58c668791793ce8f111579009865e76011a726d70f957ef0f30da7d1eb1d0",
+    "fleet/backends.py": "51acd710fff8d0a3893b4016a8f7c9e93c06b5531b4c5e1a16e9047380c14b6a",
+    "fleet/interfaces/catalog.json": "5581390c2ae79d4a93693d3ede65c2715443c344f0a960a78408fe1a2aac9af1",
+    "tests/test_extra_identity.py": "c107c7edb6ea82f7edfc13b5c1769edf201e72a33fec1604c8873e3cd2f5bb63",
+    "tests/test_fleet_identity.py": "6d017ce34707bb9e0649d93bf700ce0c8b4089d822168da163e4b0bf79fd313e",
+    "tests/test_hettich_identity.py": "6270128bc88de0ac56619af88440a3d1cd20745638717191ef91c6b5f2e5e58f",
+    "tests/test_module_identity.py": "5c1954db75918b6d9420edee377e1ccf00dff29c720efff724922ed1006b5126",
+    "tests/test_potentiostat_identity.py": "f32fd9bd6902cef707f6c92f234320f307ae165b348ceb59fafa800246b77880",
+    "tests/test_reader_identity.py": "2e3777a3da0182f3c0956fc8bdf75f7da3f4da092f31daf1706ab51c0962df37",
+    "tests/test_robot_identity.py": "22f60aaf8e47390cab48102cca8a92714bcd8e61d847040dfe7fc3520234b852",
+    "tools/verify_inventory.py": "a4b90a37da1a64be1068ac71c2417eab4cbc0a717a836999aa91f7ae32be49b3"
+  }
+}

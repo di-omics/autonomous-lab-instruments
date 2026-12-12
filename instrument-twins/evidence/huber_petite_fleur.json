@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pb_internal_temperature_example",
+    "kind": "reply",
+    "command": "{M01****\r\n",
+    "reply": "{S011010\r\n",
+    "meaning": "Document example: the internal fluid readback is 41.12 °C.",
+    "source": {
+      "title": "Huber Data Communication Manual",
+      "url": "https://www.huber-online.com/fileadmin/user_upload/huber-online.com/download_center/Betriebsanleitungen/Handbuch_Datenkommunikation_PB_en.pdf#page=34",
+      "revision": "V2.8.0en/11.12.25",
+      "where": "Chapters 4, 6 and 7, and chapter 8 example 4"
+    },
+    "status": "document"
+  }
+]

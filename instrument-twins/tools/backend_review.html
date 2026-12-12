@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instrument Hall · Backend coverage</title>
+<style>
+:root{color:#1e2630;background:#f8f9fa;font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;--ink:#435e83;--rule:#d8dee4}
+*{box-sizing:border-box}body{max-width:1200px;margin:0 auto;padding:36px 5vw 60px}
+header,nav,.pair,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+header,small{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#4a5b6d}
+a{color:var(--ink);text-underline-offset:3px}
+h1{font-size:clamp(2rem,4vw,3.5rem);font-weight:300;line-height:1.09;letter-spacing:-.045em;margin:38px 0 15px}
+p{margin:.3em 0 .8em;max-width:81ch;color:#4e5b69}
+button,input,select{background:white;border:1px solid var(--rule);color:inherit;font:inherit;border-radius:7px;padding:8px 12px;min-width:0;max-width:100%}
+button,summary,select{cursor:pointer}button:hover,summary:hover{background:#eff3f8}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 15px}
+nav button{text-align:left;padding:15px;font-size:.9rem;line-height:1.3;align-self:stretch}
+nav span{display:block;font-weight:300;font-size:clamp(2rem,4vw,3rem);font-variant-numeric:tabular-nums}
+nav [aria-pressed=true]{background:#24354c;color:white;border-color:#24354c}
+#band{height:5px;display:flex;gap:2px;margin-bottom:1.1rem}#band i{display:block;background:#49658a}#band i+i{background:#90a6c1}#band i+i+i{background:#d7dfe8}
+#evidence{font-size:.9rem;margin:0 0 2rem;max-width:none}
+.toolbar{margin-bottom:.85rem;align-items:stretch}input{flex:2;min-width:12rem}#filters{display:flex;gap:.65rem;flex-wrap:wrap;max-width:100%}
+#status{font-size:.88rem}#results{background:white;border:1px solid var(--rule);border-radius:9px;margin-top:.8rem}
+details+details{border-top:1px solid var(--rule)}summary{padding:13px 16px;display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr 12px;align-items:center;gap:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:#526882;font-size:1.3rem}details[open] summary:after{content:"−"}details[open] summary{background:#eff3f8}
+strong{font-weight:500;overflow-wrap:anywhere}summary em{font-style:normal;display:block;color:#66727e;font-size:.82rem}
+.tag{font-size:.87rem;color:#455466}section{padding:12px 18px 18px;overflow-wrap:anywhere}section p{max-width:95ch}section small{display:block;margin-top:.9em}
+code{font:12px/1.65 ui-monospace,monospace;color:#44556b;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{overflow-wrap:anywhere;font-size:13px;margin-top:20px;color:#5d6b7a}#results:empty:before{display:block;content:"No matching entries. Try a different search or clear filters.";padding:18px}
+@media(max-width:740px){body{padding-top:22px}h1{margin-top:25px}nav{grid-template-columns:1fr 1fr;gap:8px}nav button{padding:10px}summary{grid-template-columns:minmax(0,1fr) 1.1fr 12px;gap:.6em;padding:12px}.route{display:none}#filters{width:100%}select{flex:auto}.toolbar input{flex-basis:100%}}
+[hidden]{display:none!important}
+#views{display:flex;flex-wrap:wrap;gap:1.4rem;border-bottom:1px solid var(--rule);margin:20px 0}
+#views a{text-decoration:none;font-size:.96rem;color:#556476;padding:.55rem 0;border-bottom:2px solid transparent}
+#views a[aria-current=page]{color:#142539;border-color:#24354c}
+#recovery h2{font-size:1.25rem;letter-spacing:-.025em;font-weight:400;margin:1.55rem 0 .5rem}
+#recovery nav{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+#recovery table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:white}
+#recovery tbody tr+tr,#recovery thead{border-bottom:1px solid var(--rule)}
+#recovery td,#recovery th{text-align:right;padding:.65rem .8rem;line-height:1.35;overflow-wrap:anywhere}
+#recovery th{font-size:.84rem;font-weight:500;color:#465973;background:#eef2f6}
+#recovery :is(th,td):first-child{text-align:left}
+#recovery .matrix{border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+#reviewList{font-size:.89rem}
+#reviewList td:first-child{width:40%}
+#reviewList td:nth-child(2){width:27%;text-align:left}
+#reviewList th:nth-child(2){text-align:left}
+#reviewList span{display:block;font-size:.8rem;color:#586b81}
+#reviewSummary{font-size:.88rem;color:#43536a}
+#recovery .explanation{max-width:none;font-size:.92rem;margin-top:.75rem}
+#recovery .provenance{overflow-wrap:anywhere}
+@media(max-width:740px){
+#recovery nav{grid-template-columns:repeat(2,1fr)}
+#recovery td,#recovery th{padding:9px 6px;font-size:.78rem}
+#reviewList td:first-child{width:34%}
+#reviewList span{font-size:.72rem}
+#recovery .toolbar input{flex:1;min-width:9rem}
+#recovery nav button{padding:10px}
+}
+</style>
+<header><span>OpenRSI &nbsp; / &nbsp; Autolab</span><span>Private review &nbsp; · &nbsp; 12 Dec 2026</span></header>
+<div id="views" hidden><a href="#coverage" id="coverageTab">Instrument coverage</a><a href="#recovery" id="recoveryTab">Recovery review</a></div>
+<div id="coverage">
+<h1>Which instruments can we query?</h1>
+<p>Every Hall entry can accept a recorded observation. Select a group to see the available code and what evidence each instrument still needs. Read-only queries count as device code.</p>
+<nav id="tabs" aria-label="Filter by local code"></nav><div id="band" aria-hidden="true"></div>
+<p id="evidence"></p>
+<div class="toolbar" id="pathways" aria-label="Evidence filters">
+<select id="focus" aria-label="Filter evidence">
+<option value="">All evidence</option>
+<option value="inventory">Simulated adapter checks</option>
+<option value="route_open">Listed device route, adapter missing</option>
+<option value="shared">Matching read-only method</option>
+<option value="both">Pinned spec + local adapter</option>
+<option value="spec_only">Pinned spec without local adapter</option>
+<option value="missing">Local adapter without pinned spec</option>
+<option value="note">New research note</option>
+<option value="local">Local hardware log</option>
+<option value="external">Published record with ambiguous model</option>
+</select>
+<select id="ledger" aria-label="Filter by Claude ledger status"><option value="">All ledger categories</option></select>
+</div>
+<div class="toolbar">
+<input type="search" id="search" aria-label="Search instruments" placeholder="Search manufacturer, model, ID or method">
+<div id="filters">
+<select id="owner" aria-label="Filter assigned owner"><option value="">Both teams</option><option>Codex</option><option>Claude</option></select>
+<select id="route" aria-label="Filter interface"><option value="">All interface types</option><option value="hold">Source review gaps</option><option value="unresolved">Unresolved standalone interface</option></select>
+<select id="spec" aria-label="Filter simulation specifications"><option value="">Any spec status</option><option value="pinned">Pinned spec</option><option value="draft">Draft only</option><option value="none">No spec</option></select><select id="sdk" aria-label="Filter SDK source check"><option value="">All PyLabRobot checks</option><option value="reviewed">Reviewed match</option><option value="hold">Imported, review needed</option><option value="unresolved">Unresolved import</option></select></div></div>
+<div class="pair"><span id="status" aria-live="polite"></span><button id="clear">Clear filters</button></div>
+<main id="results"></main>
+<footer>One entry per Hall ID. Device code includes read-only queries and partial drivers. Data checks require a compatible host export or service. A matching file hash verifies only the bytes supplied. The status here describes local software. This review uses saved records only.<br><code><!--PIN--><br>Spec and evidence snapshot <!--SPECPIN--></code></footer>
+</div>
+<div id="recovery" hidden>
+<h1>Does the fault change the outcome?</h1>
+<p id="intro"></p>
+<nav id="groups" aria-label="Filter by recovery evidence"></nav>
+<p id="rules" class="explanation" aria-live="polite"></p>
+<h2>What each baseline got right</h2>
+<div class="matrix"><table aria-label="All saved cases by baseline">
+<thead><tr><th>Case type</th><th>Scripted</th><th>Blind replay</th><th>Always stop</th></tr></thead>
+<tbody id="scores"></tbody></table></div>
+<p id="interpret" class="explanation"></p>
+<h2>Recovery families</h2>
+<div class="toolbar"><input type="search" id="familySearch" aria-label="Search recovery families" placeholder="Search model, manufacturer or family">
+<button id="download" type="button">Export selection</button></div>
+<p id="reviewSummary" aria-live="polite"></p>
+<div class="matrix"><table id="reviewList" aria-label="Blind replay results by family"><thead><tr><th>Instrument and family</th><th>Review</th><th>Blind, normal</th><th>Blind, fault</th></tr></thead>
+<tbody id="families"></tbody></table></div>
+<footer><p class="explanation">This retrospective review uses the same saved trials to select cases. Treat the selection as development data. A fresh evaluation needs independent cases and a fixed scoring rule.</p>
+<code class="provenance" id="sweepPin"></code></footer>
+</div>
+<script>
+const rows=/*RECORDS*/null;
+const $=id=>document.getElementById(id);
+const sweep=/*SWEEP*/null;
+const text=(tag,label,parent,cls)=>{const el=document.createElement(tag);el.textContent=label;if(cls)el.className=cls;parent.append(el);return el};
+const names={all:'All entries',device_facing:'Device or SDK code',data_only:'Data checks only',observation_only:'Host records only'};
+const labels={device_route_listed:'Device route listed',device_readback:'Limited readback',contract_unpublished:'Contract unpublished',interface_unverified:'Interface unverified',no_native_interface:'External observation',vendor_software_only:'Vendor software',licensed_integration:'Licensed integration',model_match_required:'Model check needed',result_file_only:'Result file',results_api:'Results API',monitoring_api:'Monitoring API',host_exchange:'Host exchange'};
+const byFocus={
+ inventory:r=>Boolean(r.inventory_checks||r.paired_check),
+ route_open:r=>r.kind==='observation_only'&&r.status==='device_route_listed',
+ shared:r=>Boolean(r.shared_method),
+ both:r=>r.spec==='pinned'&&r.kind!=='observation_only',
+ spec_only:r=>r.spec==='pinned'&&r.kind==='observation_only',
+ missing:r=>r.spec!=='pinned'&&r.kind!=='observation_only',
+ note:r=>r.note,local:r=>r.bench==='local_controller_log',
+ external:r=>r.bench==='shared_public_record_model_unknown'
+};
+const sourceLabel=k=>k==='measured_on_hardware'?'record cited, check provenance':k.replaceAll('_',' ');
+const benchLabels={
+ local_controller_log:'One Flex. Nine runs issued commands, six finished and three stopped. The logs describe command execution. Delivered volume remains unverified.',
+ shared_public_record_model_unknown:'The two CLARIOstar models reference one published record pair. The exact unit is unknown. Neither model has been independently verified here.',
+ none:'No local hardware evidence in this snapshot.',needs_review:'The source and measurement still need review.'
+};
+let group='all';
+for(const k in names){
+ const n=k==='all'?rows.length:rows.filter(r=>r.kind===k).length;
+ const button=text('button','',$('tabs'));text('span',n,button);button.append(names[k]);button.dataset.key=k;
+ button.onclick=()=>{group=k;render()};
+ if(k!=='all'){const bar=text('i','',$('band'));bar.style.flex=String(n)}
+}
+for(const status of [...new Set(rows.map(r=>r.status))].sort())$('route').append(new Option(labels[status]||status,status));
+const count=pred=>rows.filter(pred).length;
+for(const key of [...new Set(rows.map(r=>r.ledger))].sort()){
+ $('ledger').append(new Option(sourceLabel(key)+' ('+count(r=>r.ledger===key)+')', key));
+}
+$('evidence').textContent=count(byFocus.inventory)+' entries with simulated readback checks · '+count(byFocus.route_open)+' listed routes awaiting an adapter · '+count(r=>r.spec==='pinned')+' pinned simulation specs · '+count(byFocus.both)+' also have a local adapter · '+count(byFocus.shared)+' share a read-only method · '+count(byFocus.note)+' new research notes · '+count(r=>r.unresolved)+' unresolved interfaces · '+count(r=>r.hold)+' review holds. A spec and an adapter may cover different operations.';
+function detail(r,el){
+ const section=document.createElement('section');el.append(section);
+ text('code',r.id,section);
+ text('small','Hardware evidence',section);text('p',benchLabels[r.bench],section);
+ text('small','Source review',section);text('p',sourceLabel(r.ledger),section);
+ if(r.note)text('code','dossiers/'+r.id+'.json',section);
+ if(r.hold){text('small','Pending source or host evidence',section);text('p',r.hold,section)}
+ text('small','Local software scope',section);text('p',r.scope,section);
+ if(r.method)text('code',r.method,section);
+ if(r.paired_check){
+  text('small','Default readback simulation',section);
+  text('p','Matched the expected reply and rejected a faulty response.',section);
+ }
+ if(r.inventory_checks){
+  const c=r.inventory_checks;
+  text('small','SDK inventory simulation',section);text('code',c.adapter,section);
+  text('p',c.matched+' valid reply · '+c.rejected+' expected rejections · '+c.error+' handled errors. All passed with synthetic inputs. Hardware verification remains open.',section);
+ }
+ if(r.shared_method){text('small','Read-only method in both sources',section);text('code',r.shared_method,section);text('p','The method appears in the local code and the spec. Its behavior on the physical unit still needs verification.',section)}
+ text('small','Next step for '+r.owner,section);text('p',r.action,section);
+ text('small','Evidence still needed',section);text('p',r.plan,section);
+ text('small','Suggested host record',section);text('p',r.artifact,section);
+ text('small','Simulation spec',section);text('p',({draft:'Working file only. Review pending.',pinned:'Present in the pinned source. No new score.',none:'No dedicated spec in this snapshot.'})[r.spec],section);
+ if(r.sdk){text('small','PyLabRobot source check',section);text('p',r.sdk.reason||'Reviewed model match. Import only. Installed unit compatibility still needs verification.',section);if(r.sdk.names.length)text('code',r.sdk.names.join('\n'),section)}
+ if(r.review)text('p','Saved software exchange and code hashes match. '+(r.hold?'Evidence is still pending.':'The documentation matches. An independent hardware check is still pending.'),section);
+ text('small','Inspect the local binding',section);text('code','python3 -I -B run.py fleet backend show '+r.id+' --specs',section);
+ const links=text('p','',section);
+ const a=text('a','Interface reference',links);a.href=r.url;a.target='_blank';a.rel='noreferrer noopener';
+ if(r.source)text('code','  '+r.source,links);
+}
+function render(){
+ for(const button of $('tabs').children)button.setAttribute('aria-pressed',String(group===button.dataset.key));
+ const q=$('search').value.toLowerCase().trim().split(/\s+/),s=$('spec').value,k=$('route').value;
+ const selected=rows.filter(r=>(!$('focus').value||byFocus[$('focus').value](r))&&(!$('ledger').value||$('ledger').value===r.ledger)&&(group==='all'||r.kind===group)&&(!$('owner').value||r.owner===$('owner').value)&&(!s||r.spec===s)&&(!$('sdk').value||r.sdk?.status===$('sdk').value)&&(!k||(k==='hold'?r.hold:k==='unresolved'?r.unresolved:r.status===k))&&q.every(t=>{const fields=/^[0-9]+$/.test(t)?[r.id,r.model]:[r.id,r.maker,r.model,r.method,r.category,r.scope];return fields.join(' ').toLowerCase().includes(t)}));
+ $('status').textContent=selected.length+' of '+rows.length+' entries. Select a model for evidence and next steps.';
+ const frag=document.createDocumentFragment();
+ for(const r of selected){const el=text('details','',frag);const sum=text('summary','',el);
+ const name=text('strong',r.model,sum);text('em',r.maker,name);
+ const tag=text('span',names[r.kind],sum,'tag');if(r.hold)text('em','Source review gap',tag);text('span',labels[r.status]||r.status,sum,'tag route');
+ el.ontoggle=()=>{if(el.open&&el.children.length===1)detail(r,el)}}
+ $('results').replaceChildren(frag);
+}
+for(const id of ['search','route','spec','sdk','owner','focus','ledger'])$(id).oninput=render;
+$('clear').onclick=()=>{group='all';for(const id of ['search','route','spec','sdk','owner','focus','ledger'])$(id).value='';render()};
+render();
+if(sweep){
+ const fmt=n=>n.toLocaleString('en-US');
+ const members=rows.filter(r=>sweep.by_id[r.id]);
+ const list=members.flatMap(r=>{
+   const m=sweep.by_id[r.id];
+   return m.cases.map(c=>({...c,id:r.id,maker:r.maker,model:r.model,nominal:m.nominal}));
+ });
+ const labels={candidate:'Candidates',blind_pass:'Blind replay passed',weak_control:'Weak controls',reference_failed:'Reference failed',all:'All families'};
+ const rule={
+  candidate:'Blind replay passed every normal trial and failed every trial with a fault. This makes the cases useful for review. Other fixed scripts may still pass.',
+  blind_pass:'Blind replay ignored all feedback and still passed at least one trial with a fault. Keep these cases for routine regression checks.',
+  weak_control:'Blind replay failed at least one normal trial. Its failure during a fault cannot be attributed to the fault alone.',
+  reference_failed:'The scripted reference failed at least once. Check the scorer before interpreting these cases.',
+  all:'Each row is a family of synthetic cases for one instrument. The two right columns compare blind replay with and without the fault. The original scores are unchanged.'
+ };
+ let selected='candidate', shown=[];
+ const ids=new Set(list.filter(v=>v.group==='candidate').map(v=>v.id));
+ $('intro').textContent='Across '+members.length+' simulated environments, '+sweep.groups.candidate+' of '+list.length+' recovery families met the review criteria. They span '+ids.size+' instruments. The sweep used code baselines only, with no model calls or hardware runs.';
+ for(const name of Object.keys(labels)){
+  if(name!=='all'&&!sweep.groups[name])continue;
+  const b=text('button','',$('groups')); b.type='button'; b.dataset.group=name;
+  text('span',name==='all'?list.length:sweep.groups[name],b); b.append(labels[name]);
+  b.onclick=()=>{selected=name;showFamilies()};
+ }
+ let total=0;
+ for(const [key,label] of [['nominal','Normal completion'],['recovery','Completion after a fault'],['hold','Correct stop on held-out cases']]){
+  const s=sweep.totals[key],tr=document.createElement('tr'); total+=s.n;
+  text('td',label,tr);for(const p of ['scripted','blind','always_hold'])text('td',fmt(s[p])+' / '+fmt(s.n),tr);
+  $('scores').append(tr);
+ }
+ $('interpret').textContent='Each baseline faced the same '+fmt(total)+' cases, with '+sweep.seeds+' seeds per family. A justified stop counts as a correct decision. Stopping immediately without evidence earns no credit.';
+ function showFamilies(){
+  for(const b of $('groups').children)b.setAttribute('aria-pressed',String(b.dataset.group===selected));
+  $('rules').textContent=rule[selected];
+  const parts=$('familySearch').value.toLowerCase().trim().split(/\s+/);
+  shown=list.filter(v=>(selected==='all'||v.group===selected)&&parts.every(w=>[v.model,v.maker,v.id,v.family].join(' ').toLowerCase().includes(w)));
+  $('reviewSummary').textContent=shown.length+' families · '+new Set(shown.map(v=>v.id)).size+' instruments · '+fmt(shown.length*sweep.seeds)+' trials per baseline';
+  $('download').disabled=!shown.length;
+  const frag=document.createDocumentFragment();
+  for(const v of shown){
+   const tr=document.createElement('tr'), cell=text('td',v.maker+' '+v.model,tr);
+   text('span',v.family.replaceAll('_',' '),cell);
+   text('td',v.group==='candidate'?'Candidate':labels[v.group],tr);
+   for(const val of [v.nominal,v.blind])text('td',val+' / '+sweep.seeds,tr);
+   frag.append(tr);
+  }
+  $('families').replaceChildren(frag);
+ }
+ $('familySearch').oninput=showFamilies;
+ $('download').onclick=()=>{
+  const obj={label:'SYNTHETIC',purpose:'Retrospective development selection only',source_commit:sweep.revision,
+    cards_sha256:sweep.receipt,seeds_per_family:sweep.seeds,policy:'blind',filter:selected,criteria:rule,query:$('familySearch').value,
+    families:shown.map(v=>({hall_id:v.id,family:v.family,group:v.group,blind_normal:v.nominal,blind_fault:v.blind,scripted_fault:v.scripted}))};
+  const href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=href;a.download='recovery-'+selected+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);
+ };
+ $('sweepPin').textContent='Saved sweep '+sweep.revision+' · Scorecards SHA-256 '+sweep.receipt;
+ $('views').hidden=false;
+ function changeView(){
+  const recovery=location.hash==='#recovery';
+  $('recovery').hidden=!recovery;$('coverage').hidden=recovery;
+  for(const name of ['recovery','coverage'])$(name+'Tab').setAttribute('aria-current',$(name).hidden?'false':'page');
+  if(recovery)showFamilies();
+  window.scrollTo(0,0);
+ }
+ window.addEventListener('hashchange', changeView);changeView();
+}
+</script></html>

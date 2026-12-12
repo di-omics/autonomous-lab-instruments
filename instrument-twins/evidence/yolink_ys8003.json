@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ambient_report",
+    "kind": "command",
+    "command": "THSensor.getState",
+    "meaning": "Read the paired sensor's last report and its native report time, device ID, online flag, temperature and humidity.",
+    "source": {
+      "title": "YoSmart THSensor API documentation",
+      "url": "https://doc.yosmart.com/docs/yolinkapi/THSensor/",
+      "where": "THSensor.getState request and response"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cloud_transport",
+    "kind": "reference",
+    "meaning": "Documented HTTPS API request and account authorization. No live request was made during verification.",
+    "source": {
+      "title": "YoSmart Open API V2",
+      "url": "https://doc.yosmart.com/docs/protocol/openAPIV2/",
+      "where": "HTTP API V2"
+    },
+    "status": "document"
+  },
+  {
+    "id": "sensor_and_period",
+    "kind": "reference",
+    "meaning": "The exact model is a room sensor paired with a hub. Its battery-saving refresh can take up to an hour.",
+    "source": {
+      "title": "YS8003-UC Installation and User Guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS8003-UC/YS8003-UC_instruction.pdf#page=5",
+      "where": "Before You Begin, printed p. 03"
+    },
+    "status": "document"
+  }
+]

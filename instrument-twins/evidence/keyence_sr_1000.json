@@ -1,0 +1,15 @@
+[
+  {
+    "id": "version_query",
+    "kind": "command",
+    "command": "KEYENCE\r",
+    "meaning": "Read software version. The successful reply identifies SR-1000 and provides a version field. Section 12-1 permits three serial framing modes.",
+    "source": {
+      "title": "KEYENCE SR-1000 Series User's Manual, German edition",
+      "url": "https://data.spangler-automation.org/GERMAN/OPERATING-INSTRUCTIONS/Keyence/KEYE.T.SR-1000.pdf#page=55",
+      "revision": "G SR-1000 UM (764DE), PDF SHA-256 cc8344257c51358a4cb88fc38aeb74b21e9b4f9c591c1cac6fcc0cf294c3bd32",
+      "where": "§§12-1 and 12-2, printed pages 54 and 55"
+    },
+    "status": "document"
+  }
+]

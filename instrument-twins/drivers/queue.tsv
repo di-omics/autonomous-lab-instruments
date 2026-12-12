@@ -1,0 +1,275 @@
+hall_id	manufacturer	model	category	hall_backend	interface_scope	local_drivers	local_operations	unlock_plan
+10x-genomics-chromium-x	10x Genomics	Chromium X	genomics	none_found	investigate			no
+10x-genomics-visium-cytassist	10x Genomics	Visium CytAssist	genomics	none_found	investigate			no
+10x-genomics-xenium-analyzer	10x Genomics	Xenium Analyzer	genomics	none_found	investigate			no
+3dhistech-pannoramic-250-flash-iii	3DHISTECH	Pannoramic 250 Flash III	invivo_dmpk_physchem	vendor_software_only	investigate			no
+advanced-instruments-vips-pro	Advanced Instruments (Solentim)	VIPS PRO	cell_culture_seeding	vendor_software_only	investigate			no
+advion-interchim-scientific-expression-cms	Advion Interchim Scientific	expression CMS	analytical_lcms	none_found	investigate			no
+advion-interchim-scientific-puriflash-5-250	Advion Interchim Scientific	puriFlash 5.250	chemistry_compound_mgmt	vendor_software_only	investigate			no
+agilent-1260-infinity-ii-preparative-lc-msd-system	Agilent	1260 Infinity II Preparative LC/MSD System	analytical_lcms	none_found	investigate			no
+agilent-2100-bioanalyzer	Agilent	2100 Bioanalyzer	genomics	vendor_software_only	investigate			no
+agilent-4200-tapestation	Agilent	4200 TapeStation	genomics	vendor_software_only	investigate			no
+agilent-5300-fragment-analyzer	Agilent	5300 Fragment Analyzer	genomics	vendor_software_only	investigate			no
+agilent-6470b-triple-quadrupole-lc-ms	Agilent	6470B Triple Quadrupole LC/MS	analytical_lcms	vendor_software_only	investigate			no
+agilent-6495c-triple-quadrupole-lc-ms	Agilent	6495C Triple Quadrupole LC/MS	analytical_lcms	vendor_software_only	investigate			no
+agilent-6546-lc-q-tof	Agilent	6546 LC/Q-TOF	analytical_lcms	vendor_software_only	investigate			no
+agilent-708-ds	Agilent	708-DS	invivo_dmpk_physchem	none_found	investigate			no
+agilent-7100-ce	Agilent	7100 CE	analytical_lcms	none_found	investigate			no
+agilent-7900-icp-ms	Agilent	7900 ICP-MS	analytical_lcms	vendor_software_only	investigate			no
+agilent-850-ds	Agilent	850-DS	invivo_dmpk_physchem	none_found	investigate			no
+agilent-8890-gc-with-5977c-msd	Agilent	8890 GC with 5977C MSD	analytical_lcms	none_found	investigate			no
+agilent-biocel-direct-drive-robot-ddr	Agilent	BioCel Direct Drive Robot (DDR)	arms_rails	none_found	investigate			no
+agilent-biospa-8	Agilent BioTek	BioSpa 8	incubation	vendor_software_only	investigate			no
+agilent-biotek-cytation-7	Agilent BioTek	Cytation 7	readers	none_found	investigate			yes
+agilent-biotek-synergy-lx	Agilent BioTek	Synergy LX	readers	none_found	investigate			yes
+agilent-biotek-synergy-neo2	Agilent BioTek	Synergy Neo2	readers	vendor_software_only	investigate			no
+agilent-bravo-vacuum-filtration-station	Agilent	Bravo Vacuum Filtration Station	thermal_shaking	vendor_software_only	investigate			yes
+agilent-cary-60	Agilent	Cary 60	analytical_lcms	vendor_software_only	investigate			no
+agilent-cary-8454	Agilent	Cary 8454	analytical_lcms	vendor_software_only	investigate			no
+agilent-cytation-c10	Agilent BioTek	Cytation C10	imaging	vendor_software_only	investigate			no
+agilent-dako-omnis	Agilent (Dako)	Dako Omnis	invivo_dmpk_physchem	none_found	investigate			no
+agilent-infinitylab-lc-msd-iq	Agilent	InfinityLab LC/MSD iQ	analytical_lcms	vendor_software_only	investigate			no
+agilent-infinitylab-lc-purification-system	Agilent	InfinityLab LC Purification System	chemistry_compound_mgmt	vendor_software_only	investigate			no
+agilent-lionheart-fx	Agilent BioTek	Lionheart FX	imaging	vendor_software_only	investigate			no
+agilent-microflo-select	Agilent BioTek	MicroFlo Select	dispensing_washing	vendor_software_only	investigate			no
+agilent-microplate-centrifuge	Agilent	Microplate Centrifuge	plate_logistics	vendor_software_only	investigate			yes
+agilent-novocyte-advanteon	Agilent	NovoCyte Advanteon	flow_cytometry	none_found	investigate			no
+agilent-novocyte-penteon	Agilent	NovoCyte Penteon	flow_cytometry	none_found	investigate			no
+agilent-novocyte-quanteon	Agilent	NovoCyte Quanteon	flow_cytometry	none_found	investigate			no
+agilent-novosampler-q	Agilent	NovoSampler Q	flow_cytometry	none_found	investigate			no
+agilent-rapidfire-400	Agilent	RapidFire 400	analytical_lcms	none_found	investigate			no
+agilent-xcelligence-rtca-esight	Agilent	xCELLigence RTCA eSight	biophysics_other	vendor_software_only	investigate			no
+agilent-xcelligence-rtca-ht	Agilent	xCELLigence RTCA HT	biophysics_other	vendor_software_only	investigate			no
+akoya-biosciences-phenoimager-ht	Akoya Biosciences	PhenoImager HT	invivo_dmpk_physchem	vendor_software_only	investigate			no
+alpaqua-magnum-flx	Alpaqua	Magnum FLX	thermal_shaking	none_found	passive			no
+analytik-jena-cybio-felix	Analytik Jena	CyBio FeliX	liquid_handling	vendor_software_only	investigate			no
+analytik-jena-cybio-well-vario	Analytik Jena	CyBio Well vario	liquid_handling	vendor_software_only	investigate			no
+andrew-alliance-andrew	Andrew Alliance (Waters)	Andrew+	liquid_handling	vendor_software_only	investigate			no
+anton-paar-dma-5002	Anton Paar	DMA 5002	invivo_dmpk_physchem	vendor_software_only	investigate			no
+anton-paar-litesizer-dls-701	Anton Paar	Litesizer DLS 701	biophysics_other	vendor_software_only	investigate			no
+anton-paar-mcr-503	Anton Paar	MCR 503	invivo_dmpk_physchem	vendor_software_only	investigate			no
+applied-photophysics-chirascan-q100	Applied Photophysics	Chirascan Q100	biophysics_other	vendor_software_only	investigate			no
+artel-mvs-multichannel-verification-system	Artel	MVS Multichannel Verification System	utilities_sensing	none_found	investigate			no
+artel-pcs-pipette-calibration-system	Artel	PCS Pipette Calibration System	utilities_sensing	vendor_software_only	investigate			no
+askion-c-line	ASKION	C-line	sample_storage	vendor_software_only	investigate			no
+asynt-illumin8	Asynt	Illumin8	chemistry_compound_mgmt	none_found	investigate			no
+azenta-life-sciences-biostore-iii-cryo	Azenta Life Sciences (formerly Brooks Life Sciences)	BioStore III Cryo	sample_storage	none_found	investigate			no
+azenta-life-sciences-cryo-store-pico	Azenta Life Sciences (formerly Brooks Life Sciences)	Cryo Store Pico	sample_storage	vendor_software_only	investigate			no
+azenta-life-sciences-fluidx-xdc-96-pro	Azenta Life Sciences	FluidX XDC-96 PRO	chemistry_compound_mgmt	vendor_software_only	investigate			no
+azenta-life-sciences-tube-auditor	Azenta Life Sciences	Tube Auditor	chemistry_compound_mgmt	none_found	investigate			no
+baker-ruskinn-invivo2-400	Baker Ruskinn	InvivO2 400	incubation	none_found	investigate			no
+basi-culex-abs	BASi	Culex ABS	invivo_dmpk_physchem	vendor_software_only	investigate			no
+bd-biosciences-bd-rhapsody	BD Biosciences	BD Rhapsody	genomics	none_found	investigate			no
+bd-biosciences-facsaria-fusion	BD Biosciences	FACSAria Fusion	flow_cytometry	vendor_software_only	investigate			no
+bd-biosciences-facscanto-ii	BD Biosciences	FACSCanto II	flow_cytometry	vendor_software_only	investigate			no
+bd-biosciences-facscelesta	BD Biosciences	FACSCelesta	flow_cytometry	vendor_software_only	investigate			no
+bd-biosciences-facsmelody	BD Biosciences	FACSMelody	flow_cytometry	vendor_software_only	investigate			no
+bd-biosciences-facsymphony-a1	BD Biosciences	FACSymphony A1	flow_cytometry	vendor_software_only	investigate			no
+bd-biosciences-high-throughput-sampler-hts	BD Biosciences	High Throughput Sampler (HTS)	flow_cytometry	vendor_software_only	investigate			no
+beckman-coulter-biomek-fxp	Beckman Coulter	Biomek FXP	liquid_handling	vendor_software_only	investigate			no
+beckman-coulter-biomek-ngenius	Beckman Coulter	Biomek NGeniuS	genomics	none_found	investigate			no
+beckman-coulter-biomek-nxp	Beckman Coulter	Biomek NXP	liquid_handling	vendor_software_only	investigate			no
+beckman-coulter-cytoflex-lx	Beckman Coulter	CytoFLEX LX	flow_cytometry	vendor_software_only	investigate			no
+beckman-coulter-cytoflex-plate-loader	Beckman Coulter	CytoFLEX Plate Loader	flow_cytometry	vendor_software_only	investigate			no
+beckman-coulter-cytoflex-s	Beckman Coulter	CytoFLEX S	flow_cytometry	vendor_software_only	investigate			no
+beckman-coulter-life-sciences-access-dual-robot-system	Beckman Coulter Life Sciences (Labcyte)	Access Dual Robot System	chemistry_compound_mgmt	vendor_software_only	investigate			no
+beckman-coulter-life-sciences-access-laboratory-workstation	Beckman Coulter Life Sciences (Labcyte)	Access Laboratory Workstation	chemistry_compound_mgmt	vendor_software_only	investigate			no
+beckman-coulter-life-sciences-echo-555	Beckman Coulter Life Sciences (Labcyte)	Echo 555	chemistry_compound_mgmt	none_found	investigate			no
+beckman-coulter-multisizer-4e	Beckman Coulter	Multisizer 4e	invivo_dmpk_physchem	vendor_software_only	investigate			no
+beckman-coulter-optima-xpn-100	Beckman Coulter	Optima XPN-100	plate_logistics	vendor_software_only	investigate			no
+beckman-coulter-vi-cell-blu	Beckman Coulter	Vi-CELL BLU	cell_culture_seeding	vendor_software_only	investigate			no
+binder-kbf-240	Binder	KBF 240	invivo_dmpk_physchem	vendor_software_only	investigate			no
+bio-rad-c1000	Bio-Rad	C1000	genomics	none_found	investigate			yes
+bio-rad-cfx-opus-384	Bio-Rad	CFX Opus 384	genomics	vendor_software_only	investigate			no
+bio-rad-cfx384-touch	Bio-Rad	CFX384 Touch	genomics	vendor_software_only	investigate			no
+bio-rad-chemidoc-mp	Bio-Rad	ChemiDoc MP	imaging	vendor_software_only	investigate			no
+bio-rad-qx600-droplet-digital-pcr-system	Bio-Rad	QX600 Droplet Digital PCR System	genomics	vendor_software_only	investigate			no
+bio-rad-s1000	Bio-Rad	S1000	genomics	none_found	investigate			no
+bio-rad-ze5-cell-analyzer	Bio-Rad	ZE5 Cell Analyzer	flow_cytometry	none_found	investigate			no
+bio-techne-ella	Bio-Techne (ProteinSimple)	Ella	biophysics_other	vendor_software_only	investigate			no
+bio-techne-hana	Bio-Techne (Namocell)	Hana	cell_culture_seeding	vendor_software_only	investigate			no
+bio-techne-jess	Bio-Techne (ProteinSimple)	Jess	biophysics_other	none_found	investigate			no
+bio-techne-maurice	Bio-Techne (ProteinSimple)	Maurice	biophysics_other	none_found	investigate			no
+biotage-extrahera-classic	Biotage	Extrahera Classic	thermal_shaking	vendor_software_only	investigate			no
+biotage-initiator	Biotage	Initiator+	chemistry_compound_mgmt	vendor_software_only	investigate			no
+biotage-isolera	Biotage	Isolera	chemistry_compound_mgmt	vendor_software_only	investigate			no
+biotage-selekt	Biotage	Selekt	chemistry_compound_mgmt	vendor_software_only	investigate			no
+biotage-syro-ii	Biotage	Syro II	chemistry_compound_mgmt	vendor_software_only	investigate			no
+biotage-turbovap-96-dual	Biotage	TurboVap 96 Dual	chemistry_compound_mgmt	vendor_software_only	investigate			no
+bruker-d8-advance	Bruker	D8 ADVANCE	analytical_lcms	none_found	investigate			no
+bruker-rapiflex-maldi-pharmapulse	Bruker	rapifleX MALDI PharmaPulse	analytical_lcms	none_found	investigate			no
+bruker-timstof-pro-2	Bruker	timsTOF Pro 2	analytical_lcms	vendor_software_only	investigate			no
+buchi-lyovapor-l-210	BUCHI	Lyovapor L-210	chemistry_compound_mgmt	vendor_software_only	investigate			no
+buchi-sepiatec-sfc-250	BUCHI	Sepiatec SFC-250	chemistry_compound_mgmt	vendor_software_only	investigate			no
+buchiglas-bpc-2-hydrogenator	Buchiglas	bpc 2 Hydrogenator	chemistry_compound_mgmt	vendor_software_only	investigate			no
+carterra-lsa	Carterra	LSA	biophysics_other	vendor_software_only	investigate			no
+chemometec-nucleocounter-nc-202	ChemoMetec	NucleoCounter NC-202	cell_culture_seeding	vendor_software_only	investigate			no
+chemtrix-labtrix-start	Chemtrix	Labtrix Start	chemistry_compound_mgmt	none_found	investigate			no
+covaris-me220	Covaris	ME220	genomics	vendor_software_only	investigate			no
+curiox-biosystems-laminar-wash-ht2100	Curiox Biosystems	Laminar Wash HT2100	dispensing_washing	none_found	investigate			no
+cytek-biosciences-aurora	Cytek Biosciences	Aurora	flow_cytometry	vendor_software_only	investigate			no
+cytena-c-station	Cytena	C.STATION	cell_culture_seeding	vendor_software_only	investigate			no
+cytiva-akta-avant	Cytiva	AKTA avant	biophysics_other	vendor_software_only	investigate			no
+cytiva-akta-go	Cytiva	AKTA go	biophysics_other	vendor_software_only	investigate			no
+cytiva-akta-pure	Cytiva	AKTA pure	biophysics_other	vendor_software_only	investigate			no
+cytiva-biacore-1s	Cytiva	Biacore 1S+	biophysics_other	vendor_software_only	investigate			no
+cytiva-biacore-8k	Cytiva	Biacore 8K+	biophysics_other	vendor_software_only	investigate			no
+cytiva-biacore-t200	Cytiva	Biacore T200	biophysics_other	vendor_software_only	investigate			no
+cytiva-in-cell-analyzer-6500hs	Cytiva	IN Cell Analyzer 6500HS	imaging	vendor_software_only	investigate			no
+diagenode-bioruptor-pico	Diagenode	Bioruptor Pico	genomics	none_found	investigate			no
+eppendorf-centrifuge-5910-ri	Eppendorf	Centrifuge 5910 Ri	plate_logistics	vendor_software_only	investigate			no
+eppendorf-epmotion-5075	Eppendorf	epMotion 5075	liquid_handling	vendor_software_only	investigate			no
+eppendorf-mastercycler-x50	Eppendorf	Mastercycler X50	genomics	vendor_software_only	investigate			no
+eppendorf-thermomixer-c	Eppendorf	ThermoMixer C	thermal_shaking	none_found	investigate			no
+evident-scanr	Evident (Olympus)	scanR	imaging	vendor_software_only	investigate			no
+formulatrix-nt8	Formulatrix	NT8	biophysics_other	vendor_software_only	investigate			no
+formulatrix-rock-imager-1000	Formulatrix	Rock Imager 1000	biophysics_other	vendor_software_only	investigate			no
+fujifilm-visualsonics-vevo-3100	FUJIFILM VisualSonics	Vevo 3100	invivo_dmpk_physchem	vendor_software_only	investigate			no
+gator-bio-gator-pro	Gator Bio	Gator Pro	biophysics_other	vendor_software_only	investigate			no
+gerstel-mps-robotic	GERSTEL	MPS robotic	analytical_lcms	vendor_software_only	investigate			no
+getinge-micro-matrix	Getinge (Applikon)	micro-Matrix	cell_culture_seeding	vendor_software_only	investigate			no
+gilson-plc-2050	Gilson	PLC 2050	analytical_lcms	vendor_software_only	investigate			no
+h-e-l-group-chemscan	H.E.L Group	ChemSCAN	chemistry_compound_mgmt	vendor_software_only	investigate			no
+h-e-l-group-simular	H.E.L Group	Simular	chemistry_compound_mgmt	vendor_software_only	investigate			no
+hamamatsu-fdss-gx	Hamamatsu	FDSS-GX	readers	none_found	investigate			no
+hamamatsu-nanozoomer-s360	Hamamatsu	NanoZoomer S360	invivo_dmpk_physchem	vendor_software_only	investigate			no
+hamilton-cell-care-flask	Hamilton	Cell Care FLASK	cell_culture_seeding	vendor_software_only	investigate			no
+hamilton-clean-air-protection-cap-fan-hood	Hamilton	Clean Air Protection (CAP) fan hood	utilities_sensing	vendor_software_only	investigate			no
+hamilton-microlab-vantage-2-0	Hamilton	Microlab VANTAGE 2.0	liquid_handling	vendor_software_only	investigate			yes
+hamilton-storage-bios	Hamilton Storage	BiOS	sample_storage	none_found	investigate			no
+hamilton-storage-labelite-decapper	Hamilton Storage	LabElite DeCapper	chemistry_compound_mgmt	none_found	investigate			no
+hamilton-storage-labelite-i-d-reader	Hamilton Storage	LabElite I.D. Reader	sample_storage	none_found	investigate			no
+heidolph-hei-vap-ultimate-control	Heidolph	Hei-VAP Ultimate Control	chemistry_compound_mgmt	vendor_software_only	investigate			no
+hepatochem-evoluchem-photoredox-box	HepatoChem	EvoluChem PhotoRedOx Box	chemistry_compound_mgmt	none_found	investigate			no
+horiba-duetta	HORIBA	Duetta	analytical_lcms	vendor_software_only	investigate			no
+horiba-partica-la-960v2	HORIBA	Partica LA-960V2	invivo_dmpk_physchem	vendor_software_only	investigate			no
+idexx-procyte-dx	IDEXX	ProCyte Dx	invivo_dmpk_physchem	vendor_software_only	investigate			no
+illumina-miseq-i100	Illumina	MiSeq i100	genomics	vendor_software_only	investigate			no
+illumina-nextseq-2000	Illumina	NextSeq 2000	genomics	vendor_software_only	investigate			no
+illumina-novaseq-6000	Illumina	NovaSeq 6000	genomics	vendor_software_only	investigate			no
+illumina-novaseq-x-plus	Illumina	NovaSeq X Plus	genomics	vendor_software_only	investigate			no
+integra-biosciences-assist-plus	Integra Biosciences	ASSIST PLUS	liquid_handling	vendor_software_only	investigate			no
+jasco-j-1500	JASCO	J-1500	biophysics_other	vendor_software_only	investigate			no
+kessil-pr160l	Kessil	PR160L	chemistry_compound_mgmt	none_found	investigate			no
+knauer-azura-as-6-1l	KNAUER	AZURA AS 6.1L	analytical_lcms	none_found	investigate			no
+kuhner-isf1-z-basic-beluga	Kuhner	ISF1-Z Basic Beluga	incubation	vendor_software_only	investigate			no
+labconco-centrivap-pro-vacuum-concentrator	Labconco	CentriVap Pro Vacuum Concentrator	chemistry_compound_mgmt	vendor_software_only	investigate			no
+labconco-freezone-benchtop-freeze-dryer	Labconco	FreeZone Benchtop Freeze Dryer	chemistry_compound_mgmt	vendor_software_only	investigate			no
+leica-biosystems-aperio-gt-450	Leica Biosystems	Aperio GT 450	invivo_dmpk_physchem	vendor_software_only	investigate			no
+leica-biosystems-bond-rx	Leica Biosystems	BOND RX	invivo_dmpk_physchem	vendor_software_only	investigate			no
+li-cor-odyssey-m	LI-COR	Odyssey M	imaging	vendor_software_only	investigate			no
+liconic-biolix-sab	LiCONiC	BiOLiX SAB	sample_storage	vendor_software_only	investigate			no
+liconic-biolix-stv	LiCONiC	BiOLiX STV	sample_storage	vendor_software_only	investigate			no
+liconic-compoundx-cpx	LiCONiC	ComPoundX CPX	sample_storage	vendor_software_only	investigate			no
+liconic-licotel-lpx	LiCONiC	LiCoteL LPX	plate_logistics	none_found	investigate			yes
+logos-biosystems-luna-fx7	Logos Biosystems	LUNA-FX7	cell_culture_seeding	vendor_software_only	investigate			no
+luminex-flexmap-3d	Luminex (DiaSorin)	FLEXMAP 3D	biophysics_other	vendor_software_only	investigate			no
+malvern-panalytical-aeris	Malvern Panalytical	Aeris	analytical_lcms	vendor_software_only	investigate			no
+malvern-panalytical-morphologi-4	Malvern Panalytical	Morphologi 4	invivo_dmpk_physchem	vendor_software_only	investigate			no
+malvern-panalytical-nanosight-pro	Malvern Panalytical	NanoSight Pro	biophysics_other	vendor_software_only	investigate			no
+martin-christ-alpha-2-4-lscbasic	Martin Christ	Alpha 2-4 LSCbasic	chemistry_compound_mgmt	vendor_software_only	investigate			no
+maxcyte-stx	MaxCyte	STx	cell_culture_seeding	vendor_software_only	investigate			no
+meso-scale-diagnostics-meso-quickplex-sq-120mm	Meso Scale Diagnostics	MESO QuickPlex SQ 120MM	readers	vendor_software_only	investigate			no
+meso-scale-diagnostics-meso-sector-s-600mm	Meso Scale Diagnostics	MESO SECTOR S 600MM	readers	vendor_software_only	investigate			no
+metrohm-899-coulometer	Metrohm	899 Coulometer	analytical_lcms	none_found	investigate	metrohm_899	get_status	no
+metrohm-930-compact-ic-flex	Metrohm	930 Compact IC Flex	analytical_lcms	vendor_software_only	investigate			no
+metrohm-omnis-titrator	Metrohm	OMNIS Titrator	analytical_lcms	vendor_software_only	investigate			no
+mettler-toledo-excellence-t7	Mettler Toledo	Excellence T7	analytical_lcms	none_found	investigate			no
+mettler-toledo-quantos	Mettler Toledo	Quantos	chemistry_compound_mgmt	none_found	investigate			no
+mgi-tech-dnbseq-g400	MGI Tech	DNBSEQ-G400	genomics	none_found	investigate			no
+micronic-cs700-screw-cap-recapper	Micronic	CS700 Screw Cap Recapper	chemistry_compound_mgmt	vendor_software_only	investigate			no
+micronic-push-cap-capper-cp600	Micronic	Push Cap Capper CP600	chemistry_compound_mgmt	none_found	investigate			no
+micronic-screw-cap-recapper-cs700	Micronic	Screw Cap Recapper CS700	plate_logistics	vendor_software_only	investigate			no
+micronic-tube-handler-ht700	Micronic	Tube Handler HT700	chemistry_compound_mgmt	vendor_software_only	investigate			no
+molecular-devices-flipr-penta	Molecular Devices	FLIPR Penta	readers	vendor_software_only	investigate			no
+molecular-devices-imagexpress-confocal-ht-ai	Molecular Devices	ImageXpress Confocal HT.ai	imaging	vendor_software_only	investigate			no
+molecular-devices-imagexpress-hcs-ai	Molecular Devices	ImageXpress HCS.ai	imaging	vendor_software_only	investigate			no
+molecular-devices-imagexpress-micro-4	Molecular Devices	ImageXpress Micro 4	imaging	vendor_software_only	investigate			no
+molecular-devices-imagexpress-micro-confocal	Molecular Devices	ImageXpress Micro Confocal	imaging	vendor_software_only	investigate			no
+molecular-devices-imagexpress-nano	Molecular Devices	ImageXpress Nano	imaging	vendor_software_only	investigate			no
+molecular-devices-qpix-460	Molecular Devices	QPix 460	cell_culture_seeding	vendor_software_only	investigate			no
+nanion-technologies-syncropatch-384	Nanion Technologies	SyncroPatch 384	biophysics_other	vendor_software_only	investigate			no
+organomation-n-evap	Organomation	N-EVAP	chemistry_compound_mgmt	none_found	investigate			no
+parr-instrument-company-series-4560-mini-reactor	Parr Instrument Company	Series 4560 Mini Reactor	chemistry_compound_mgmt	vendor_software_only	investigate			no
+parr-instrument-company-series-5000-multiple-reactor-system	Parr Instrument Company	Series 5000 Multiple Reactor System	chemistry_compound_mgmt	vendor_software_only	investigate			no
+perkinelmer-clarus-690-gc	PerkinElmer	Clarus 690 GC	analytical_lcms	vendor_software_only	investigate			no
+promega-maxwell-rsc-48	Promega	Maxwell RSC 48	genomics	vendor_software_only	investigate			no
+proteinsimple-maurice	Bio-Techne (ProteinSimple)	Maurice	analytical_lcms	none_found	investigate			no
+qiagen-tissuelyser-iii	QIAGEN	TissueLyser III	thermal_shaking	none_found	investigate			no
+radleys-reactor-ready-flex-lab-reactor	Radleys	Reactor-Ready Flex Lab Reactor	chemistry_compound_mgmt	vendor_software_only	investigate			no
+revvity-cellaca-mx	Revvity (Nexcelom)	Cellaca MX	cell_culture_seeding	none_found	investigate			no
+revvity-ensight	Revvity	EnSight	readers	none_found	investigate			no
+revvity-envision-2105	Revvity	EnVision 2105	readers	none_found	investigate			no
+revvity-envision-nexus	Revvity	EnVision Nexus	readers	none_found	investigate			no
+revvity-ivis-spectrum	Revvity	IVIS Spectrum	invivo_dmpk_physchem	vendor_software_only	investigate			no
+revvity-labchip-gx-touch-ht	Revvity	LabChip GX Touch HT	genomics	vendor_software_only	investigate			no
+revvity-labchip-gxii-touch	Revvity	LabChip GXII Touch	analytical_lcms	none_found	investigate			no
+revvity-opera-phenix-plus	Revvity	Opera Phenix Plus	imaging	vendor_software_only	investigate			no
+revvity-operetta-cls	Revvity	Operetta CLS	imaging	vendor_software_only	investigate			no
+rheosense-vroc-initium-1	RheoSense	VROC initium 1++	invivo_dmpk_physchem	vendor_software_only	investigate			no
+rigaku-miniflex	Rigaku	MiniFlex	analytical_lcms	vendor_software_only	investigate			no
+roche-ventana-discovery-ultra	Roche (Ventana)	VENTANA DISCOVERY ULTRA	invivo_dmpk_physchem	vendor_software_only	investigate			no
+rudolph-research-analytical-autopol-vi	Rudolph Research Analytical	Autopol VI	analytical_lcms	vendor_software_only	investigate			no
+sartorius-ambr-15-cell-culture	Sartorius	ambr 15 cell culture	cell_culture_seeding	vendor_software_only	investigate			no
+sartorius-compact-select	Sartorius (TAP Biosystems)	CompacT SelecT	cell_culture_seeding	vendor_software_only	investigate			no
+sartorius-incucyte-s3	Sartorius	Incucyte S3	imaging	vendor_software_only	investigate			no
+sartorius-incucyte-sx5	Sartorius	Incucyte SX5	imaging	vendor_software_only	investigate			no
+sartorius-ique-3	Sartorius	iQue 3	flow_cytometry	vendor_software_only	investigate			no
+sartorius-ique-screener-plus	Sartorius (IntelliCyt)	iQue Screener PLUS	flow_cytometry	vendor_software_only	investigate			no
+scientific-industries-vortex-genie-2	Scientific Industries	Vortex-Genie 2	thermal_shaking	none_found	no_computer_interface			no
+sciex-exionlc-ad	SCIEX	ExionLC AD	analytical_lcms	vendor_software_only	investigate			no
+sciex-pa-800-plus	SCIEX	PA 800 Plus	analytical_lcms	vendor_software_only	investigate			no
+scinomix-sci-print-vx2	Scinomix	Sci-Print VX2	plate_logistics	vendor_software_only	investigate			no
+shimadzu-hs-20-nx	Shimadzu	HS-20 NX	analytical_lcms	vendor_software_only	investigate			no
+shimadzu-irspirit-x	Shimadzu	IRSpirit-X	analytical_lcms	vendor_software_only	investigate			no
+shimadzu-lc-2070c	Shimadzu	LC-2070C	analytical_lcms	vendor_software_only	investigate			no
+shimadzu-nexera-uc-prep	Shimadzu	Nexera UC Prep	chemistry_compound_mgmt	vendor_software_only	investigate			no
+shimadzu-nexis-gc-2030	Shimadzu	Nexis GC-2030	analytical_lcms	vendor_software_only	investigate			no
+siemens-healthineers-advia-2120i	Siemens Healthineers	ADVIA 2120i	invivo_dmpk_physchem	none_found	investigate			no
+sophion-bioscience-qpatch-ii	Sophion Bioscience	QPatch II	biophysics_other	vendor_software_only	investigate			no
+sophion-bioscience-qube-384	Sophion Bioscience	Qube 384	biophysics_other	vendor_software_only	investigate			no
+sp-genevac-rocket-synergy-2	SP Genevac	Rocket Synergy 2	chemistry_compound_mgmt	none_found	investigate			no
+spt-labtech-apricot-dc1	SPT Labtech	apricot DC1	liquid_handling	vendor_software_only	investigate			no
+spt-labtech-arktic	SPT Labtech	arktic	sample_storage	vendor_software_only	investigate			no
+spt-labtech-biomicrolab-labelpro	SPT Labtech	BioMicroLab LabelPro	plate_logistics	vendor_software_only	investigate			no
+spt-labtech-compiler	SPT Labtech	comPILER	chemistry_compound_mgmt	vendor_software_only	investigate			no
+spt-labtech-compound	SPT Labtech	comPOUND	chemistry_compound_mgmt	vendor_software_only	investigate			no
+spt-labtech-lab2lab	SPT Labtech	lab2lab	chemistry_compound_mgmt	vendor_software_only	investigate			no
+spt-labtech-mosquito	SPT Labtech	mosquito	liquid_handling	vendor_software_only	investigate			no
+spt-labtech-mosquito-xtal3	SPT Labtech	mosquito Xtal3	biophysics_other	vendor_software_only	investigate			no
+syrris-atlas-hd-reaction-calorimeter	Syrris	Atlas HD Reaction Calorimeter	chemistry_compound_mgmt	vendor_software_only	investigate			no
+sysmex-xn-v	Sysmex	XN-V	invivo_dmpk_physchem	vendor_software_only	investigate			no
+tecan-d300e-digital-dispenser	Tecan	D300e Digital Dispenser	dispensing_washing	vendor_software_only	investigate			no
+tecan-hydrospeed	Tecan	HydroSpeed	dispensing_washing	vendor_software_only	investigate			no
+tecan-resolvex-a200	Tecan	Resolvex A200	thermal_shaking	vendor_software_only	investigate			no
+tecan-te-shake	Tecan	Te-Shake	thermal_shaking	vendor_software_only	investigate			no
+tecan-veya	Tecan	Veya	liquid_handling	none_found	investigate			no
+teledyne-isco-accqprep-sfc	Teledyne ISCO	ACCQPrep SFC	chemistry_compound_mgmt	vendor_software_only	investigate			no
+teledyne-isco-combiflash-ez-prep	Teledyne ISCO	CombiFlash EZ Prep	chemistry_compound_mgmt	vendor_software_only	investigate			no
+teledyne-isco-combiflash-nextgen-300	Teledyne ISCO	CombiFlash NextGen 300+	chemistry_compound_mgmt	vendor_software_only	investigate			no
+thalesnano-phoenix-flow-reactor	ThalesNano	Phoenix Flow Reactor	chemistry_compound_mgmt	vendor_software_only	investigate			no
+thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	Thermo Fisher Scientific	Applied Biosystems QuantStudio 12K Flex	genomics	vendor_software_only	investigate			no
+thermo-fisher-scientific-attune-nxt-flow-cytometer	Thermo Fisher Scientific	Attune NxT Flow Cytometer	flow_cytometry	vendor_software_only	investigate			no
+thermo-fisher-scientific-capit-all-flex	Thermo Fisher Scientific	Capit-All Flex	plate_logistics	vendor_software_only	investigate			no
+thermo-fisher-scientific-cellinsight-cx7-lzr-pro	Thermo Fisher Scientific	CellInsight CX7 LZR Pro	imaging	vendor_software_only	investigate			no
+thermo-fisher-scientific-cytkick-max-autosampler	Thermo Fisher Scientific	CytKick Max Autosampler	flow_cytometry	vendor_software_only	investigate			no
+thermo-fisher-scientific-cytomat-10-c-series	Thermo Fisher Scientific	Cytomat 10 C Series	incubation	none_found	investigate			yes
+thermo-fisher-scientific-cytomat-24-c-series	Thermo Fisher Scientific	Cytomat 24 C Series	incubation	vendor_software_only	investigate			yes
+thermo-fisher-scientific-dionex-inuvion-ic-system	Thermo Fisher Scientific	Dionex Inuvion IC System	analytical_lcms	vendor_software_only	investigate			no
+thermo-fisher-scientific-heracell-vios-160i-250i	Thermo Fisher Scientific	Heracell VIOS 160i / 250i	incubation	none_found	investigate			no
+thermo-fisher-scientific-iblot-3-western-blot-transfer-system	Thermo Fisher Scientific	iBlot 3 Western Blot Transfer System	biophysics_other	none_found	investigate			no
+thermo-fisher-scientific-invitrogen-mini-gel-tank	Thermo Fisher Scientific	Invitrogen Mini Gel Tank	genomics	none_found	no_computer_interface			no
+thermo-fisher-scientific-kingfisher-apex	Thermo Fisher Scientific	KingFisher Apex	genomics	vendor_software_only	investigate			no
+thermo-fisher-scientific-multidrop-pico-8	Thermo Fisher Scientific	Multidrop Pico 8	dispensing_washing	vendor_software_only	investigate			no
+thermo-fisher-scientific-powerease-touch-power-supply	Thermo Fisher Scientific	PowerEase Touch Power Supply	genomics	none_found	investigate			no
+thermo-fisher-scientific-savant-speedvac-spd2030	Thermo Fisher Scientific	Savant SpeedVac SPD2030	chemistry_compound_mgmt	none_found	investigate			no
+thermo-fisher-scientific-sorvall-legend-micro-21r	Thermo Fisher Scientific	Sorvall Legend Micro 21R	plate_logistics	none_found	investigate			no
+thermo-fisher-scientific-trace-1610	Thermo Fisher Scientific	TRACE 1610	analytical_lcms	vendor_software_only	investigate			no
+thermo-fisher-scientific-varioskan-alf	Thermo Fisher Scientific	Varioskan ALF	readers	none_found	investigate			no
+thermo-fisher-scientific-varioskan-lux	Thermo Fisher Scientific	Varioskan LUX	readers	vendor_software_only	investigate			no
+unchained-labs-uncle	Unchained Labs	Uncle	biophysics_other	vendor_software_only	investigate			no
+waters-acquity-qda-mass-detector	Waters	ACQUITY QDa Mass Detector	analytical_lcms	vendor_software_only	investigate			no
+waters-lc-prep-150-system	Waters	LC Prep 150 System	chemistry_compound_mgmt	vendor_software_only	investigate			no
+waters-xevo-tq-xs	Waters	Xevo TQ-XS	analytical_lcms	vendor_software_only	investigate			no
+yamazen-smart-flash-akros	Yamazen	Smart Flash AKROS	chemistry_compound_mgmt	vendor_software_only	investigate			no
+yokogawa-cellvoyager-cv8000	Yokogawa	CellVoyager CV8000	imaging	vendor_software_only	investigate			no

@@ -1,0 +1,202 @@
+id	family	device_type	source
+agilent-405-ts	washer	microplate washer	https://github.com/PyLabRobot/pylabrobot/pull/1266
+agilent-benchcel-4r	stack	microplate stacker handler	https://www.agilent.com/cs/library/usermanuals/public/D0008025_VWorks_API_Reference_Agilent.pdf
+agilent-biocel-direct-drive-robot-ddr	arm	4-axis plate-handling arm at the center of a BioCel system	https://automation.help.agilent.com/AutomationSolutionsKB14/VWorks%20User%20Guide/02_CreateProtocolBasic.04.21.html
+agilent-biospa-8	store	automated incubator hub	https://github.com/jensenlab/CHESS/blob/39a8118edb2b71d27c22bee096ba3096ab9ce669/CHESSParsers/src/instruments/BioSpa.jl#L1
+agilent-biostack-4	stack	microplate stacker	https://github.com/AD-SDL/biostack_module/blob/637a6456b8ad2add97616f3d244c2d29d9daa0a1/biostack_module/BioStackActions.cs#L28
+agilent-bravo-automated-liquid-handling-platform	pipettor	96/384 channel head pipettor	https://github.com/PyLabRobot/pylabrobot/pull/1213
+agilent-bravo-orbital-shaking-station	shaker	on-deck plate shaker	https://automation.help.agilent.com/AutomationSolutionsKB14/Bravo%20User%20Guide/Accessories.07.03.html
+agilent-bravo-vacuum-filtration-station	vacuum	on-deck vacuum manifold	https://automation.help.agilent.com/AutomationSolutionsKB14/Bravo%20User%20Guide/QuickRef.11.17.html
+agilent-el405	washer	microplate washer	https://github.com/nolanlab/BioTekLiquidHandler/blob/04f12248e1ea40f14a1b5b68107571abb5fb5056/README.md
+agilent-el406	washer	plate washer-dispenser	https://github.com/PyLabRobot/pylabrobot/pull/1266
+agilent-labware-minihub	store	rotating labware carousel hotel	https://automation.help.agilent.com/AutomationSolutionsKB14/Labware%20MiniHub%20User%20Guide/ActiveX.09.4.html
+agilent-microflo-select	dispenser	peristaltic reagent dispenser	https://www.bioprocessonline.com/doc/liquid-handling-control-software-0002
+agilent-microplate-centrifuge	centrifuge	automated microplate centrifuge	https://bionexsolutions.com/assets/device-drivers.pdf
+agilent-microplate-labeler	print_label	automated microplate barcode print-and-apply labeler	https://bionexsolutions.com/assets/device-drivers.pdf
+agilent-multiflo	dispenser	microplate reagent dispenser	https://github.com/PyLabRobot/pylabrobot/pull/1266
+agilent-multiflo-fx	dispenser	multimode reagent dispenser	https://github.com/PyLabRobot/pylabrobot/pull/1266
+agilent-plateloc-thermal-microplate-sealer	seal	thermal plate sealer	https://www.agilent.com/cs/library/usermanuals/Public/G5402-90005_R00_PlateLocActiveX_UG_S_EN.pdf
+agilent-vspin	centrifuge	2-bucket microplate centrifuge	https://www.agilent.com/cs/library/usermanuals/Public/G5405-90003_R00_CentrifugeActiveX_UG_S_EN.pdf
+agilent-vspin-access2-loader	stack	centrifuge plate loader	https://www.agilent.com/cs/library/usermanuals/Public/G5405-90004_R00_CentrifugeLoader_ActiveX_UG_S_EN.pdf
+alpaqua-magnum-flx	passive_alignment	passive magnet plate	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/resources/alpaqua/magnetic_racks.py#L8
+analytik-jena-cybio-felix	pipettor	96/384 channel head pipettor	https://www.analytik-jena.com/products/liquid-handling-automation/laboratory-equipment/automated-liquid-handlers-alh/cybio-felix-series/
+analytik-jena-cybio-well-vario	pipettor	96/384 channel head pipettor	https://www.analytik-jena.com/products/liquid-handling-automation/laboratory-equipment/automated-liquid-handlers-alh/cybio-well-vario-series/
+andrew-alliance-andrew	pipettor	electronic pipetting robot	https://onelab.andrewalliance.com/
+askion-c-line	store	automated cryogenic biobank store	https://askion-biobanking.com/en/documentation/
+azenta-life-sciences-a4s-automated-roll-heat-sealer	seal	plate heat sealer	https://github.com/AD-SDL/a4s_sealer_module/blob/6a8aaf518f2e2e840123132af8ae0e1430ef01f0/src/sealer_rest_node.py#L178
+azenta-life-sciences-bioarc-ultra	store	automated -80 deg C sample store	https://web.azenta.com/hubfs/azenta-files/resources/brochures-flyers/36023-B-0124-BioArc-Ultra.pdf
+azenta-life-sciences-biostore-iii-cryo	store	automated cryogenic store (vapor phase LN2, about -150 to -190 deg C)	https://europepmc.org/article/PMC/PMC9716607
+azenta-life-sciences-cryo-store-pico	store	small automated cryogenic store	https://web.azenta.com/hubfs/azenta-files/resources/brochures-catalogs/23001-SO-CryoArc-Pico-Full-Tech-Specs.pdf
+azenta-life-sciences-fluidx-intellixcap-96	recap	96-format screw-cap tube decapper and recapper	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/azenta/fluidx/intellixcap96.py#L434
+azenta-life-sciences-xpeel-automated-plate-seal-remover	peel	plate seal remover	https://github.com/AD-SDL/brooks_xpeel_module/blob/019271f32115122a566420f1d75e58ac2ae32da9/README.md
+baker-ruskinn-invivo2-400	chamber	hypoxia workstation	https://github.com/ai4curation/ai-gene-review/blob/961d03fafaac1e66d273a437cd884256275a9ca6/publications/PMID_39849106.md
+beckman-coulter-biomek-fxp	pipettor	deck-based liquid handler	https://github.com/nygmeta/OpenLabAI/blob/06ac770d6ce430eaf204e0c72dd79d5d4ff2e2f0/mcp_servers/biomek_server.py#L45
+beckman-coulter-biomek-heating-and-cooling-alp	heater	on-deck heating and cooling position	https://github.com/becls/biomek-software-web-api/blob/1997c858d2fdf54d8e8f64af93fb27cff0265ad0/README.md#L3
+beckman-coulter-biomek-i5	pipettor	deck-based liquid handler	https://github.com/becls/biomek-software-web-api/blob/1997c858d2fdf54d8e8f64af93fb27cff0265ad0/README.md#L3
+beckman-coulter-biomek-i7	pipettor	deck-based liquid handler	https://github.com/PyLabRobot/pylabrobot/pull/1641
+beckman-coulter-biomek-nxp	pipettor	deck-based liquid handler	https://www.beckman.com/liquid-handlers/biomek-nxp
+beckman-coulter-biomek-orbital-shaker-alp	shaker	on-deck plate shaker	https://github.com/becls/biomek-software-web-api/blob/1997c858d2fdf54d8e8f64af93fb27cff0265ad0/README.md#L3
+beckman-coulter-optima-xpn-100	centrifuge	preparative floor ultracentrifuge	https://www.beckman.com/centrifuges/ultracentrifuges/optima-xpn
+bigbear-orbital-shaker	shaker	daisy-chained orbital plate shaker	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/big_bear/orbital_shaker.py#L37
+bionex-solutions-hig4	centrifuge	automated microplate centrifuge	https://bionexsolutions.com/assets/hig-centrifuge.pdf
+biotage-extrahera-classic	pressure	automated positive pressure sample prep workstation	https://www.biotage.com/products/extrahera-classic-sample-prep-workstation
+bluecatbio-bluewasher	washer	centrifugal plate washer	https://github.com/pharmbio/robotlab/blob/d2aa090c6fed9ab2bca6b90d1c2792c34b151fb4/labrobots/labrobots/bluewash.py#L151
+brooks-automation-preciseflex-100	arm	SCARA arm	https://github.com/precise-automation/Tcp_Command_Server-TCS/blob/7b06fb263b70cea567ae24890706b6e255560412/Release-notes.txt
+brooks-automation-preciseflex-3400	arm	SCARA plate-handling arm, extended reach	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/arms/precise_flex/pf_3400.py#L4
+brooks-automation-preciseflex-400	arm	4-axis SCARA plate-handling arm with servo gripper	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/brooks/precise_flex/driver/master.py#L121
+brooks-automation-preciseflex-dd-pfdd	arm	direct-drive 4 or 6 axis collaborative arm	https://github.com/precise-automation/Tcp_Command_Server-TCS/blob/7b06fb263b70cea567ae24890706b6e255560412/Tcp_cmd_server_pa/PARobot.gpl#L167
+brooks-automation-preciseflex-dd4	arm	SCARA arm	https://github.com/precise-automation/Tcp_Command_Server-TCS/blob/7b06fb263b70cea567ae24890706b6e255560412/Release-notes.txt
+brooks-automation-preciseflex-linear-rail	rail	linear rail for PF400 and PF3400	https://manuals.brooks.com/brooks-preciseflex-support/software-updates/
+cole-parmer-hg-600-geno-grinder-2010	shaker	plate bead beater and homogenizer	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/cole_parmer/genogrinder.py#L48
+curiox-biosystems-laminar-wash-ht2000	washer	laminar-flow plate washer for DropArray plates	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/curiox/ht2000.py#L135
+curiox-biosystems-laminar-wash-ht2100	washer	laminar-flow plate washer for Laminar Wash plates	https://www.curiox.com/product/ht2100/
+dispendix-i-dot	dispenser	non-contact nanoliter dispenser	https://github.com/Dispendix/dx-idot-sila2-samples/blob/90529fa61ca120b86f6fff7b445177f5bc891273/README.md
+dynamic-devices-lynx	pipettor	deck-based liquid handler	https://github.com/jamie-zaikov/method-manager-rest-api/blob/ff7e9d4e8d985d6a58acd67046bb23b2223e54bf/README.md
+eppendorf-centrifuge-5910-ri	centrifuge	refrigerated multipurpose benchtop centrifuge	https://www.eppendorf.com/us-en/Products/Centrifugation/Multipurpose-Centrifuges/Centrifuge-5910Ri-p-PF-963296
+eppendorf-epmotion-5075	pipettor	benchtop pipetting robot	https://www.manualsdir.com/manuals/551155/eppendorf-epmotion-5075.html?page=111
+eppendorf-thermomixer-c	shaker	benchtop heater shaker for tubes and plates	https://github.com/autobio-bench/AutoBio/blob/08504213356cbfe9a82bcd33a43cd282945a45df/autobio/model/instrument/thermal_mixer_eppendorf_c.xml
+formulatrix-lc3-chip-carousel	chip_carousel	chip carousel accessory for the Mantis	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/formulatrix/mantis/driver/features/carousel.py#L51
+formulatrix-mantis-v3	dispenser	chip-based non-contact reagent dispenser	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/formulatrix/mantis/driver/master.py#L114
+formulatrix-mantis-v4	dispenser	chip-based non-contact reagent dispenser	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/formulatrix/mantis/driver/master.py#L114
+formulatrix-tempest	dispenser	multi-channel bulk non-contact dispenser	https://formulatrix.com/liquid-handling-systems/tempest-liquid-dispensing/
+franka-robotics-franka-research-3	arm	7-axis torque-controlled research arm	https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/README.rst
+fritz-gyger-certus-flex	dispenser	micro-valve non-contact reagent dispenser	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/gyger/certus_flex/device.py#L271
+hamilton-co-re-dual-chamber-wash-station-star	washer	on-deck wash station with pump unit for the CO-RE 96 head	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/liquid_handling/backends/hamilton/STAR_backend.py#L10163
+hamilton-hamilton-heater-cooler-hhc	heater	on-deck heater cooler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/liquid_handling/backends/hamilton/STAR_backend.py#L14046
+hamilton-hamilton-heater-shaker	heater	on-deck heater shaker	https://github.com/GormleyLab/HamiltonHeaterShaker/blob/1bd2aebf221280ac1514adca61aeeb4e0663e7db/README.md
+hamilton-microlab-nimbus	pipettor	compact liquid handler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/liquid_handling/backends/hamilton/nimbus_backend.py#L910
+hamilton-microlab-prep	pipettor	compact 2-channel liquid handler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/hamilton/prep/driver/master.py#L323
+hamilton-microlab-star	pipettor	pipetting workstation	https://github.com/marpaia/hamilton-star/blob/ad1deab88738d44c482d57eed24662047a704796/README.md#L3
+hamilton-microlab-starlet	pipettor	pipetting workstation	https://github.com/PyLabRobot/pylabrobot/pull/1454
+hamilton-microlab-starplus	pipettor	pipetting workstation	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/hamilton/star/device.py#L470
+hamilton-microlab-vantage-1-3	pipettor	large liquid handler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/liquid_handling/backends/hamilton/vantage_backend.py#L348
+hamilton-microlab-vantage-2-0	pipettor	large liquid handler	https://github.com/PyLabRobot/pylabrobot/pull/1478
+hamilton-mpe2-monitored-positive-pressure-extraction	pressure	positive pressure extraction station	https://github.com/PyLabRobot/pylabrobot/blob/eed384e76f803528048c6840c7ffbc0985a8616e/pylabrobot/hamilton/mpe2/mpe2.py#L145
+hamilton-storage-bios	store	automated -80 deg C biobank store	https://www.frontiersin.org/articles/10.3389/fpsyt.2022.934640/full
+hamilton-storage-labelite-i-d-reader	barcode	2D tube rack reader	https://discuss.pylabrobot.org/t/modeling-nir-flatbed-scanners/529
+hamilton-storage-sam-hd	store	automated -80 deg C high-density sample store	https://mejoras.genexpress.cl/wp-content/uploads/2022/12/HST-BR0002-04_Product_Catalog_FINAL-min-1.pdf
+hamilton-tilt-module	tilt	on-deck plate tilter	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/tilting/hamilton_backend.py#L19
+hettich-mikro-220-robotic	centrifuge	robot-loadable microtube centrifuge	https://github.com/PyLabRobot/pylabrobot/pull/1217
+hettich-rotanta-460-robotic	centrifuge	robot-loadable refrigerated centrifuge	https://www.hettweb.com/wp-content/uploads/2019/09/OM-ROBOTIC-CENTRIFUGE-COMMUNICATION-PARAMETERS-AH5680-01EN.pdf
+hettich-rotina-380-robotic	centrifuge	robot-loadable centrifuge	https://github.com/PyLabRobot/pylabrobot/pull/1217
+hettich-sbs-300-r-robotic	centrifuge	robot-loadable microplate centrifuge	https://www.hettichlab.com/downloadcenter/Products/Datasheets/SBS300-300R-Robotic_EN.pdf
+highres-biosolutions-ambistore	store	ambient plate storage carousel	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/high_res/sample_storage/driver/driver.py#L84
+highres-biosolutions-lidvalet	delid	automated delidder	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/high_res/lid_valet.py#L43
+highres-biosolutions-microserve	store	high-density labware stacker carousel	https://github.com/PyLabRobot/pylabrobot/pull/1246
+highres-biosolutions-microspin	centrifuge	automated microplate centrifuge	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/centrifuge/highres/microspin_backend.py#L110
+highres-biosolutions-steristore	store	automated incubator plate store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/high_res/sample_storage/driver/driver.py#L84
+highres-biosolutions-tundrastore	store	refrigerated automated plate store (-20 to 4 deg C)	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/high_res/sample_storage/driver/driver.py#L84
+huber-petite-fleur	bath	circulation thermostat for jacketed reactors	https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/huber_petite_fleur.py#L76
+hudson-robotics-platecrane-ex	arm	cylindrical plate handler with stacks	https://github.com/AD-SDL/hudson_platecrane_module/blob/13f6101b3eadd441fd626fb33bc018467d211eeb/src/platecrane_driver/platecrane_driver.py#L29
+ika-microstar-7-5-control	stir	overhead stirrer	https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_microstar_75.py#L67
+ika-rct-digital	heater	magnetic stirrer with hotplate	https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L63
+inheco-cpac-microplate	heater	Peltier plate heater cooler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/inheco/cpac.py#L9
+inheco-cpac-ultraflat	heater	Peltier plate heater cooler	https://github.com/dgretton/pyhamilton/blob/65938d05cc8f5a5a0d3186648add560439ab1cdd/pyhamilton/devices/tec_wrappers.py#L41
+inheco-mtc-stc-control-box	slot_bus	multi or single TEC controller	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/inheco/control_box.py#L7
+inheco-multi-tec-control-mtc	slot_bus	TEC controller box for on-deck heater, cooler and shaker devices	https://www.inheco.com/data/pdf/firmware-command-set-2022-0518-1258-56.pdf
+inheco-odtc-384	heater	on-deck thermocycler	https://github.com/user-attachments/files/26010799/TD_SILA_FWCommandSet.25210.pdf
+inheco-odtc-96	heater	on-deck thermocycler	https://github.com/user-attachments/files/26010799/TD_SILA_FWCommandSet.25210.pdf
+inheco-scila	chamber	4-drawer CO2 plate incubator	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/inheco/scila/scila.py#L68
+inheco-single-plate-incubator-dwp	chamber	stackable single-plate incubator (no shaker)	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/inheco/incubator_shaker_backend.py#L127
+inheco-single-plate-incubator-mp	chamber	stackable single-plate incubator (no shaker)	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/inheco/incubator_shaker_backend.py#L127
+inheco-single-plate-incubator-mp-dwp	chamber	on-deck incubator	https://github.com/AD-SDL/inheco_incubator_module/blob/178a1ef036f4ad5234410001fa80b3eb25c4518a/README.md#L9
+inheco-single-plate-incubator-shaker-dwp	chamber	stackable single-plate incubator shaker (deep-well)	https://github.com/AD-SDL/inheco_incubator_module/blob/178a1ef036f4ad5234410001fa80b3eb25c4518a/README.md#L9
+inheco-single-plate-incubator-shaker-mp	chamber	stackable single-plate incubator shaker	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/inheco/incubator_shaker_backend.py#L127
+inheco-single-tec-control-stc	slot_bus	TEC controller box for on-deck heater, cooler and shaker devices	https://www.inheco.com/data/pdf/firmware-command-set-2022-0518-1258-56.pdf
+inheco-teleshake-95	shaker	on-deck heater shaker	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/heating_shaking/inheco/thermoshake_backend.py#L9
+inheco-thermoshake	shaker	heater-cooler-shaker plate module	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/inheco/thermoshake.py#L13
+inheco-thermoshake-ac	shaker	heater-cooler-shaker plate module	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/inheco/thermoshake.py#L13
+inheco-thermoshake-rm	shaker	heater-cooler-shaker plate module	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/inheco/thermoshake.py#L13
+integra-biosciences-assist-plus	pipettor	electronic pipetting robot	https://www.integra-biosciences.com/united-states/en/pipetting-robots/assist-plus
+julabo-magio-ms-1000f	bath	refrigerated and heating circulator	https://github.com/tiagocoutinho/julabo/blob/650da2138459d93e3bfdb8db17ce0bd161c6a9a7/julabo/device.py#L156
+kbioscience-kube	seal	plate heat sealer	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/kbioscience/kube.py#L96
+kbiosystems-ultraseal-epro	seal	fully electric microplate heat sealer	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/kbiosystems/ultraseal_epro.py#L70
+kbiosystems-ultraseal-pro	seal	inline pneumatic microplate heat sealer	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/kbiosystems/ultraseal_pro.py#L65
+kbiosystems-ultraseal-xt-pro	seal	inline pneumatic heat sealer for tall labware	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/kbiosystems/ultraseal_xt_pro.py#L64
+kuhner-isf1-z-basic-beluga	chamber	incubator shaker with automatic door	https://kuhner.com/en/products/data/ISF1-Z-Basic-Beluga.php
+kuhner-mps-z-automated	chamber	automated microplate incubator shaker	https://kuhner.com/wAssets/docs/download/Maschinendokumentation/KHA_Broschuere_MPS-Z-Automated.pdf
+kuka-kmr-iiwa	dock	mobile manipulator	https://github.com/lbr-stack/lbr_fri_ros2_stack/blob/d37b75142d5390132a6092305e6753f569e21f6a/README.md#L7
+liconic-biolix-fab	store	automated walk-in store, RT to -130 deg C, hybrid multi-temperature	https://www.liconic.com/download/files/Biolix_Store_FAB_V002_Manual.pdf
+liconic-biolix-sab	store	semi-automated walk-in store, RT to -130 deg C	https://www.liconic.com/download/files/Kiwi_Store_SAB_V0011_Manual.pdf
+liconic-biolix-stc	store	automated -80 deg C to RT bio-library store	https://www.liconic.com/download/files/Biolix_Store_STC_V001_Manual.pdf
+liconic-biolix-stt	store	entry-level automated -80 deg C to RT store	https://www.liconic.com/download/files/Biolix_Store_STT_1k0_V1.0_Manual.pdf
+liconic-biolix-stv	store	automated cryogenic store, -196 to -130 deg C, vapor phase LN2	https://www.liconic.com/products/stv.php
+liconic-compoundx-cpx	store	automated compound store, RT to -40 deg C	https://www.liconic.com/products/compoundx.php
+liconic-licotel-lpx	store	automated ambient plate hotel	https://www.liconic.com/drivers.html
+liconic-stx220	store	automated incubator and plate store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L44
+liconic-stx88	store	automated incubator shaker	https://github.com/AD-SDL/liconic_module/blob/0510c952d98775cea07cc903e8a408c4f27cdeb1/README.md#L9
+micronic-rd235	barcode	tube rack code reader	https://github.com/PyLabRobot/pylabrobot/pull/1009
+micronic-screw-cap-recapper-cs700	recap	automated 96-tube screw cap decapper and recapper	https://micronic.com/product/screw-cap-recapper-cs700/
+omron-ld-250-with-tm5	dock	mobile manipulator (AMR plus cobot)	https://github.com/OmronAPAC/Omron_AMR_ROS2/blob/bdcb1c3fbc7c88b27afc5ad824b67eb0b454fd9d/Advanced_Robotics_Command_Language_RefMan_en_201701_I617-E-01_tcm849-112545.pdf
+opentrons-flex	pipettor	enclosed pipetting robot	https://github.com/PyLabRobot/pylabrobot
+opentrons-heater-shaker-module-gen1	heater	on-deck heater shaker	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/opentrons/flex/flex.py#L484
+opentrons-magnetic-block-gen1	passive_alignment	passive magnet block	https://github.com/Opentrons/opentrons/blob/c449f1b9ee5be4da8c9bcc75193ecf168209893a/docs/python-api/docs/modules/magnetic-block.md
+opentrons-magnetic-module	magnet_lift	on-deck magnet lift for bead cleanup	https://github.com/PyLabRobot/pylabrobot
+opentrons-magnetic-module-gen1	magnet_lift	on-deck motorized magnet	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/opentrons/ot2/modules.py#L278
+opentrons-magnetic-module-gen2	magnet_lift	on-deck motorized magnet	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/opentrons/ot2/modules.py#L278
+opentrons-ot-2	pipettor	2-mount pipetting robot	https://docs.opentrons.com/http/api_reference.html
+opentrons-ot-one	z_axis	open-frame pipetting robot	https://github.com/di-omics/opentrons-drivers/blob/59ce168/README.md
+opentrons-temperature-module	heater	on-deck hot and cold plate	https://github.com/livingcodeslab/ot-2-temp/blob/24ba7f9dc341dc64931105a9134ce06e230768d1/README.md
+opentrons-thermocycler-module	heater	PCR thermocycler module	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/thermocycling/opentrons_backend_usb.py#L86
+paa-kx2	arm	cylindrical plate-handling arm with servo gripper	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/paa/kx2/kx2.py#L131
+paa-kx2-onboard-barcode-reader	barcode	serial 1D barcode reader on the KX2 gripper	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/paa/kx2/barcode_reader.py#L20
+qiagen-tissuelyser-iii	shaker	bead mill homogenizer	https://www.qiagen.com/us/products/instruments-and-automation/sample-disruption/tissuelyser-iii
+qinstruments-bioshake-3000	shaker	heater-shaker plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-bioshake-3000-elm	shaker	heater-shaker plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-bioshake-3000-t-elm	shaker	heater-shaker plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-bioshake-5000-elm	shaker	heater-shaker plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-bioshake-d30-t-elm	shaker	heater-shaker plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-bioshake-q1	shaker	heater-shaker plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-bioshake-q2	shaker	heater-shaker plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-coldplate	heater	heater-cooler plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+qinstruments-heatplate	heater	heater plate module	https://www.qinstruments.com/fileadmin/Article/All/integration-manual-en-1-8-0.pdf
+robotiq-hand-e	gripper	parallel gripper	https://github.com/robotiq/robotiq-sdk/blob/8e0edd391dec555b1902d925b002f6053a0680bc/grippers/README.md#L6
+scientific-industries-vortex-genie-2	shaker	vortex mixer	https://www.scientificindustries.com/products/vortex-genie-2
+scinomix-sci-print-vx2	print_label	automated print-and-apply labeler for tubes and vials	https://cdn.labtag.com/wp-content/uploads/SCI-PRINT-VX2_Spec-Sheet.pdf
+sigma-laborzentrifugen-4-5krl	centrifuge	refrigerated robot-loadable centrifuge	https://www.sigma-zentrifugen.de/en/products/centrifuges/details/sigma-4-5krl
+spt-labtech-apricot-dc1	pipettor	benchtop automated pipettor (dual-core)	https://www.sptlabtech.com/resources/a-new-era-for-automated-liquid-handling
+spt-labtech-arktic	store	automated -20 or -80 deg C tube store	https://www.sptlabtech.com/hubfs/Website/09%20-%20Resources/Legacy%20PDFs/SPTL0008_MRC_App_Note_WEB.pdf
+spt-labtech-biomicrolab-labelpro	print_label	tube and vial print-and-apply labeler	https://www.sptlabtech.com/products/biomicrolab/biomicrolab-labelpro
+spt-labtech-dragonfly-discovery	dispenser	positive-displacement non-contact dispenser	https://www.sptlabtech.com/products/dragonfly/dragonfly-discovery
+spt-labtech-mosquito	pipettor	low-volume positive displacement pipettor	https://www.sptlabtech.com/products/mosquito/mosquito-software
+staubli-tx2-60	arm	6-axis industrial arm with collaborative modes	https://github.com/ros-industrial/staubli_val3_driver/blob/6bff9410c0ac103a4df77c86eb790f1639e53ba4/README.md#L14
+tecan-d300e-digital-dispenser	dispenser	digital (inkjet) compound and reagent dispenser	https://lifesciences.tecan.com/products/liquid_handling_and_automation/tecan_d300e_digital_dispenser
+tecan-fluent	pipettor	deck-based liquid handler	https://github.com/SLKS99/PyFluent/blob/b8e4f345f989c2cb8b19fb83827c64c0355511d1/pyfluent/backends/fluent_visionx.py#L147
+tecan-freedom-evo	pipettor	liquid handling workstation	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/liquid_handling/backends/tecan/EVO_backend.py#L176
+tecan-hydrospeed	washer	microplate washer	https://www.tecan.com/hydrospeed
+tecan-resolvex-a200	pressure	positive pressure SPE workstation with solvent dispenser	https://diagnostics.tecan.com/positive-pressure-workstations?p=Automated%20workstations&hsLang=en
+tecan-te-shake	shaker	on-deck heater shaker	https://www.tecan.com/knowledge-portal/how-to-setup-freedom-evosim-for-application-development
+tecan-veya	pipettor	enclosed liquid handler	https://lifesciences.tecan.com/products/veya-effortless-automation
+thermo-fisher-scientific-alps-300	seal	microplate heat sealer	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/thermo_fisher/alps/alps300.py#L54
+thermo-fisher-scientific-alps-3000	seal	microplate heat sealer	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/thermo_fisher/alps/alps3000.py#L53
+thermo-fisher-scientific-alps-5000	seal	microplate heat sealer	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/thermo_fisher/alps/alps5000.py#L79
+thermo-fisher-scientific-automated-thermal-cycler-atc	heater	automation thermocycler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/thermocycling/thermo_fisher/atc.py#L6
+thermo-fisher-scientific-capit-all-flex	recap	automated rack capper and decapper	https://www.thermofisher.com/order/catalog/product/4120-FLEX
+thermo-fisher-scientific-cytomat-10-c-series	store	high-capacity automated incubator	https://github.com/xiaoxuan1216/biomap-lims-eln/blob/4b725e29d6ee6edc9b609645c5bfa685e17276ca/contracts/drivers/cytocontrolProtocol.ts#L1
+thermo-fisher-scientific-cytomat-2-c-50	store	automated plate incubator and store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/cytomat.py#L53
+thermo-fisher-scientific-cytomat-2-c-lin	store	automated CO2 incubator	https://github.com/smartlab-network/open-cytomat/blob/50c4a4e38ce5e79b222f1261ea48c822dc64726d/docs/SD_Cytomat_2_Lin__50113635A__DE.pdf
+thermo-fisher-scientific-cytomat-2-c425	store	automated plate incubator and store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/cytomat.py#L53
+thermo-fisher-scientific-cytomat-2-c450-shake	store	automated plate incubator and store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/cytomat.py#L53
+thermo-fisher-scientific-cytomat-24-c-series	store	high-capacity automated incubator	https://www.thermofisher.com/order/catalog/product/MOMENTUM/faqs
+thermo-fisher-scientific-cytomat-5c	store	automated plate incubator and store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/cytomat.py#L53
+thermo-fisher-scientific-cytomat-6000	store	automated plate incubator and store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/cytomat.py#L53
+thermo-fisher-scientific-cytomat-6002	store	automated plate incubator and store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/cytomat.py#L53
+thermo-fisher-scientific-cytomat-tower-shaker	shaker	shaking incubator insert	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/cytomat.py#L364
+thermo-fisher-scientific-heracell-vios-160i-250i	chamber	CO2 incubator	https://www.thermofisher.com/order/catalog/product/51030285
+thermo-fisher-scientific-heraeus-cytomat-legacy-unit	store	automated plate incubator and store	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/cytomat/heraeus_cytomat_backend.py#L23
+thermo-fisher-scientific-multidrop-combi	dispenser	peristaltic bulk reagent dispenser	https://github.com/DALSA-Lab/thermo-fisher-multidrop-combi-sila/blob/a26c58eb942056a15e83be9af544cdeaa535fea9/README.md
+thermo-fisher-scientific-multidrop-pico-8	dispenser	digital (inkjet) dispenser	https://assets.thermofisher.com/TFS-Assets/LPD/brochures/LPD-LPE-Multidrop-Pico1and8-Brochure.pdf
+thermo-fisher-scientific-proflex-pcr-system	heater	thermal cycler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/thermocycling/thermo_fisher/thermo_fisher_thermocycler.py#L208
+thermo-fisher-scientific-simpliamp-thermal-cycler	heater	thermal cycler	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/thermocycling/thermo_fisher/thermo_fisher_thermocycler.py#L208
+thermo-fisher-scientific-sorvall-legend-micro-21r	centrifuge	refrigerated microcentrifuge	https://www.thermofisher.com/order/catalog/product/75002446
+thermo-scientific-teleshake-1536	shaker	on-deck plate shaker	https://github.com/OSLA-project/Teleshake-1536/blob/1bb4914478386c760d3cddc06fe8d514bbac2ca1/README.md
+ufactory-lite-6	arm	collaborative arm	https://github.com/xArm-Developer/xArm-Python-SDK/blob/8f4cc843c4e2c17e7926fdf22c17530f37126d8f/doc/api/xarm_api.md#L4495
+ufactory-ufactory-850	arm	collaborative arm	https://github.com/xArm-Developer/xArm-Python-SDK/blob/8f4cc843c4e2c17e7926fdf22c17530f37126d8f/doc/api/xarm_api.md#L4495
+ufactory-xarm-5	arm	collaborative arm	https://github.com/xArm-Developer/xArm-Python-SDK/blob/8f4cc843c4e2c17e7926fdf22c17530f37126d8f/doc/api/xarm_api.md#L4495
+ufactory-xarm-6	arm	6-axis collaborative arm	https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/ufactory/xarm6/xarm6.py#L16
+ufactory-xarm-7	arm	collaborative arm	https://github.com/xArm-Developer/xArm-Python-SDK/blob/8f4cc843c4e2c17e7926fdf22c17530f37126d8f/doc/api/xarm_api.md#L4495
+ufactory-xarm-linear-track-linear-motor	rail	linear rail for an xArm	https://github.com/xArm-Developer/xArm-Python-SDK/blob/8f4cc843c4e2c17e7926fdf22c17530f37126d8f/doc/api/xarm_api.md#L71
+universal-robots-ur5e	arm	6-axis collaborative arm	https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/419e46a60c1b0a3dcb5eb59c3cc490265aee299d/doc/setup/ursim_docker.rst#L7
+ziath-datapaq-cube	barcode	camera 2D barcode tube rack reader	https://github.com/PyLabRobot/pylabrobot/blob/e56afb861afd88729874ac8e70492083e8224555/pylabrobot/ziath/datapaq.py#L220
+ziath-datapaq-express-dp5-express	barcode	camera 2D barcode tube rack reader	https://github.com/PyLabRobot/pylabrobot/blob/e56afb861afd88729874ac8e70492083e8224555/pylabrobot/ziath/express.py#L472
+ziath-datapaq-mirage-dp5-mirage	barcode	camera 2D barcode tube rack reader	https://www.azenta.com/products/ziath-dp5-mirage-rack-reader

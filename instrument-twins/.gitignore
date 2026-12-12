@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# The full synthetic corpus is retained in the Drive run folder.
+/expansion/results/episodes.jsonl.gz
+/fleet/results/episodes.jsonl.gz

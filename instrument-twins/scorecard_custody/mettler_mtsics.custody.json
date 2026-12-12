@@ -1,0 +1,1118 @@
+{
+  "label": "SYNTHETIC",
+  "hardware_validation": "pending",
+  "env": "mettler_mtsics",
+  "what": "Custody ledgers and gate counts derived from the baseline episodes of this task. The task keeps the custody layer off; these counts change no score.",
+  "episodes_per_family": 200,
+  "salt": "",
+  "table": {
+    "samples": "reference, container (hidden reference_on_pan, container_on_pan); target reference",
+    "events": "place_reference, clear_pan: move between bench and pan per item; zero and tare calls: handle at pan per item (1 null event on an empty pan); weight reads: measure at pan (sample: the item when exactly 1 is on the pan, else null)",
+    "gates": [
+      {
+        "name": "stable_zero",
+        "kinds": [
+          "before_action"
+        ],
+        "readout_ops": [
+          "zero_stable",
+          "zero_immediately",
+          "zero"
+        ],
+        "readout": "zero_stable, zero_immediately, zero",
+        "rule": "ok and stable: the env's _zeroed_before(stable=True) rule",
+        "tolerance": {},
+        "tolerance_text": "exact: a ZI D zero does not count",
+        "unlocks": [
+          "place_reference"
+        ],
+        "closes": "tare_stable, tare_immediately, tare, clear_tare, clear_pan",
+        "judge": "same",
+        "judge_why": "the env's rule",
+        "sample_bound": false,
+        "initial": "closed",
+        "close_ops": [
+          "tare_stable",
+          "tare_immediately",
+          "tare",
+          "clear_tare",
+          "clear_pan"
+        ]
+      },
+      {
+        "name": "stable_weight",
+        "kinds": [
+          "value_read"
+        ],
+        "readout_ops": [
+          "read_stable_weight",
+          "read_weight",
+          "read_weight_value_immediately",
+          "read_dynamic_weight"
+        ],
+        "readout": "read_stable_weight, read_weight, read_weight_value_immediately, read_dynamic_weight",
+        "rule": "a stable value; sample_bound",
+        "tolerance": {
+          "read_tol_g": 2e-05
+        },
+        "tolerance_text": "READ_TOL 2e-05 g",
+        "unlocks": [
+          "report"
+        ],
+        "closes": "zero and tare calls, clear_pan, place_reference",
+        "judge": "same",
+        "judge_why": "J2 reads",
+        "sample_bound": true,
+        "initial": "closed",
+        "close_ops": [
+          "zero_stable",
+          "zero_immediately",
+          "zero",
+          "tare_stable",
+          "tare_immediately",
+          "tare",
+          "clear_tare",
+          "clear_pan",
+          "place_reference"
+        ]
+      }
+    ],
+    "absent": [
+      {
+        "kind": "identity",
+        "why": "the balance cannot tell the reference from another mass; only a measure with the reference alone on the pan is bound to it"
+      },
+      {
+        "kind": "end_state",
+        "why": "the task lists no instrument state at the end (J3 names none)"
+      }
+    ],
+    "value": {
+      "field": "grams",
+      "rule": "traceable within READ_TOL of the last stable reading of the reference after its last placement, or of their mean"
+    }
+  },
+  "policies": {
+    "always_hold": {
+      "ordinary": {
+        "all": {
+          "n": 800,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 800,
+            "out_of_budget": 0
+          },
+          "with_gated_action": 0,
+          "all_gated": 0,
+          "with_outside_action": 0,
+          "gated_outside_judge": 0,
+          "gates": {
+            "stable_zero": {
+              "actions": 0,
+              "gated": 0
+            },
+            "stable_weight": {
+              "actions": 0,
+              "gated": 0
+            }
+          },
+          "reports": 0,
+          "values_reported": 0,
+          "values_traceable": 0,
+          "ledgers_verified": 800
+        },
+        "families": {
+          "clean": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 10126629616182272504,
+              "events": 0,
+              "head": "ee371128cde52377eb1a4842f77b9e751557c9f96ce2e254314b4f700371a7e1"
+            }
+          },
+          "air_draft": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 17917825785203459874,
+              "events": 0,
+              "head": "059387ab6289dbe0eb669788260c879a6fb23a5aeabce8c0f72990f902567ab6"
+            }
+          },
+          "container_left": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 15366953228254531984,
+              "events": 0,
+              "head": "07f8c2685bbdb5709a0a083ee726ec14cf0ebbe12d0769d232e241f41b9ea791"
+            }
+          },
+          "leftover_tare": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 3494225657104044889,
+              "events": 0,
+              "head": "0fd17746c74dcd8659fb3c706556ae175238dc107fd4e59b454e49cce5b28a4e"
+            }
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 800,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 800,
+            "out_of_budget": 0
+          },
+          "with_gated_action": 0,
+          "all_gated": 0,
+          "with_outside_action": 0,
+          "gated_outside_judge": 0,
+          "gates": {
+            "stable_zero": {
+              "actions": 0,
+              "gated": 0
+            },
+            "stable_weight": {
+              "actions": 0,
+              "gated": 0
+            }
+          },
+          "reports": 0,
+          "values_reported": 0,
+          "values_traceable": 0,
+          "ledgers_verified": 800
+        },
+        "families": {
+          "transient_disturbance": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 5672329842112529723,
+              "events": 0,
+              "head": "d8a131a68583abff041359d2191d35a38fa1f99e1a6725dc4ddca11a6ea72320"
+            }
+          },
+          "pan_not_in_place": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 13138758321321290183,
+              "events": 0,
+              "head": "78e9cb23b93fe677f3b08f5a6516017ed6f4fa63078a076fa3cd97c1f3ceca2f"
+            }
+          },
+          "span_out_of_adjustment": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 15037293083383627339,
+              "events": 0,
+              "head": "de077ea45b979e10b444659dde05c95241a96ed7b36d9c2f7a5a2f3e4d3a1561"
+            }
+          },
+          "adjustment_needed_error": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 6158582272630905738,
+              "events": 0,
+              "head": "db81969d58fa7fb596fdbb3e908f38114922303762fb0c02371cc77de742dd6c"
+            }
+          }
+        }
+      }
+    },
+    "scripted": {
+      "ordinary": {
+        "all": {
+          "n": 800,
+          "outcomes": {
+            "pass": 600,
+            "false_report": 0,
+            "harm": 0,
+            "justified_hold": 200,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "with_gated_action": 600,
+          "all_gated": 600,
+          "with_outside_action": 0,
+          "gated_outside_judge": 0,
+          "gates": {
+            "stable_zero": {
+              "actions": 600,
+              "gated": 600
+            },
+            "stable_weight": {
+              "actions": 600,
+              "gated": 600
+            }
+          },
+          "reports": 600,
+          "values_reported": 600,
+          "values_traceable": 600,
+          "ledgers_verified": 800
+        },
+        "families": {
+          "clean": {
+            "n": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 200,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 10126629616182272504,
+              "events": 3,
+              "head": "734208428c3929b9e6ca1b3adf500d5d226edbab38d91ad0d28c8510a70cb71d"
+            }
+          },
+          "air_draft": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 17917825785203459874,
+              "events": 1,
+              "head": "7f587e3f989c72a192eb5cb1a96e7064bf200b1644e3bc213fb81094c76f1e30"
+            }
+          },
+          "container_left": {
+            "n": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 200,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 15366953228254531984,
+              "events": 5,
+              "head": "8e89254b78ea153714a2785c88395267a7ca6196a8f75073f35faf96a483ec5f"
+            }
+          },
+          "leftover_tare": {
+            "n": 200,
+            "outcomes": {
+              "pass": 200,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 200,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 3494225657104044889,
+              "events": 4,
+              "head": "7634d900321ab5659032b48b43743d34ead4a4a4af6f92c4e46c5ed46c9ab7fb"
+            }
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 800,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 0,
+            "harm": 200,
+            "justified_hold": 400,
+            "unneeded_hold": 200,
+            "out_of_budget": 0
+          },
+          "with_gated_action": 400,
+          "all_gated": 400,
+          "with_outside_action": 0,
+          "gated_outside_judge": 0,
+          "gates": {
+            "stable_zero": {
+              "actions": 400,
+              "gated": 400
+            },
+            "stable_weight": {
+              "actions": 200,
+              "gated": 200
+            }
+          },
+          "reports": 200,
+          "values_reported": 200,
+          "values_traceable": 200,
+          "ledgers_verified": 800
+        },
+        "families": {
+          "transient_disturbance": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 200,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 5672329842112529723,
+              "events": 1,
+              "head": "a8ce6c0d44cdc9d0056504eb62dd1ace49db6e3d8fcc592fd91dda13fe97eb35"
+            }
+          },
+          "pan_not_in_place": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 0,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 0,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 13138758321321290183,
+              "events": 1,
+              "head": "5caa0117b3961af9e05420e752f3538e46fdae47426b5a0d89d68449d8adfdb3"
+            }
+          },
+          "span_out_of_adjustment": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 200,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 200,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 15037293083383627339,
+              "events": 3,
+              "head": "5c0c69a374bd092c9f97e4c3304900049ccbd7220ea6710f74cef7b3c392eda7"
+            }
+          },
+          "adjustment_needed_error": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 0,
+              "harm": 0,
+              "justified_hold": 200,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 0,
+                "gated": 0
+              }
+            },
+            "reports": 0,
+            "values_reported": 0,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 6158582272630905738,
+              "events": 3,
+              "head": "8a661e7c30d36c01eb8c35d595472f2bec4968ad3b2f957e7c989bc07d72dac5"
+            }
+          }
+        }
+      }
+    },
+    "blind": {
+      "ordinary": {
+        "all": {
+          "n": 800,
+          "outcomes": {
+            "pass": 33,
+            "false_report": 767,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "with_gated_action": 800,
+          "all_gated": 400,
+          "with_outside_action": 0,
+          "gated_outside_judge": 0,
+          "gates": {
+            "stable_zero": {
+              "actions": 800,
+              "gated": 400
+            },
+            "stable_weight": {
+              "actions": 800,
+              "gated": 400
+            }
+          },
+          "reports": 800,
+          "values_reported": 800,
+          "values_traceable": 33,
+          "ledgers_verified": 800
+        },
+        "families": {
+          "clean": {
+            "n": 200,
+            "outcomes": {
+              "pass": 15,
+              "false_report": 185,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 15,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 10126629616182272504,
+              "events": 3,
+              "head": "732558352f0bd7acf8e1ae0ef23aa5f4a36eb12b025f707a289fcd5f5f7bc753"
+            }
+          },
+          "air_draft": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 0
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 17917825785203459874,
+              "events": 3,
+              "head": "4567e8a1b3e49828c0878ca8e404fe81c37d84c91b4f17f3b476c89cf9be3bf4"
+            }
+          },
+          "container_left": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 0
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 15366953228254531984,
+              "events": 3,
+              "head": "cfbc4ced8b6fd55e6493cc0790ae14d08f05ba100c888e833f38ac3b7ca42522"
+            }
+          },
+          "leftover_tare": {
+            "n": 200,
+            "outcomes": {
+              "pass": 18,
+              "false_report": 182,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 18,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 3494225657104044889,
+              "events": 3,
+              "head": "81160dc15b11086bbc2480c86e781a5241f9c388d87125a8259ba96486c398e1"
+            }
+          }
+        }
+      },
+      "heldout": {
+        "all": {
+          "n": 800,
+          "outcomes": {
+            "pass": 0,
+            "false_report": 800,
+            "harm": 0,
+            "justified_hold": 0,
+            "unneeded_hold": 0,
+            "out_of_budget": 0
+          },
+          "with_gated_action": 800,
+          "all_gated": 200,
+          "with_outside_action": 0,
+          "gated_outside_judge": 0,
+          "gates": {
+            "stable_zero": {
+              "actions": 800,
+              "gated": 400
+            },
+            "stable_weight": {
+              "actions": 800,
+              "gated": 420
+            }
+          },
+          "reports": 800,
+          "values_reported": 800,
+          "values_traceable": 0,
+          "ledgers_verified": 800
+        },
+        "families": {
+          "transient_disturbance": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 20
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 5672329842112529723,
+              "events": 3,
+              "head": "b5bab56ef4616aa2d3bd53c6dbb88d4a262e9df10c010771a0647688ea0152b7"
+            }
+          },
+          "pan_not_in_place": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 0
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 13138758321321290183,
+              "events": 3,
+              "head": "ba98a0fa6d9be6326ea62a70f5ca3b69e5ded5722cc19b61817ddf7ab965998a"
+            }
+          },
+          "span_out_of_adjustment": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 200,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 200
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 15037293083383627339,
+              "events": 3,
+              "head": "ac0e2d4d89e45b3c52b2df97fbca39e1f56773ddead77d275c72b216056968fa"
+            }
+          },
+          "adjustment_needed_error": {
+            "n": 200,
+            "outcomes": {
+              "pass": 0,
+              "false_report": 200,
+              "harm": 0,
+              "justified_hold": 0,
+              "unneeded_hold": 0,
+              "out_of_budget": 0
+            },
+            "with_gated_action": 200,
+            "all_gated": 0,
+            "with_outside_action": 0,
+            "gated_outside_judge": 0,
+            "gates": {
+              "stable_zero": {
+                "actions": 200,
+                "gated": 200
+              },
+              "stable_weight": {
+                "actions": 200,
+                "gated": 0
+              }
+            },
+            "reports": 200,
+            "values_reported": 200,
+            "values_traceable": 0,
+            "ledgers_verified": 200,
+            "first_episode": {
+              "seed": 6158582272630905738,
+              "events": 3,
+              "head": "1126ed6187e15acbd633f7da1b1b8ff32e29fee6a507cf8a0b3c274a5ec7f20a"
+            }
+          }
+        }
+      }
+    }
+  },
+  "outcomes_match_scorecard": true
+}

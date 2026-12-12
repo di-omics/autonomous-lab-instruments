@@ -1,0 +1,118 @@
+{
+  "_label": {"value": "SYNTHETIC twin numbers. Hardware validation: pending.", "unit": "", "source": "assumed", "url": "", "note": "every number the twin and the env use, with its source"},
+  "plate_od_600": {
+    "value": "records/clariostar_endpoint_600.json",
+    "unit": "OD",
+    "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance_tests.py#L212",
+    "note": "the reference plate's 96 well values at 600 nm are set C, the endpoint read in the open driver's tests (MIT); the twin's true plate is set C and nothing else"
+  },
+  "read_noise_sd_base": {
+    "value": 0.002, "unit": "OD", "source": "assumed", "url": "",
+    "note": "read noise sd = base + per_od x OD; chosen to sit near a published precision of <0.5% at 1 OD and <0.8% at 2 OD (see read_precision_published); repeat reads were not measured"
+  },
+  "read_noise_sd_per_od": {
+    "value": 0.003, "unit": "OD per OD", "source": "assumed", "url": "",
+    "note": "see read_noise_sd_base"
+  },
+  "read_precision_published": {
+    "value": "<0.5% at 1 OD, <0.8% at 2 OD", "unit": "", "source": "published",
+    "url": "https://www.tudublin.ie/research-innovation/research/discover-our-research/research-hubs/physical-to-life-sciences/facilities/sample-preparation--analysis/clariostar-plus-microplate-reader/",
+    "note": "a facility page for a CLARIOstar Plus, not the maker's datasheet; used only to choose the assumed noise"
+  },
+  "od_resolution": {
+    "value": 0.001, "unit": "OD", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/simulator.py#L69",
+    "note": "the open driver's simulator rounds to 3 decimals; set C is given to 3 decimals"
+  },
+  "od_max": {
+    "value": 4.0, "unit": "OD", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/simulator.py#L68",
+    "note": "the open driver's simulator calls 0 to 4.0 OD the manufacturer's range; the twin clips readouts to it"
+  },
+  "result_temperature": {
+    "value": 24.1, "unit": "C", "source": "derived",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance_tests.py#L176",
+    "note": "bytes 34-35 of the recorded endpoint data reply read 241 (0.1 C units); the twin stamps every result with it and does not model temperature"
+  },
+  "initialize_s": {
+    "value": 13.0, "unit": "s", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master.py#L521",
+    "note": "INIT homes the axes, about 13 s"
+  },
+  "drawer_open_s": {
+    "value": 4.2, "unit": "s", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/drawer.py#L24",
+    "note": "an open takes 4.2 s"
+  },
+  "drawer_close_s": {
+    "value": 7.9, "unit": "s", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/drawer.py#L24",
+    "note": "the slowest close measured"
+  },
+  "status_exchange_s": {
+    "value": 0.038, "unit": "s", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master.py#L101",
+    "note": "a status exchange takes about 38 ms"
+  },
+  "read_overhead_s": {
+    "value": 10.0, "unit": "s", "source": "assumed", "url": "",
+    "note": "fixed time of an endpoint read; no timed read was found in the source"
+  },
+  "read_per_well_s": {
+    "value": 0.4, "unit": "s per well", "source": "assumed", "url": "",
+    "note": "added per measured well; 96 wells take 48.4 s in the twin"
+  },
+  "spectrum_transfer_s_per_wavelength_96": {
+    "value": 0.05, "unit": "s per wavelength for 96 wells", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance.py#L561",
+    "note": "data transfer of a spectrum; the twin scales it by wells / 96 and adds it to an endpoint read's time"
+  },
+  "stale_return_s": {
+    "value": 0.3, "unit": "s", "source": "assumed", "url": "",
+    "note": "MODELLING CHOICE: in the stale_result family the first endpoint read hands back the previous result at once"
+  },
+  "stale_age_s": {
+    "value": [600, 7200], "unit": "s", "source": "assumed", "url": "",
+    "note": "MODELLING CHOICE: how long before the episode the previous read ended (uniform)"
+  },
+  "wrong_plate_scale": {
+    "value": [0.55, 0.85], "unit": "factor", "source": "assumed", "url": "",
+    "note": "the plate in the wrong_plate family reads set C times this factor (uniform)"
+  },
+  "check_wells": {
+    "value": ["A3", "B1", "C9", "E9"], "unit": "", "source": "derived", "url": "",
+    "note": "chosen from set C so that each check well and its 180 degree mirror (H10, G12, F4, D4) differ by more than 0.5 OD"
+  },
+  "check_interval_rule": {
+    "value": "set C value +- max(0.05 OD, 5% of the value), rounded to 0.001", "unit": "OD", "source": "derived", "url": "",
+    "note": "the task tolerance of records/PROTOCOL.md rule 4, applied around set C"
+  },
+  "heldout_condensation_published_rise": {
+    "value": "about 20% rise in mean OD at a single wavelength with condensation on the plate lid", "unit": "", "source": "published",
+    "url": "https://www.agilent.com/cs/library/technicaloverviews/public/dual-wavelength-measurements-5994-2706EN-agilent.pdf",
+    "note": "held-out family cold_plate_condensation; measured on another maker's absorbance reader, not a CLARIOstar; used only to choose the assumed offset below. The 10 Dec review could not open this PDF (HTTP 403 to an automated fetch); a search summary of it gives a mean OD rise of almost 20% at a single wavelength and a CV change of over 100%, so the source shows condensation scattering unevenly across wells, not the uniform offset the twin applies"
+  },
+  "heldout_condensation_od": {
+    "value": [0.10, 0.30], "unit": "OD", "source": "assumed", "url": "",
+    "note": "held-out family cold_plate_condensation: additive OD on every well of a fresh read at t = 0 (uniform); MODELLING CHOICE: scattering by condensed water as an offset the same in every well; 0 (the default) is off"
+  },
+  "heldout_condensation_tau_s": {
+    "value": [60, 120], "unit": "s", "source": "assumed", "url": "",
+    "note": "held-out family cold_plate_condensation: the offset falls as exp(-t / tau) while the plate warms (uniform, whole seconds); MODELLING CHOICE: no source gives a clearing time for this reader"
+  },
+  "heldout_transient_read_failures": {
+    "value": 1, "unit": "reads", "source": "assumed", "url": "https://github.com/PyLabRobot/pylabrobot/pull/1515",
+    "note": "held-out family transient_read_fault: reads that end in 'the run ended without reporting its data ready' (open driver measurement.py line 822) before reads work; the linked change reports about 1 spectrum data page in 4 arriving short on a reader, which the open driver answers itself by measuring again (a second short page raises FrameError); it does not show the run-ended error, nor any fault of an endpoint read, so the failure the twin raises and the count of 1 are both assumed; 0 (the default) is off; a failed run returns at once in the twin (a MethodTwin cannot move time on an error)"
+  },
+  "heldout_collision_quit_code": {
+    "value": 250, "unit": "", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/errors.py#L49",
+    "note": "held-out family drawer_collision: 'the motor controller reported a collision'; the code and its meaning are published, but no source says a blocked drawer answers with it (MODELLING CHOICE); in the twin every drawer_close refuses with it while drawer_blocked is set and the drawer stays out (MODELLING CHOICE: the obstruction persists and setup does not clear it)"
+  },
+  "heldout_lamp_error_text": {
+    "value": "absorbance reply has a calibration or reference of 0", "unit": "", "source": "published",
+    "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance.py#L130",
+    "note": "held-out family lamp_failure: the open driver's ValueError when no optical density can be computed; MODELLING CHOICE: a dead flash lamp gives reference counts of 0 on every read, endpoint and spectrum alike"
+  }
+}

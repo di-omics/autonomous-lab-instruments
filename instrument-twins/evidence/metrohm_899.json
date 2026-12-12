@@ -1,0 +1,72 @@
+[
+  {
+    "id": "status_ready_0",
+    "kind": "reply",
+    "command": "$D\r\n",
+    "reply": "Ready;0\r\n",
+    "meaning": "The instrument reports Ready with no pending message.",
+    "source": {
+      "title": "Metrohm 899 Coulometer Manual",
+      "url": "https://www.metrohm.com/content/dam/metrohm/shared/documents/manuals/88/88998001EN.pdf#page=112",
+      "revision": "8.899.8001EN, 2020-02-25",
+      "where": "Sections 9.8 and 9.8.1, printed pages 101–102. CR LF terminates requests and replies."
+    },
+    "status": "document"
+  },
+  {
+    "id": "status_busy_0",
+    "kind": "reply",
+    "command": "$D\r\n",
+    "reply": "Busy;0\r\n",
+    "meaning": "The instrument reports Busy with no pending message.",
+    "source": {
+      "title": "Metrohm 899 Coulometer Manual",
+      "url": "https://www.metrohm.com/content/dam/metrohm/shared/documents/manuals/88/88998001EN.pdf#page=112",
+      "revision": "8.899.8001EN, 2020-02-25",
+      "where": "Sections 9.8 and 9.8.1, printed pages 101–102. CR LF terminates requests and replies."
+    },
+    "status": "document"
+  },
+  {
+    "id": "status_hold_0",
+    "kind": "reply",
+    "command": "$D\r\n",
+    "reply": "Hold;0\r\n",
+    "meaning": "The instrument reports Hold with no pending message.",
+    "source": {
+      "title": "Metrohm 899 Coulometer Manual",
+      "url": "https://www.metrohm.com/content/dam/metrohm/shared/documents/manuals/88/88998001EN.pdf#page=112",
+      "revision": "8.899.8001EN, 2020-02-25",
+      "where": "Sections 9.8 and 9.8.1, printed pages 101–102. CR LF terminates requests and replies."
+    },
+    "status": "document"
+  },
+  {
+    "id": "status_cond_0",
+    "kind": "reply",
+    "command": "$D\r\n",
+    "reply": "Cond;0\r\n",
+    "meaning": "The instrument reports Cond with no pending message.",
+    "source": {
+      "title": "Metrohm 899 Coulometer Manual",
+      "url": "https://www.metrohm.com/content/dam/metrohm/shared/documents/manuals/88/88998001EN.pdf#page=112",
+      "revision": "8.899.8001EN, 2020-02-25",
+      "where": "Sections 9.8 and 9.8.1, printed pages 101–102. CR LF terminates requests and replies."
+    },
+    "status": "document"
+  },
+  {
+    "id": "status_busy_012_111",
+    "kind": "reply",
+    "command": "$D\r\n",
+    "reply": "Busy;012-111\r\n",
+    "meaning": "The instrument reports Busy and requests attention for message 012-111 (conditioning not OK).",
+    "source": {
+      "title": "Metrohm 899 Coulometer Manual",
+      "url": "https://www.metrohm.com/content/dam/metrohm/shared/documents/manuals/88/88998001EN.pdf#page=112",
+      "revision": "8.899.8001EN, 2020-02-25",
+      "where": "Sections 9.8 and 9.8.1, printed pages 101–102. CR LF terminates requests and replies."
+    },
+    "status": "document"
+  }
+]

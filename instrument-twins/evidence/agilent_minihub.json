@@ -1,0 +1,13 @@
+[
+  {
+    "id": "get_current_position",
+    "kind": "method",
+    "meaning": "The vendor method returns a status code and sets a floating-point position in degrees. A successful read also produces the completion event.",
+    "source": {
+      "title": "Agilent G5584A Labware MiniHub User Guide",
+      "url": "https://automation.help.agilent.com/AutomationSolutionsKB14/Labware%20MiniHub%20User%20Guide/ActiveX.09.4.html",
+      "where": "Labware MiniHub ActiveX methods, GetCurrentPosition"
+    },
+    "status": "document"
+  }
+]

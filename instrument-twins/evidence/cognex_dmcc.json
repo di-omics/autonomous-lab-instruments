@@ -1,0 +1,522 @@
+[
+ {
+  "id": "header_default",
+  "kind": "command",
+  "command": "||>",
+  "reply": null,
+  "meaning": "default header: no checksum, no command id",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Command Header Syntax, Examples table, row 1"
+  },
+  "status": "document"
+ },
+ {
+  "id": "header_command_id",
+  "kind": "command",
+  "command": "||0:123>",
+  "reply": null,
+  "meaning": "header with no checksum and command id 123",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Command Header Syntax, Examples table, row 2"
+  },
+  "status": "document"
+ },
+ {
+  "id": "header_checksum",
+  "kind": "command",
+  "command": "||1>",
+  "reply": null,
+  "meaning": "header with checksum on (byte rule not shown, so not built)",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Command Header Syntax, Examples table, row 3"
+  },
+  "status": "document"
+ },
+ {
+  "id": "footer_example",
+  "kind": "command",
+  "command": "||>trigger on\r\n",
+  "reply": null,
+  "meaning": "full command with default header and CR LF footer; command names are case insensitive",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Command Syntax, the example line; Footer section"
+  },
+  "status": "document"
+ },
+ {
+  "id": "trigger_on_command",
+  "kind": "command",
+  "command": "||>TRIGGER ON\r\n",
+  "reply": null,
+  "meaning": "software trigger on",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Reader Response, Examples table, TRIGGER row"
+  },
+  "status": "document"
+ },
+ {
+  "id": "trigger_extended_exchange",
+  "kind": "exchange",
+  "command": "||>TRIGGER ON\r\n",
+  "reply": "||[0]\r\n||[1]<decoded data or no-read response in base64>\r\n",
+  "meaning": "extended mode: an acknowledgement with status 0, then a reader-initiated read-string (status 1) whose data is base64; the angle-bracket text is the document's placeholder, not a literal",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Reader Response, Examples table, TRIGGER row, extended column"
+  },
+  "status": "document",
+  "placeholder": true
+ },
+ {
+  "id": "trigger_silent_reply",
+  "kind": "reply",
+  "command": "||>TRIGGER ON\r\n",
+  "reply": "<decoded data or no-read response>",
+  "meaning": "silent mode: the data alone. Both maker pages say silent command responses are sent 'without a header or footer', so there is no terminator; the angle-bracket text is the document's placeholder",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Reader Response, Examples table, TRIGGER row, silent column; and the Silent format description ('without a header or footer')"
+  },
+  "status": "document",
+  "placeholder": true,
+  "mode": "silent"
+ },
+ {
+  "id": "get_datamatrix_extended",
+  "kind": "exchange",
+  "command": "||>GET SYMBOL.DATAMATRIX\r\n",
+  "reply": "||[0]ON\r\n",
+  "meaning": "extended mode: status 0, value ON",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Reader Response, Examples table, GET row"
+  },
+  "status": "document"
+ },
+ {
+  "id": "get_datamatrix_silent",
+  "kind": "reply",
+  "command": "||>GET SYMBOL.DATAMATRIX\r\n",
+  "reply": "ON",
+  "meaning": "silent mode: the value alone, with no header and no footer (Silent format description)",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Reader Response, Examples table, GET row, silent column"
+  },
+  "status": "document",
+  "mode": "silent"
+ },
+ {
+  "id": "set_datamatrix_extended",
+  "kind": "exchange",
+  "command": "||>SET SYMBOL.DATAMATRIX ON\r\n",
+  "reply": "||[0]\r\n",
+  "meaning": "extended mode: empty acknowledgement; silent mode sends no response",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Reader Response, Examples table, SET row"
+  },
+  "status": "document"
+ },
+ {
+  "id": "get_datamatrix_extended_guide",
+  "kind": "exchange",
+  "command": "||>GET SYMBOL.DATAMATRIX\r\n",
+  "reply": "||[0]ON\r\n",
+  "meaning": "same example in the programming guide",
+  "source": {
+   "title": "DataMan Communications and Programming Guide: Command Syntax",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/Comms_Prog_Manual/Content/Topics/PDF/DMCAP/CommandSyntax.htm",
+   "revision": "Revision 6.2.5.3, 2021 August 23",
+   "where": "Examples under Reader Response"
+  },
+  "status": "document"
+ },
+ {
+  "id": "status_0",
+  "kind": "reply",
+  "command": null,
+  "reply": "||[0]\r\n",
+  "meaning": "the empty acknowledgement with status 0, as shown in the Examples table, SET row, extended column",
+  "source": {
+   "title": "DataMan Communications and Programming Guide: Command Syntax",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/Comms_Prog_Manual/Content/Topics/PDF/DMCAP/CommandSyntax.htm",
+   "revision": "Revision 6.2.5.3, 2021 August 23",
+   "where": "Examples table under Reader Response, SET SYMBOL.DATAMATRIX ON row, extended response"
+  },
+  "status": "document",
+  "code": 0
+ },
+ {
+  "id": "response_header_rule",
+  "kind": "error",
+  "command": null,
+  "reply": null,
+  "meaning": "the response header format and the status list as printed; no page shows an error reply line, so a line such as ||[101] + CR LF is assembled from this rule, not shown",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Reader Response: response header, command-id, status, status code list"
+  },
+  "status": "document",
+  "header_format": "||checksum:command-id[status]",
+  "command_id_rule": "The command-id sent to the reader is returned in the response header.",
+  "checksum_rule": "The response uses the same checksum format as the command sent to the reader.",
+  "codes": {
+   "0": "no error",
+   "1": "reader initiated read-string",
+   "100": "unidentified error",
+   "101": "command invalid",
+   "102": "parameter invalid or missing feature",
+   "103": "checksum incorrect",
+   "104": "parameter rejected/altered due to reader state",
+   "105": "assigned wireless reader is not accessible for the base station"
+  },
+  "codes_guide": {
+   "102": "parameter invalid",
+   "105": "reader unavailable (offline)"
+  }
+ },
+ {
+  "id": "string_escapes",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "string arguments are in double quotes; quote, backslash, pipe, tab, CR and LF are backslash escaped",
+  "source": {
+   "title": "DMCC Reference: DataMan Control Commands Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+   "revision": "Revision 6.2.5.179, 2021 September 08",
+   "where": "Command Syntax, Arguments: String"
+  },
+  "status": "document",
+  "escapes": {
+   "\"": "\\\"",
+   "\\": "\\\\",
+   "|": "\\|",
+   "\t": "\\t",
+   "\r": "\\r",
+   "\n": "\\n"
+  }
+ },
+ {
+  "id": "get_device_type",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "DEVICE.TYPE: device type, GET only, no arguments, all platforms; command assembled from the syntax. The page shows no syntax line and no reply: the assembled_command is built from the overview's syntax rules and this page's name and action, and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: DEVICE.TYPE",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10157596208.htm",
+   "where": "Actions: GET Property; Arguments: None; Platforms: ALL",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>GET DEVICE.TYPE\r\n",
+  "page_shows": {
+   "name": "DEVICE.TYPE",
+   "actions": "GET Property",
+   "arguments": "None",
+   "platforms": "ALL",
+   "version": "3.0.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "get_firmware_version",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "DEVICE.FIRMWARE-VER: firmware version, GET only, all platforms; command assembled from the syntax. The page shows no syntax line and no reply: the assembled_command is built from the overview's syntax rules and this page's name and action, and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: DEVICE.FIRMWARE-VER",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10157606640.htm",
+   "where": "Actions: GET Property; Arguments: None; Platforms: ALL",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>GET DEVICE.FIRMWARE-VER\r\n",
+  "page_shows": {
+   "name": "DEVICE.FIRMWARE-VER",
+   "actions": "GET Property",
+   "arguments": "None",
+   "platforms": "ALL",
+   "version": "3.0.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "get_device_name",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "DEVICE.NAME: SET/GET property, 1 string argument, all platforms. The page shows no syntax line and no reply: the assembled_command is built from the overview's syntax rules and this page's name and action, and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: DEVICE.NAME",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10157617392.htm",
+   "where": "Actions: SET/GET Property; Arguments: string; Platforms: ALL",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>GET DEVICE.NAME\r\n",
+  "page_shows": {
+   "name": "DEVICE.NAME",
+   "actions": "SET/GET Property",
+   "arguments": "1 row, type string, range and meaning blank",
+   "platforms": "ALL",
+   "version": "3.0.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "set_device_name",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "set the device name; the string argument is quoted per the syntax page; the name text is an example chosen here. The page shows no syntax line and no reply: the assembled_command is built from the overview's syntax rules and this page's name and action, and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: DEVICE.NAME",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10157617392.htm",
+   "where": "Actions: SET/GET Property; Arguments: string",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>SET DEVICE.NAME \"line-3\"\r\n",
+  "page_shows": {
+   "name": "DEVICE.NAME",
+   "actions": "SET/GET Property",
+   "arguments": "1 row, type string, range and meaning blank",
+   "platforms": "ALL",
+   "version": "3.0.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "set_response_extended",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "COM.DMCC-RESPONSE mode, range [0|1], '0: Silent (default)' on this page; the value 1 = Extended is stated in the Programming Guide, Command Syntax ('Extended: (1)'), not on this page or the overview. The page shows no syntax line: the assembled_command is built from the syntax rules and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: COM.DMCC-RESPONSE",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10156534528.htm",
+   "where": "Arguments: mode, range [0|1], 0: Silent (default)",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>SET COM.DMCC-RESPONSE 1\r\n",
+  "page_shows": {
+   "name": "COM.DMCC-RESPONSE",
+   "actions": "SET/GET Property",
+   "arguments": "mode, range [0|1], 0: Silent (default); no meaning given for 1",
+   "platforms": "ALL",
+   "version": "3.0.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "get_response_mode",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "read the response mode. The page shows no syntax line and no reply: the assembled_command is built from the overview's syntax rules and this page's name and action, and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: COM.DMCC-RESPONSE",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10156534528.htm",
+   "where": "Actions: SET/GET Property",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>GET COM.DMCC-RESPONSE\r\n",
+  "page_shows": {
+   "name": "COM.DMCC-RESPONSE",
+   "actions": "SET/GET Property",
+   "arguments": "mode, range [0|1]",
+   "platforms": "ALL",
+   "version": "3.0.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "get_trigger_state",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "current trigger state, int range [0|1], 0 = off. The page shows no syntax line and no reply: the assembled_command is built from the overview's syntax rules and this page's name and action, and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: TRIGGER (GET)",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10153326640.htm",
+   "where": "Actions: GET Property; Arguments: state int [0|1]; Version 3.6.0",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>GET TRIGGER\r\n",
+  "page_shows": {
+   "name": "TRIGGER",
+   "description": "Get current state of the trigger.",
+   "actions": "GET Property",
+   "arguments": "state, int, range [0|1], 0: Off; no meaning given for 1",
+   "platforms": "ALL",
+   "version": "3.6.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "trigger_off_command",
+  "kind": "command",
+  "command": null,
+  "reply": null,
+  "meaning": "TRIGGER takes 1 bool argument (ON or OFF); the page explains only ON. The page shows no syntax line and no reply: the assembled_command is built from the overview's syntax rules and this page's name and action, and is not shown in this form in any document.",
+  "source": {
+   "title": "DMCC Reference: TRIGGER",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10153321456.htm",
+   "where": "Arguments: state bool; Meaning: ON starts the scanning process",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "assembled_command": "||>TRIGGER OFF\r\n",
+  "page_shows": {
+   "name": "TRIGGER",
+   "description": "Software Trigger",
+   "actions": "(empty)",
+   "arguments": "state, bool; meaning given for ON only",
+   "platforms": "ALL",
+   "version": "3.0.0"
+  },
+  "assembled_from": [
+   "header_default",
+   "footer_example",
+   "get_datamatrix_extended",
+   "set_datamatrix_extended",
+   "string_escapes"
+  ]
+ },
+ {
+  "id": "platforms_370",
+  "kind": "reply",
+  "command": null,
+  "reply": null,
+  "meaning": "the Action Commands overview names DM370 for DEVICE.LOG, HPIT.*, MOTION-DETECTION.*, OUTPUT.USER1/2, TRAIN.FOCUS, TUNE.START/CANCEL, WEBHMI.*; TRIGGER is listed for ALL",
+  "source": {
+   "title": "DMCC Reference: Action Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/Action.overview.htm",
+   "where": "table of action commands and supported platforms",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "info_only": true
+ },
+ {
+  "id": "platforms_device",
+  "kind": "reply",
+  "command": null,
+  "reply": null,
+  "meaning": "the System Commands overview lists DEVICE.TYPE, DEVICE.NAME, DEVICE.FIRMWARE-VER for ALL platforms",
+  "source": {
+   "title": "DMCC Reference: System Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/System.overview.htm",
+   "where": "table of system commands and supported platforms",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "info_only": true
+ },
+ {
+  "id": "platforms_com",
+  "kind": "reply",
+  "command": null,
+  "reply": null,
+  "meaning": "the Communication Commands overview lists COM.DMCC-RESPONSE for ALL platforms",
+  "source": {
+   "title": "DMCC Reference: Communication Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/Communication.overview.htm",
+   "where": "table row COM.DMCC-RESPONSE",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "info_only": true
+ },
+ {
+  "id": "platforms_symbology",
+  "kind": "reply",
+  "command": null,
+  "reply": null,
+  "meaning": "SYMBOL.DATAMATRIX (idp10155728080.htm): SET/GET Property, state bool, no default stated; platforms 'ALL except for DM150QL, DM260QL, DM300L, DM503L, and DM503QL', so the DM370 is not excluded",
+  "source": {
+   "title": "DMCC Reference: Symbology Overview",
+   "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/Symbology.overview.htm",
+   "where": "table row SYMBOL.DATAMATRIX; and its page idp10155728080.htm",
+   "revision": "Revision 6.2.5.179, 2021 September 08"
+  },
+  "status": "document",
+  "info_only": true
+ }
+]

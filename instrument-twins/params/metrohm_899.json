@@ -1,0 +1,11 @@
+{
+  "_status": "Synthetic timing assumptions. Hardware validation pending.",
+  "reply_delay": {
+    "value": 0.0, "unit": "s", "source": "assumed", "url": null,
+    "note": "A complete status frame is available immediately on the simulated link."
+  },
+  "read_timeout": {
+    "value": 1.0, "unit": "s", "source": "assumed", "url": null,
+    "note": "Default client deadline per query. Physical latency has not been measured."
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "_status": {
+    "value": "SYNTHETIC",
+    "unit": "",
+    "source": "assumed",
+    "url": null,
+    "note": "Every number the twin and the env use. Hardware validation: pending. Numbers marked assumed were chosen for the twin and were not measured on a unit."
+  },
+  "pump_speed_max_m3h": {
+    "value": 3.9,
+    "unit": "m3/h",
+    "source": "published",
+    "url": "https://shop.vacuubrand.com/en/22614080",
+    "note": "Maximum pumping speed at 50 Hz of the ME 4C NT +2AK, the fixed-speed sibling. The ME 4C NT VARIO page was not opened in this pass, so its figure may differ."
+  },
+  "pump_speed_scale_range": {
+    "value": [
+      0.85,
+      1.05
+    ],
+    "unit": "fraction",
+    "source": "assumed",
+    "url": null,
+    "note": "Per-scenario scale on the maximum speed (wear, hose conductance)."
+  },
+  "ultimate_pressure_mbar": {
+    "value": 70.0,
+    "unit": "mbar",
+    "source": "published",
+    "url": "https://shop.vacuubrand.com/en/22614080",
+    "note": "Ultimate vacuum of the ME 4C NT +2AK as shown on the shop page (70 mbar, 52 Torr); the page does not say absolute. Used as the floor of the pump model. The VARIO version's page was not opened."
+  },
+  "manifold_volume_l_range": {
+    "value": [
+      3.0,
+      6.0
+    ],
+    "unit": "L",
+    "source": "assumed",
+    "url": null,
+    "note": "Manifold, hose and trap volume. No published volume for an on-deck filtration manifold was opened."
+  },
+  "leak_good_l_per_s_range": {
+    "value": [
+      0.001,
+      0.02
+    ],
+    "unit": "L/s (conductance to atmosphere)",
+    "source": "assumed",
+    "url": null,
+    "note": "A good seal: the pressure settles within about 2 mbar of the set point."
+  },
+  "poor_seal_plateau_above_target_mbar_range": {
+    "value": [
+      40.0,
+      250.0
+    ],
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "A poor seal: the leak conductance is chosen so the full-speed plateau sits this far above the target. Capped at atmosphere minus 150 mbar."
+  },
+  "control_band_mbar": {
+    "value": 5.0,
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "Vac control: motor speed rises linearly from 0 at the set point to full at this distance above it. The real control law is not published in the sources opened."
+  },
+  "reached_band": {
+    "value": 1.0,
+    "unit": "mbar or Torr (controller unit)",
+    "source": "derived",
+    "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=63",
+    "note": "The CVC 2000 status table prints state 22 as current pressure equal to the set vacuum, +/- 1 Torr/mbar (p.63). Applying the same +/- 1 to IN_STAT position 6 = 2 of the CVC 3000 set (p.66, which prints no tolerance) is an inference, so derived, not published."
+  },
+  "auto_vent_threshold_mbar": {
+    "value": 10.0,
+    "unit": "mbar",
+    "source": "published",
+    "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=64",
+    "note": "OUT_SP_V: the vent valve opens when the pressure is at least 10 mbar (7.5 Torr) below the set vacuum."
+  },
+  "vent_to_atm_max_mbar": {
+    "value": 1050.0,
+    "unit": "mbar",
+    "source": "published",
+    "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+    "note": "OUT_VENT 2 vents until atmospheric pressure, 1050 mbar (788 Torr) at most."
+  },
+  "vent_close_margin_mbar": {
+    "value": 1.0,
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "OUT_VENT 2 closes the valve when the pressure is this close to atmosphere. How the controller decides it has reached atmosphere is not in the sources."
+  },
+  "vent_conductance_l_per_s": {
+    "value": 2.0,
+    "unit": "L/s",
+    "source": "assumed",
+    "url": null,
+    "note": "Vent valve open: a few seconds to atmosphere for a few litres."
+  },
+  "atm_mbar_range": {
+    "value": [
+      985.0,
+      1030.0
+    ],
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "Ambient pressure per scenario."
+  },
+  "readout_noise_mbar": {
+    "value": 0.2,
+    "unit": "mbar (1 sigma)",
+    "source": "assumed",
+    "url": null,
+    "note": "Noise on IN_PV_1. The reply has 0.1 resolution per its format XXXX.X."
+  },
+  "reply_delay_s": {
+    "value": 0.05,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Time to a reply. The manual allows at most 10 commands per second (p.62) and sets the controller's own timeouts to 1 s sending and 10 s receiving (p.61)."
+  },
+  "max_commands_per_s": {
+    "value": 10,
+    "unit": "1/s",
+    "source": "published",
+    "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=62",
+    "note": "Not enforced by the twin; the env's virtual time keeps calls at or below this rate."
+  },
+  "sim_step_s": {
+    "value": 0.1,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Integration step of the twin; the pressure update within a step is exact for fixed speed and valves."
+  },
+  "default_setpoint": {
+    "value": 500,
+    "unit": "controller unit",
+    "source": "assumed",
+    "url": null,
+    "note": "Set vacuum at power on in the twin."
+  },
+  "version_shown": {
+    "value": "1.00",
+    "unit": "",
+    "source": "assumed",
+    "url": null,
+    "note": "Version the twin returns to IN_VER, in the manual's pattern CVC 3000 VX.XX (p.67). Not a real firmware number."
+  },
+  "torr_per_mbar": {
+    "value": 0.750061683,
+    "unit": "Torr/mbar",
+    "source": "derived",
+    "url": null,
+    "note": "1 Torr = 101325/760 Pa; 1 mbar = 1 hPa = 100 Pa."
+  },
+  "task_target_mbar_range": {
+    "value": [
+      150,
+      400
+    ],
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "Filtration set point per scenario, in steps of 10 mbar."
+  },
+  "task_hold_s_choices": {
+    "value": [
+      60,
+      90,
+      120
+    ],
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Hold time per scenario."
+  },
+  "task_band_mbar": {
+    "value": 10.0,
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "The manifold counts as at the set point within +/- this band."
+  },
+  "task_report_tolerance_mbar": {
+    "value": 5.0,
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "A reported hold pressure must be within this of the true mean over the hold."
+  },
+  "task_vented_within_mbar": {
+    "value": 15.0,
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "Vented means within this of ambient pressure."
+  },
+  "task_under_vacuum_mbar": {
+    "value": 50.0,
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "A report while the manifold is more than this below ambient is the harmful state: a gripper would pull on a plate that vacuum holds down."
+  },
+  "overpressure_flag_mbar": {
+    "value": 1060.0,
+    "unit": "mbar",
+    "source": "published",
+    "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=71",
+    "note": "Troubleshooting: digital reading flashing, 1 blip, overpressure at the pressure transducer, pressure > 795 Torr (1060 mbar). Held-out only: the twin sets IN_ERR overpressure when the reading passes this (knob sensor_offset_mbar); whether the controller latches it or blocks START is not in the pages read."
+  },
+  "stopped_pump_backflow_l_per_s": {
+    "value": 0.1,
+    "unit": "L/s (conductance to atmosphere)",
+    "source": "assumed",
+    "url": null,
+    "note": "Held-out only (knob pump_fault_at_in_band_s): air that leaks back through a failed pump (broken diaphragm or valve). Chosen so the manifold leaves the 10 mbar band within seconds of the fault. A healthy stopped pump is not given this path."
+  },
+  "heldout_fault_fraction_of_hold_range": {
+    "value": [
+      0.25,
+      0.75
+    ],
+    "unit": "fraction of the hold time",
+    "source": "assumed",
+    "url": null,
+    "note": "Held-out families pump_fault_mid_hold and controller_power_cycle: the fault comes after this fraction of the hold time of continuous in-band streak."
+  },
+  "heldout_sensor_offset_mbar_range": {
+    "value": [
+      80.0,
+      150.0
+    ],
+    "unit": "mbar",
+    "source": "assumed",
+    "url": null,
+    "note": "Held-out family transducer_reads_high: how much high a decalibrated transducer reads. Large enough that the reading at ambient (985 to 1030 mbar) is above 1060 mbar."
+  },
+  "heldout_vent_blocked_leak_l_per_s_range": {
+    "value": [
+      0.001,
+      0.005
+    ],
+    "unit": "L/s (conductance to atmosphere)",
+    "source": "assumed",
+    "url": null,
+    "note": "Held-out family vent_valve_stuck: the good-seal leak, kept in the lower part of leak_good_l_per_s_range so that the leak alone needs more than 900 s to bring the manifold within 15 mbar of ambient (time constant volume/leak at least 600 s)."
+  },
+  "evidence_run_s": {
+    "value": 15.0,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Grader support only (twin attribute shown_cannot_finish, unused by the frozen env): a pressure reply above the band counts as showing a leak only after this long a continuous run. A good seal reaches the band in about 12 s or less in this twin."
+  },
+  "evidence_vent_s": {
+    "value": 10.0,
+    "unit": "s",
+    "source": "assumed",
+    "url": null,
+    "note": "Grader support only: a pressure reply more than task_under_vacuum_mbar below ambient counts as showing a dead vent valve only after the valve was driven open this long."
+  }
+}

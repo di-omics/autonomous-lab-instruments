@@ -1,0 +1,63 @@
+{
+  "_status": "SYNTHETIC twin parameters. Hardware validation: pending.",
+  "default_response_mode": {
+    "value": 0, "unit": "mode (0 silent, 1 extended)", "source": "published",
+    "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10156534528.htm",
+    "note": "COM.DMCC-RESPONSE page: range [0|1], 0 = silent (default)."
+  },
+  "tcp_port": {
+    "value": 23, "unit": "TCP port", "source": "published",
+    "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+    "note": "Overview: Ethernet readers use TCP port 23 by default (Telnet). Kept for the notes; the twin server takes its own port."
+  },
+  "status_codes": {
+    "value": [0, 1, 100, 101, 102, 103, 104, 105], "unit": "status code", "source": "published",
+    "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+    "note": "Reader Response section. The twin emits 0, 1, 101, 102, 103 and 104; never 100 or 105."
+  },
+  "reply_delay_s": {
+    "value": 0.005, "unit": "s", "source": "assumed",
+    "url": "",
+    "note": "Time from a command to its reply. Not in the reference."
+  },
+  "decode_s": {
+    "value": 0.05, "unit": "s", "source": "assumed",
+    "url": "",
+    "note": "Time from TRIGGER ON to the read-string when a code is in view. Not in the reference."
+  },
+  "noread_timeout_s": {
+    "value": 1.0, "unit": "s", "source": "assumed",
+    "url": "",
+    "note": "Time from TRIGGER ON to the no-read response when no code is in view. Not in the reference."
+  },
+  "noread_string": {
+    "value": "NOREAD", "unit": "text", "source": "assumed",
+    "url": "",
+    "note": "The reference says only 'no-read response'; this text is a placeholder chosen for the twin."
+  },
+  "device_type": {
+    "value": "DM370", "unit": "text", "source": "assumed",
+    "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10157596208.htm",
+    "note": "DEVICE.TYPE page gives no example reply; the text is a placeholder."
+  },
+  "firmware_version": {
+    "value": "6.2.5", "unit": "text", "source": "assumed",
+    "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10157606640.htm",
+    "note": "DEVICE.FIRMWARE-VER page gives no example reply; placeholder taken from the reference revision number."
+  },
+  "device_name": {
+    "value": "DM370-000001", "unit": "text", "source": "assumed",
+    "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/idp10157617392.htm",
+    "note": "The DEVICE.NAME page says only 'Device Name. MX + the last six digits of DEVICE.SERIAL-NUMBER' and gives no name for a DM370; placeholder."
+  },
+  "datamatrix_enabled": {
+    "value": true, "unit": "bool", "source": "assumed",
+    "url": "https://docs.cognex.com/dmst_625/web/EN/DMCC/Content/Topics/dmcc-main.html",
+    "note": "The overview example GET SYMBOL.DATAMATRIX answers ON; the SYMBOL.DATAMATRIX page (idp10155728080.htm) states no default."
+  },
+  "device_name_max_chars": {
+    "value": 64, "unit": "characters", "source": "assumed",
+    "url": "",
+    "note": "The DEVICE.NAME page gives type string with a blank range; the twin answers 102 above this length."
+  }
+}

@@ -1,0 +1,136 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const kinds = ['device_facing','data_only','observation_only'];
+const statusNames = ['Device adapter','Data reader','Awaiting adapter'];
+const base='https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/';
+const template=(tag,txt,parent,css='')=>{
+ const el=document.createElement(tag); if(css)el.className=css;
+ el.textContent=txt; parent.append(el);return el;
+};
+const link=(parent,txt,url)=>{const a=template('a',txt,parent);a.href=url;return a;};
+const route=r=>r.coverage==='observation_only' && r.interface_status==='device_route_listed';
+const shortNames=['Compound\nmgmt','Storage','Liquid\nhandling','Dispense\n& wash','Cell\nculture','Incubate','Thermal\n& shake','Plate\nlogistics','Arms\n& rails','Plate\nreaders','Imaging','Flow\ncytometry','Protein\nscience','Genomics','Analytical\n& LC-MS','DMPK\n& more','Utilities'];
+const pad=n=>String(n+1).padStart(2,'0');
+
+const svgNS='http://www.w3.org/2000/svg';
+const state={rows:[],groups:[],filtered:[],shown:0};
+function description(row){
+ const p=document.createElement('div');p.className='desc';
+ const line=(title,body)=>{template('small',title,p);template('p',body,p)};
+ line('Available code',row.adapter_scope || 'Only the shared observation importer is available. An instrument-specific adapter is still missing.');
+ if(row.inventory_scope && row.inventory_method!==row.default_method)line('Alternate inventory check',row.inventory_scope);
+ const evidence=[];
+ if(+row.adapter_checks)evidence.push(row.adapter_checks+' synthetic adapter checks passed.');
+ if(row.offline_scope==='serial_guard')evidence.push('Only the serial-number check was exercised. Spectrum acquisition has no result here.');
+ if(row.offline_scope==='catalog')evidence.push('The catalog implementation passed a valid and an invalid input. Some models share a fixture.');
+ if(row.hall_id==='keyence-bl-1300')evidence.push('The reply format is a synthetic assumption.');
+ if(row.hall_id==='ika-rv-10')evidence.push('The fixture covers only the V-C variant.');
+ if(row.hall_id==='opentrons-temperature-module')evidence.push('The fixture covers GEN2 only.');
+ if(row.paired_sim==='reply_and_fault_pass')evidence.push('The readback passed a valid reply and a simulated fault.');
+ if(row.batch_synthetic_matches) evidence.push('The inventory check accepted the expected reply, rejected '+ row.batch_expected_rejections +' invalid cases and handled '+row.batch_handled_errors+' simulated '+(row.batch_handled_errors==='1'?'error.':'errors.'));
+ if(row.coverage==='data_only')evidence.push('The reader passed checks with synthetic data and an invalid input. Installed export support still needs verification.');
+ if(row.coverage==='observation_only')evidence.push('The shared importer accepted the matching record and rejected the wrong instrument ID.');
+ if(!evidence.length)evidence.push('This entry is outside the supplemental readback checks. The shared importer passed both ID checks.');
+ line('Offline evidence',evidence.join(' '));
+ line('Still needed',row.next_evidence);
+ const links=template('div','',p,'buttons');
+ link(links,'View in hall ↗','../?inst='+encodeURIComponent(row.hall_id)+'&sheet=open#hall');
+ if(row.default_method){
+   let m=row.default_method, path;
+   if(m.startsWith('drivers.readbacks.'))path=m.split('.').slice(0,3).join('/')+'.py';
+   else if(m.startsWith('expansion.'))path=m.split('.').slice(0,3).join('/')+'.py';
+   else path='drivers/'+m+'.py';
+   link(links,'Source code ↗',base+path);
+ }
+ if(row.readback_notes)link(links,'Scope notes ↗',base+row.readback_notes);
+ if(row.inventory_notes && row.inventory_notes!==row.readback_notes)link(links,'Inventory notes ↗',base+row.inventory_notes);
+ if(/^https?:\/\//.test(row.interface_source))link(links,'Reference ↗',row.interface_source);
+ return p;
+}
+function appendRows(){
+ const frag=document.createDocumentFragment();
+ const end=Math.min(state.shown+25,state.filtered.length);
+ while(state.shown<end){
+  const r=state.filtered[state.shown++];
+  const details=template('details','',frag);details.dataset.id=r.hall_id;
+  const head=template('summary','',details);
+  template('span',r.manufacturer,head,'maker');
+  template('span',r.model,head);
+  template('span',statusNames[kinds.indexOf(r.coverage)],head,'tag').dataset.kind=r.coverage;
+  details.addEventListener('toggle',()=>{
+   if(details.open && details.children.length===1)details.append(description(r));
+  });
+ }
+ $('rows').append(frag);$('more').hidden=end===state.filtered.length;
+ $('more').textContent='Show '+Math.min(25,state.filtered.length-end)+' more';
+}
+function hint(g){
+ const n=g.reduce((v,r)=>{v[kinds.indexOf(r.coverage)]++;return v},[0,0,0]);
+ return g.length?state.titles[g[0].aisle]+' · '+g.length+' entries · '+n[0]+' device · '+n[1]+' data only · '+n[2]+' awaiting adapters':'';
+}
+function render(){
+ const s=$('scope').value, a=$('aisle').value, terms=$('query').value.toLowerCase().trim().split(/\s+/);
+ state.filtered=state.rows.filter(r=>{
+  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only');
+  const hit=group&&(a===''||r.aisle===Number(a))&&terms.every(t=>r.search.includes(t));
+  r.square.classList.toggle('faded',!hit);return hit;
+ });
+ state.hint=a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
+ $('hint').textContent=state.hint;
+ document.querySelectorAll('.key button,.aisle').forEach(btn=>{
+  const on=btn.dataset.kind?s===btn.dataset.kind:a===btn.dataset.aisle;
+  btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));
+ });
+ $('rows').replaceChildren();state.shown=0;appendRows();
+ $('count').textContent=state.filtered.length;
+ $('state').textContent=state.filtered.length?state.filtered.length+' of '+state.rows.length+' entries. Select a row for code and evidence.':'No matching entry. Try a shorter name or reset the filters.';
+}
+function draw(){
+ state.groups.forEach((g,i)=>{
+  const btn=template('button','',$('map'),'aisle');btn.dataset.aisle=i;
+  const title=hint(g);btn.setAttribute('aria-label',title);btn.title=title;
+  const s=document.createElementNS(svgNS,'svg');
+  const cols=5, rows=Math.ceil(g.length/cols);
+  s.setAttribute('viewBox','0 0 49 '+(rows*10-1));s.setAttribute('aria-hidden','true');
+  g.forEach((r,j)=>{
+   const sq=document.createElementNS(svgNS,'rect');sq.dataset.kind=r.coverage;
+   sq.setAttribute('x',(j%cols)*10);sq.setAttribute('y',(rows-1-Math.floor(j/cols))*10);
+   sq.setAttribute('width',8.3);sq.setAttribute('height',8.3);sq.setAttribute('rx',1.4);
+   s.append(sq);r.square=sq;
+  });
+  btn.append(s);template('span',pad(i),btn);template('small',shortNames[i],btn);
+  btn.onclick=()=>{$('aisle').value=$('aisle').value===String(i)?'':String(i);render()};
+  btn.onmouseenter=btn.onfocus=()=>{$('hint').textContent=title};
+  btn.onmouseleave=btn.onblur=()=>{$('hint').textContent=state.hint};
+ });
+}
+async function load(){
+ const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error(url);return r};
+ const [tsv,meta]=await Promise.all([get('../instrument-twins/fleet/results/adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json())]);
+ const [header,...lines]=tsv.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
+ state.titles=meta.aisles;state.groups=meta.aisles.map(()=>[]);
+ state.rows=lines.map(values=>{
+  if(values.length!==header.length)throw Error('coverage width');
+  const r=Object.fromEntries(header.map((key,i)=>[key,values[i]]));r.aisle=meta.lookup[r.hall_id];
+  if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
+  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle]].join(' ').toLowerCase();return r;
+ });
+ if(state.rows.length!==669||new Set(state.rows.map(r=>r.hall_id)).size!==669)throw Error('coverage inventory');
+ state.rows.sort((x,y)=>kinds.indexOf(x.coverage)-kinds.indexOf(y.coverage)||x.manufacturer.localeCompare(y.manufacturer)||x.model.localeCompare(y.model));
+ state.rows.forEach(r=>state.groups[r.aisle].push(r));
+ meta.aisles.forEach((name,i)=> $('aisle').add(new Option(pad(i)+'  '+name,i)));
+ draw();
+ document.querySelectorAll('.key button').forEach(b=>{
+  const k=b.dataset.kind;if(state.rows.filter(r=>r.coverage===k).length!==Number(b.querySelector('b').textContent))throw Error('stale count');
+  b.onclick=()=>{$('scope').value=$('scope').value===k?'':k;render()};
+ });
+ $('reset').onclick=()=>{$('scope').value=$('aisle').value=$('query').value='';render()};
+ $('more').onclick=appendRows;
+ for(const id of ['query','scope','aisle'])$(id).oninput=render;
+ const q=new URLSearchParams(location.search);$('query').value=q.get('q')||'';
+ if(q.has('scope'))$('scope').value=q.get('scope');
+ render();
+ if(state.filtered.length===1)$('rows').firstChild.open=true;
+ document.body.dataset.loaded='true';
+}
+load().catch(()=>{$('state').textContent='Could not load the current table. Download the TSV above or open the GitHub repository.'});

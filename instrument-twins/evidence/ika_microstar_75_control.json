@@ -1,0 +1,26 @@
+[
+  {
+    "id": "actual_rpm",
+    "kind": "command",
+    "command": "IN_PV_4 \r \n",
+    "meaning": "Read the current rotation speed. The manual specifies the USB virtual COM route and command terminator bytes. Reply payload examples in the twin are synthetic.",
+    "source": {
+      "title": "IKA MICROSTAR control operating instructions",
+      "revision": "20000008217c_EN, April 2022",
+      "where": "Printed pp. 32–35, Interfaces and outputs",
+      "url": "https://chemglass.com/download/GetManual/1837#page=17"
+    },
+    "status": "document"
+  },
+  {
+    "id": "rpm_range",
+    "kind": "specification",
+    "meaning": "Nominal speed is 0 or 30–2,000 RPM. Measurement deviation above 300 RPM is ±1%.",
+    "source": {
+      "title": "IKA MICROSTAR 7.5 control technical data",
+      "where": "Speed range and speed measurement deviation",
+      "url": "https://www.ika.com/en/Products-LabEq/Overhead-Stirrers-pg187/MICROSTAR-75-control-25001984/Technical-Data-cptd.html"
+    },
+    "status": "document"
+  }
+]

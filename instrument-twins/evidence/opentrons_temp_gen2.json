@@ -1,0 +1,51 @@
+[
+  {
+    "id": "documented_readback",
+    "kind": "command",
+    "command": "M105 \r\n\r\n",
+    "meaning": "Read the Temperature Module current temperature and target. The host driver opens USB serial at 115200 baud and waits for two ok acknowledgement lines. Its CommandBuilder joins the G-code and terminator with one space.",
+    "source": {
+      "title": "Opentrons Robot Software v10.1.0 TempDeck driver",
+      "revision": "cb3227a0901b52ef7c737ffb530ec492110332c5",
+      "where": "GET_TEMP, serial connection, and get_temperature",
+      "url": "https://github.com/Opentrons/opentrons/blob/cb3227a0901b52ef7c737ffb530ec492110332c5/api/src/opentrons/drivers/temp_deck/driver.py#L33-L66"
+    },
+    "status": "document"
+  },
+  {
+    "id": "command_builder",
+    "kind": "wire_framing",
+    "meaning": "CommandBuilder joins elements and the terminator with a space, including for a command without arguments.",
+    "source": {
+      "title": "Opentrons Robot Software v10.1.0 CommandBuilder",
+      "revision": "cb3227a0901b52ef7c737ffb530ec492110332c5",
+      "where": "build",
+      "url": "https://github.com/Opentrons/opentrons/blob/cb3227a0901b52ef7c737ffb530ec492110332c5/api/src/opentrons/drivers/command_builder.py#L82-L88"
+    },
+    "status": "document"
+  },
+  {
+    "id": "firmware_frame",
+    "kind": "response_format",
+    "meaning": "The TempDeck Arduino firmware prints target then current, with none for an inactive target and three digits after the decimal for a numeric field. Separate ok lines acknowledge the query.",
+    "source": {
+      "title": "Opentrons Temperature Module firmware G-code output",
+      "revision": "a7ce71d74b6d6c19e79ecd82bf3fad7231b736ee",
+      "where": "send_ack and temperature print methods",
+      "url": "https://github.com/Opentrons/opentrons-modules/blob/a7ce71d74b6d6c19e79ecd82bf3fad7231b736ee/arduino-modules/temp-deck/temp-deck-arduino/gcode.cpp#L97-L109"
+    },
+    "status": "document"
+  },
+  {
+    "id": "gen2_identity",
+    "kind": "specification",
+    "meaning": "Gen2 is the marketed Temperature Module name for the Flex and OT-2. The robot wrapper maps module firmware revisions to the temperatureModuleV2 model and uses the cited driver for its reads.",
+    "source": {
+      "title": "Opentrons Robot Software v10.1.0 Temperature Module model mapping",
+      "revision": "cb3227a0901b52ef7c737ffb530ec492110332c5",
+      "where": "TempDeck.build and _model_from_revision",
+      "url": "https://github.com/Opentrons/opentrons/blob/cb3227a0901b52ef7c737ffb530ec492110332c5/api/src/opentrons/hardware_control/modules/tempdeck.py#L302-L319"
+    },
+    "status": "document"
+  }
+]

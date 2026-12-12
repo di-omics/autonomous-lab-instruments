@@ -1,0 +1,492 @@
+[
+  {
+    "id": "cmd-in-pv-1",
+    "kind": "command",
+    "command": "IN_PV_1\r\n",
+    "reply": null,
+    "meaning": "read the current pressure; capital letters, line ends CR LF",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=65",
+      "where": "p.65, Read commands CVC 3000, IN_PV_1; p.62 lists the line rules",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-pv-1-mbar",
+    "kind": "reply",
+    "command": null,
+    "reply": "0200.4 mbar\r\n",
+    "meaning": "CVC 3000 set: pressure as XXXX.X plus the preselected unit; value made from the printed pattern",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=65",
+      "where": "p.65, IN_PV_1 response XXXX.X mbar/Torr/hPa",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-pv-1-torr",
+    "kind": "reply",
+    "command": null,
+    "reply": "0150.0 Torr\r\n",
+    "meaning": "the same reply with the unit preset to Torr; value made from the printed pattern",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=65",
+      "where": "p.65, IN_PV_1 response XXXX.X mbar/Torr/hPa",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-pv-1-cvc2000",
+    "kind": "reply",
+    "command": null,
+    "reply": "0200 mbar\r\n",
+    "meaning": "CVC 2000 set (power-on default): pressure as XXXX followed by the preselected unit; value made from the printed pattern. Read through a text extraction of the page, where the unit sits in the Response column; the earlier example without a unit was not shown by any source",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=62",
+      "where": "p.62, Read commands CVC 2000, IN_PV_1 response XXXX mbar/Torr/hPa, unit according to preselections",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-out-sp-1",
+    "kind": "command",
+    "command": "OUT_SP_1 0200\r\n",
+    "reply": null,
+    "meaning": "set vacuum, 4 digits, a blank before the parameter, in the preselected unit",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, OUT_SP_1 set vacuum XXXX; the row is printed as OUT-SP_1 on this page and as OUT_SP_1 on p.63",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-out-sp-v",
+    "kind": "command",
+    "command": "OUT_SP_V 0200\r\n",
+    "reply": null,
+    "meaning": "set vacuum with venting (vac control, vent valve configured, control started)",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, OUT_SP_V; footnote on p.64",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-in-sp-1",
+    "kind": "command",
+    "command": "IN_SP_1\r\n",
+    "reply": null,
+    "meaning": "read the set vacuum",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_SP_1",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-sp-1",
+    "kind": "reply",
+    "command": null,
+    "reply": "0200 mbar\r\n",
+    "meaning": "set vacuum as XXXX plus the unit; value made from the printed pattern",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_SP_1 response XXXX mbar/Torr/hPa",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-in-pv-2",
+    "kind": "command",
+    "command": "IN_PV_2\r\n",
+    "reply": null,
+    "meaning": "read the current motor speed",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=65",
+      "where": "p.65, IN_PV_2",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-pv-2",
+    "kind": "reply",
+    "command": null,
+    "reply": "100%\r\n",
+    "meaning": "speed as XXX% (1 to 100 % or HI)",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=65",
+      "where": "p.65, IN_PV_2 response XXX%",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-remote-1",
+    "kind": "command",
+    "command": "REMOTE 1\r\n",
+    "reply": null,
+    "meaning": "remote operation on; may always be sent",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, REMOTE 1; p.62 says REMOTE, CVC and STORE can always be sent",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-remote-0",
+    "kind": "command",
+    "command": "REMOTE 0\r\n",
+    "reply": null,
+    "meaning": "remote operation off (local)",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, REMOTE 0",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-echo-1",
+    "kind": "command",
+    "command": "ECHO 1\r\n",
+    "reply": null,
+    "meaning": "echo on: write commands give a return value, only if performed correctly",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, ECHO 1; footnote ** on p.69",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-cvc-3",
+    "kind": "command",
+    "command": "CVC 3\r\n",
+    "reply": null,
+    "meaning": "switch to the CVC 3000 command set (the controller starts in CVC 2 mode)",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, CVC 3; footnote *** on p.69",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-out-mode-2",
+    "kind": "command",
+    "command": "OUT_MODE 2\r\n",
+    "reply": null,
+    "meaning": "function: vac control",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=67",
+      "where": "p.67, OUT_MODE parameters 0, 1, 2, 3, 30, 31, 32, 4",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-start",
+    "kind": "command",
+    "command": "START\r\n",
+    "reply": null,
+    "meaning": "start process control; the manual row prints no parameter",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, START",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-start-open-driver",
+    "kind": "command",
+    "command": "START 1\r\n",
+    "reply": null,
+    "meaning": "the open driver's form of START; this driver builds it only with param=1, the twin accepts both",
+    "source": {
+      "title": "PyLabware vacuubrand_cvc_3000.py (MIT)",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/vacuubrand_cvc_3000.py#L160",
+      "where": "line 160, START = START 1",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver"
+  },
+  {
+    "id": "cmd-stop-1",
+    "kind": "command",
+    "command": "STOP 1\r\n",
+    "reply": null,
+    "meaning": "stop process control",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, STOP 1",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-stop-2",
+    "kind": "command",
+    "command": "STOP 2\r\n",
+    "reply": null,
+    "meaning": "stop and adopt the current pressure as the set vacuum",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, STOP 2",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-vent-2",
+    "kind": "command",
+    "command": "OUT_VENT 2\r\n",
+    "reply": null,
+    "meaning": "vent until atmospheric pressure, 1050 mbar at most",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, OUT_VENT 2",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-vent-1",
+    "kind": "command",
+    "command": "OUT_VENT 1\r\n",
+    "reply": null,
+    "meaning": "open the vent valve; process control must be stopped",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=64",
+      "where": "p.64, OUT_VENT 1 (CVC 2000 table)",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-vent-0",
+    "kind": "command",
+    "command": "OUT_VENT 0\r\n",
+    "reply": null,
+    "meaning": "close the vent valve",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=68",
+      "where": "p.68, OUT_VENT 0",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-in-stat",
+    "kind": "command",
+    "command": "IN_STAT\r\n",
+    "reply": null,
+    "meaning": "read the process control status",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_STAT",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-stat-idle",
+    "kind": "reply",
+    "command": null,
+    "reply": "000020\r\n",
+    "meaning": "pump off, valves closed, vac control mode, control off",
+    "source": {
+      "title": "PyLabware vacuubrand_cvc_3000.py (MIT)",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/vacuubrand_cvc_3000.py#L72",
+      "where": "line 72, EXAMPLE_STATUS, commented pump off, vac control mode",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver"
+  },
+  {
+    "id": "reply-in-stat-reached",
+    "kind": "reply",
+    "command": null,
+    "reply": "100022\r\n",
+    "meaning": "pump on, valves closed, vac control, set vacuum reached; made from the printed positions",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_STAT positions 1 to 6",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-in-err",
+    "kind": "command",
+    "command": "IN_ERR\r\n",
+    "reply": null,
+    "meaning": "read the fault field",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_ERR",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-err-clear",
+    "kind": "reply",
+    "command": null,
+    "reply": "000000000\r\n",
+    "meaning": "no fault, last interface command correct",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_ERR positions 1 to 9",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "error-in-err-last-incorrect",
+    "kind": "error",
+    "command": null,
+    "reply": "000000001\r\n",
+    "meaning": "position 9 set: the last interface command was incorrect",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_ERR position 9",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "error-in-err-pump",
+    "kind": "error",
+    "command": null,
+    "reply": "100000000\r\n",
+    "meaning": "position 1 set: fault at pump",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=66",
+      "where": "p.66, IN_ERR position 1",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "error-in-err-cvc2000",
+    "kind": "error",
+    "command": null,
+    "reply": "0001\r\n",
+    "meaning": "CVC 2000 set: last command to the interface incorrect",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=63",
+      "where": "p.63, IN_ERR, XXX1",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "cmd-in-cfg",
+    "kind": "command",
+    "command": "IN_CFG\r\n",
+    "reply": null,
+    "meaning": "read the preselections",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=65",
+      "where": "p.65, IN_CFG",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-cfg",
+    "kind": "reply",
+    "command": null,
+    "reply": "3100010001000111\r\n",
+    "meaning": "auto mode, English, mbar, VARIO pump, vent valve, sensor 1 of 1, remote on",
+    "source": {
+      "title": "PyLabware vacuubrand_cvc_3000.py (MIT)",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/vacuubrand_cvc_3000.py#L115",
+      "where": "line 115, EXAMPLE_CONFIG with its comment; positions per manual p.65",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver"
+  },
+  {
+    "id": "cmd-in-ver",
+    "kind": "command",
+    "command": "IN_VER\r\n",
+    "reply": null,
+    "meaning": "read the software version",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=67",
+      "where": "p.67, IN_VER",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "reply-in-ver",
+    "kind": "reply",
+    "command": null,
+    "reply": "CVC 3000 V1.00\r\n",
+    "meaning": "version in the printed pattern CVC 3000 VX.XX; the number is made up",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=67",
+      "where": "p.67, IN_VER response CVC 3000 VX.XX",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  },
+  {
+    "id": "error-remote-off-write",
+    "kind": "error",
+    "command": "OUT_SP_1 0200\r\n",
+    "reply": null,
+    "meaning": "with remote off a write other than REMOTE, CVC, STORE is not allowed; with echo on no return value comes, so the driver reads IN_ERR",
+    "source": {
+      "title": "VACUUBRAND CVC 3000 user manual (third-party web copy, 80 pages), interface chapter",
+      "url": "https://www.manualsdir.com/manuals/715264/vacuubrand-cvc-3000.html?page=62",
+      "where": "p.62, only read commands and REMOTE, CVC, STORE can always be sent; p.69: a return value only if performed correctly",
+      "revision": "web copy opened 2026-12-10; maker document number not shown on the pages read"
+    },
+    "status": "document"
+  }
+]

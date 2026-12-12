@@ -1,0 +1,374 @@
+[
+ {
+  "id": "cmd_status",
+  "kind": "command",
+  "command": "0200090c800000970d",
+  "reply": null,
+  "meaning": {
+   "call": "request_status",
+   "what": "STATUS query, payload 80"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L25",
+   "where": "master_tests.py line 25: STATUS_QUERY_FRAME; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "cmd_initialize",
+  "kind": "command",
+  "command": "02000d0c010000100300002f0d",
+  "reply": null,
+  "meaning": {
+   "call": "initialize",
+   "what": "INITIALIZE INIT with parameters 00 10 03"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L38",
+   "where": "master_tests.py line 38: INIT_FRAME; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "cmd_drawer_open",
+  "kind": "command",
+  "command": "02000e0c0301000000000000200d",
+  "reply": null,
+  "meaning": {
+   "call": "drawer_open",
+   "what": "DRAWER open, parameters 00 00 00 00"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/drawer_tests.py#L20",
+   "where": "features/drawer_tests.py line 20: OPEN_DRAWER_FRAME; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (features/drawer_tests.py line 19)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "cmd_drawer_close",
+  "kind": "command",
+  "command": "02000e0c03000000000000001f0d",
+  "reply": null,
+  "meaning": {
+   "call": "drawer_close",
+   "what": "DRAWER close, parameters 00 00 00 00"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/drawer_tests.py#L22",
+   "where": "features/drawer_tests.py line 22: CLOSE_DRAWER_FRAME; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (features/drawer_tests.py line 19)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "cmd_stop_run",
+  "kind": "command",
+  "command": "02000a0c0b000000230d",
+  "reply": null,
+  "meaning": {
+   "call": "stop_run",
+   "what": "STOP of a running measurement, parameter 00"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar absorbance tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance_tests.py#L172",
+   "where": "features/absorbance_tests.py line 172: STOP_FRAME, 'STOP during a run: accepted'",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver"
+ },
+ {
+  "id": "status_idle",
+  "kind": "reply",
+  "command": "request_status",
+  "reply": "0200180c010506240000000000000000000000c00001160d",
+  "meaning": {
+   "busy": false,
+   "motors_enabled": true,
+   "temperature_bottom": null,
+   "temperature_top": null
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L26",
+   "where": "master_tests.py line 26: STATUS_IDLE; busy and motors_enabled are asserted at lines 193-195, the 2 temperatures (None) at lines 217-218; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "status_busy",
+  "kind": "reply",
+  "command": "request_status",
+  "reply": "0200180c012506240000030000000000000000c00001390d",
+  "meaning": {
+   "busy": true,
+   "drawer_open": false
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L27",
+   "where": "master_tests.py line 27: STATUS_BUSY; busy and drawer_open are asserted at lines 189-191; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "status_plate_detected",
+  "kind": "reply",
+  "command": "request_status",
+  "reply": "0200180c010500260000000000000000000000c00001120d",
+  "meaning": {
+   "plate_detected": true
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L29",
+   "where": "master_tests.py line 29: STATUS_PLATE_DETECTED; the flags in 'meaning' are the ones the test at line 197 asserts; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "status_drawer_open",
+  "kind": "reply",
+  "command": "request_status",
+  "reply": "0200180c010506210000000000000000000000c00001130d",
+  "meaning": {
+   "drawer_open": true,
+   "busy": false
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L28",
+   "where": "master_tests.py line 28: STATUS_DRAWER_OPEN; the flags in 'meaning' are the ones the test at line 199 asserts; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "status_motors_off",
+  "kind": "reply",
+  "command": "request_status",
+  "reply": "0200180c010500040000000000000000000000c00000f00d",
+  "meaning": {
+   "motors_enabled": false,
+   "busy": false
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L57",
+   "where": "master_tests.py line 57: STATUS_MOTORS_OFF; the flags in 'meaning' are the ones the test at line 203 asserts; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "status_temperatures",
+  "kind": "reply",
+  "command": "request_status",
+  "reply": "0200180c010500240000000000000000e700f0c00002e70d",
+  "meaning": {
+   "temperature_bottom": 23.1,
+   "temperature_top": 24.0
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L30",
+   "where": "master_tests.py line 30: STATUS_TEMPERATURES; the flags in 'meaning' are the ones the test at line 215 asserts; frames recorded from a CLARIOstar Plus over FTDI, firmware 1.35 (master_tests.py line 24)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "error_refused_busy",
+  "kind": "error",
+  "command": "02000a0c08000000200d",
+  "reply": "0200180c013500040000ca0000000000000000e000020a0d",
+  "meaning": {
+   "quit_code": 202,
+   "error_type": "CommandRejected"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L71",
+   "where": "master_tests.py line 71: REFUSED['refused_busy']; quit code asserted at lines 374-377; 'Commands it had refused'",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "error_refused_no_results",
+  "kind": "error",
+  "command": "02000f0c0502ffffffff000004200d",
+  "reply": "0200180c011507260000d50000000000000000c00001fe0d",
+  "meaning": {
+   "quit_code": 213,
+   "error_type": "DeviceError"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L75",
+   "where": "master_tests.py line 75: REFUSED['refused_no_results']; quit code asserted at lines 374-377; 'Commands it had refused'",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "error_refused_no_active_run",
+  "kind": "error",
+  "command": "02000a0c0b000000230d",
+  "reply": "0200180c011500040000d60000000000000000e00001f60d",
+  "meaning": {
+   "quit_code": 214,
+   "error_type": "DeviceError"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L79",
+   "where": "master_tests.py line 79: REFUSED['refused_no_active_run']; quit code asserted at lines 374-377; 'Commands it had refused'",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "error_refused_cycle_time",
+  "kind": "error",
+  "command": "0200900c0431ec2166059604602c561d060c0800ffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000a02000000000000000000000000000000000000000000000000000000000000270f270f1901177000000064232826ca000000640000000508020001003b01000000030005003c0000139e0d",
+  "reply": "0200180c011504060000410100000000000000c00001480d",
+  "meaning": {
+   "quit_code": 65,
+   "error_type": "DeviceError"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L83",
+   "where": "master_tests.py line 83: REFUSED['refused_cycle_time']; quit code asserted at lines 374-377; 'Commands it had refused'",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "error_not_initialized",
+  "kind": "error",
+  "command": "0200090c800000970d",
+  "reply": "0200180c011500000000c90000000000000000c00001c50d",
+  "meaning": {
+   "quit_code": 201,
+   "error_type": "CommandRejected"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L104",
+   "where": "master_tests.py line 104: STATUS_NOT_INITIALIZED, under 'Replies an earlier driver received from the same reader' (line 103); the source keeps the reply only, not the command it answered. The pairing with the STATUS query is the open driver's: its test feeds this reply to request_status (lines 404-410) and master.py lines 523-524 say an uninitialized reader refuses even STATUS (quit code 201). Typed CommandRejected by this slice (setup clears it), see drivers NOT_NOW_CODES",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver"
+ },
+ {
+  "id": "accepted_status_idle",
+  "kind": "reply",
+  "command": "any",
+  "reply": "0200180c010506240000000000000000000000c00001160d",
+  "meaning": {
+   "quit_codes": null
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L26",
+   "where": "master_tests.py line 26: STATUS_IDLE carries no quit codes, asserted at lines 387-389",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "accepted_status_busy",
+  "kind": "reply",
+  "command": "any",
+  "reply": "0200180c012506240000030000000000000000c00001390d",
+  "meaning": {
+   "quit_codes": null
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L27",
+   "where": "master_tests.py line 27: STATUS_BUSY carries no quit codes, asserted at lines 387-389",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "accepted_status_drawer_open",
+  "kind": "reply",
+  "command": "any",
+  "reply": "0200180c010506210000000000000000000000c00001130d",
+  "meaning": {
+   "quit_codes": null
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L28",
+   "where": "master_tests.py line 28: STATUS_DRAWER_OPEN carries no quit codes, asserted at lines 387-389",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ },
+ {
+  "id": "arg_wavelength_range",
+  "kind": "error",
+  "command": "absorbance_measure(wavelengths=[219])",
+  "reply": null,
+  "meaning": {
+   "error_type": "ArgumentError",
+   "rule": "1 to 8 wavelengths, each a whole nm within 220 to 1000; nothing is sent"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar absorbance feature",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance.py#L286",
+   "where": "features/absorbance.py lines 99-101 and 286-315 (_check_arguments)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver"
+ },
+ {
+  "id": "arg_spectrum_step",
+  "kind": "error",
+  "command": "absorbance_measure_spectrum(300, 700, 3)",
+  "reply": null,
+  "meaning": {
+   "error_type": "ArgumentError",
+   "rule": "step_size must divide end - start"
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar absorbance feature",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/features/absorbance.py#L457",
+   "where": "features/absorbance.py lines 457-495 (_check_spectrum_arguments)",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver"
+ },
+ {
+  "id": "plate_not_detected_drawer_out",
+  "kind": "exchange",
+  "command": "request_status",
+  "reply": "0200180c010500210000000000000000f100f9c00002f70d",
+  "meaning": {
+   "drawer_open": true,
+   "plate_detected": false
+  },
+  "source": {
+   "title": "PyLabRobot CLARIOstar driver tests",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/bmg_labtech/clariostar/driver/master_tests.py#L207",
+   "where": "master_tests.py lines 207-212: the test reads key 'status_drawer_out_plate_on_holder' of features/test_data/session_replies.json.gz (the reply above, copied from that key) and asserts drawer_open true, plate_detected false; comment: 'As the reader answered with the plate on the plate holder and the drawer out'. PR 1515 lists it among 'tests from the reader's own replies'",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "recording"
+ }
+]

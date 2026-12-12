@@ -1,0 +1,664 @@
+[
+ {
+  "id": "handshake",
+  "kind": "exchange",
+  "command": "CR\r",
+  "reply": "CC\r\n",
+  "meaning": "open communication: CR, the controller answers CC; replies end in CR LF",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L96-L118",
+   "where": "lines 96-118",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_handshake",
+    []
+   ],
+   "parse": "parse_handshake",
+   "expect": true
+  }
+ },
+ {
+  "id": "activate_handling",
+  "kind": "exchange",
+  "command": "ST 1801\r",
+  "reply": "OK\r\n",
+  "meaning": "ST 1801 activates handling; the open driver expects OK",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L124-L126",
+   "where": "lines 124-126",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1801
+    ]
+   ],
+   "parse": "parse_ok",
+   "expect": true
+  }
+ },
+ {
+  "id": "ready_flag",
+  "kind": "exchange",
+  "command": "RD 1915\r",
+  "reply": "1\r\n",
+  "meaning": "RD 1915 reads the ready flag; 1 means ready",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L319-L329",
+   "where": "lines 319-329",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_read_flag",
+    [
+     1915
+    ]
+   ],
+   "parse": "parse_flag",
+   "expect": true
+  }
+ },
+ {
+  "id": "initialize",
+  "kind": "command",
+  "command": "ST 1900\r",
+  "reply": null,
+  "meaning": "initialize sends ST 1900 then ST 1801, then waits for ready",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L176-L179",
+   "where": "lines 176-179",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1900
+    ]
+   ]
+  }
+ },
+ {
+  "id": "open_door",
+  "kind": "command",
+  "command": "ST 1901\r",
+  "reply": null,
+  "meaning": "open the door: ST 1901, then wait for ready",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L181-L183",
+   "where": "lines 181-183",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1901
+    ]
+   ]
+  }
+ },
+ {
+  "id": "close_door",
+  "kind": "command",
+  "command": "ST 1902\r",
+  "reply": null,
+  "meaning": "close the door: ST 1902, then wait for ready",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L185-L187",
+   "where": "lines 185-187",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1902
+    ]
+   ]
+  }
+ },
+ {
+  "id": "select_cassette",
+  "kind": "command",
+  "command": "WR DM0 2\r",
+  "reply": null,
+  "meaning": "DM0 holds the cassette (carousel) number, 1-based",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L199",
+   "where": "line 199",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_write_dm",
+    [
+     0,
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "id": "select_steps",
+  "kind": "command",
+  "command": "WR DM23 788\r",
+  "reply": null,
+  "meaning": "DM23 holds the motor step size for the site height; 788 for a 17 mm site (pitch 23 mm)",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L200",
+   "where": "line 200 (WR DM23 step_size); the value 788 for site height 17 is line 32",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_write_dm",
+    [
+     23,
+     788
+    ]
+   ]
+  }
+ },
+ {
+  "id": "select_positions",
+  "kind": "command",
+  "command": "WR DM25 22\r",
+  "reply": null,
+  "meaning": "DM25 holds the number of positions in the cassette; 22 for the 17 mm, 22-site rack (racks.py lines 120-122)",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L201",
+   "where": "line 201 (WR DM25 pos_num); 22 sites from racks.py lines 120-122",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_write_dm",
+    [
+     25,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "id": "select_level",
+  "kind": "command",
+  "command": "WR DM5 17\r",
+  "reply": null,
+  "meaning": "DM5 holds the plate position (level) in the cassette, 1-based",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L202",
+   "where": "line 202",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_write_dm",
+    [
+     5,
+     17
+    ]
+   ]
+  }
+ },
+ {
+  "id": "export_plate",
+  "kind": "command",
+  "command": "ST 1905\r",
+  "reply": null,
+  "meaning": "ST 1905 moves the plate at the selected slot to the transfer station",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L207",
+   "where": "line 207",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1905
+    ]
+   ]
+  }
+ },
+ {
+  "id": "terminate_access",
+  "kind": "command",
+  "command": "ST 1903\r",
+  "reply": null,
+  "meaning": "ST 1903 terminates access after a fetch or a take-in",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L209",
+   "where": "line 209",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1903
+    ]
+   ]
+  }
+ },
+ {
+  "id": "import_plate",
+  "kind": "command",
+  "command": "ST 1904\r",
+  "reply": null,
+  "meaning": "ST 1904 takes the plate from the transfer station into the selected slot",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L222",
+   "where": "line 222",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1904
+    ]
+   ]
+  }
+ },
+ {
+  "id": "barcode_position",
+  "kind": "command",
+  "command": "ST 1910\r",
+  "reply": null,
+  "meaning": "ST 1910 moves the shovel to the barcode reading position",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L274",
+   "where": "line 274",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1910
+    ]
+   ]
+  }
+ },
+ {
+  "id": "barcode_reset",
+  "kind": "exchange",
+  "command": "RS 1910\r",
+  "reply": "OK\r\n",
+  "meaning": "RS 1910 moves the shovel back; the open driver requires OK",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L280-L282",
+   "where": "lines 280-282",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_reset",
+    [
+     1910
+    ]
+   ],
+   "parse": "parse_ok",
+   "expect": true
+  }
+ },
+ {
+  "id": "shovel_sensor_on",
+  "kind": "command",
+  "command": "ST 1911\r",
+  "reply": null,
+  "meaning": "ST 1911 switches the shovel transfer sensor on (off by default on HT units)",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L524-L529",
+   "where": "lines 524-529",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_set",
+    [
+     1911
+    ]
+   ]
+  }
+ },
+ {
+  "id": "shovel_sensor_read",
+  "kind": "exchange",
+  "command": "RD 1812\r",
+  "reply": "1\r\n",
+  "meaning": "RD 1812 reads the shovel plate sensor; 1 means a plate",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L531-L533",
+   "where": "lines 531-533",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_read_flag",
+    [
+     1812
+    ]
+   ],
+   "parse": "parse_flag",
+   "expect": true
+  }
+ },
+ {
+  "id": "transfer_sensor_read",
+  "kind": "exchange",
+  "command": "RD 1813\r",
+  "reply": "0\r\n",
+  "meaning": "RD 1813 reads the transfer station sensor; 0 means no plate",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L543-L547",
+   "where": "lines 543-547",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_read_flag",
+    [
+     1813
+    ]
+   ],
+   "parse": "parse_flag",
+   "expect": false
+  }
+ },
+ {
+  "id": "transfer_sensor_unexpected",
+  "kind": "error",
+  "command": "RD 1813\r",
+  "reply": "X\r\n",
+  "meaning": "a sensor reply other than 1 or 0 is an error",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L548-L549",
+   "where": "lines 548-549",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "parse": "parse_flag",
+   "raises": "ProtocolError"
+  }
+ },
+ {
+  "id": "controller_error_e1",
+  "kind": "error",
+  "command": null,
+  "reply": "E1\r\n",
+  "meaning": "a reply starting with E is a controller error; E1 is the command error",
+  "source": {
+   "title": "PyLabRobot constants.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/constants.py#L66-L72",
+   "where": "lines 66-72",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "parse": "parse_reply",
+   "raises": "ControllerError",
+   "code": "E1"
+  }
+ },
+ {
+  "id": "controller_error_e0",
+  "kind": "error",
+  "command": null,
+  "reply": "E0\r\n",
+  "meaning": "E0 is the relay error: undefined timer, counter or data memory",
+  "source": {
+   "title": "PyLabRobot errors.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/errors.py#L30-L34",
+   "where": "lines 30-34",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "parse": "parse_flag",
+   "raises": "ControllerError",
+   "code": "E0"
+  }
+ },
+ {
+  "id": "controller_error_unknown",
+  "kind": "error",
+  "command": null,
+  "reply": "E9\r\n",
+  "meaning": "an E reply outside E0-E5 is still an error, of unknown meaning",
+  "source": {
+   "title": "PyLabRobot liconic_backend_tests.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend_tests.py#L425-L429",
+   "where": "lines 425-429",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "parse": "parse_reply",
+   "raises": "ControllerError",
+   "code": "E9"
+  }
+ },
+ {
+  "id": "error_flag",
+  "kind": "exchange",
+  "command": "RD 1814\r",
+  "reply": "1\r\n",
+  "meaning": "after a ready timeout the driver reads RD 1814; 1 means an error is set",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L331-L332",
+   "where": "lines 331-332",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_read_flag",
+    [
+     1814
+    ]
+   ],
+   "parse": "parse_flag",
+   "expect": true
+  }
+ },
+ {
+  "id": "error_register",
+  "kind": "exchange",
+  "command": "RD DM200\r",
+  "reply": "00013\r\n",
+  "meaning": "then RD DM200 gives the handling error code; 00013 is the plate transfer detection error",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L333-L338",
+   "where": "lines 333-338 (RD DM200, compared to 5-digit codes); 00013 is constants.py line 83",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "build": [
+    "build_read_dm",
+    [
+     200
+    ]
+   ],
+   "parse": "parse_dm",
+   "expect": "00013",
+   "handling_code": "00013"
+  }
+ },
+ {
+  "id": "error_code_table",
+  "kind": "reply",
+  "command": null,
+  "reply": "00207\r\n",
+  "meaning": "00207 is the export error at the lift place at transfer step",
+  "source": {
+   "title": "PyLabRobot constants.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/constants.py#L109",
+   "where": "line 109",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "parse": "parse_dm",
+   "expect": "00207",
+   "handling_code": "00207"
+  }
+ },
+ {
+  "id": "fetch_sequence",
+  "kind": "exchange",
+  "command": "WR DM0 2\rWR DM23 788\rWR DM25 22\rWR DM5 17\rST 1905\rRD 1915\rST 1903\r",
+  "reply": null,
+  "meaning": "fetch: 4 slot writes, ST 1905, ready poll, ST 1903 (no barcode)",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L189-L209",
+   "where": "lines 189-209",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "sequence": [
+    "fetch_plate_to_loading_tray",
+    {
+     "cassette": 2,
+     "level": 17
+    }
+   ]
+  }
+ },
+ {
+  "id": "take_in_sequence",
+  "kind": "exchange",
+  "command": "WR DM0 2\rWR DM23 788\rWR DM25 22\rWR DM5 17\rST 1904\rRD 1915\rST 1903\r",
+  "reply": null,
+  "meaning": "take in: 4 slot writes, ST 1904, ready poll, ST 1903 (no barcode)",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L211-L228",
+   "where": "lines 211-228",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "sequence": [
+    "take_in_plate",
+    {
+     "cassette": 2,
+     "level": 17
+    }
+   ]
+  }
+ },
+ {
+  "id": "initialize_sequence",
+  "kind": "exchange",
+  "command": "ST 1900\rST 1801\rRD 1915\r",
+  "reply": null,
+  "meaning": "initialize: ST 1900, ST 1801, ready poll",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L176-L179",
+   "where": "lines 176-179",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "sequence": [
+    "initialize",
+    {}
+   ]
+  }
+ },
+ {
+  "id": "read_barcode_sequence",
+  "kind": "exchange",
+  "command": "ST 1910\rRD 1915\rRS 1910\rRD 1915\r",
+  "reply": null,
+  "meaning": "inline barcode read: ST 1910, ready poll, scan, RS 1910, ready poll",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L270-L284",
+   "where": "lines 270-284",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "sequence": [
+    "read_barcode_inline",
+    {
+     "cassette": 2,
+     "plt_position": 17
+    }
+   ]
+  }
+ },
+ {
+  "id": "shovel_sensor_sequence",
+  "kind": "exchange",
+  "command": "ST 1911\rRD 1812\r",
+  "reply": null,
+  "meaning": "shovel sensor check: ST 1911, 0.1 s, RD 1812",
+  "source": {
+   "title": "PyLabRobot liconic_backend.py",
+   "url": "https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/storage/liconic/liconic_backend.py#L524-L537",
+   "where": "lines 524-537",
+   "revision": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+  },
+  "status": "open_driver",
+  "check": {
+   "sequence": [
+    "check_shovel_sensor",
+    {}
+   ]
+  }
+ }
+]

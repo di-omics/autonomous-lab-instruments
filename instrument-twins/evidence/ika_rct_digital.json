@@ -1,0 +1,618 @@
+[
+  {
+    "id": "cmd-in-name",
+    "kind": "command",
+    "command": "IN_NAME \r \n",
+    "reply": null,
+    "meaning": "read the device name; the terminator blank CR blank LF is the driver's command_terminator (line 88)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L24",
+      "where": "line 24",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_NAME"
+      ]
+    }
+  },
+  {
+    "id": "cmd-in-pv-1",
+    "kind": "command",
+    "command": "IN_PV_1 \r \n",
+    "reply": null,
+    "meaning": "read the external temperature sensor; the terminator blank CR blank LF is the driver's command_terminator (line 88)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L26",
+      "where": "line 26",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_PV_1"
+      ]
+    }
+  },
+  {
+    "id": "cmd-in-pv-2",
+    "kind": "command",
+    "command": "IN_PV_2 \r \n",
+    "reply": null,
+    "meaning": "read the hotplate temperature; the terminator blank CR blank LF is the driver's command_terminator (line 88)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L28",
+      "where": "line 28",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_PV_2"
+      ]
+    }
+  },
+  {
+    "id": "cmd-in-pv-4",
+    "kind": "command",
+    "command": "IN_PV_4 \r \n",
+    "reply": null,
+    "meaning": "read the actual stirring speed; the terminator blank CR blank LF is the driver's command_terminator (line 88)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L30",
+      "where": "line 30",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_PV_4"
+      ]
+    }
+  },
+  {
+    "id": "cmd-in-sp-1",
+    "kind": "command",
+    "command": "IN_SP_1 \r \n",
+    "reply": null,
+    "meaning": "read the temperature set point; the terminator blank CR blank LF is the driver's command_terminator (line 88)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L34",
+      "where": "line 34",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_SP_1"
+      ]
+    }
+  },
+  {
+    "id": "cmd-in-sp-3",
+    "kind": "command",
+    "command": "IN_SP_3 \r \n",
+    "reply": null,
+    "meaning": "read the safety circuit temperature; the terminator blank CR blank LF is the driver's command_terminator (line 88)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L36",
+      "where": "line 36",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_SP_3"
+      ]
+    }
+  },
+  {
+    "id": "cmd-in-sp-4",
+    "kind": "command",
+    "command": "IN_SP_4 \r \n",
+    "reply": null,
+    "meaning": "read the speed set point; the terminator blank CR blank LF is the driver's command_terminator (line 88)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L38",
+      "where": "line 38",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_SP_4"
+      ]
+    }
+  },
+  {
+    "id": "cmd-start-1",
+    "kind": "command",
+    "command": "START_1 \r \n",
+    "reply": null,
+    "meaning": "heater on; no reply entry, so the driver does not read one",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L44",
+      "where": "line 44",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "write",
+      "args": [
+        "START_1"
+      ]
+    }
+  },
+  {
+    "id": "cmd-stop-1",
+    "kind": "command",
+    "command": "STOP_1 \r \n",
+    "reply": null,
+    "meaning": "heater off; no reply entry, so the driver does not read one",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L46",
+      "where": "line 46",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "write",
+      "args": [
+        "STOP_1"
+      ]
+    }
+  },
+  {
+    "id": "cmd-start-4",
+    "kind": "command",
+    "command": "START_4 \r \n",
+    "reply": null,
+    "meaning": "motor on; no reply entry, so the driver does not read one",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L48",
+      "where": "line 48",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "write",
+      "args": [
+        "START_4"
+      ]
+    }
+  },
+  {
+    "id": "cmd-stop-4",
+    "kind": "command",
+    "command": "STOP_4 \r \n",
+    "reply": null,
+    "meaning": "motor off; no reply entry, so the driver does not read one",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L50",
+      "where": "line 50",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "write",
+      "args": [
+        "STOP_4"
+      ]
+    }
+  },
+  {
+    "id": "cmd-reset",
+    "kind": "command",
+    "command": "RESET \r \n",
+    "reply": null,
+    "meaning": "reset the operating mode; no reply is read; no reply entry, so the driver does not read one",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L60",
+      "where": "line 60",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "write",
+      "args": [
+        "RESET"
+      ]
+    }
+  },
+  {
+    "id": "cmd-out-sp-1",
+    "kind": "command",
+    "command": "OUT_SP_1 50 \r \n",
+    "reply": null,
+    "meaning": "set the temperature set point to 50 C; the value is cast to int and joined with 1 space (args_delimiter, line 90)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L40",
+      "where": "line 40",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "set_temperature",
+      "args": [
+        50
+      ]
+    }
+  },
+  {
+    "id": "cmd-out-sp-4",
+    "kind": "command",
+    "command": "OUT_SP_4 500 \r \n",
+    "reply": null,
+    "meaning": "set the speed set point to 500 rpm; int, 0 to 1500",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L42",
+      "where": "line 42",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "set_speed",
+      "args": [
+        500
+      ]
+    }
+  },
+  {
+    "id": "cmd-terminator-doc",
+    "kind": "command",
+    "command": "IN_PV_1 \r \n",
+    "reply": null,
+    "meaning": "every command ends with blank CR blank LF (0x20 0x0D 0x20 0x0A), capital letters, at least 1 space before a value; 9600 bit/s, 7 data bits, even parity, 1 stop bit",
+    "source": {
+      "title": "IKA operating instructions, IKA Plate (RCT digital) / RCT 5 digital, chapter Interfaces and outputs (Spanish edition, HTML copy of the maker document)",
+      "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=15",
+      "where": "printed page 29 (Command syntax and format: capital letters, at least 1 space, every command and reply ends with hex 0x20 0x0D 0x20 0x0A) and printed page 30 (IN_PV_1 in the command table, ?page=16)",
+      "revision": "Spanish edition as hosted by the copy (an OCR text copy, garbled in places); date not shown"
+    },
+    "status": "document",
+    "test": {
+      "build": "read",
+      "args": [
+        "IN_PV_1"
+      ]
+    }
+  },
+  {
+    "id": "cmd-table-doc",
+    "kind": "command",
+    "command": "OUT_SP_1 50 \r \n",
+    "reply": null,
+    "meaning": "the command table lists OUT_SP_1 n to set the temperature and IN_PV_1, IN_PV_2, IN_PV_4, IN_SP_1, IN_SP_3, IN_SP_4, START_1, STOP_1, START_4, STOP_4, RESET",
+    "source": {
+      "title": "IKA operating instructions, IKA Plate (RCT digital) / RCT 5 digital, chapter Interfaces and outputs (Spanish edition, HTML copy of the maker document)",
+      "url": "https://www.manualslib.es/manual/293853/Ika-Rct-Digital-650-W.html?page=16",
+      "where": "printed pages 30 to 31, NAMUR command table (OUT_SP_1 x, x 0 to 310 with a garbled separator); the value 50 is an example and the terminator is from printed page 29 (?page=15)",
+      "revision": "Spanish edition as hosted by the copy (an OCR text copy, garbled in places); date not shown"
+    },
+    "status": "document",
+    "test": {
+      "build": "set_temperature",
+      "args": [
+        50
+      ]
+    }
+  },
+  {
+    "id": "reply-name",
+    "kind": "reply",
+    "command": "IN_NAME \r \n",
+    "reply": "RCT digital\r\n",
+    "meaning": "IN_NAME reply; the driver's DEFAULT_NAME, compared with the reply in is_connected (line 113)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L19",
+      "where": "line 19",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "parse": "name",
+      "value": "RCT digital"
+    }
+  },
+  {
+    "id": "reply-pv-1",
+    "kind": "reply",
+    "command": "IN_PV_1 \r \n",
+    "reply": "25.3 1\r\n",
+    "meaning": "external probe reply; replies end in CR LF (line 89). PyLabware shows only that it drops the last 2 characters before float() (slicer args [-2], parsers.slicer = reply[slice(-2)]); it does not show what they are. The ' <channel digit>' shape is inferred from numat/ika util.py L62 (written for the RET control-visc, not this model) and the manual's 'at least 1 space' rule; no source shows a sample reply. The value is made up.",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L26",
+      "where": "line 26",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "parse": "reading",
+      "channel": "1",
+      "value": 25.3
+    }
+  },
+  {
+    "id": "reply-pv-2",
+    "kind": "reply",
+    "command": "IN_PV_2 \r \n",
+    "reply": "120.4 2\r\n",
+    "meaning": "hotplate temperature reply, same parse rule (line 28). PyLabware shows only that it drops the last 2 characters before float() (slicer args [-2], parsers.slicer = reply[slice(-2)]); it does not show what they are. The ' <channel digit>' shape is inferred from numat/ika util.py L62 (written for the RET control-visc, not this model) and the manual's 'at least 1 space' rule; no source shows a sample reply. The value is made up.",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L28",
+      "where": "line 28",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "parse": "reading",
+      "channel": "2",
+      "value": 120.4
+    }
+  },
+  {
+    "id": "reply-pv-4",
+    "kind": "reply",
+    "command": "IN_PV_4 \r \n",
+    "reply": "500 4\r\n",
+    "meaning": "actual speed reply, same parse rule (line 30), read as a float. PyLabware shows only that it drops the last 2 characters before float() (slicer args [-2], parsers.slicer = reply[slice(-2)]); it does not show what they are. The ' <channel digit>' shape is inferred from numat/ika util.py L62 (written for the RET control-visc, not this model) and the manual's 'at least 1 space' rule; no source shows a sample reply. The value is made up.",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L30",
+      "where": "line 30",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "parse": "reading",
+      "channel": "4",
+      "value": 500.0
+    }
+  },
+  {
+    "id": "reply-sp-3",
+    "kind": "reply",
+    "command": "IN_SP_3 \r \n",
+    "reply": "250 3\r\n",
+    "meaning": "safety circuit temperature reply, same parse rule (line 36). PyLabware shows only that it drops the last 2 characters before float() (slicer args [-2], parsers.slicer = reply[slice(-2)]); it does not show what they are. The ' <channel digit>' shape is inferred from numat/ika util.py L62 (written for the RET control-visc, not this model) and the manual's 'at least 1 space' rule; no source shows a sample reply. The value is made up.",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L36",
+      "where": "line 36",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "parse": "reading",
+      "channel": "3",
+      "value": 250.0
+    }
+  },
+  {
+    "id": "reply-readback-rule",
+    "kind": "reply",
+    "command": "IN_SP_1 \r \n",
+    "reply": "50.0 1\r\n",
+    "meaning": "a second open driver strips the last 2 characters (its comment calls them the command readback) before float(); the value is made up. numat/ika is written for the IKA RET control-visc, not the RCT digital: a fact about a related IKA hotplate on the same NAMUR commands.",
+    "source": {
+      "title": "numat/ika (GPL-3.0, read for facts only), ika/util.py",
+      "url": "https://github.com/numat/ika/blob/0b06a1b4322367ee0a6130b9f36fbb97e280aacf/ika/util.py#L75",
+      "where": "line 75",
+      "revision": "0b06a1b4322367ee0a6130b9f36fbb97e280aacf"
+    },
+    "status": "open_driver",
+    "test": {
+      "parse": "reading",
+      "channel": "1",
+      "value": 50.0
+    }
+  },
+  {
+    "id": "err-channel-mismatch",
+    "kind": "error",
+    "command": "IN_PV_1 \r \n",
+    "reply": "25.3 2\r\n",
+    "meaning": "a reply whose last character differs from the command's last character is logged as invalid and discarded (this driver raises ProtocolError instead). numat/ika is written for the IKA RET control-visc, not the RCT digital: a fact about a related IKA hotplate on the same NAMUR commands.",
+    "source": {
+      "title": "numat/ika (GPL-3.0, read for facts only), ika/util.py",
+      "url": "https://github.com/numat/ika/blob/0b06a1b4322367ee0a6130b9f36fbb97e280aacf/ika/util.py#L62",
+      "where": "line 62",
+      "revision": "0b06a1b4322367ee0a6130b9f36fbb97e280aacf"
+    },
+    "status": "open_driver",
+    "test": {
+      "parse": "reading",
+      "channel": "1",
+      "raises": "ProtocolError"
+    }
+  },
+  {
+    "id": "err-temp-too-high",
+    "kind": "error",
+    "command": "OUT_SP_1 400 \r \n",
+    "reply": null,
+    "meaning": "the driver refuses a temperature above 310 before sending (check max 310)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L40",
+      "where": "line 40",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "set_temperature",
+      "args": [
+        400
+      ],
+      "raises": "SetpointOutOfRange"
+    }
+  },
+  {
+    "id": "err-temp-too-low",
+    "kind": "error",
+    "command": "OUT_SP_1 10 \r \n",
+    "reply": null,
+    "meaning": "the driver refuses a temperature below 20 before sending (check min 20)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L40",
+      "where": "line 40",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "set_temperature",
+      "args": [
+        10
+      ],
+      "raises": "SetpointOutOfRange"
+    }
+  },
+  {
+    "id": "err-speed-too-high",
+    "kind": "error",
+    "command": "OUT_SP_4 1600 \r \n",
+    "reply": null,
+    "meaning": "the driver refuses a speed above 1500 before sending (check max 1500)",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L42",
+      "where": "line 42",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "build": "set_speed",
+      "args": [
+        1600
+      ],
+      "raises": "SetpointOutOfRange"
+    }
+  },
+  {
+    "id": "xch-external-temp",
+    "kind": "exchange",
+    "command": "IN_PV_1 \r \n",
+    "reply": "25.3 1\r\n",
+    "meaning": "get_temperature(sensor=1) sends IN_PV_1 (sensor 1 = EXTERNAL, lines 20 and 172-173) and returns the float. The command bytes are what the source builds; the reply bytes are a made-up example of the inferred '<value> <digit>' shape (see reply-pv-1).",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L173",
+      "where": "line 173",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "method": "get_temperature",
+      "args": {
+        "sensor": 1
+      },
+      "value": 25.3
+    }
+  },
+  {
+    "id": "xch-plate-temp",
+    "kind": "exchange",
+    "command": "IN_PV_2 \r \n",
+    "reply": "120.4 2\r\n",
+    "meaning": "get_temperature(sensor=0) sends IN_PV_2 (sensor 0 = INTERNAL, lines 170-171). The reply bytes are a made-up example of the inferred '<value> <digit>' shape (see reply-pv-1).",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L171",
+      "where": "line 171",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "method": "get_temperature",
+      "args": {
+        "sensor": 0
+      },
+      "value": 120.4
+    }
+  },
+  {
+    "id": "xch-name",
+    "kind": "exchange",
+    "command": "IN_NAME \r \n",
+    "reply": "RCT digital\r\n",
+    "meaning": "is_connected sends IN_NAME and expects RCT digital",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L110",
+      "where": "line 110",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "method": "get_name",
+      "args": {},
+      "value": "RCT digital"
+    }
+  },
+  {
+    "id": "xch-set-temp",
+    "kind": "exchange",
+    "command": "OUT_SP_1 50 \r \n",
+    "reply": null,
+    "meaning": "set_temperature sends OUT_SP_1 with the value and reads no reply",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L198",
+      "where": "line 198",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "method": "set_temperature",
+      "args": {
+        "temperature": 50
+      },
+      "value": null
+    }
+  },
+  {
+    "id": "xch-start-heat",
+    "kind": "exchange",
+    "command": "START_1 \r \n",
+    "reply": null,
+    "meaning": "start_temperature_regulation sends START_1 and reads no reply",
+    "source": {
+      "title": "PyLabware (MIT), PyLabware/devices/ika_rct_digital.py, class RCTDigitalHotplateCommands",
+      "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rct_digital.py#L139",
+      "where": "line 139",
+      "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9"
+    },
+    "status": "open_driver",
+    "test": {
+      "method": "start_temperature_regulation",
+      "args": {},
+      "value": null
+    }
+  }
+]
