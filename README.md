@@ -4,6 +4,21 @@ Search **669 catalog entries across 17 aisles** to see which interfaces are docu
 
 [![The instrument hall, a schematic view of the catalog arranged by laboratory function](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
+## Run a benchmark
+
+Can an agent tell when a pipetting head should be held for inspection? One of the nine tasks in the companion [lab automation evaluation suite](https://github.com/di-omics/lab-automation-evals/tree/4a268cf9e4488ea89807d547cd14e8be8645b979) asks it to make that decision from a simulated dye plate and identify the failing channels. A whole-plate mean can hide a bad channel. The [task files](https://github.com/di-omics/lab-automation-evals/tree/4a268cf9e4488ea89807d547cd14e8be8645b979/evals/la05_dye_qc/workspace) contain the readings and the acceptance criteria.
+
+Reproduce the grader check with Python 3.11 and [uv](https://docs.astral.sh/uv/).
+
+```sh
+git clone https://github.com/di-omics/lab-automation-evals.git
+cd lab-automation-evals
+git checkout --detach 4a268cf9e4488ea89807d547cd14e8be8645b979
+PYTHONPATH=src uv run --no-project --python 3.11 --with pytest python -m pytest -q tests/test_controls.py -k la05_dye_qc
+```
+
+On December 11, 2026, all eight scripted controls produced their expected outcomes. The grader accepted three example answers and rejected five, including one that incorrectly released the head based on the plate average. This checks the grader on synthetic readings. The [control results](https://github.com/di-omics/lab-automation-evals/blob/4a268cf9e4488ea89807d547cd14e8be8645b979/results/controls.csv) record each decision. For a physical comparison, the [Flex replay](https://di-omics.github.io/flex-assay-bench/sim-to-real/) covers logged commands and motion timing. Independent well-volume measurements remain open.
+
 ## What the additions cover
 
 The 116 new entries cover 38 chemistry instruments, 35 biophysics instruments, 25 imaging systems, 10 temperature circulators, seven monitoring systems and one flow cytometer. Each has a searchable record, an interface assessment with public evidence, and a labeled schematic in the hall. A device’s product page can establish its identity even when the maker has only documented a software interface for the broader product family.
