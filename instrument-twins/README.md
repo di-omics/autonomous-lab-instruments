@@ -56,9 +56,11 @@ These trials evaluate how a policy handles simulated discrepancies. Hardware val
 requires independent observations on a matching unit.
 
 [Release check results](fleet/results/release-check.json) were reproduced from the exported source.
-The Python 3.12 test suite passed 941 tests in that export. Two additional checks require
+The Python 3.12 suite passed 945 tests including the four timing checks. Two additional checks require
 development Git history. Both passed in the original source checkout. They verify the
 frozen policies and the optional 118-spec index. No hardware or hosted model was used.
+
+The [timing challenge](fleet/README.md#what-if-feedback-arrives-late) replays the reference with a matched fixed-wait script. It also compares four scripts against the same 42,816 synthetic conditions, including delayed updates. Reproduce the [timing results](fleet/results/timing.json) with `python3 -B -I tools/check_timing.py`.
 
 The historical [driver queue](drivers/queue.tsv) lists 274 IDs from the original 553-entry hall.
 It preserves the two original public classifications, 71 with no interface found and 203 with

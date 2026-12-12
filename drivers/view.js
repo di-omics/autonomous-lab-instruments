@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const kinds = ['device_facing','data_only','observation_only'];
-const statusNames = ['Device adapter','Data reader','Awaiting adapter'];
+const statusNames = ['Device adapter','Data reader','Shared importer only'];
 const base='https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/';
 const template=(tag,txt,parent,css='')=>{
  const el=document.createElement(tag); if(css)el.className=css;
@@ -17,7 +17,10 @@ const state={rows:[],groups:[],filtered:[],shown:0};
 function description(row){
  const p=document.createElement('div');p.className='desc';
  const line=(title,body)=>{template('small',title,p);template('p',body,p)};
- line('Available code',row.adapter_scope || 'Only the shared observation importer is available. An instrument-specific adapter is still missing.');
+ const fallback=row.interface_status==='no_native_interface' ?
+  'This entry has no identified native interface. Only external observations are in scope.' :
+  'Only the shared observation importer is available. An instrument-specific adapter is still missing.';
+ line('Available code',row.adapter_scope || fallback);
  if(row.inventory_scope && row.inventory_method!==row.default_method)line('Alternate inventory check',row.inventory_scope);
  const evidence=[];
  if(+row.adapter_checks)evidence.push(row.adapter_checks+' synthetic adapter checks passed.');
@@ -32,6 +35,10 @@ function description(row){
  if(row.coverage==='observation_only')evidence.push('The shared importer accepted the matching record and rejected the wrong instrument ID.');
  if(!evidence.length)evidence.push('This entry is outside the supplemental readback checks. The shared importer passed both ID checks.');
  line('Offline evidence',evidence.join(' '));
+ const sim=row.sim;
+ line('Simulated operation',sim.modeled_operation);
+ line('Fixture assumptions',sim.model_assumptions);
+ line('Scripted reference',sim.passed+' of '+sim.seeded_episodes+' trials passed. The simulation uses a shared fixture model and can cover a different operation from the adapter.');
  line('Still needed',row.next_evidence);
  const links=template('div','',p,'buttons');
  link(links,'View in hall ↗','../?inst='+encodeURIComponent(row.hall_id)+'&sheet=open#hall');
@@ -66,7 +73,7 @@ function appendRows(){
 }
 function hint(g){
  const n=g.reduce((v,r)=>{v[kinds.indexOf(r.coverage)]++;return v},[0,0,0]);
- return g.length?state.titles[g[0].aisle]+' · '+g.length+' entries · '+n[0]+' device · '+n[1]+' data only · '+n[2]+' awaiting adapters':'';
+ return g.length?state.titles[g[0].aisle]+' · '+g.length+' entries · '+n[0]+' device · '+n[1]+' data only · '+n[2]+' shared importer only':'';
 }
 function render(){
  const s=$('scope').value, a=$('aisle').value, terms=$('query').value.toLowerCase().trim().split(/\s+/);
@@ -83,7 +90,7 @@ function render(){
  });
  $('rows').replaceChildren();state.shown=0;appendRows();
  $('count').textContent=state.filtered.length;
- $('state').textContent=state.filtered.length?state.filtered.length+' of '+state.rows.length+' entries. Select a row for code and evidence.':'No matching entry. Try a shorter name or reset the filters.';
+ $('state').textContent=state.filtered.length?state.filtered.length+' of '+state.rows.length+' entries. Select a row for code, evidence and simulation assumptions.':'No matching entry. Try a shorter name or reset the filters.';
 }
 function draw(){
  state.groups.forEach((g,i)=>{
@@ -106,14 +113,29 @@ function draw(){
 }
 async function load(){
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error(url);return r};
- const [tsv,meta]=await Promise.all([get('../instrument-twins/fleet/results/adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json())]);
+ const results='../instrument-twins/fleet/results/';
+ const [tsv,meta,sim]=await Promise.all([
+  get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
+  get(results+'instrument_results.tsv').then(x=>x.text())
+ ]);
+ const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
+ const fixtures=new Map();
+ for(const values of records){
+  if(values.length!==fields.length)throw Error('simulation width');
+  const f=Object.fromEntries(fields.map((name,i)=>[name,values[i]]));
+  if(fixtures.has(f.id)||!f.modeled_operation||!f.model_assumptions||!f.seeded_episodes||!f.passed)throw Error('invalid simulation row');
+  fixtures.set(f.id,f);
+ }
+ if(fixtures.size!==669)throw Error('simulation inventory');
  const [header,...lines]=tsv.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
  state.titles=meta.aisles;state.groups=meta.aisles.map(()=>[]);
  state.rows=lines.map(values=>{
   if(values.length!==header.length)throw Error('coverage width');
   const r=Object.fromEntries(header.map((key,i)=>[key,values[i]]));r.aisle=meta.lookup[r.hall_id];
   if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
-  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle]].join(' ').toLowerCase();return r;
+  r.sim=fixtures.get(r.hall_id);
+  if(!r.sim)throw Error('missing simulation');
+  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],r.sim.modeled_operation].join(' ').toLowerCase();return r;
  });
  if(state.rows.length!==669||new Set(state.rows.map(r=>r.hall_id)).size!==669)throw Error('coverage inventory');
  state.rows.sort((x,y)=>kinds.indexOf(x.coverage)-kinds.indexOf(y.coverage)||x.manufacturer.localeCompare(y.manufacturer)||x.model.localeCompare(y.model));
@@ -132,5 +154,6 @@ async function load(){
  render();
  if(state.filtered.length===1)$('rows').firstChild.open=true;
  document.body.dataset.loaded='true';
+ if(['#timing','#methods','#directory'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
 }
 load().catch(()=>{$('state').textContent='Could not load the current table. Download the TSV above or open the GitHub repository.'});

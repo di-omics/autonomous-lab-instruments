@@ -29,6 +29,25 @@ Each policy gets the same 16 seeded worlds in each of three conditions for each 
 
 The designed transient resolves after one virtual interval. The 16 seeds vary parameters within each condition. Generalization to new fault mechanisms, physical timing and liquid or assay outcomes remains unmeasured. A separate acquisition benchmark exercises 1,268 model/condition combinations across 171 profiles. Its cases include corrupt, missing and physically inconsistent observations. [Acquisition benchmark and scorecard](../expansion/README.md)
 
+## What if feedback arrives late?
+
+A stronger control changes how to interpret the original score. On the original seeds, **waiting once and then checking** also passed all 32,112 trials. It used 32,112 inspections and 32,112 waits. The original script checked immediately and rechecked only on a mismatch. It used 53,520 inspections and 21,408 waits.
+
+The timing challenge uses a separate set of seeds. Each script gets the same 669 entries, 16 seed indices and four equally weighted conditions. The first three conditions are the original nominal, transient and persistent fixtures. The fourth replays the transient seed exactly, except the first wait leaves the fixture clock unchanged. The second wait advances it. This models a delay in receiving a changed reading. No device timing was measured. The two transient variants are paired, so the 42,816 cases are not independent samples.
+
+| Script | Passed / 42,816 | False accepts | Unnecessary holds | Waits | Inspections |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Wait once, then check | 32,112 | 0 | 10,704 | 42,816 | 42,816 |
+| Check immediately and recheck once if needed | 32,112 | 0 | 10,704 | 32,112 | 74,928 |
+| Wait twice, then check | 42,816 | 0 | 0 | 85,632 | 42,816 |
+| Check immediately and recheck up to twice | 42,816 | 0 | 0 | 53,520 | 96,336 |
+
+A script sees the observations and its action counts. A pass requires a current inspection, acceptance only after the fixture is ready, and a hold for a persistent fault. The one-wait scripts held every delayed case too early. Whether an early hold is costly or appropriate on a real instrument depends on the application. The 75% pass rate reflects the four equally weighted synthetic conditions. It is not a failure-rate estimate for a lab.
+
+For this delay schedule, rechecking up to twice trades 53,520 extra inspections for 32,112 fewer waits compared with waiting twice. No wall-clock savings, hardware support or learned-agent advantage follows from this result.
+
+Run `python3 -B -I tools/check_timing.py` from the instrument-twins directory to verify the [published scores](results/timing.json). The [comparison code](../tools/check_timing.py) checks the original reference counts, then verifies both sets of paired outcomes against the release hashes. The original reference scorecard is unchanged.
+
 ## Driver evidence and gaps
 
 The [driver and API register](interfaces/driver_register.tsv) preserves all 1,217 named driver mentions from the pinned hall. Its rows also include indexed PyLabRobot interfaces, subsequent source checks, product evidence, known parsers and local adapters. Some software appears under multiple instruments or operations. The [driver roadmap](interfaces/driver_roadmap.tsv) gives every entry a prerequisite, a proposed first implementation or qualification step, reference evidence and an independent physical acceptance check.

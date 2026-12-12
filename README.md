@@ -14,11 +14,14 @@ The December 12 release covers **208 entries with dedicated code**. Some share a
 
 **Simulation only.** All 713 adapter checks passed. A separate scripted policy passed 32,112 reference trials across 669 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
 
+[What if feedback arrives late?](https://di-omics.github.io/autonomous-lab-instruments/drivers/#timing) Two scripts tied on all 32,112 original cases. In a separate **42,816-case timing challenge**, both stopped too early on all 10,704 delayed cases. Both scripts with a second wait passed every case. The comparison measures a tradeoff between waiting and inspecting under an artificial delay. [Timing results](instrument-twins/fleet/results/timing.json)
+
 To replay the release from this repository, use Python 3.9 or newer. No device, API key or vendor SDK is needed.
 
 ```sh
 cd instrument-twins
 python3 -B -I tools/check_release.py
+python3 -B -I tools/check_timing.py
 ```
 
 ## Run a benchmark
