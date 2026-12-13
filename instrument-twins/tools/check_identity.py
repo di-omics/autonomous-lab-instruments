@@ -19,6 +19,7 @@ class Route(NamedTuple):
 
 
 # Deliberately independent of new registrations. No other ID can select a route.
+_FCS = Route("optical_export", "FCS 3.1 header and primary TEXT", "export", True)
 ROUTES = {
     "agilent-cary-60": Route("cary_export", "Cary Scan binary", "export", False),
     "bruker-d8-advance": Route("spectroscopy_export", "D8 BRML DataContainer XML", "host", True),
@@ -28,7 +29,10 @@ ROUTES = {
     "element-biosciences-aviti": Route("element_inventory", "saved inventory JSON", "inventory_record", True),
     "element-biosciences-aviti24": Route("element_inventory", "saved inventory JSON", "inventory_record", True),
     "malvern-panalytical-zetasizer-ultra": Route("metrology_export", "ZS Xplorer metadata JSON", "host", True),
-    "sony-biotechnology-ma900": Route("optical_export", "FCS 3.1 header and primary TEXT", "export", True),
+    "sony-biotechnology-id7000": _FCS,
+    "sony-biotechnology-ma900": _FCS,
+    "sony-biotechnology-sh800s": _FCS,
+    "thermo-fisher-scientific-attune-cytpix": _FCS,
     "thermo-fisher-scientific-ibright-fl1500": Route("imager_export", "iBright family TIFF", "host", False),
 }
 

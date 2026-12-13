@@ -114,7 +114,7 @@ function draw(){
  });
 }
 async function load(){
- const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error(url);return r};
+ const get=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error(url);return r};
  const results='../instrument-twins/fleet/results/';
  const [tsv,meta,sim]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),

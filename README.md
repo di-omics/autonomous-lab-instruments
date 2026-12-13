@@ -18,19 +18,19 @@ These are class twins, drawn from 52 kinds of instrument. They use generic opera
 
 ## Driver coverage
 
-[![775 catalog entries grouped by aisle. 200 have device-facing code, 84 have a data reader only and 491 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
+[![775 catalog entries grouped by aisle. 200 have device-facing code, 87 have a data reader only and 488 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
 
 [Explore the drivers](https://di-omics.github.io/autonomous-lab-instruments/drivers/) · [Source and tests](instrument-twins/) · [Coverage by model](instrument-twins/fleet/results/adapter_coverage.tsv) · [Release checks](instrument-twins/fleet/results/release-check.json) · [Reference trials](instrument-twins/fleet/results/scorecard.json)
 
-The registry covers **284 entries with dedicated code**. Of the 200 device-facing entries, 184 cover readbacks and 16 have broader adapter code. Several entries share one implementation. The [Gen5 identity check](instrument-twins/notes/gen5_connector.md) covers seven models. Data readers parse files or results. The other 491 entries accept standardized observations and still need dedicated adapters.
+The registry covers **287 entries with dedicated code**. Of the 200 device-facing entries, 184 cover readbacks and 16 have broader adapter code. Several entries share one implementation. The [Gen5 identity check](instrument-twins/notes/gen5_connector.md) covers seven models. Data readers parse files or results. The other 488 entries accept standardized observations and still need dedicated adapters.
 
-**Simulation only.** All 865 adapter checks across 284 entries passed. A separate scripted policy passed 37,200 reference trials across 775 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
+**Simulation only.** All 871 adapter checks across 287 entries passed. A separate scripted policy passed 37,200 reference trials across 775 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
 
 [New readback checks](instrument-twins/notes/session_status.md) also exercise nine pinned SDK methods with synthetic inputs. A serial match, status reply or exported record cannot establish physical control.
 
 [What if feedback arrives late?](https://di-omics.github.io/autonomous-lab-instruments/drivers/#timing) Two scripts tied on all 37,200 original cases. In a separate **49,600-case timing challenge**, both stopped too early on all 12,400 delayed cases. Both scripts with a second wait passed every case. The comparison measures a tradeoff between waiting and inspecting under an artificial delay. [Timing results](instrument-twins/fleet/results/timing.json)
 
-[Check saved metadata offline](instrument-twins/README.md#offline-metadata-checks) for ten entries. The [HiG4 connector](instrument-twins/notes/hig_link.md) reports a link flag and the [linear track check](instrument-twins/notes/rail_identity.md) compares cached SDK status with a prior host record. Neither can establish hardware readiness.
+[Check saved metadata offline](instrument-twins/README.md#offline-metadata-checks) for 13 entries. The [HiG4 connector](instrument-twins/notes/hig_link.md) reports a link flag and the [linear track check](instrument-twins/notes/rail_identity.md) compares cached SDK status with a prior host record. Neither can establish hardware readiness.
 
 To replay the release from this repository, use Python 3.9 or newer. No device, API key or vendor SDK is needed.
 

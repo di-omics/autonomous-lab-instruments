@@ -3,9 +3,9 @@
   "hardware_runs": 0,
   "entries": 775,
   "coverage": {
-    "observation_only": 491,
+    "observation_only": 488,
     "device_facing": 200,
-    "data_only": 84
+    "data_only": 87
   },
   "observation_pairs": 775,
   "readback_pairs": 142,
@@ -18,10 +18,10 @@
   "catalog_ids": 39,
   "device_checks": 689,
   "device_ids": 200,
-  "data_checks": 176,
-  "data_ids": 84,
-  "adapter_checks": 865,
-  "adapter_ids": 284,
+  "data_checks": 182,
+  "data_ids": 87,
+  "adapter_checks": 871,
+  "adapter_ids": 287,
   "synthetic_reference_trials": 37200,
   "shared_import_checks": 23250
 }

@@ -18,13 +18,13 @@ python3 -B -I tools/check_driver_sim.py
 python3 -B -m unittest fleet.test_backends tests.test_qualification_queue
 ```
 
-`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 284 have additional local code for a device, service or data format.
+`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 287 have additional local code for a device, service or data format.
 
 | Coverage | IDs | What a successful check establishes |
 | --- | ---: | --- |
 | `device_facing` | 200 | A device adapter or readback exists for the stated operation. Many only inspect status or identity. A host still needs to confirm the installed variant, access and behavior. |
-| `data_only` | 84 | Code can read a compatible export, captured result or results service. For example, the [SevenExcellence XML reader](../../notes/sevenexcellence.md) requires a host-confirmed compatible S470 and an independent timestamp. |
-| `observation_only` | 491 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. Four passive entries require an external observer for physical records. |
+| `data_only` | 87 | Code can read a compatible export, captured result or results service. For example, the [SevenExcellence XML reader](../../notes/sevenexcellence.md) requires a host-confirmed compatible S470 and an independent timestamp. |
+| `observation_only` | 488 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. Four passive entries require an external observer for physical records. |
 
 The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 238. Four NovoCyte models appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
 
@@ -39,11 +39,11 @@ The [coverage table](../results/adapter_coverage.tsv) joins both code paths by e
 
 The suites overlap on 49 IDs. Together they exercise 611 cases on **161 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. Seven OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
 
-A [data reader suite](../../tests/test_result_routes.py) covers 84 entries and 88 routes with 176 checks. Four NovoCyte entries each have two routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services. [Replay ten metadata checks offline](../../README.md#offline-metadata-checks).
+A [data reader suite](../../tests/test_result_routes.py) covers 87 entries and 91 routes with 182 checks. Four NovoCyte entries each have two routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services. [Replay 13 metadata checks offline](../../README.md#offline-metadata-checks).
 
 [MetaXpress HTD](../../notes/imagexpress_export.md) checks four microscope profiles against an independent plate record. [Octet FRD](../../notes/octet_export.md) checks six conditional file profiles against a run UUID, instrument type and serial. Host confirmation is required for the installed format. The model-specific tokens for Octet FRD and Luxendo remain unverified.
 
-The coverage table records these 865 cases across 284 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 491 entries awaiting their own adapter have zero in this column. The shared observation checks and scripted reference trials have separate counts.
+The coverage table records these 871 cases across 287 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 488 entries awaiting their own adapter have zero in this column. The shared observation checks and scripted reference trials have separate counts.
 
 The table below counts the default supplemental readback for each of the 161 IDs. The [fleet benchmark](../README.md#what-the-benchmark-measures) scores a separate task.
 
@@ -129,3 +129,7 @@ python3 -I tools/qualification_queue.py --claude-ledger /path/to/LEDGER.tsv --ou
 The join checks exact instrument IDs, model names and manufacturers, accepting two known manufacturer display variants. It prints the input hashes. Filter `backend_coverage`, `readback_kind` and `interface_prerequisite` to plan the next check. The owner column proposes Codex for evidence gaps and new fixtures, and Claude for review of existing adapters and receipts. Separate columns retain the synthetic reference result, simulator receipt, loopback, wire-level work and physical evidence. Review physical claims against their original records.
 
 To carry over document reviews, append `--loopback-review /path/to/loopbacks/batch.json` with its matching `receipts/` directory beside it. The join checks the exchange hash, ID, source revision and current driver and twin hashes. A `pending_evidence` row has open questions about the exact model. A `document_match_only` row still needs a physical check. A blank means this batch supplied no review for the ID.
+
+## Update the driver map preview
+
+After refreshing the release checks and coverage table, update the totals in the driver map. From the repository root, run `python3 -B drivers/aisles.py`. With Chrome and playwright-core available, serve the checkout locally and run `node instrument-twins/tools/render_driver_card.cjs http://127.0.0.1:8000/drivers/`. The renderer compares the directory and caption with the release totals before it replaces the image.

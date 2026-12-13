@@ -1,6 +1,6 @@
 """Exercise data-only routes on synthetic exports and mocked responses.
 
-There are 84 catalog IDs and 88 routes. Four NovoCyte entries expose both
+There are 87 catalog IDs and 91 routes. Four NovoCyte entries expose both
 a CSV column reader and an independent FCS identity check. The CSV and
 Insight parsers cannot identify an instrument. Captured file labels and
 host-supplied identity remain conditional. These checks cannot establish
@@ -137,7 +137,7 @@ def synthetic_ids(registry):
     ids = {key for key in registry.entries if registry.describe(key)["coverage"] == "data_only"}
     exports = (set(fcs.MODELS) | set(spectrum.TERMS) | set(trios.MODELS) | set(MICROSCOPES) | {meter.HALL_ID}
                | set(tables.MODELS) | set(ALL_PAIRS))
-    check.assertEqual(len(exports), 77)
+    check.assertEqual(len(exports), 80)
     check.assertTrue(CSV_IDS <= set(fcs.MODELS))
     check.assertEqual(ids, exports | INSIGHT_IDS | {MUVI})
     completed = set()
@@ -174,4 +174,4 @@ def synthetic_ids(registry):
 
 class ResultRoutes(unittest.TestCase):
     def test_data_only_routes(self):
-        self.assertEqual(len(synthetic_ids(BackendRegistry())), 84)
+        self.assertEqual(len(synthetic_ids(BackendRegistry())), 87)

@@ -680,7 +680,7 @@ thermo-fisher-scientific-alps-3000	plate_processing	3	3	24	0	5885f37188304a8e3b9
 thermo-fisher-scientific-alps-5000	plate_processing	3	3	24	0	1d471d7530a637e5dd14c61ac3c21d855745f690683208c10f21c2a0e4416657
 thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	thermal_cycling	3	3	24	0	849b16942499551a50ceaf15689842e45eab1b5f68f3bcbf6ccc42822fba7e1a
 thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	thermal_cycling	3	3	24	0	4a43f2c399777c1310a98ada2bc13030804ad1c87f8f5ca7771c946bfc8b15de
-thermo-fisher-scientific-attune-cytpix	imaging	3	3	24	0	34493a4730108a4dde5c03991da2ad78c23d7ec7c744c3d365a7b9ecc3f84446
+thermo-fisher-scientific-attune-cytpix	cytometry	3	3	24	0	8f420709ac773632a42826e9e12bf9186cb9b11f057f541780fe791525048abd
 thermo-fisher-scientific-attune-nxt-flow-cytometer	cytometry	3	3	24	0	08cf1cc27c8ae357af1bf8c399e45f21342e8c78d8e4eeaeabb567d65da34093
 thermo-fisher-scientific-automated-thermal-cycler-atc	thermal_cycling	3	3	24	0	5936dd4bd4df93a71b654d79ddf4cae9f956e7c0e8cee23a8b3575f784eca3ab
 thermo-fisher-scientific-capit-all-flex	plate_processing	3	3	24	0	3187d6196b3ed82ef00ad2d064cca09fae90dac9f4f40d06cc555cb197565bab

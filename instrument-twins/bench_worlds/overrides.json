@@ -1,5 +1,6 @@
 {
   "huber-petite-fleur": "fluid_control",
   "micronic-tube-handler-ht700": "moving",
-  "spt-labtech-biomicrolab-xl20": "moving"
+  "spt-labtech-biomicrolab-xl20": "moving",
+  "thermo-fisher-scientific-attune-cytpix": "cytometry"
 }

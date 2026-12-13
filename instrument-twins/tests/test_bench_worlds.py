@@ -23,6 +23,16 @@ class BenchWorlds(unittest.TestCase):
         self.assertEqual(set(rows), set(TWINS))
         self.assertEqual({r["hardware_runs"] for r in rows.values()}, {"0"})
 
+    def test_imaging_flow_cytometer_uses_flow_class(self):
+        from bench_worlds.build import assign
+        key = "thermo-fisher-scientific-attune-cytpix"
+        hall = json.loads((ROOT.parent / "data/inventory.json").read_text(encoding="utf-8"))
+        entry = next(row for row in hall["instruments"] if row["id"] == key)
+        self.assertEqual(assign(entry), "cytometry")
+        self.assertEqual(TWINS[key], "cytometry")
+        page = json.loads((ROOT.parent / "twins/twins.json").read_text(encoding="utf-8"))
+        self.assertEqual(next(row[4] for row in page["twins"] if row[0] == key), "cytometry")
+
     def test_browser_roles_match_resolved_code_and_receipts(self):
         from bench_worlds.report import check_role, PAGE
         from collections import Counter

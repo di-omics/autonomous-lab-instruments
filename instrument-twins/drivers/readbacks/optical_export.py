@@ -1,4 +1,4 @@
-"""Offline, conditional Sony identity check on an FCS 3.1 metadata prefix."""
+"""Offline, conditional model and serial checks on an FCS 3.1 metadata prefix."""
 
 import re
 
@@ -7,7 +7,13 @@ from ._identifiers import identified
 from .fcs_identity import _fields
 
 
-MODELS = {"sony-biotechnology-ma900": ("MA900", "LE-MA900", "LE-MA900FP")}
+# These are exact accepted labels, not a guarantee that exports include them.
+MODELS = {
+    "sony-biotechnology-id7000": ("ID7000",),
+    "sony-biotechnology-ma900": ("MA900", "LE-MA900", "LE-MA900FP"),
+    "sony-biotechnology-sh800s": ("SH800S",),
+    "thermo-fisher-scientific-attune-cytpix": ("Attune CytPix Flow Cytometer",),
+}
 _LIMIT = 1024 * 1024
 
 
