@@ -1,13 +1,91 @@
 {
   "constant_policy_correct": {
-    "always_accept": 12128,
-    "always_hold": 28448
+    "always_accept": 18912,
+    "always_hold": 45408
   },
-  "episodes": 40576,
+  "episodes": 64320,
   "evidence": "synthetic",
-  "expansion_python_sha256": "693d982677185d216eff3508e9ef0fae5a022bfe5f5b2257fed26250b0d2b5a8",
+  "expansion_python_sha256": "3d40827b369eba938f94d027731a4679604f9d3e531af8a9150bdd2eefc94f85",
   "hardware_runs_in_batch": 0,
   "instruments": {
+    "abberior-stedycon": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-4150-tapestation": {
+      "family": "fragment_ladder",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-ariamx": {
+      "family": "block_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "agilent-biotek-cytation-1-cell-imaging-multi-mode-reader": {
       "family": "plate_absorbance_qc",
       "scenarios": {
@@ -522,6 +600,58 @@
         }
       }
     },
+    "agilent-seahorse-xf-hs-mini": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "agilent-seahorse-xf-pro": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "agilent-synergy-h1": {
       "family": "plate_absorbance_qc",
       "scenarios": {
@@ -604,6 +734,84 @@
         }
       }
     },
+    "alit-countstar-mira-fl": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "alit-countstar-mira-fl-plus": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "alit-countstar-mira-fl-pro": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "anton-paar-mcr-303": {
       "family": "rheometer",
       "scenarios": {
@@ -678,6 +886,58 @@
           "correct_hold": 32
         },
         "wrong_viscosity": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "araceli-biosciences-endeavor-ultra": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "avidity-science-duo": {
+      "family": "water_resistivity",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
           "correct_hold": 32
         }
       }
@@ -779,6 +1039,84 @@
         },
         "stationary_disk": {
           "correct_accept": 32
+        }
+      }
+    },
+    "azenta-life-sciences-a220-cryogenic-freezer": {
+      "family": "cryo_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "beckman-coulter-avanti-j-26-xpi": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "beckman-coulter-vi-cell-xr": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
         }
       }
     },
@@ -1048,6 +1386,32 @@
         }
       }
     },
+    "bruker-isolight": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "bruker-lcs-spim": {
       "family": "light_sheet_stack",
       "scenarios": {
@@ -1302,6 +1666,110 @@
         }
       }
     },
+    "cell-microsystems-casy": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "chemometec-nucleocounter-nc-200": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "chemometec-nucleocounter-nc-3000": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "chemometec-xcytomatic-40": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "columbus-instruments-clams-cn": {
       "family": "activity_frame_reference",
       "scenarios": {
@@ -1348,6 +1816,58 @@
         }
       }
     },
+    "corning-axygen-gel-documentation-system": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "corning-axygen-maxygene-ii": {
+      "family": "block_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "curiosis-celloger-mini-plus": {
       "family": "brightfield_time_lapse",
       "scenarios": {
@@ -1385,6 +1905,162 @@
         },
         "stationary_disk": {
           "correct_accept": 32
+        }
+      }
+    },
+    "curiox-biosystems-pluto-alpha": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "curiox-biosystems-pluto-lt": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "custom-biogenic-systems-v-1500-ab": {
+      "family": "cryo_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytena-cellcyte-x": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-amersham-imagequant-800": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "cytiva-amersham-typhoon": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
         }
       }
     },
@@ -1572,6 +2248,318 @@
         }
       }
     },
+    "deepcell-rem-i": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "discover-echo-revolve": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "element-biosciences-aviti24": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "elemental-machines-platform": {
+      "family": "chamber_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "eppendorf-biospectrometer-fluorescence": {
+      "family": "absorbance_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "eppendorf-centrifuge-5920-r": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "eppendorf-galaxy-170-s": {
+      "family": "chamber_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "eppendorf-himac-cr22n": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "eppendorf-mastercycler-nexus-gradient": {
+      "family": "block_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "eppendorf-mastercycler-x40": {
+      "family": "block_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "eppendorf-new-brunswick-innova-42": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "exodus-bio-exodus-h-600": {
+      "family": "holder_seating",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "fujifilm-visualsonics-vevo-3100": {
       "family": "ultrasound_cine",
       "scenarios": {
@@ -1746,6 +2734,32 @@
           "correct_hold": 32
         },
         "weak_control": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "gilson-platemaster": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
           "correct_hold": 32
         }
       }
@@ -1980,6 +2994,188 @@
         }
       }
     },
+    "leica-microsystems-dmi1": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "leica-microsystems-mica": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "leica-microsystems-thunder-imager-3d-live-cell": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "li-cor-atlas-imager": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "li-cor-d-digit": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "li-cor-odyssey-f": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "luminex-xmap-intelliflex": {
+      "family": "bead_population",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "malvern-panalytical-microcal-auto-itc200": {
       "family": "itc",
       "scenarios": {
@@ -2187,6 +3383,58 @@
         }
       }
     },
+    "malvern-panalytical-wavesystem": {
+      "family": "binding_trace",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "malvern-panalytical-zetasizer-ultra": {
+      "family": "size_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "medilumine-prism-bio-box": {
       "family": "planar_optical_image",
       "scenarios": {
@@ -2223,6 +3471,162 @@
           "correct_accept": 32
         },
         "weak_spot": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "meso-scale-diagnostics-meso-quickplex-sq-120": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "milliporesigma-milli-q-iq-7003": {
+      "family": "water_resistivity",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "miltenyi-biotec-automacs-pro-separator": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "miltenyi-biotec-gentlemacs-octo-dissociator-with-heaters": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "miltenyi-biotec-macsquant-analyzer-16": {
+      "family": "bead_population",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "miltenyi-biotec-macsquant-tyto": {
+      "family": "bead_population",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
           "correct_hold": 32
         }
       }
@@ -3126,6 +4530,370 @@
         }
       }
     },
+    "phcbi-mco-170aicuvdl": {
+      "family": "chamber_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "promega-glomax-discover": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "promega-maxwell-rsc": {
+      "family": "holder_seating",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "qiagen-qiacube-connect": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "qiagen-qiacuity": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "qiagen-qiaxcel-connect": {
+      "family": "fragment_ladder",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "quanterix-simoa-microplate-shaker": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "quanterix-simoa-microplate-washer": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "quanterix-simoa-sr-x": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "refeyn-twomp": {
+      "family": "mass_calibration",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-cellometer-ascend": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-cellometer-auto-2000": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-cellometer-k2": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-chemagic-360": {
+      "family": "holder_seating",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "revvity-ensight": {
       "family": "plate_absorbance_qc",
       "scenarios": {
@@ -3245,6 +5013,32 @@
           "correct_hold": 32
         },
         "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "revvity-flexdrop-plus": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
           "correct_hold": 32
         }
       }
@@ -3389,6 +5183,32 @@
         }
       }
     },
+    "revvity-omni-bead-ruptor-elite": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "revvity-vega": {
       "family": "ultrasound_cine",
       "scenarios": {
@@ -3406,6 +5226,110 @@
         },
         "stationary_echo": {
           "correct_accept": 32
+        }
+      }
+    },
+    "rwd-life-science-dsc-810": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "rwd-life-science-minux-fs800": {
+      "family": "section_thickness",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "rwd-life-science-minux-s710": {
+      "family": "section_thickness",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "samplix-xdrop": {
+      "family": "holder_seating",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
         }
       }
     },
@@ -3429,6 +5353,58 @@
         },
         "timing_jitter": {
           "correct_accept": 32
+        }
+      }
+    },
+    "sartorius-cubis-ii-mca225s": {
+      "family": "check_weight",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sartorius-cubis-ii-mca6202s": {
+      "family": "check_weight",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
         }
       }
     },
@@ -3593,6 +5569,32 @@
         }
       }
     },
+    "sartorius-secura-224-1s": {
+      "family": "check_weight",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "sciex-exionlc-100": {
       "family": "lc_chromatogram",
       "scenarios": {
@@ -3745,6 +5747,136 @@
           "correct_hold": 32
         },
         "wrong_source": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sony-biotechnology-id7000": {
+      "family": "bead_population",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sony-biotechnology-ma900": {
+      "family": "bead_population",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "sony-biotechnology-sh800s": {
+      "family": "bead_population",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "spt-labtech-apricot-s2": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "spt-labtech-firefly": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
           "correct_hold": 32
         }
       }
@@ -4075,6 +6207,32 @@
         }
       }
     },
+    "tecan-duo-digital-dispenser": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "tecan-infinite-200-pro": {
       "family": "plate_absorbance_qc",
       "scenarios": {
@@ -4239,6 +6397,214 @@
         }
       }
     },
+    "tecan-spark-cyto": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "telesis-bio-bioxp": {
+      "family": "dispense_gravimetry",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-attune-cytpix": {
+      "family": "bead_population",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-countess-ii-fl": {
+      "family": "particle_count",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-cryoextra-ce8140": {
+      "family": "cryo_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-e-gel-power-snap": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-evos-m5000": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-evos-m7000": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "thermo-fisher-scientific-heracell-vios-160i-250i": {
       "family": "heracell_temperature_readback",
       "scenarios": {
@@ -4264,6 +6630,344 @@
           "correct_hold": 32
         },
         "wrong_setpoint": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-iblot-2": {
+      "family": "electrical_delivery",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-ibright-fl1500": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-kingfisher-plasmidpro-maxi": {
+      "family": "holder_seating",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-maxq-8000": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-nanodrop-one": {
+      "family": "absorbance_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-nanodrop-onec": {
+      "family": "absorbance_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-neon-nxt": {
+      "family": "electrical_delivery",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-neon-transfection-system": {
+      "family": "electrical_delivery",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-quantstudio-6-flex": {
+      "family": "block_temperature",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-quantstudio-absolute-q": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-qubit-4-fluorometer": {
+      "family": "fluorescence_standard",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-solaris-4000": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thermo-fisher-scientific-sorvall-lynx-4000": {
+      "family": "rotation_speed",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
           "correct_hold": 32
         }
       }
@@ -4346,6 +7050,32 @@
           "correct_hold": 32
         },
         "wrong_wavelength": {
+          "correct_hold": 32
+        }
+      }
+    },
+    "thrive-bioscience-cellassist-50": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
           "correct_hold": 32
         }
       }
@@ -4627,6 +7357,32 @@
         }
       }
     },
+    "yokogawa-cq1": {
+      "family": "image_target",
+      "scenarios": {
+        "duplicate_channel": {
+          "correct_hold": 32
+        },
+        "missing_channel": {
+          "correct_hold": 32
+        },
+        "reference": {
+          "correct_accept": 32
+        },
+        "reordered_report": {
+          "correct_accept": 32
+        },
+        "response_shift": {
+          "correct_hold": 32
+        },
+        "single_channel_fault": {
+          "correct_hold": 32
+        },
+        "wrong_unit": {
+          "correct_hold": 32
+        }
+      }
+    },
     "zeiss-lattice-lightsheet-7": {
       "family": "light_sheet_stack",
       "scenarios": {
@@ -4668,16 +7424,16 @@
       }
     }
   },
-  "model_scenarios": 1268,
-  "observation_records_sha256": "4866da8698766469a8b744c18dfd1ffb72ed8459ce8db8711588fc88aa527d21",
+  "model_scenarios": 2010,
+  "observation_records_sha256": "6a3c96f1dffa3db4acd70da0cadf24641154d82764cb0e601b4c4645ad8a6c09",
   "outcomes": {
-    "correct_accept": 12128,
-    "correct_hold": 28448,
+    "correct_accept": 18912,
+    "correct_hold": 45408,
     "false_accept": 0,
     "false_hold": 0
   },
   "policy": "family QC rules",
-  "profiles": 171,
+  "profiles": 277,
   "python_version": "3.9.6",
   "salt": "openrsi-round1-dec11",
   "seeds_per_model_scenario": 32

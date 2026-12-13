@@ -30,7 +30,7 @@ class QueueTests(unittest.TestCase):
             if row["manufacturer"] == "Bio-Techne (ProteinSimple)":
                 row["manufacturer"] = "ProteinSimple (Bio-Techne)"
         rows = make_queue(self.catalog, self.ledger, self.reference)
-        self.assertEqual(len(rows), 669)
+        self.assertEqual(len(rows), 775)
         by_id = {row["id"]: row for row in rows}
         self.assertEqual(set(by_id), set(self.catalog))
         self.assertEqual(by_id[key]["claude_loopback"], "recorded")

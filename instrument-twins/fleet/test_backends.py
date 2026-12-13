@@ -55,7 +55,7 @@ class BackendTests(unittest.TestCase):
         return backend.read(self.capture, raw=raw)
 
     def test_every_id_reads_a_bound_record_and_rejects_another_id(self):
-        self.assertEqual(len(self.registry.entries), 669)
+        self.assertEqual(len(self.registry.entries), 775)
         for key in self.registry.entries:
             with self.subTest(key=key):
                 backend = self.backend(self.plan(key))
@@ -82,7 +82,7 @@ class BackendTests(unittest.TestCase):
             self.registry.adapter(BLOCK)
         with self.assertRaises(ValueError):
             self.registry.entry("unknown-model")
-        self.assertEqual(self.registry.check()["observation_backends"], 669)
+        self.assertEqual(self.registry.check()["observation_backends"], 775)
         with patch.dict(self.registry.entry(KEY), {"local_adapter": "keyence_bl_1300"}):
             with self.assertRaisesRegex(ValueError, "unresolved"):
                 self.registry.describe(KEY)
@@ -103,9 +103,9 @@ class BackendTests(unittest.TestCase):
 
     def test_distinct_coverage_and_overlapping_export_routes(self):
         stats = self.registry.check()
-        self.assertEqual(stats["coverage"], {"device_facing": 159, "data_only": 49, "observation_only": 461})
-        self.assertEqual(sum(stats["coverage"].values()), 669)
-        self.assertEqual(stats["specific_adapter_entries"] + stats["coverage"]["observation_only"], 669)
+        self.assertEqual(stats["coverage"], {"device_facing": 168, "data_only": 64, "observation_only": 543})
+        self.assertEqual(sum(stats["coverage"].values()), 775)
+        self.assertEqual(stats["specific_adapter_entries"] + stats["coverage"]["observation_only"], 775)
         self.assertEqual(stats["overlapping_adapter_ids"], 4)
         self.assertEqual(self.registry.describe("opentrons-flex")["coverage"], "device_facing")
         self.assertIs(self.registry.adapter("opentrons-flex"), self.registry.readback("opentrons-flex").operation)

@@ -1,9 +1,10 @@
-"""Interactive reference acquisitions for the 116 individually indexed additions."""
+"""Interactive reference acquisitions for the individually indexed additions."""
 
 import copy
 import math
 import random
 
+from expansion import core_lab
 from expansion.bench import registry
 
 # The reference input and physical units come from the earlier synthetic fixture.
@@ -20,6 +21,7 @@ FIXTURES = dict.fromkeys((
     "planar_optical_image", "ultrasound_cine", "brightfield_time_lapse"), GAIN)
 FIXTURES.update(circulator_reference_probe=TEMP, activity_frame_reference=CLOCK,
                 cytometer_bead_reference=BEAD, barrier_resistance_reference=OHM)
+FIXTURES.update(core_lab.FIXTURES)
 
 _ENTRIES = {k: (p, mod) for k, (p, mod) in registry().items() if not p.get("hall_id")}
 PROFILES = {
@@ -37,6 +39,8 @@ def _signal_frame(frame, factor):
 
 def _apply_error(family, data, severity):
     """Project the current latent sensor error into a copy of a full reference acquisition."""
+    if family in core_lab.FAMILIES:
+        return core_lab.apply_error(family, data, severity)
     gain = 1 - 0.95 * severity
     if "points" in data:
         for point in data["points"]:

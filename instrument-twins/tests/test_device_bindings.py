@@ -16,11 +16,12 @@ from tests import test_plr_status as plr, test_preciseflex_identity as brooks
 from tests import test_serial_identity as line, test_softmax_status as softmax
 from tests import test_ufactory_identity as arm, test_vantastar_status as vanta
 from tests import test_ot2_modules as modules, test_ziath_identity as ziath
+from tests import test_bench_sessions as bench, test_sbi_weight as balances, test_shaker_serial as shakers
 
 
 def fixtures(executor, fault):
     """Supply a fresh handle per ID. Only the simulated reply changes in the fault case."""
-    for module in (modules, ziath):
+    for module in (modules, ziath, bench, balances, shakers):
         for key in module.MODELS:
             yield key, *module.fixture(key, fault=fault)
     for key in plr.MODELS:
@@ -110,7 +111,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 101)
+        self.assertEqual(len(expected), 110)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()

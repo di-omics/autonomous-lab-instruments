@@ -117,7 +117,7 @@ def environment_digest():
     """Hash the executable sources and model tables used by these worlds."""
     sources = {ROOT / name for name in (
         "fleet/env.py", "fleet/run.py", "drivers/metrohm_899.py", "twins/metrohm_899.py",
-        "fleet/analytical/models.tsv", "fleet/mechanical/models.tsv",
+        "fleet/analytical/models.tsv", "fleet/mechanical/models.tsv", "expansion/core_lab/models.json",
     )}
     for directory in ("core", "expansion", "fleet/additions", "fleet/analytical", "fleet/mechanical"):
         sources.update(path for path in (ROOT / directory).rglob("*.py") if not path.name.startswith("test_"))

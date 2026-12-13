@@ -16,15 +16,16 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 101, "serial_readback": 11, "tcp_readback": 8,
-                          "export_identity": 41, "captured_result": 1})
+                         {"sdk_readback": 105, "serial_readback": 16, "tcp_readback": 8,
+                          "export_identity": 56, "captured_result": 1})
         for key in supported_ids():
             with self.subTest(key=key):
                 binding = binding_for(key)
                 self.assertIn(key, data)
                 if binding.kind in ("sdk_readback", "serial_readback", "tcp_readback"):
-                    # The Express host must confirm the scanner variant separately.
-                    expected = ("model_match_required" if key == "ziath-datapaq-express-dp5-express"
+                    # The host must confirm the scanner variant and the balance model separately.
+                    expected = ("model_match_required" if key in ("ziath-datapaq-express-dp5-express",
+                                                                  "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
                     self.assertEqual(data[key]["interface_status"], expected)
                 self.assertTrue(callable(binding.operation))

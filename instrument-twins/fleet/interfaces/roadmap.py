@@ -86,6 +86,13 @@ for kind, names in {
     "track": "activity_frame_reference",
 }.items():
     FAMILIES.update(dict.fromkeys(names.split(), kind))
+# Core-lab fixtures reuse the evidence kinds above.
+FAMILIES.update(
+    dispense_gravimetry="liquid", block_temperature="thermal", chamber_temperature="thermal", cryo_temperature="thermal",
+    rotation_speed="spinner", particle_count="result", bead_population="cytometry", fluorescence_standard="result",
+    absorbance_standard="result", fragment_ladder="result", size_standard="result", mass_calibration="result",
+    image_target="imaging", binding_trace="binding", check_weight="weigh", water_resistivity="generic",
+    electrical_delivery="generic", holder_seating="generic", section_thickness="generic")
 
 DOMAIN = {"genomics": "result", "cell_culture_seeding": "result", "thermal_shaking": "thermal",
           "incubation": "thermal", "analytical_lcms": "separation", "imaging": "imaging",
