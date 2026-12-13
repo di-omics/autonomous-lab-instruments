@@ -44,15 +44,15 @@ class CheckIdentity(unittest.TestCase):
         code, out, err = invoke("--list")
         self.assertEqual((code, err), (0, ""))
         rows = json.loads(out)["models"]
-        self.assertEqual(len(rows), 7)
+        self.assertEqual(len(rows), 10)
         self.assertEqual({r["hall_id"] for r in rows}, set(METADATA_PAIRS))
-        self.assertEqual(sum(r["serial_required"] for r in rows), 4)
+        self.assertEqual(sum(r["serial_required"] for r in rows), 7)
         script = Path(__file__).resolve().parents[1] / "tools" / "check_identity.py"
         result = subprocess.run([sys.executable, "-B", "-I", str(script), "--demo"],
                                 stdin=subprocess.DEVNULL, capture_output=True, check=True, timeout=30)
         self.assertFalse(result.stderr)
         demo = json.loads(result.stdout)
-        self.assertEqual((demo["mode"], demo["accepted"], demo["rejected"]), ("synthetic", 7, 7))
+        self.assertEqual((demo["mode"], demo["accepted"], demo["rejected"]), ("synthetic", 10, 10))
         self.assertFalse(demo["hardware_verified"])
         self.assertEqual({row["hall_id"] for row in demo["results"]}, set(cli.ROUTES))
         self.assertTrue(all(row["mismatch_rejected"] for row in demo["results"]))

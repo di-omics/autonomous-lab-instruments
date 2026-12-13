@@ -15,13 +15,14 @@ python3 -B -I tools/check_identity.py --demo
 
 | Reader | What can match | Additional evidence |
 | --- | --- | --- |
+| [D8 ADVANCE, MicroCal VP-ITC and iTC200](notes/spectroscopy_export.md) | Extracted BRML DataContainer XML or ITC header only | Host confirms exact model and independent unit identifier |
 | [Cary 60](notes/cary_export.md) | Model field in selected Cary Scan files | No unit serial |
 | [Amersham Typhoon and iBright FL1500](notes/imager_export.md) | Model and software tags for Typhoon or a family tag for iBright | Host confirms the exact iBright model |
 | [AVITI and AVITI24](notes/element_inventory.md) | Saved inventory JSON with an exact model string | Independent serial |
 | [Zetasizer Ultra](notes/metrology_export.md) | Redacted schema 3 metadata JSON only | Host confirms model and independent nine-digit serial |
 | [MA900](notes/optical_export.md) | FCS 3.1 header and primary TEXT | Independent serial |
 
-For an existing local file, replace `ID` and `FILE` below. Use the flag only if the host independently confirmed the exact catalog entry and approved the file. The checker prompts privately for a serial when required. It omits paths, serials and raw fields from the report. A mismatch or unsupported format is inconclusive.
+For an existing local file, replace `ID` and `FILE` below. Use the flag only if the host independently confirmed the exact catalog entry and approved the file. The checker prompts privately for a unit identifier when required. It omits paths, serials and raw fields from the report. A mismatch or unsupported format is inconclusive.
 
 ```sh
 python3 -B -I tools/check_identity.py --model ID --file FILE --host-confirmed
@@ -67,8 +68,8 @@ for all 775 entries. Run `python3 -B -I run.py fleet backend check` from this di
 to verify the local bindings offline. For one entry, use `python3 -B -I run.py fleet backend show opentrons-flex`.
 Each record distinguishes device access, saved results, host observations and synthetic tasks.
 
-The [coverage table](fleet/results/adapter_coverage.tsv) lists **177** entries with device-facing
-code, **71** with data readers only and **527** with the shared observation importer only.
+The [coverage table](fleet/results/adapter_coverage.tsv) lists **184** entries with device-facing
+code, **74** with data readers only and **517** with the shared observation importer only.
 Some entries are family labels or overlapping variants. A status or serial check does
 not demonstrate instrument control.
 
@@ -81,15 +82,16 @@ python3 -B -I tools/check_release.py
 ```
 
 Both commands check matching and wrong-ID observations for all 775 entries and run
-793 synthetic checks across 248 entries with dedicated code. Of these, 643 checks
-exercise device adapters and 150 exercise data readers. Some checks cover only a serial
+813 synthetic checks across 258 entries with dedicated code. Of these, 657 checks
+exercise device adapters and 156 exercise data readers. Some checks cover only a serial
 guard or a shared family implementation. See the [scope by ID](fleet/results/adapter_coverage.tsv).
+The full replay checks 23,250 [shared imports](bench_worlds/README.md#can-the-shared-importer-preserve-a-report-and-a-stop) across all 775 entries. These checks use simulated outputs in JSON, CSV and TSV.
 The full replay also checks the 37,200 scripted [reference trials](fleet/README.md).
 These trials evaluate how a policy handles simulated discrepancies. Hardware validation
 requires independent observations on a matching unit.
 
 [Release check results](fleet/results/release-check.json) were reproduced from the exported source.
-The Python 3.9 suite ran 1,033 tests, with 1,030 passes and three skips. Two optional
+The Python 3.9 suite ran 1,055 tests, with 1,052 passes and three skips. Two optional
 checks need additional Git history for the frozen policies and the 118-spec index. The
 third requires the optional pySerial package for a synthetic pseudoterminal. No hardware or hosted model was used.
 

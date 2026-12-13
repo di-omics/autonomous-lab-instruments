@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from inspect import iscoroutinefunction
 from typing import Callable, Optional
 
+from . import optics_status, robot_status, spectroscopy_export
 from . import cary_export, element_inventory, hig_link, imager_export, metrology_export, optical_export, rail_identity
 from . import camera_identity, fcs_identity, gen5_identity, image_metadata
 from . import extra_identity, hettich_identity, fleet_identity, module_identity, potentiostat_identity, reader_identity, robot_identity
@@ -132,6 +133,7 @@ for _key, _layout in result_tables.MODELS.items():
               f"Conditional {_layout.name} check. Requires a host export and its run record. No device access.")
 
 for _module, _scope in (
+        (spectroscopy_export, "MicroCal ITC header or D8 ADVANCE DataContainer XML. Host confirms model and unit ID."),
         (cary_export, "Cary Scan file with a literal Cary 60 model field."),
         (element_inventory, "Saved Element inventory record with matching model and independent serial."),
         (imager_export, "Single-image TIFF. Typhoon model or iBright family only. Host confirms exact model."),
@@ -145,6 +147,16 @@ _register(hig_link.HALL_ID, "sdk_readback", hig_link.read_link,
 for _key in rail_identity.MODELS:
     _register(_key, "sdk_readback", rail_identity.read_identity,
               "SDK cache compared with an earlier host status. No active query, identity or freshness check.")
+
+for _key, _scope in robot_status.MODELS.items():
+    _register(_key, "sdk_readback", robot_status.read_status, _scope)
+for _key in optics_status.SOFTMAX:
+    _register(_key, "sdk_readback", optics_status.read_status,
+              "SoftMax Pro status only. Requires host confirmation of model, revision E and exact token.")
+_register(optics_status.ABS96, "serial_readback", optics_status.read_status,
+          "Conditional manual reader serial comparison. Host confirms exact reply framing independently.")
+_register(optics_status.L96, "sdk_readback", optics_status.read_l96_status,
+          "API version only. Host confirms a standard L96 on an existing PyLabRobot handle.")
 
 
 def binding_for(hall_id: str) -> Optional[Binding]:

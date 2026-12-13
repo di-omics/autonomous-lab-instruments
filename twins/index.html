@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="engine.js" defer></script>
 <script src="showcase.js" defer></script>
+<script src="coverage.js" defer></script>
 <script src="page.js" defer></script>
 </head>
 <body>
@@ -34,8 +35,23 @@
   </div>
   <div class="benchStats">
    <div><strong id="score">…</strong> correct with feedback</div>
-   <div><strong id="fixed">…</strong> correct with a fixed script</div>
+   <div><strong id="fixed">…</strong> correct with one pass and no retries</div>
    <div><strong>0</strong> hardware trials in this test</div>
+  </div>
+ </section>
+ <section id="coverage" aria-labelledby="coverageTitle" hidden>
+  <div class="proofIntro">
+   <div class="eyebrow">OpenRSI &nbsp; / &nbsp; Coverage by entry</div>
+   <h2 id="coverageTitle">From simulation to hardware</h2>
+   <p>Each square represents one catalog entry. Switch views to see what has been tested.</p>
+   <div id="views" role="group" aria-label="Coverage to display"></div>
+   <p id="scopeNote" aria-live="polite"></p>
+   <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download per-entry results</a>
+  </div>
+  <div class="matrixArea">
+   <div id="matrix" role="group" aria-label="Select an entry with the arrow keys and press Enter"></div>
+   <div id="hoverName"></div>
+   <div id="legend"></div>
   </div>
  </section>
  <div class="benchTitle"><h2>Explore a bench world</h2><a href="#gallery">See the six examples ↑</a></div>
@@ -50,6 +66,7 @@
   <div class="stage" id="stage" tabindex="-1" hidden>
    <div class="head"><div><h2 id="model"></h2><p id="sub"></p></div><button id="copy" title="Share this instrument, scenario and starting task" class="quiet">Copy link</button></div>
    <div class="evidence"><span id="role"></span> <a id="source">Driver details ↗</a></div>
+   <div id="evidenceCounts" aria-label="Synthetic checks for this entry"></div>
    <p id="card"></p>
    <div class="scene" aria-hidden="true">
     <div class="zone"><span>Shelf</span><div class="slot" id="z0"></div></div><div class="zone"><span>Mover</span><div class="slot" id="z1"></div></div>
@@ -65,7 +82,7 @@
  <section class="text">
   <div><h2>What a twin does</h2><p>It keeps state, takes time and refuses steps that make no sense, such as loading a closed centrifuge. Readings depend on what was loaded and run. Try six cases, from a normal run to a persistent fault. Copy link shares the starting task and the exact case.</p></div>
   <div><h2>Where the model stops</h2><p>The six examples illustrate common equipment types. The drawings are schematic. Each entry shares the behavior of its instrument class. Readings, timing and faults are synthetic. Hardware validation is pending. For 21 instruments, a separate simulator also checks a documented protocol.</p></div>
-  <div><h2>What the test shows</h2><p>A script written for these cases solved all <b id="t"></b> trials. A fixed script that ignored feedback solved <b id="b"></b>, only the ones where nothing was wrong. <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download the table</a> · <a href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run it in Python</a></p></div>
+  <div><h2>What the test shows</h2><p>A script written for these cases solved all <b id="t"></b> trials. A single-pass script without retries solved <b id="b"></b>. It used one final reading. These results describe just the scripts tested. <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download the table</a> · <a href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run it in Python</a></p></div>
  </section>
 </main>
 </body>

@@ -17,9 +17,9 @@ The browser filter and the downloadable table use the same registry. Each simula
 | Software role | Entries | Meaning |
 | --- | ---: | --- |
 | `adapter` | 16 | Device methods beyond a status or identity check. Scope varies by model. |
-| `readback` | 161 | A limited query or SDK cache check, such as a serial number, version or status. |
-| `data` | 71 | File, result or metadata access only. |
-| `gap` | 527 | Only the shared observation importer is available. |
+| `readback` | 168 | A limited query or SDK cache check, such as a serial number, version or status. |
+| `data` | 74 | File, result or metadata access only. |
+| `gap` | 517 | Only the shared observation importer is available. |
 
 [Inspect each implementation and its tests](../fleet/results/adapter_coverage.tsv). The report resolves all 775 registry entries without constructing a device. It checks that each code claim has a callable and offline evidence. The seven Gen5 models share [one conditional identity adapter](../notes/gen5_connector.md).
 
@@ -41,7 +41,7 @@ Replies never name the case. A report counts only if the reading is current, cam
 | Policy | Correct of 18,600 |
 | --- | ---: |
 | Checks every reply | 18,600 |
-| Same steps, ignores the replies | 3,100 |
+| One pass, no retries, reports the last reading | 3,100 |
 | Always asks for help | 0 |
 
 Each of the 775 twins ran six cases with 4 seeds. The careful policy was written for these cases, so its score shows that every world can be solved. It says nothing about an AI agent or a real instrument.
@@ -64,6 +64,20 @@ python3 -B -I tools/check_twin_js.py       # compare the browser twin with this 
 ```
 
 Copy link preserves the exact case and seed, so another person can start with the same task. To share a random case, use an instrument link, for example [the Flex twin](https://di-omics.github.io/autonomous-lab-instruments/twins/?i=opentrons-flex&play=1). The table can be cited or opened in a spreadsheet.
+
+## Can the shared importer preserve a report and a stop?
+
+The [record replay](../tools/check_world_records.py) uses the final decision from a normal simulated run and a justified hold from the persistent fault case. For each catalog ID it imports both through the same validation code used for saved JSON, CSV and TSV files. A normal decision must keep its exact value. A hold must remain a failure with no value. A correct hold earns credit in the world even though the capture records a failed reading.
+
+Each format has eight negative controls. They substitute another catalog ID, unit, run, plan or measurement unit, move the timestamp one microsecond beyond the permitted window, attach a reading to a failure or duplicate a field. The replay checks the reason for each rejection. It also checks the source, content hash and hardware flags on every accepted record.
+
+[Per-entry import receipts](results/world_records.tsv) cover 775 entries with 30 checks each. These 23,250 checks exercise one shared importer. The replay reuses two existing simulated decisions per entry. Keep the totals separate from world trials, adapter tests and measurements on equipment.
+
+```sh
+python3 -B -I tools/check_world_records.py
+```
+
+The table of worlds joins these receipts with a separate [reference result](../fleet/results/instrument_results.tsv) for each ID. A class score describes the behavior of the script in that world. The 48 reference trials use shared fixture models. A positive adapter count indicates a narrower code path with its own scope and synthetic checks.
 
 ## How twins are assigned
 

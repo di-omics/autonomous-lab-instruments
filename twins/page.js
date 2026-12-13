@@ -31,6 +31,14 @@
     history.replaceState(null, '', url(false));
     var c = world.task, s = world.spec; $('stage').hidden = false; $('model').textContent = pick[2]; $('sub').textContent = pick[1] + ' · ' + s.name + ' class simulation' + (pick[6] ? ' · Separate protocol twin' : '');
     $('role').textContent = DRIVER[pick[7]] + (pick[8] ? ' · ' + pick[8] + ' synthetic checks · hardware unverified' : ' · Shared importer only');
+    $('evidenceCounts').textContent = '';
+    [[pick[9] + '/' + pick[10], 'world cases'], [pick[11], 'reference trials'],
+      [pick[12], 'import checks'], [pick[8], 'adapter checks']].forEach(function (pair) {
+      var item = el('div');
+      item.appendChild(el('b', pair[0]));
+      item.appendChild(el('small', pair[1]));
+      $('evidenceCounts').appendChild(item);
+    });
     $('source').textContent = pick[8] ? 'Code and scope ↗' : 'What’s missing ↗';
     $('source').href = '../drivers/?q=' + encodeURIComponent(pick[0]) + '#directory';
     $('card').textContent = 'Task: use ' + s.carrier + ' ' + c.carrier + (c.setting !== null ? ', set ' + show(c.setting, c.unit) : '') + '. Expect ' + (c.tolerance === null ? 'the same label back.' : s.quantity + ' of ' + show(c.expected, c.unit) + ', within ' + (show(c.tolerance, c.unit) + '.').replace('..', '.'));
@@ -80,6 +88,11 @@
     $('copy').onclick = function () { var b = this, u = url(true); if (!navigator.clipboard) { prompt('Copy this link', u); return; } navigator.clipboard.writeText(u).then(function () { b.textContent = 'Copied'; }, function () { prompt('Copy this link', u); }); setTimeout(function () { b.textContent = 'Copy link'; }, 1600); };
     $('score').textContent = f(m.correct.scripted) + ' / ' + f(m.trials_per_policy);
     $('fixed').textContent = f(m.correct.blind) + ' / ' + f(m.trials_per_policy);
+    if (typeof showCoverage === 'function') showCoverage(data, function (t) {
+      $('q').value = $('aisle').value = $('software').value = '';
+      choose(t);
+      focusStage();
+    });
     if (typeof showBenches === 'function') showBenches(data.twins, classes, function (t, scenario, startSeed) {
       $('q').value = $('aisle').value = $('software').value = '';
       $('case').value = scenario;
@@ -91,5 +104,6 @@
     var startSeed = Number(params.get('seed'));
     choose(selected, params.get('play') === '1', Number.isSafeInteger(startSeed) && startSeed >= 0 && startSeed < 1e9 ? startSeed : 0);
     if (params.has('i') && !location.hash) focusStage();
+    else if (location.hash === '#coverage' || location.hash === '#bench') document.querySelector(location.hash).scrollIntoView();
   }).catch(fail);
 })();

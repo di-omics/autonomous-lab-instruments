@@ -3,24 +3,25 @@
   "hardware_runs": 0,
   "entries": 775,
   "coverage": {
-    "observation_only": 527,
-    "device_facing": 177,
-    "data_only": 71
+    "observation_only": 517,
+    "device_facing": 184,
+    "data_only": 74
   },
   "observation_pairs": 775,
-  "readback_pairs": 119,
+  "readback_pairs": 126,
   "inventory_checks": 327,
   "inventory_ids": 68,
   "overlapping_ids": 49,
-  "supplemental_checks": 565,
-  "supplemental_ids": 138,
+  "supplemental_checks": 579,
+  "supplemental_ids": 145,
   "catalog_checks": 78,
   "catalog_ids": 39,
-  "device_checks": 643,
-  "device_ids": 177,
-  "data_checks": 150,
-  "data_ids": 71,
-  "adapter_checks": 793,
-  "adapter_ids": 248,
-  "synthetic_reference_trials": 37200
+  "device_checks": 657,
+  "device_ids": 184,
+  "data_checks": 156,
+  "data_ids": 74,
+  "adapter_checks": 813,
+  "adapter_ids": 258,
+  "synthetic_reference_trials": 37200,
+  "shared_import_checks": 23250
 }
