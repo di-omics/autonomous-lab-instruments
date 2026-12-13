@@ -6,6 +6,8 @@ Every catalog entry has one stateful twin. It sits in a small world with a shelf
 
 **Synthetic only.** The twins come from 52 instrument classes. A centrifuge twin behaves like a centrifuge. It does not speak the maker's protocol, and its values, timing and faults are invented. Two centrifuges share a class and differ only in their task. No twin here has been compared with hardware.
 
+[Compare two scripts that both pass every case](CONTROLS.md). One used 41.7% fewer simulated starts. A separate challenge checks what happens when an old result appears twice.
+
 ## Browse the digital twins
 
 [All twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) opens the complete catalog in grid or list view. Filter by aisle, simulation class and software coverage. Use the arrows to move through the filtered results. The collection uses catalog illustrations and clearly labeled generic drawings. Each entry opens its own simulation.

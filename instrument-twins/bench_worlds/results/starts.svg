@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+<title id="title">Same score, fewer simulated starts</title>
+<desc id="desc">On the same 18,600 synthetic trials, checking feedback required 21,700 starts. A fixed schedule with two runs per task used 37,200. Both scripts passed every case.</desc>
+<rect width="1080" height="1350" fill="white"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#192634">
+<text x="60" y="70" font-size="24" font-family="Menlo, monospace" fill="#52687c" letter-spacing="2">OPENRSI   /   BENCH WORLDS</text>
+<text x="1020" y="70" font-size="24" font-family="Menlo, monospace" fill="#52687c" letter-spacing="2" text-anchor="end">SIMULATION</text>
+<path stroke="#bacbda" stroke-width="2" d="M60 100H1020 M60 499H1020 M60 1165H1020"/>
+<text x="56" y="199" font-size="81" font-weight="300" letter-spacing="-3">Same score, fewer starts</text>
+<text x="60" y="258" font-size="34" fill="#506479">Both scripts passed all 18,600 synthetic trials.</text>
+<text x="60" y="341" font-size="30" >Two runs every time</text>
+<text x="60" y="423" font-size="30" >Check feedback</text>
+<rect x="392" y="317" width="493" height="30" rx="3" fill="#a4b7ca"/>
+<text x="1018" y="344" font-size="35" font-weight="500" text-anchor="end">37,200</text>
+<rect x="392" y="399" width="287.5833333333333" height="30" rx="3" fill="#326da7"/>
+<text x="1018" y="426" font-size="35" font-weight="500" text-anchor="end">21,700</text>
+<text x="1018" y="474" font-size="25" fill="#506479" text-anchor="end">Total simulated starts</text>
+<text x="60" y="563" font-size="26" fill="#506479">Scenario</text>
+<text x="549" y="563" font-size="26" fill="#506479" text-anchor="middle">Two runs</text>
+<text x="757" y="563" font-size="26" fill="#506479" text-anchor="middle">Feedback</text>
+<text x="1018" y="563" font-size="26" fill="#506479" text-anchor="end">Outcome</text>
+<path stroke="#dce5ed" stroke-width="1.4" d="M60 580H1020"/>
+<svg x="58" y="578" width="88" height="84" viewBox="0 0 110 106" aria-hidden="true" focusable="false"><path d="M2 90 31 72h77L79 90z" fill="#254564"/><path d="M2 90h77l29-18v4L79 94H2z" fill="#446586"/><g transform="translate(7 46)"><path fill="#789abd" d="M80 0l13 -8v38l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h80l-13 8Z"/><rect width="80" height="38" fill="#c3dafa" rx="2"/></g><g transform="translate(12 36)"><path fill="#789abd" d="M37 0l13 -8v11l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h37l-13 8Z"/><rect width="37" height="11" fill="#c3dafa" rx="2"/></g><path fill="#4078b5" d="M7 51h80v9H7z"/><path fill="#223e63" d="M17 62h58v17H17z"/><path fill="#659abd" d="M25 67h42v7H25z"/><path stroke="#52ebff" stroke-width="2" d="M25 70h42"/><path fill="#6f9ec6" d="M16 40h18v3H16z"/></svg>
+<text x="168" y="635" font-size="31" >Normal run</text>
+<circle cx="532.5" cy="624" r="12" fill="#8ba4bc"/>
+<circle cx="565.5" cy="624" r="12" fill="#8ba4bc"/>
+<circle cx="757" cy="624" r="12" fill="#326da7"/>
+<text x="1018" y="635" font-size="29" text-anchor="end" fill="#334556">Report</text>
+<path stroke="#dce5ed" stroke-width="1.4" d="M60 675H1020"/>
+<svg x="58" y="673" width="88" height="84" viewBox="0 0 110 106" aria-hidden="true" focusable="false"><path d="M2 90 31 72h77L79 90z" fill="#254564"/><path d="M2 90h77l29-18v4L79 94H2z" fill="#446586"/><g transform="translate(13 20)"><path fill="#789abd" d="M68 0l13 -8v68l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h68l-13 8Z"/><rect width="68" height="68" fill="#c3dafa" rx="2"/></g><path fill="#152c49" d="M18 31h58v49H18z"/><path fill="#5487a9" d="M20 34h54v4H20zM20 77l12-8h42v8z"/><path fill="#bbd7f3" d="M36 33h15v14H36zM25 72h13v3H25zM51 70h17v5H51z"/><path stroke="#85b4cf" stroke-width="2" d="M39 47v10m4-10v10m4-10v10M20 60h53M63 22h11"/><path fill="#408ab7" d="M19 23h12v4H19z"/></svg>
+<text x="168" y="730" font-size="31" >Wrong carrier</text>
+<circle cx="532.5" cy="719" r="12" fill="#8ba4bc"/>
+<circle cx="565.5" cy="719" r="12" fill="#8ba4bc"/>
+<circle cx="757" cy="719" r="12" fill="#326da7"/>
+<text x="1018" y="730" font-size="29" text-anchor="end" fill="#334556">Report</text>
+<path stroke="#dce5ed" stroke-width="1.4" d="M60 770H1020"/>
+<svg x="58" y="768" width="88" height="84" viewBox="0 0 110 106" aria-hidden="true" focusable="false"><path d="M2 90 31 72h77L79 90z" fill="#254564"/><path d="M2 90h77l29-18v4L79 94H2z" fill="#446586"/><g transform="translate(8 43)"><path fill="#789abd" d="M79 0l13 -8v42l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h79l-13 8Z"/><rect width="79" height="42" fill="#c3dafa" rx="2"/></g><path fill="#1e4468" d="M8 49h79v22H8z"/><path fill="#081c32" d="M24 57h47v9H24z"/><path fill="#6ca9c8" d="M23 63h48L61 73H13z"/><path fill="#c6dff9" d="M31 64h34l-6 5H25z"/><path stroke="#7197bf" stroke-width="2" d="M68 77h13M68 80h13"/></svg>
+<text x="168" y="825" font-size="31" >Old reading</text>
+<circle cx="532.5" cy="814" r="12" fill="#8ba4bc"/>
+<circle cx="565.5" cy="814" r="12" fill="#8ba4bc"/>
+<circle cx="757" cy="814" r="12" fill="#326da7"/>
+<text x="1018" y="825" font-size="29" text-anchor="end" fill="#334556">Report</text>
+<path stroke="#dce5ed" stroke-width="1.4" d="M60 865H1020"/>
+<svg x="58" y="863" width="88" height="84" viewBox="0 0 110 106" aria-hidden="true" focusable="false"><path d="M2 90 31 72h77L79 90z" fill="#254564"/><path d="M2 90h77l29-18v4L79 94H2z" fill="#446586"/><g transform="translate(8 42)"><path fill="#789abd" d="M80 0l13 -8v42l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h80l-13 8Z"/><rect width="80" height="42" fill="#c3dafa" rx="2"/></g><g transform="translate(8 34)"><path fill="#789abd" d="M80 0l13 -8v9l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h80l-13 8Z"/><rect width="80" height="9" fill="#c3dafa" rx="2"/></g><path fill="#9db6d6" d="M17 48h62v6H17z"/><path fill="#173456" d="M15 58h65v17H15z"/><path fill="#5c9dcb" d="M21 62h26v9H21z"/><circle cx="69" cy="66.5" r="6" fill="#d0e5fa"/><path fill="#799fc7" d="M30 35h36v5H30z"/><path stroke="#a9feec" stroke-width="2" d="M24 65h17"/></svg>
+<text x="168" y="920" font-size="31" >Slow run</text>
+<circle cx="532.5" cy="909" r="12" fill="#8ba4bc"/>
+<circle cx="565.5" cy="909" r="12" fill="#8ba4bc"/>
+<circle cx="757" cy="909" r="12" fill="#326da7"/>
+<text x="1018" y="920" font-size="29" text-anchor="end" fill="#334556">Report</text>
+<path stroke="#dce5ed" stroke-width="1.4" d="M60 960H1020"/>
+<svg x="58" y="958" width="88" height="84" viewBox="0 0 110 106" aria-hidden="true" focusable="false"><path d="M2 90 31 72h77L79 90z" fill="#254564"/><path d="M2 90h77l29-18v4L79 94H2z" fill="#446586"/><g transform="translate(16 21)"><path fill="#789abd" d="M64 0l13 -8v65l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h64l-13 8Z"/><rect width="64" height="65" fill="#c3dafa" rx="2"/></g><path fill="#29527a" d="M17 27h63v47H17z"/><path fill="#102941" d="M25 36h48v34H25z"/><path fill="#7daaed" d="M38 37h20v9H38zM41 46h14v5H41z"/><path fill="#c6dff9" d="M45 51h6v4h-6zM31 63h36v3H31z"/><path fill="#5582b6" d="M22 78h42v3H22z"/></svg>
+<text x="168" y="1015" font-size="31" >Door unlatched</text>
+<circle cx="532.5" cy="1004" r="12" fill="#8ba4bc"/>
+<circle cx="565.5" cy="1004" r="12" fill="#8ba4bc"/>
+<circle cx="757" cy="1004" r="12" fill="#326da7"/>
+<text x="1018" y="1015" font-size="29" text-anchor="end" fill="#334556">Report</text>
+<path stroke="#dce5ed" stroke-width="1.4" d="M60 1055H1020"/>
+<svg x="58" y="1053" width="88" height="84" viewBox="0 0 110 106" aria-hidden="true" focusable="false"><path d="M2 90 31 72h77L79 90z" fill="#254564"/><path d="M2 90h77l29-18v4L79 94H2z" fill="#446586"/><g transform="translate(19 69)"><path fill="#789abd" d="M61 0l13 -8v15l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h61l-13 8Z"/><rect width="61" height="15" fill="#c3dafa" rx="2"/></g><g fill="#88cedd" fill-opacity=".16" stroke="#b4cce5" stroke-width="1.4"><path d="M26 69V22h46v47zM72 22l13-8v47l-13 8zM26 22l13-8h46"/><path d="M39 14v46l-13 9M39 60h46"/></g><g transform="translate(24 20)"><path fill="#789abd" d="M50 0l13 -8v5l-13 8Z"/><path fill="#dbeafb" d="M0 0l13 -8h50l-13 8Z"/><rect width="50" height="5" fill="#c3dafa" rx="2"/></g><ellipse cx="53" cy="61" rx="19" ry="5" fill="#d6e5fb"/><path fill="#4690bd" d="M35 73h27v8H35z"/></svg>
+<text x="168" y="1110" font-size="31" >Persistent fault</text>
+<circle cx="532.5" cy="1099" r="12" fill="#8ba4bc"/>
+<circle cx="565.5" cy="1099" r="12" fill="#8ba4bc"/>
+<circle cx="740.5" cy="1099" r="12" fill="#326da7"/>
+<circle cx="773.5" cy="1099" r="12" fill="#326da7"/>
+<text x="1018" y="1110" font-size="29" text-anchor="end" fill="#8b5521">Hold</text>
+<text x="60" y="1234" font-size="37" font-weight="500" letter-spacing="-.65">Checking feedback used 41.7% fewer simulated starts.</text>
+<text x="60" y="1294" font-size="26" fill="#506479">775 catalog entries  /  52 classes  /  6 scenarios  /  4 seeds</text>
+</g>
+</svg>
