@@ -8,9 +8,9 @@ Search **775 catalog entries across 17 aisles** to see which interfaces are docu
 
 [![775 catalog entries across 52 simulation classes. Seven instruments in the interactive 3D hall.](twins/card.png)](https://di-omics.github.io/autonomous-lab-instruments/twins/)
 
-[Pick an instrument and run its twin](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) · [How they work](instrument-twins/bench_worlds/README.md)
+[Browse all 775 twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Visit the 3D hall](https://di-omics.github.io/autonomous-lab-instruments/twins/#gallery) · [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) · [How they work](instrument-twins/bench_worlds/README.md)
 
-Explore seven instrument illustrations in 3D, replay their simulations together or search all 775 entries and choose a scenario. Each entry has a stateful twin in a small simulated bench world. A policy that checks every reply solved 18,600 of 18,600 trials. The same steps without checking solved 3,100, only the trials where nothing was wrong.
+Browse the illustrated collection by aisle, simulation class or software coverage. Select an entry to run its simulation, or replay seven examples together in the 3D hall. Each entry has a stateful twin in a small simulated bench world. A policy that checks every reply solved 18,600 of 18,600 trials. The same steps without checking solved 3,100, only the trials where nothing was wrong.
 
 These are class twins, drawn from 52 kinds of instrument. They use generic operations, synthetic readings and simulated time. 21 entries also have a [twin of a documented wire protocol](instrument-twins/twins/). No class twin has been compared with hardware.
 
