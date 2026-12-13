@@ -6,6 +6,10 @@ Every catalog entry has one stateful twin. It sits in a small world with a shelf
 
 **Synthetic only.** The twins come from 52 instrument classes. A centrifuge twin behaves like a centrifuge. It does not speak the maker's protocol, and its values, timing and faults are invented. Two centrifuges share a class and differ only in their task. No twin here has been compared with hardware.
 
+## Replay the six examples
+
+The [browser gallery](../../twins/showcase.js) pairs six equipment types with six different cases. These examples illustrate familiar instruments. They are a curated set without usage rankings. Each tile runs the same simulator as the workbench. Replay all six together or open one to inspect the individual replies. The count for a correct stop includes a persistent fault that warrants a hold. The drawings are schematic.
+
 ## Which entries have drivers?
 
 The browser filter and the downloadable table use the same registry. Each simulation is independent of the actual adapter. A successful virtual run gives no hardware credit.
@@ -13,9 +17,9 @@ The browser filter and the downloadable table use the same registry. Each simula
 | Software role | Entries | Meaning |
 | --- | ---: | --- |
 | `adapter` | 16 | Device methods beyond a status or identity check. Scope varies by model. |
-| `readback` | 159 | A limited device query, such as a serial number, version or status. |
-| `data` | 64 | File, result or metadata access only. |
-| `gap` | 536 | Only the shared observation importer is available. |
+| `readback` | 161 | A limited query or SDK cache check, such as a serial number, version or status. |
+| `data` | 71 | File, result or metadata access only. |
+| `gap` | 527 | Only the shared observation importer is available. |
 
 [Inspect each implementation and its tests](../fleet/results/adapter_coverage.tsv). The report resolves all 775 registry entries without constructing a device. It checks that each code claim has a callable and offline evidence. The seven Gen5 models share [one conditional identity adapter](../notes/gen5_connector.md).
 

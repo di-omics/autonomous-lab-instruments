@@ -10,8 +10,12 @@
   function list() {
     var q = $('q').value.trim().toLowerCase().split(/\s+/), a = $('aisle').value, role = $('software').value, hits = data.twins.filter(function (t) { var s = (t[0] + ' ' + t[1] + ' ' + t[2] + ' ' + classes[t[4]].name).toLowerCase(); return (!role || role === t[7]) && (a === '' || t[3] === +a) && q.every(function (w) { return s.indexOf(w) >= 0; }); });
     $('count').textContent = hits.length + (hits.length === 1 ? ' twin' : ' twins'); $('list').textContent = '';
-    hits.forEach(function (t) { var li = el('li'), b = el('button', t[2]); b.appendChild(el('small', t[1])); if (pick && pick[0] === t[0]) b.setAttribute('aria-current', 'true'); b.onclick = function () { choose(t); }; li.appendChild(b); $('list').appendChild(li); });
+    hits.forEach(function (t) { var li = el('li'), b = el('button', t[2]); b.appendChild(el('small', t[1])); if (pick && pick[0] === t[0]) b.setAttribute('aria-current', 'true'); b.onclick = function () { choose(t); if (matchMedia('(max-width:820px)').matches) focusStage(); }; li.appendChild(b); $('list').appendChild(li); });
     if (hits.length === 0) $('list').appendChild(el('li', 'No match. Try a shorter name or clear a filter.'));
+  }
+  function focusStage() {
+    $('stage').focus({preventScroll:true});
+    $('stage').scrollIntoView({block:'start'});
   }
   function choose(t, play, startSeed) {
     pick = t; seed = startSeed || 0; list(); restart(); if (play) careful();
@@ -74,9 +78,18 @@
     if (BenchTwin.CASES.indexOf(params.get('case')) >= 0) $('case').value = params.get('case');
     $('q').oninput = $('aisle').onchange = $('software').onchange = list; $('again').onclick = function () { seed++; restart(); }; $('play').onclick = careful; $('case').onchange = function () { restart(); };
     $('copy').onclick = function () { var b = this, u = url(true); if (!navigator.clipboard) { prompt('Copy this link', u); return; } navigator.clipboard.writeText(u).then(function () { b.textContent = 'Copied'; }, function () { prompt('Copy this link', u); }); setTimeout(function () { b.textContent = 'Copy link'; }, 1600); };
+    $('score').textContent = f(m.correct.scripted) + ' / ' + f(m.trials_per_policy);
+    $('fixed').textContent = f(m.correct.blind) + ' / ' + f(m.trials_per_policy);
+    if (typeof showBenches === 'function') showBenches(data.twins, classes, function (t, scenario, startSeed) {
+      $('q').value = $('aisle').value = $('software').value = '';
+      $('case').value = scenario;
+      choose(t, true, startSeed);
+      focusStage();
+    });
     var want = params.get('i') || 'opentrons-flex', selected = data.twins.find(function (t) { return t[0] === want; });
     if (!selected) { list(); $('count').textContent = 'Unknown instrument. Choose a twin below.'; return; }
     var startSeed = Number(params.get('seed'));
     choose(selected, params.get('play') === '1', Number.isSafeInteger(startSeed) && startSeed >= 0 && startSeed < 1e9 ? startSeed : 0);
+    if (params.has('i') && !location.hash) focusStage();
   }).catch(fail);
 })();

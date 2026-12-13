@@ -46,9 +46,9 @@
     }
   },
   "software": {
-    "gap": 536,
-    "readback": 159,
-    "data": 64,
+    "gap": 527,
+    "readback": 161,
+    "data": 71,
     "adapter": 16
   },
   "protocol_twins": 21,
