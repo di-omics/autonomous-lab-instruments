@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from fleet.backends import BackendRegistry
+from tools.check_world_records import build as replay_records, OUT as RECORDS
 from tools.check_driver_sim import check as check_drivers, inventory_report, REPORT
 
 RESULTS = ROOT / "fleet/results"
@@ -35,6 +36,9 @@ def check(write_table=False):
     table = inventory_report(registry, checks)
     if not write_table and COVERAGE.read_bytes() != table:
         raise ValueError("adapter_coverage.tsv differs from the registry")
+    records, record_counts = replay_records()
+    if records != RECORDS.read_bytes():
+        raise ValueError("world_records.tsv differs from the import replay")
     expected = json.loads((RESULTS / "scorecard.json").read_bytes())
     if set(expected["by_instrument"]) != set(registry.entries):
         raise ValueError("mismatched simulator inventory")
@@ -48,7 +52,8 @@ def check(write_table=False):
             raise ValueError("instrument-level results differ from replay")
     if write_table:
         COVERAGE.write_bytes(table)
-    return dict(stats, synthetic_reference_trials=expected["episodes"])
+    return dict(stats, synthetic_reference_trials=expected["episodes"],
+                shared_import_checks=record_counts["importer_checks"])
 
 
 if __name__ == "__main__":

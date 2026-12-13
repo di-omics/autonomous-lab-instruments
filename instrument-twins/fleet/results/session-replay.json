@@ -1,0 +1,62 @@
+{
+  "cases": 36,
+  "evidence": "synthetic_sdk_replies",
+  "hardware_runs": 0,
+  "models": {
+    "cole-parmer-hg-600-geno-grinder-2010": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "hamilton-hamilton-heater-cooler-hhc": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "hamilton-hamilton-heater-shaker": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "hamilton-microlab-ngs-star": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "hamilton-microlab-nimbus": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "hamilton-microlab-vantage-1-3": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "tecan-freedom-evo": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "thermo-fisher-scientific-heraeus-cytomat-legacy-unit": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "thermo-fisher-scientific-kingfisher-presto": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ]
+  },
+  "sdk": "757081535b9897dc0de94cd946c90e6ee9ab6d18"
+}
