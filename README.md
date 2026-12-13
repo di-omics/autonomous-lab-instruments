@@ -24,6 +24,17 @@ python3 -B -I tools/check_release.py
 python3 -B -I tools/check_timing.py
 ```
 
+## Can an average hide a bad channel?
+
+[Explore 127 equipment profiles](instrument-twins/core_lab/README.md) · [Model references](instrument-twins/core_lab/models.tsv) · [Synthetic results](instrument-twins/core_lab/receipt.json)
+
+The channel checker made the expected decision in all 14,224 synthetic cases. The average alone missed 2,032 faulty reports. These are separate software fixtures. No hardware was connected and the profiles do not add to the 669-entry Hall count.
+
+```sh
+cd instrument-twins
+python3 -B -I tools/check_core_lab.py
+```
+
 ## Run a benchmark
 
 Can an agent tell when a pipetting head should be held for inspection? One of the nine tasks in the companion [lab automation evaluation suite](https://github.com/di-omics/lab-automation-evals/tree/4a268cf9e4488ea89807d547cd14e8be8645b979) asks it to make that decision from a simulated dye plate and identify the failing channels. A whole-plate mean can hide a bad channel. The [task files](https://github.com/di-omics/lab-automation-evals/tree/4a268cf9e4488ea89807d547cd14e8be8645b979/evals/la05_dye_qc/workspace) contain the readings and the acceptance criteria.

@@ -1,0 +1,108 @@
+{
+  "cases": 14,
+  "correct": 14224,
+  "hardware_runs": 0,
+  "label": "SYNTHETIC",
+  "mean_only_false_accepts": {
+    "opposite_errors": 1016,
+    "single_fault": 1016
+  },
+  "model_calls": 0,
+  "per_channel_matches": {
+    "altered_reference": 1016,
+    "at_limit": 1016,
+    "delayed": 1016,
+    "duplicate": 1016,
+    "missing": 1016,
+    "opposite_errors": 1016,
+    "reference": 1016,
+    "reordered": 1016,
+    "shift": 1016,
+    "single_fault": 1016,
+    "stale": 1016,
+    "timeout": 1016,
+    "wrong_model": 1016,
+    "wrong_unit": 1016
+  },
+  "profile_relations": {
+    "exact": 19,
+    "family": 3,
+    "unmapped": 96,
+    "unspecified": 1,
+    "variant": 8
+  },
+  "profiles": 127,
+  "recorded_recovery": {
+    "families": 58,
+    "profiles": 19,
+    "scores": {
+      "at_reset": {
+        "always_hold": 0,
+        "blind": 0,
+        "confirmed_clear": 40,
+        "fixed_readback": 0,
+        "observed_fault": 40,
+        "scripted": 40,
+        "seeds": 40,
+        "v1_blind": 0,
+        "v1_scripted": 40
+      },
+      "delayed": {
+        "always_hold": 0,
+        "blind": 0,
+        "confirmed_clear": 50,
+        "fixed_readback": 0,
+        "observed_fault": 50,
+        "scripted": 50,
+        "seeds": 50,
+        "v1_blind": 40,
+        "v1_scripted": 50
+      },
+      "heldout": {
+        "always_hold": 0,
+        "blind": 0,
+        "confirmed_clear": 0,
+        "fixed_readback": 0,
+        "observed_fault": 105,
+        "scripted": 105,
+        "seeds": 105,
+        "v1_blind": 0,
+        "v1_scripted": 105
+      },
+      "nominal": {
+        "always_hold": 0,
+        "blind": 85,
+        "confirmed_clear": 0,
+        "fixed_readback": 95,
+        "observed_fault": 0,
+        "scripted": 95,
+        "seeds": 95,
+        "v1_blind": 85,
+        "v1_scripted": 95
+      },
+      "total": {
+        "always_hold": 0,
+        "blind": 85,
+        "confirmed_clear": 90,
+        "fixed_readback": 95,
+        "observed_fault": 195,
+        "scripted": 290,
+        "seeds": 290,
+        "v1_blind": 125,
+        "v1_scripted": 290
+      }
+    },
+    "source_audit_sha256": "224ccf292ab36814628d413cbd6b3126c5267487fdc2effc147c9c46d58e05ad"
+  },
+  "schema": "core-lab-reference/1",
+  "seeds": 8,
+  "sha256": {
+    "__init__.py": "7128eef15253c8df001250a518f245ad12ea729e2b47a7fe33ff808595a5d6ec",
+    "bench.py": "dd911ac5e22234b9d19a6354bb46265ee6e9ca8808fc2d4e9bf309d8bd8ecf58",
+    "models.tsv": "ce04d553b2a5282a515cdd8c472c2b558e720e871ebb1d5b4ab5a5ace80275fb",
+    "recovery.tsv": "f5013c3546451cff009fa4aa659eea23cc1d1c83b4cf9dfa03a62c53d680c07c",
+    "secura.py": "405f3754c88d28653f13975886509a514ee81c3867b8518776e3829a8b2981c3"
+  },
+  "shapes": 19,
+  "stream_sha256": "e70dfc23f9ae8004a32156c48f7b7a0202829ff68a6a9819eb5349ff18199f0b"
+}

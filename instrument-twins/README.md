@@ -4,6 +4,10 @@
 
 **Simulation only.** This release includes offline software checks and reference simulations. Hardware validation is pending. Run commands in this guide from the `instrument-twins` directory. Optional checks that refer to separate Git snapshots require the corresponding developer checkout. The portable release check uses only the tracked files.
 
+## Supplemental reference checks
+
+[Check 127 equipment profiles](core_lab/README.md) with `python3 -B -I tools/check_core_lab.py`. These synthetic reports use 19 shared signal patterns. An average missed 2,032 faults that a per-channel comparison caught. The supplement also includes a passive Secura file reader and a [separate recovery comparison](core_lab/recovery.tsv). The existing 669-entry fleet and device adapter counts are unchanged.
+
 ## Complete instrument fleet
 
 [Browse the 669 instrument entries](fleet/results/index.html) or [run their environments and compare the policies](fleet/README.md). Each entry pairs a modeled reference operation with its interface evidence, open driver work and simulation result.

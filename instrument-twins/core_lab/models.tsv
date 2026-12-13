@@ -1,0 +1,128 @@
+profile	manufacturer	model	fixture	hall_candidate	match	reference
+abberior-stedycon	Abberior	STEDYCON	image_steps		unmapped	https://abberior.rocks/superresolution-confocal-systems/stedycon/
+agilent-4150-tapestation	Agilent	4150 TapeStation	band_position		unmapped	https://www.agilent.com/en/product/automated-electrophoresis/tapestation-systems/tapestation-instruments/4150-tapestation-system-297322
+agilent-biotek-405-ts	Agilent	BioTek 405 TS	relative_mass	agilent-405-ts	exact	https://www.agilent.com/cs/library/Support/Documents/Sales/Agilent_BioTek_405_TS_brochure-Final.pdf
+agilent-biotek-cytation-5	Agilent	BioTek Cytation 5	optical_density	agilent-cytation-5	exact	https://www.agilent.com/en/product/cell-analysis/cell-imaging-microscopy/cell-imaging-multimode-readers/biotek-cytation-5-cell-imaging-multimode-reader-1623202
+agilent-cary-60	Agilent	Cary 60	optical_density	agilent-cary-60	exact	https://www.agilent.com/en/product/molecular-spectroscopy/uv-vis-uv-vis-nir-spectroscopy/uv-vis-uv-vis-nir-systems/cary-60-uv-vis-spectrophotometer
+agilent-cytation-c10	Agilent	Cytation C10	image_steps	agilent-cytation-c10	exact	https://www.agilent.com/en/product/cell-analysis/cell-imaging-microscopy/cell-imaging-multimode-readers/biotek-cytation-c10-confocal-imaging-reader-1775872
+agilent-novocyte-penteon	Agilent	NovoCyte Penteon	peak_pattern	agilent-novocyte-penteon	exact	https://www.agilent.com/en/product/research-flow-cytometry/flow-cytometers/flow-cytometer-systems/novocyte-penteon-flow-cytometer-1270342
+agilent-seahorse-xf-pro	Agilent	Seahorse XF Pro	alignment		unmapped	https://www.agilent.com/en/product/cell-analysis/real-time-cell-metabolic-analysis/xf-analyzers/seahorse-xf-pro-analyzer-1980223
+agilent-xcelligence-rtca-esight	Agilent	xCELLigence RTCA eSight	response_trace	agilent-xcelligence-rtca-esight	exact	https://www.agilent.com/lifesciences/eSight
+araceli-endeavor-ultra	Araceli	Endeavor Ultra	image_steps		unmapped	https://www.aracelibio.com/product-documentation/araceli-endeavor-ultra-brochure/
+avidity-science-duo-dual	Avidity Science	Duo Dual	resistivity		unmapped	https://www.avidityscience.com/water-systems/water-purification/i-series-lab-water-purification
+axygen-maxygene-ii	Axygen	MaxyGene II	block_offset		unmapped	https://www.fisherbiotec.com.au/products/instruments-laboratory-equipment/gradient-thermal-cycler-maxygene-ii/
+azenta-a220	Azenta	A220	cold_storage		unmapped	https://www.azenta.com/products/a220-e264-high-efficiency-cryogenic-freezer
+beckman-coulter-vi-cell-blu	Beckman Coulter	Vi-CELL BLU	count_pattern	beckman-coulter-vi-cell-blu	exact	https://www.beckman.com/cell-counters-and-analyzers/vi-cell-blu
+bio-rad-qx600	Bio-Rad	QX600	peak_pattern	bio-rad-qx600-droplet-digital-pcr-system	exact	https://info.bio-rad.com/qx600-ddpcr-system-benefits.html
+cbs-v-1500-ab	CBS	V 1500-AB	cold_storage		unmapped	https://www.custombiogenics.com/V-1500AB-Isothermal-LN2-Freezer-p/55156v.htm
+cell-microsystems-casy	Cell Microsystems	CASY	count_pattern		unmapped	https://cellmicrosystems.com/casy-cell-counter-analyzer/
+chemometec-nucleocounter-nc-200	ChemoMetec	NucleoCounter NC-200	count_pattern		unmapped	https://chemometec.com/nucleocounters/nc-200/
+chemometec-nucleocounter-nc-202	ChemoMetec	NucleoCounter NC-202	count_pattern	chemometec-nucleocounter-nc-202	exact	https://chemometec.com/nucleocounters/nc-202/
+chemometec-nucleocounter-nc-3000	ChemoMetec	NucleoCounter NC-3000	count_pattern		unmapped	https://chemometec.com/nucleocounters/nc-3000/
+chemometec-xcytomatic-40	ChemoMetec	XcytoMatic 40	count_pattern		unmapped	https://chemometec.com/xcytomatic/xcytomatic-40/
+codex-dna-bioxp	Codex DNA	BioXp	alignment		unmapped	https://bioxp.telesisbio.com/products/
+corning-axygen-gel-documentation-system	Corning	Axygen Gel Documentation System	image_steps		unmapped	https://www.corning.com/worldwide/en/products/life-sciences/resources/videos/axygen-gel-documentation-system.html
+countstar-mira-fl	Countstar	Mira FL	count_pattern		unmapped	https://www.countstar.com/product/countstar-mira/
+countstar-mira-fl-plus	Countstar	Mira FL Plus	count_pattern		unmapped	https://www.countstar.com/products/mira-fl-plus
+countstar-mira-fl-pro	Countstar	Mira FL Pro	count_pattern		unmapped	https://www.countstar.com/product/countstar-mira-fl-pro/
+curiox-pluto-alpha	Curiox	Pluto ALPHA	alignment		unmapped	https://www.curiox.com/product/pluto-alpha/
+curiox-pluto-workstation-lt	Curiox	Pluto Workstation LT	alignment		unmapped	https://www.curiox.com/product/pluto-workstation/
+cytiva-akta-pure	Cytiva	AKTA pure	alignment	cytiva-akta-pure	exact	https://cdn.cytivalifesciences.com/api/public/content/digi-17730-pdf#page=16
+cytiva-amersham-imagequant-800	Cytiva	Amersham ImageQuant 800	image_steps		unmapped	https://www.cytivalifesciences.com/en/us/shop/protein-analysis/molecular-imaging-for-proteins/imaging-systems/amersham-imagequant-800-systems-p-11546
+cytiva-biacore-8k	Cytiva	Biacore 8K+	response_trace	cytiva-biacore-8k	exact	https://www.cytivalifesciences.com/en/us/products/items/biacore-8-series-spr-systems-p-56116
+cytiva-typhoon	Cytiva	Typhoon	image_steps		unmapped	https://www.cytivalifesciences.com/en/us/shop/protein-analysis/molecular-imaging-for-proteins/imaging-systems/amersham-typhoon-gel-and-blot-imaging-systems-p-00192
+deepcell-rem-i	Deepcell	REM-I	image_steps		unmapped	https://www.deepcell.com/product
+echo-revolve	Echo	Revolve	image_steps		unmapped	https://discover-echo.com/revolve/
+element-biosciences-aviti24	Element Biosciences	AVITI24	alignment		unmapped	https://www.elementbiosciences.com/discover-the-aviti-system-family-flexible-and-high-quality-sequencing-and-cytoprofiling-solutions-from-element-biosciences
+eppendorf-5920-r	Eppendorf	5920 R	relative_speed		unmapped	https://www.eppendorf.com/us-en/Products/Centrifugation/Multipurpose-Centrifuges/Centrifuge-5920R-p-PF-240991
+eppendorf-biospectrometer-fluorescence	Eppendorf	BioSpectrometer Fluorescence	emission		unmapped	https://www.eppendorf.com/product-media/doc/en/168493_Operating-Manual/Detection_Operating-manual_BioSpectrometer-fluorescence.pdf
+eppendorf-cr22n	Eppendorf	CR22N	relative_speed		unmapped	https://www.eppendorf.com/us-en/Products/Centrifugation/High-Speed-Centrifuges/Centrifuge-CR22N-p-PF-923313
+eppendorf-galaxy-incubators	Eppendorf	Galaxy incubators	chamber_offset		unmapped	https://www.eppendorf.com/media/MAIN/03-Service-Support/Product-Catalog/Eppendorf-Catalog-2022_AK01005121_APA-comp.pdf#page=169
+eppendorf-mastercycler-nexus-gradient	Eppendorf	Mastercycler Nexus Gradient	block_offset		unmapped	https://www.fishersci.com/shop/products/eppendorf-mastercycler-nexus-thermal-cycler-10/E6334000026
+eppendorf-mastercycler-x40	Eppendorf	Mastercycler X40	block_offset		unmapped	https://www.fishersci.com/shop/products/mastercycler-x40-pcr-thermal-cycler/01671105
+eppendorf-new-brunswick-innova-42	Eppendorf	New Brunswick Innova 42	chamber_offset		unmapped	https://www.eppendorf.com/product-media/doc/en/11245129/General_Catalog_Price-List-2025-IVD-prices-euros.pdf#page=75
+exodus-h-600	Exodus	H-600	alignment		unmapped	https://www.exodusbio.com/exodus-h-600/
+gilson-platemaster	Gilson	Platemaster	relative_mass		unmapped	https://www.gilson.com/platemaster.html
+isoplexis-isolight	IsoPlexis	IsoLight	emission		unmapped	https://isoplexis.com/solutions/isolight-system/
+leica-dmi1	Leica	DMi1	image_steps		unmapped	https://www.leica-microsystems.com/products/light-microscopes/p/leica-dmi1/
+leica-mica	Leica	Mica	image_steps		unmapped	https://www.leica-microsystems.com/products/p/mica/
+li-cor-atlas	LI-COR	ATLAS	image_steps		unmapped	https://www.licorbio.com/atlas
+li-cor-d-digit	LI-COR	D-DiGit	image_steps		unmapped	https://www.licorbio.com/ddigit
+li-cor-odyssey-f	LI-COR	Odyssey F	image_steps		unmapped	https://www.licorbio.com/odyssey-f
+luminex-xmap-intelliflex	Luminex	xMAP INTELLIFLEX	peak_pattern		unmapped	https://us.diasorin.com/en/luminex/products-and-services/tools/xmap-intelliflex
+malvern-panalytical-creoptix-wave	Malvern Panalytical	Creoptix WAVE	response_trace		unmapped	https://www.malvernpanalytical.com/en/products/product-range/wave
+malvern-panalytical-microcal-peaq-dsc	Malvern Panalytical	MicroCal PEAQ-DSC	alignment	malvern-panalytical-microcal-peaq-dsc	exact	https://www.malvernpanalytical.com/en/products/product-range/microcal-range/microcal-dsc-range/microcal-peaq-dsc
+malvern-panalytical-nanosight-pro	Malvern Panalytical	NanoSight Pro	size_pattern	malvern-panalytical-nanosight-pro	exact	https://www.malvernpanalytical.com/en/products/product-range/nanosight-range/nanosight-pro
+malvern-panalytical-zetasizer-ultra	Malvern Panalytical	Zetasizer Ultra	size_pattern		unmapped	https://www.malvernpanalytical.com/en/support/product-support/zetasizer-range/zetasizer-advance-range/zetasizer-ultra
+milliporesigma-milli-q-iq-7003	MilliporeSigma	Milli-Q IQ 7003	resistivity		unmapped	https://www.sigmaaldrich.com/US/en/product/mm/ziq7003t0c
+miltenyi-automacs-pro	Miltenyi	autoMACS Pro	alignment		unmapped	https://www.miltenyibiotec.com/US-en/products/automacs-pro-separator-starter-kit.html
+miltenyi-gentlemacs-octo-with-heaters	Miltenyi	gentleMACS Octo with heaters	relative_speed		unmapped	https://www.miltenyibiotec.com/US-en/products/gentlemacs-octo-dissociator-with-heaters.html#130-134-029
+miltenyi-macsquant-analyzer-16	Miltenyi	MACSQuant Analyzer 16	peak_pattern		unmapped	https://static.miltenyibiotec.com/asset/150655405641/document_tc5kl4ro793s76ru6hlpa3fh4t
+miltenyi-macsquant-tyto	Miltenyi	MACSQuant Tyto	peak_pattern		unmapped	https://www.miltenyibiotec.com/US-en/products/macsquant-tyto.html
+msd-meso-quickplex-sq-120	MSD	MESO QuickPlex SQ 120	emission	meso-scale-diagnostics-meso-quickplex-sq-120mm	variant	https://www.mesoscale.com/~/media/files/manuals/meso%20quickplex120instrument%20manual.pdf
+opentrons-flex	Opentrons	Flex	relative_mass	opentrons-flex	exact	https://opentrons.com/products/flex/
+phcbi-incubators	PHCbi	Incubators	chamber_offset		unmapped	https://www.phchd.com/us/biomedical/incubators/CO2incubators/mco-170aicuvdl-pa
+promega-glomax-discover	Promega	GloMax Discover	emission		unmapped	https://www.promega.com/products/microplate-readers-fluorometers-luminometers/microplate-readers/glomax-discover-system/
+promega-maxwell-rsc	Promega	Maxwell RSC	alignment	promega-maxwell-rsc-48	variant	https://www.promega.com/products/lab-automation/automated-dna-rna-extraction-purification-maxwell/maxwell-rsc-instrument/
+qiagen-qiacube-connect	QIAGEN	QIAcube Connect	alignment		unmapped	https://www.qiagen.com/us/products/discovery-and-translational-research/dna-rna-purification/instruments-equipment/qiacube-connect
+qiagen-qiacuity	QIAGEN	QIAcuity	block_offset		unmapped	https://www.qiagen.com/so/products/instruments-and-automation/pcr-instruments/qiacuity-digital-pcr-system
+qiagen-qiaxcel-connect	QIAGEN	QIAxcel Connect	band_position		unmapped	https://www.qiagen.com/us/products/instruments-and-automation/quality-control-fragment-analysis/qiaxcel-connect-system
+quanterix-simoa-microplate-shaker	Quanterix	Simoa Microplate Shaker	relative_speed		unmapped	https://www.quanterix.com/simoa-technology/
+quanterix-simoa-microplate-washer	Quanterix	Simoa Microplate Washer	relative_mass		unmapped	https://www.quanterix.com/simoa-technology/
+quanterix-simoa-sr-x	Quanterix	Simoa SR-X	emission		unmapped	https://www.quanterix.com/instruments/quanterix-sr-x/
+refeyn-twomp	Refeyn	TwoMP	mass_pattern		unmapped	https://refeyn.com/twomp
+revvity-bead-ruptor-elite	Revvity	Bead Ruptor Elite	relative_speed		unmapped	https://www.revvity.com/product/bead-ruptor-elite-115-230v-50-60hz-19-042e
+revvity-cellaca-mx-fl5	Revvity	Cellaca MX FL5	count_pattern	revvity-cellaca-mx	variant	https://resources.revvity.com/pdfs/1001546%20Cellaca%20comparison%20flyer_V4.pdf#page=2
+revvity-cellometer-ascend	Revvity	Cellometer Ascend	count_pattern		unmapped	https://www.revvity.com/product/cellometer-ascend-bundle-cmt-asd
+revvity-cellometer-auto-2000	Revvity	Cellometer Auto 2000	count_pattern		unmapped	https://resources.revvity.com/pdfs/spc-cellometer-auto-2000-specification-sheet.pdf
+revvity-cellometer-k2	Revvity	Cellometer K2	count_pattern		unmapped	https://www.nexcelom.com/nexcelom-products/cellometer-fluorescent-viability-cell-counters/cellometer-k2-fluorescent-viability-cell-counter/
+revvity-chemagic-360	Revvity	chemagic 360	alignment		unmapped	https://www.revvity.com/product/chemagic-360-2024-0020
+revvity-envision	Revvity	EnVision	emission	revvity-envision-2105	unspecified	https://www.revvity.com/category/microplate-readers
+revvity-flexdrop	Revvity	FlexDrop	relative_mass		unmapped	https://www.revvity.com/product/flexdrop-plus-instrument-cls159493
+revvity-labchip-gxii-touch-ht	Revvity	LabChip GXII Touch HT	band_position	revvity-labchip-gxii-touch	variant	https://www.revvity.com/product/ship-level-labchip-gx-ii-touch-ht-cls138160
+rwd-dsc-810	RWD	DSC-810	relative_speed		unmapped	https://www.rwdstco.com/product-item/dsc-800-single-cell-suspension-dissociator
+rwd-minux-fs800	RWD	Minux FS800	thickness		unmapped	https://www.rwdstco.com/product-item/fs800a-cryostats/
+rwd-minux-s710	RWD	Minux S710	thickness		unmapped	https://www.rwdstco.com/product-item/s710-microtome/
+samplix-xdrop	Samplix	Xdrop	alignment		unmapped	https://samplix.com/products
+sartorius-cubis-ii-analytical-balances	Sartorius	Cubis II analytical balances	load_cell		unmapped	https://www.sartorius.com/en/products/weighing/laboratory-balances/cubis-ii
+sartorius-cubis-ii-mca225s-2s00-i	Sartorius	Cubis II MCA225S-2S00-I	load_cell		unmapped	https://www.sartorius.com/en/products/weighing/laboratory-balances/cubis-ii
+sartorius-cubis-ii-mca6202s-2s00-0	Sartorius	Cubis II MCA6202S-2S00-0	load_cell		unmapped	https://www.sartorius.com/en/products/weighing/laboratory-balances/cubis-ii
+sartorius-incucyte-s3	Sartorius	Incucyte S3	image_steps	sartorius-incucyte-s3	exact	https://www.sartorius.com/en/products/live-cell-imaging-analysis/live-cell-analysis-instruments/s3-live-cell-analysis-instrument
+sartorius-secura-analytical-balances	Sartorius	Secura analytical balances	load_cell		unmapped	https://www.sartorius.com/shop/us/en/usd/applications-laboratory-weighing-laboratory-balances/secura-analytical-balance-220-g-x-0-1-mg/p/SECURA224-1S
+sony-id7000	Sony	ID7000	peak_pattern		unmapped	https://www.sonybiotechnology.com/instruments/id7000-spectral-cell-analyzer
+sony-ma900	Sony	MA900	peak_pattern		unmapped	https://go.sonybiotechnology.com/ma900
+sony-sh800s	Sony	SH800S	peak_pattern		unmapped	https://stagingv2.sonybiotechnology.com/wordpress/wp-content/uploads/2017/08/April_SH800S_Cell_Sorter_4rsweb.pdf#page=2
+spt-labtech-apricot-s2	SPT Labtech	apricot S2	relative_mass		unmapped	https://www.sptlabtech.com/products/apricot
+spt-labtech-firefly	SPT Labtech	firefly	relative_mass		unmapped	https://www.sptlabtech.com/products/firefly
+tecan-duo	Tecan	Duo	relative_mass		unmapped	https://lifesciences.tecan.com/products/liquid_handling_and_automation/duo-digital-dispenser
+tecan-fluent-780-dreamprep-ngs	Tecan	Fluent 780 DreamPrep NGS	relative_mass	tecan-fluent	family	https://lifesciences.tecan.com/fluent-laboratory-automation-workstation
+tecan-infinite-200-pro	Tecan	Infinite 200 PRO	optical_density	tecan-infinite-200-pro	exact	https://lifesciences.tecan.com/plate_readers/fluorescence_absorbance_luminescence
+tecan-spark	Tecan	Spark	alignment	tecan-spark-20m	family	https://lifesciences.tecan.com/microplate-readers
+tecan-spark-cyto	Tecan	Spark Cyto	image_steps	tecan-spark-20m	family	https://lifesciences.tecan.com/plate-reader-live-cell-imaging-cytometry
+thermo-fisher-attune-cytpix	Thermo Fisher	Attune CytPix	peak_pattern		unmapped	https://www.thermofisher.com/us/en/home/life-science/cell-analysis/flow-cytometry/flow-cytometers/attune-nxt-flow-cytometer/models/cytpix.html
+thermo-fisher-attune-nxt-brv6y	Thermo Fisher	Attune NxT BRV6Y	peak_pattern	thermo-fisher-scientific-attune-nxt-flow-cytometer	variant	https://www.thermofisher.com/order/catalog/product/A24858
+thermo-fisher-countess-ii-fl	Thermo Fisher	Countess II FL	count_pattern		unmapped	https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cell-analysis-instruments/automated-cell-counters.html
+thermo-fisher-cryoextra	Thermo Fisher	CryoExtra	cold_storage		unmapped	https://www.thermofisher.com/order/catalog/product/CE8140
+thermo-fisher-e-gel-power-snap	Thermo Fisher	E-Gel Power Snap	band_position		unmapped	https://www.thermofisher.com/order/catalog/product/G8300
+thermo-fisher-evos-m5000	Thermo Fisher	EVOS M5000	image_steps		unmapped	https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cellular-imaging/evos-cell-imaging-systems/models/evos-m5000.html
+thermo-fisher-evos-m7000	Thermo Fisher	EVOS M7000	image_steps		unmapped	https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cellular-imaging/evos-cell-imaging-systems/models/evos-m7000.html
+thermo-fisher-iblot-2	Thermo Fisher	iBlot 2	signal_ratio		unmapped	https://www.fishersci.com/shop/products/life-technologies-iblot-2-gel-horizontal-transfer-device/IB21001
+thermo-fisher-ibright-fl1500	Thermo Fisher	iBright FL1500	image_steps		unmapped	https://www.thermofisher.com/us/en/home/life-science/protein-biology/protein-assays-analysis/western-blotting/detect-proteins-western-blot/western-blot-imaging-analysis/ibright-systems.html
+thermo-fisher-kingfisher-apex	Thermo Fisher	KingFisher Apex	alignment	thermo-fisher-scientific-kingfisher-apex	exact	https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0018970_kingfisher_apex_UG.pdf
+thermo-fisher-kingfisher-plasmidpro-maxi	Thermo Fisher	KingFisher PlasmidPro Maxi	alignment		unmapped	https://www.thermofisher.com/order/catalog/product/PPMX1000A
+thermo-fisher-maxq-8000	Thermo Fisher	MaxQ 8000	chamber_offset		unmapped	https://www.thermofisher.com/order/catalog/product/SHKE8000-1CE
+thermo-fisher-nanodrop-one	Thermo Fisher	NanoDrop One	optical_density		unmapped	https://www.thermofisher.com/order/catalog/product/ND-ONE-W
+thermo-fisher-nanodrop-onec	Thermo Fisher	NanoDrop OneC	optical_density		unmapped	https://www.thermofisher.com/order/catalog/product/ND-ONEC-W
+thermo-fisher-neon	Thermo Fisher	Neon	signal_ratio		unmapped	https://www.thermofisher.com/us/en/home/life-science/cell-culture/transfection/neon-electroporation-system.html
+thermo-fisher-neon-nxt	Thermo Fisher	Neon NxT	signal_ratio		unmapped	https://www.thermofisher.com/us/en/home/life-science/cell-culture/transfection/neon-electroporation-system.html
+thermo-fisher-proflex-96-well	Thermo Fisher	ProFlex 96-well	block_offset	thermo-fisher-scientific-proflex-pcr-system	variant	https://www.thermofisher.com/order/catalog/product/4484075
+thermo-fisher-quantstudio-5-384-well	Thermo Fisher	QuantStudio 5 (384-well)	block_offset	thermo-fisher-scientific-quantstudio-5-real-time-pcr-system	variant	https://www.thermofisher.com/order/catalog/product/A28140
+thermo-fisher-quantstudio-5-96-and-384-well-listing	Thermo Fisher	QuantStudio 5 (96 and 384-well listing)	block_offset	thermo-fisher-scientific-quantstudio-5-real-time-pcr-system	variant	https://www.thermofisher.com/order/catalog/product/A28140
+thermo-fisher-quantstudio-7-pro	Thermo Fisher	QuantStudio 7 Pro	block_offset	thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	exact	https://www.thermofisher.com/us/en/home/life-science/pcr/real-time-pcr/real-time-pcr-instruments/quantstudio-systems/models/quantstudio-6-7-pro.html
+thermo-fisher-quantstudio-absolute-q	Thermo Fisher	QuantStudio Absolute Q	block_offset		unmapped	https://assets.thermofisher.com/TFS-Assets/GSD/brochures/absolute-q-product-brochure.pdf
+thermo-fisher-qubit-4	Thermo Fisher	Qubit 4	emission		unmapped	https://www.thermofisher.com/us/en/home/industrial/spectroscopy-elemental-isotope-analysis/molecular-spectroscopy/fluorometers/qubit/models/qubit-4.html
+thermo-fisher-solaris-4000	Thermo Fisher	Solaris 4000	relative_speed		unmapped	https://www.thermofisher.com/order/catalog/product/SK4002
+thermo-fisher-sorvall-lynx-4000	Thermo Fisher	Sorvall LYNX 4000	relative_speed		unmapped	https://www.thermofisher.com/order/catalog/product/75006580#/75006580
+thermo-fisher-varioskan-lux	Thermo Fisher	Varioskan LUX	optical_density	thermo-fisher-scientific-varioskan-lux	exact	https://www.thermofisher.com/order/catalog/product/VL0000D0
+thrive-bioscience-cellassist-50	Thrive Bioscience	CellAssist 50	image_steps		unmapped	https://www.thrivebio.com/product-cell-assist-50/
+yokogawa-cq1	Yokogawa	CQ1	image_steps		unmapped	https://www.yokogawa.com/solutions/products-and-services/life-science/high-content-analysis/cellvoyager-cq1/
