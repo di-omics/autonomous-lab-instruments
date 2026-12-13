@@ -10,7 +10,7 @@
 
 ## Complete instrument fleet
 
-[Browse the 669 instrument entries](fleet/results/index.html) or [run their environments and compare the policies](fleet/README.md). Each entry pairs a modeled reference operation with its interface evidence, open driver work and simulation result.
+[Browse the 775 instrument entries](fleet/results/index.html) or [run their environments and compare the policies](fleet/README.md). Each entry pairs a modeled reference operation with its interface evidence, open driver work and simulation result.
 
 ## Drug discovery instrument expansion
 
@@ -34,12 +34,12 @@ temperature telemetry with the documented byte protocol.
 ## Continue the driver inventory
 
 Start with the [backend guide and driver register](fleet/interfaces/README.md#use-a-backend)
-for all 669 entries. Run `python3 -B -I run.py fleet backend check` from this directory
+for all 775 entries. Run `python3 -B -I run.py fleet backend check` from this directory
 to verify the local bindings offline. For one entry, use `python3 -B -I run.py fleet backend show opentrons-flex`.
 Each record distinguishes device access, saved results, host observations and synthetic tasks.
 
-The [coverage table](fleet/results/adapter_coverage.tsv) lists **159** entries with device-facing
-code, **49** with data readers only and **461** with the shared observation importer only.
+The [coverage table](fleet/results/adapter_coverage.tsv) lists **168** entries with device-facing
+code, **64** with data readers only and **543** with the shared observation importer only.
 Some entries are family labels or overlapping variants. A status or serial check does
 not demonstrate instrument control.
 
@@ -51,20 +51,20 @@ python3 -B -I tools/check_driver_sim.py
 python3 -B -I tools/check_release.py
 ```
 
-Both commands check matching and wrong-ID observations for all 669 entries and run
-713 synthetic checks across 208 entries with dedicated code. Of these, 607 checks
-exercise device adapters and 106 exercise data readers. Some checks cover only a serial
+Both commands check matching and wrong-ID observations for all 775 entries and run
+761 synthetic checks across 232 entries with dedicated code. Of these, 625 checks
+exercise device adapters and 136 exercise data readers. Some checks cover only a serial
 guard or a shared family implementation. See the [scope by ID](fleet/results/adapter_coverage.tsv).
-The full replay also checks the 32,112 scripted [reference trials](fleet/README.md).
+The full replay also checks the 37,200 scripted [reference trials](fleet/README.md).
 These trials evaluate how a policy handles simulated discrepancies. Hardware validation
 requires independent observations on a matching unit.
 
 [Release check results](fleet/results/release-check.json) were reproduced from the exported source.
-The Python 3.12 suite passed 945 tests including the four timing checks. Two additional checks require
+The Python 3.9 suite ran 969 tests with three skipped, including the four timing checks. Two additional checks require
 development Git history. Both passed in the original source checkout. They verify the
 frozen policies and the optional 118-spec index. No hardware or hosted model was used.
 
-The [timing challenge](fleet/README.md#what-if-feedback-arrives-late) replays the reference with a matched fixed-wait script. It also compares four scripts against the same 42,816 synthetic conditions, including delayed updates. Reproduce the [timing results](fleet/results/timing.json) with `python3 -B -I tools/check_timing.py`.
+The [timing challenge](fleet/README.md#what-if-feedback-arrives-late) replays the reference with a matched fixed-wait script. It also compares four scripts against the same 49,600 synthetic conditions, including delayed updates. Reproduce the [timing results](fleet/results/timing.json) with `python3 -B -I tools/check_timing.py`.
 
 The historical [driver queue](drivers/queue.tsv) lists 274 IDs from the original 553-entry hall.
 It preserves the two original public classifications, 71 with no interface found and 203 with

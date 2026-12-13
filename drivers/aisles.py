@@ -19,10 +19,10 @@ def metadata():
     positions = {entry["id"]: aisles.index(entry["category"]) for entry in hall["instruments"]}
     with (CODE / "fleet/results/adapter_coverage.tsv").open(encoding='utf-8') as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
-    if (len(rows) != len(hall["instruments"]) or len(positions) != 669
+    if (len(rows) != len(hall["instruments"]) or len(positions) != 775
             or positions.keys() != {r["hall_id"] for r in rows}):
         raise ValueError("The Hall and driver models differ")
-    if Counter(r["coverage"] for r in rows) != {"device_facing":159,"data_only":49,"observation_only":461}:
+    if Counter(r["coverage"] for r in rows) != {"device_facing":168,"data_only":64,"observation_only":543}:
         raise ValueError("Update the three figures in index.html and regenerate the social image")
     for r in rows:
         for key in ("readback_notes", "inventory_notes"):
@@ -39,4 +39,4 @@ if __name__ == "__main__":
         OUT.write_text(data, encoding="utf-8")
     elif OUT.read_text(encoding="utf-8") != data:
         raise SystemExit("Stale directory. Run python3 drivers/aisles.py --write")
-    print("Verified 669 entries and linked notes across 17 aisles.")
+    print("Verified 775 entries and linked notes across 17 aisles.")

@@ -1,20 +1,20 @@
 # Autonomous Lab Instruments
 
-Search **669 catalog entries across 17 aisles** to see which interfaces are documented for an instrument, which operations they cover, and where the evidence ends. The inventory has **822 evidence rows**. An entry can describe a model, a family, a controller or a passive accessory. [Explore the instrument hall](https://di-omics.github.io/autonomous-lab-instruments/#hall)
+Search **775 catalog entries across 17 aisles** to see which interfaces are documented for an instrument, which operations they cover, and where the evidence ends. The inventory has **928 evidence rows**. An entry can describe a model, a family, a controller or a passive accessory. [Explore the instrument hall](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
 [![The instrument hall, a schematic view of the catalog arranged by laboratory function](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
 ## Driver coverage
 
-[![669 catalog entries grouped by aisle. 159 have a device adapter, 49 have a data reader only and 461 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
+[![775 catalog entries grouped by aisle. 168 have a device adapter, 64 have a data reader only and 543 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
 
 [Explore the drivers](https://di-omics.github.io/autonomous-lab-instruments/drivers/) · [Source and tests](instrument-twins/) · [Coverage by model](instrument-twins/fleet/results/adapter_coverage.tsv) · [Release checks](instrument-twins/fleet/results/release-check.json) · [Reference trials](instrument-twins/fleet/results/scorecard.json)
 
-The December 12 release covers **208 entries with dedicated code**. Some share an implementation. Device adapters range from a cached identity check to more extensive interfaces. Data readers parse files or results. The other 461 entries accept standardized observations and still need dedicated adapters.
+The December 12 release covers **232 entries with dedicated code**. Some share an implementation. Device adapters range from a cached identity check to more extensive interfaces. Data readers parse files or results. The other 543 entries accept standardized observations and still need dedicated adapters.
 
-**Simulation only.** All 713 adapter checks passed. A separate scripted policy passed 32,112 reference trials across 669 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
+**Simulation only.** All 761 adapter checks passed. A separate scripted policy passed 37,200 reference trials across 775 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
 
-[What if feedback arrives late?](https://di-omics.github.io/autonomous-lab-instruments/drivers/#timing) Two scripts tied on all 32,112 original cases. In a separate **42,816-case timing challenge**, both stopped too early on all 10,704 delayed cases. Both scripts with a second wait passed every case. The comparison measures a tradeoff between waiting and inspecting under an artificial delay. [Timing results](instrument-twins/fleet/results/timing.json)
+[What if feedback arrives late?](https://di-omics.github.io/autonomous-lab-instruments/drivers/#timing) Two scripts tied on all 37,200 original cases. In a separate **49,600-case timing challenge**, both stopped too early on all 12,400 delayed cases. Both scripts with a second wait passed every case. The comparison measures a tradeoff between waiting and inspecting under an artificial delay. [Timing results](instrument-twins/fleet/results/timing.json)
 
 To replay the release from this repository, use Python 3.9 or newer. No device, API key or vendor SDK is needed.
 
@@ -52,29 +52,31 @@ On December 11, 2026, all eight scripted controls produced their expected outcom
 
 ## What the additions cover
 
-The 116 new entries cover 38 chemistry instruments, 35 biophysics instruments, 25 imaging systems, 10 temperature circulators, seven monitoring systems and one flow cytometer. Each has a searchable record, an interface assessment with public evidence, and a labeled schematic in the hall. A device’s product page can establish its identity even when the maker has only documented a software interface for the broader product family.
+The catalog has 222 entries beyond the original 553. The first 116 cover 38 chemistry instruments, 35 biophysics instruments, 25 imaging systems, 10 temperature circulators, seven monitoring systems and one flow cytometer. Each has a searchable record, an interface assessment with public evidence, and a labeled schematic in the hall. A device’s product page can establish its identity even when the maker has only documented a software interface for the broader product family.
 
 The model-level access register classifies the best supported interface for each entry. A device route can require licensed software or vendor access. A readback provides a narrower observation. Reading an exported file or retrieving a stored result provides evidence about data access. The record identifies when live control of the device remains unresolved.
 
 | Model-level access | Entries | What the record supports |
 | --- | ---: | --- |
-| Documented device route | 282 | At least one operation has a programmatic route described in the cited evidence. |
+| Documented device route | 286 | At least one operation has a programmatic route described in the cited evidence. |
 | Limited device readback | 4 | An interface exposes a specific device reading. |
-| Standalone device interface unresolved | 379 | 199 maker-software-only, 118 unverified, 18 possible family matches, 18 licensed integrations, 13 unpublished contracts, six results APIs, five file readers, one monitoring API and one host exchange. |
+| Standalone device interface unresolved | 481 | 196 maker-software-only, 206 unverified, 20 possible family matches, 18 licensed integrations, 13 unpublished contracts, six results APIs, 20 file readers, one monitoring API and one host exchange. |
 | No native interface | 4 | Passive equipment or accessories with no native command interface. |
 
-Of the 116 additions, 31 have a documented device route. The remainder comprise 61 unverified interfaces, nine maker-software-only entries, nine possible family matches, four results APIs, one unpublished contract and one file reader. The [Octet RH16 record](https://di-omics.github.io/autonomous-lab-instruments/?inst=sartorius-octet-rh16#hall) illustrates how a maker's model page and automation datasheet support different parts of the record.
+Another 106 cover instruments common in [shared core labs](instrument-twins/expansion/core_lab/README.md), including cell counters, cytometers, imagers, thermal cyclers, centrifuges, balances and cold storage. Four have a documented device route, 11 have an open parser for an exported result, two need a model match and 89 remain unverified.
+
+Of the first 116 additions, 31 have a documented device route. The remainder comprise 61 unverified interfaces, nine maker-software-only entries, nine possible family matches, four results APIs, one unpublished contract and one file reader. The [Octet RH16 record](https://di-omics.github.io/autonomous-lab-instruments/?inst=sartorius-octet-rh16#hall) illustrates how a maker's model page and automation datasheet support different parts of the record.
 
 ## How to read the evidence
 
-- **3D drawing.** Select an instrument or use the hall search. Each addition uses a representative instrument-class drawing. The shape and size of those 116 schematics are illustrative. Of the 553 earlier drawings, 183 use published dimensions, four use published dimensions with axes reordered, and 366 use estimates.
-- **Synthetic reference task.** Each entry has a synthetic inspection task. These tasks share 91 fixture families. The evidence tracks whether a scripted policy accepts a ready fixture, rechecks a temporary discrepancy or holds a persistent fault. The fleet reference passed 32,112 of 32,112 seeded episodes across the catalog. Two simpler policies each passed 21,408. This scorecard contains zero physical runs. A separate Studio 45 case study documents nine dye-and-water starts on one Flex, including six completions and three stops. [Physical Flex replay](https://di-omics.github.io/flex-assay-bench/sim-to-real/)
+- **3D drawing.** Select an instrument or use the hall search. Each addition uses a representative instrument-class drawing. The shape and size of those 222 schematics are illustrative. Of the 553 earlier drawings, 183 use published dimensions, four use published dimensions with axes reordered, and 366 use estimates.
+- **Synthetic reference task.** Each entry has a synthetic inspection task. These tasks share 110 fixture families. The evidence tracks whether a scripted policy accepts a ready fixture, rechecks a temporary discrepancy or holds a persistent fault. The fleet reference passed 37,200 of 37,200 seeded episodes across the catalog. Two simpler policies each passed 24,800. This scorecard contains zero physical runs. A separate Studio 45 case study documents nine dye-and-water starts on one Flex, including six completions and three stops. [Physical Flex replay](https://di-omics.github.io/flex-assay-bench/sim-to-real/)
 - **Driver and hardware evidence.** The inventory links sources for the documented scope. Some older records include a hardware claim or a measured operation. They retain their original evidence and scope. A bench test of the named unit, interface, and operation would be needed to qualify the driver for that setting.
 - **Lab worlds.** The three existing illustrated workflows show instrument placement, plate movement and the proposed interface at each step. The benchmark section describes the original proposal for evaluating an agent.
 
 ## Earlier inventory and closer reads
 
-The first inventory covered 553 entries in 706 rows. Its broad access taxonomy identified 279 entries with an open driver (192), maker SDK (36) or maker remote API (51). The model-level register applies different criteria to all 669 entries, including model matching, readback-only interfaces and licensed integrations. The earlier 279 is a historical result for its original cohort. [Pinned 553-entry inventory](https://github.com/di-omics/autonomous-lab-instruments/blob/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json)
+The first inventory covered 553 entries in 706 rows. Its broad access taxonomy identified 279 entries with an open driver (192), maker SDK (36) or maker remote API (51). The model-level register applies different criteria to all 775 entries, including model matching, readback-only interfaces and licensed integrations. The earlier 279 is a historical result for its original cohort. [Pinned 553-entry inventory](https://github.com/di-omics/autonomous-lab-instruments/blob/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json)
 
 | Earlier evidence step | Original entries | Scope of the closer read |
 | --- | ---: | --- |
@@ -102,4 +104,4 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 The code and compiled data use the [MIT license](LICENSE). Linked and quoted sources retain their authors’ rights. Corrections with model-specific citations are welcome through repository issues.
 
-Di Hu, December 11, 2026.
+Di Hu, December 12, 2026.
