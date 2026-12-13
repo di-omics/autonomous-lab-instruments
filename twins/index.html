@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital twins · Instrument Hall</title>
+<meta name="description" content="Explore 775 catalog entries in 52 shared simulations. Replay six scripted challenges in the browser.">
+<meta property="og:title" content="Digital twins · Instrument Hall">
+<meta property="og:description" content="775 catalog entries, 52 shared simulation classes and six interactive examples. Synthetic results only.">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/twins/card.png">
+<meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/twins/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="showcase.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the twins</a>
+<header>
+ <a class="brand" href="../#hall"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m12 1 10 5.5L12 12 2 6.5Z M2 6.5v11L12 23l10-5.5v-11M12 12v11M2 12l10 5.5L22 12"/></svg>Instrument Hall</a>
+ <nav><a href="../#hall">3D hall</a><a href="../drivers/">Drivers</a><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds">GitHub ↗</a></nav>
+</header>
+<main>
+ <section class="gallery" id="gallery" aria-label="Bench world demonstrations">
+  <div class="mast"><span class="sig">OpenRSI &nbsp; / &nbsp; Bench worlds</span><span class="flag">Simulation only</span></div>
+  <h1>Digital twins <span>for <b id="n">775</b> entries</span></h1>
+  <p class="intro">52 shared simulation classes. Try six familiar instruments below or <a href="#bench">search the full catalog</a>.</p>
+  <div id="examples" aria-label="Six interactive examples"></div>
+  <div class="transport">
+   <button id="runSix" disabled>Replay all six</button>
+   <span id="progress" role="status">Loading the examples…</span>
+  </div>
+  <div class="benchStats">
+   <div><strong id="score">…</strong> correct with feedback</div>
+   <div><strong id="fixed">…</strong> correct with a fixed script</div>
+   <div><strong>0</strong> hardware trials in this test</div>
+  </div>
+ </section>
+ <div class="benchTitle"><h2>Explore a bench world</h2><a href="#gallery">See the six examples ↑</a></div>
+ <section id="bench" aria-label="Run a twin">
+  <div class="pick">
+   <input type="search" id="q" placeholder="Search maker or model" aria-label="Search maker or model">
+   <select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select>
+   <select id="software" aria-label="Driver coverage"><option value="">All driver coverage</option></select>
+   <p id="count" role="status">Loading twins…</p>
+   <ul id="list"></ul>
+  </div>
+  <div class="stage" id="stage" tabindex="-1" hidden>
+   <div class="head"><div><h2 id="model"></h2><p id="sub"></p></div><button id="copy" title="Share this instrument, scenario and starting task" class="quiet">Copy link</button></div>
+   <div class="evidence"><span id="role"></span> <a id="source">Driver details ↗</a></div>
+   <p id="card"></p>
+   <div class="scene" aria-hidden="true">
+    <div class="zone"><span>Shelf</span><div class="slot" id="z0"></div></div><div class="zone"><span>Mover</span><div class="slot" id="z1"></div></div>
+    <div class="zone wide"><span id="machine"></span><div class="slot" id="z2"></div><div class="bar"><i id="bar"></i></div><em id="door"></em></div>
+   </div>
+   <p id="now" role="status"></p>
+   <div class="row"><button id="play" class="main">Show me a careful run</button><button id="again">Start over</button>
+    <label>Hidden problem <select id="case"></select></label></div>
+   <details open><summary>Or run it yourself</summary><div id="acts"></div></details>
+   <ol id="log"></ol>
+  </div>
+ </section>
+ <section class="text">
+  <div><h2>What a twin does</h2><p>It keeps state, takes time and refuses steps that make no sense, such as loading a closed centrifuge. Readings depend on what was loaded and run. Try six cases, from a normal run to a persistent fault. Copy link shares the starting task and the exact case.</p></div>
+  <div><h2>Where the model stops</h2><p>The six examples illustrate common equipment types. The drawings are schematic. Each entry shares the behavior of its instrument class. Readings, timing and faults are synthetic. Hardware validation is pending. For 21 instruments, a separate simulator also checks a documented protocol.</p></div>
+  <div><h2>What the test shows</h2><p>A script written for these cases solved all <b id="t"></b> trials. A fixed script that ignored feedback solved <b id="b"></b>, only the ones where nothing was wrong. <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download the table</a> · <a href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run it in Python</a></p></div>
+ </section>
+</main>
+</body>
+</html>

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from inspect import iscoroutinefunction
 from typing import Callable, Optional
 
+from . import cary_export, element_inventory, hig_link, imager_export, metrology_export, optical_export, rail_identity
 from . import camera_identity, fcs_identity, gen5_identity, image_metadata
 from . import extra_identity, hettich_identity, fleet_identity, module_identity, potentiostat_identity, reader_identity, robot_identity
 from . import plr_status, sevenexcellence, spectrum_metadata, trios_identity
@@ -11,7 +12,7 @@ from . import highres_identity, inheco_status, serial_identity, softmax_status
 from . import ufactory_identity, vantastar_status
 from . import bmg_status, palmsens_identity, preciseflex_identity
 from . import ot2_modules, ziath_identity
-from . import bench_sessions, result_tables, sbi_weight, shaker_serial
+from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
 
 DEVICE_KINDS = frozenset({"sdk_readback", "serial_readback", "tcp_readback"})
@@ -98,6 +99,9 @@ _register(serial_identity.KEYENCE, "serial_readback", serial_identity.read_motor
           "KEYENCE BL-600HA motor status only on a host-confirmed carriage-return channel.")
 _register(serial_identity.LINE_SCANNER, "serial_readback", serial_identity.match_label,
           "Passive line input compared to a known test label. Cannot identify the scanner.")
+for _key in gen5_connector.MODELS:
+    _register(_key, "sdk_readback", gen5_connector.read_identity,
+              "Conditional UniteLabs Gen5 reader identity only. Requires a host session and independent serial.")
 for _key in gen5_identity._READER_TYPES:
     _register(_key, "sdk_readback", gen5_identity.read_biotek_serial, "PyLabRobot reader serial check.")
 _register("agilent-biotek-epoch-2", "sdk_readback", gen5_identity.read_epoch2_status,
@@ -126,6 +130,21 @@ for _key, _scope in shaker_serial.MODELS.items():
 for _key, _layout in result_tables.MODELS.items():
     _register(_key, "export_identity", result_tables.read_result,
               f"Conditional {_layout.name} check. Requires a host export and its run record. No device access.")
+
+for _module, _scope in (
+        (cary_export, "Cary Scan file with a literal Cary 60 model field."),
+        (element_inventory, "Saved Element inventory record with matching model and independent serial."),
+        (imager_export, "Single-image TIFF. Typhoon model or iBright family only. Host confirms exact model."),
+        (metrology_export, "ZS Xplorer metadata JSON. Host confirms Ultra and supplies an independent serial."),
+        (optical_export, "MA900 FCS 3.1 header and primary TEXT with independent serial.")):
+    for _key in _module.MODELS:
+        _register(_key, "export_identity", _module.read_identity,
+                  _scope + " No device access or measurement validation.")
+_register(hig_link.HALL_ID, "sdk_readback", hig_link.read_link,
+          "Host-confirmed HiG4 connector link flag only. Cannot infer model or readiness.", False)
+for _key in rail_identity.MODELS:
+    _register(_key, "sdk_readback", rail_identity.read_identity,
+              "SDK cache compared with an earlier host status. No active query, identity or freshness check.")
 
 
 def binding_for(hall_id: str) -> Optional[Binding]:

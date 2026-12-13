@@ -1,6 +1,6 @@
 """Exercise data-only routes on synthetic exports and mocked responses.
 
-There are 64 catalog IDs and 68 routes. Four NovoCyte entries expose both
+There are 71 catalog IDs and 75 routes. Four NovoCyte entries expose both
 a CSV column reader and an independent FCS identity check. The CSV and
 Insight parsers cannot identify an instrument. Captured file labels and
 host-supplied identity remain conditional. These checks cannot establish
@@ -14,6 +14,8 @@ import unittest
 from unittest.mock import patch
 
 from core import ProtocolError
+from drivers.readbacks import cary_export, element_inventory, imager_export, metrology_export, optical_export
+from tests import test_cary_export, test_element_inventory, test_imager_export, test_metrology_export, test_optical_export
 from expansion import cytometry
 from expansion.biophysics import insight
 from expansion.imaging import luxendo
@@ -22,6 +24,14 @@ from tests import test_fcs_identity as fcs, test_image_metadata as image
 from tests import test_sevenexcellence as meter, test_spectrum_metadata as spectrum
 from tests import test_result_tables as tables, test_trios_identity as trios
 
+
+METADATA_PAIRS = {
+    key: fixtures.pair
+    for reader, fixtures in ((cary_export, test_cary_export), (element_inventory, test_element_inventory),
+                             (imager_export, test_imager_export), (metrology_export, test_metrology_export),
+                             (optical_export, test_optical_export))
+    for key in reader.MODELS
+}
 
 CSV_IDS = {"agilent-novocyte-" + s for s in ("advanteon", "opteon", "penteon", "quanteon")}
 INSIGHT_IDS = {"cytiva-biacore-" + s for s in ("1k", "1k-plus", "1s", "8k", "8s", "8s-plus")}
@@ -50,6 +60,15 @@ def _insight_pair(check, key, read):
 
 def _export_pair(check, key, model, read):
     """Return only after a bound reader accepts a fixture and rejects a fault."""
+    if key in METADATA_PAIRS:
+        good, bad, kw = METADATA_PAIRS[key](key)
+        options = dict(host_confirmed_hall_id=key, **kw)
+        report = read(good, **options)
+        check.assertEqual(report["hall_id"], key)
+        check.assertIs(report["hardware_verified"], False)
+        with check.assertRaises(ProtocolError, msg=key):
+            read(bad, **options)
+        return
     if key in tables.MODELS:
         tables.accept_and_reject(check, key, read)
         return
@@ -104,8 +123,8 @@ def synthetic_ids(registry):
     check = unittest.TestCase()
     ids = {key for key in registry.entries if registry.describe(key)["coverage"] == "data_only"}
     exports = (set(fcs.MODELS) | set(spectrum.TERMS) | set(trios.MODELS) | set(MICROSCOPES) | {meter.HALL_ID}
-               | set(tables.MODELS))
-    check.assertEqual(len(exports), 57)
+               | set(tables.MODELS) | set(METADATA_PAIRS))
+    check.assertEqual(len(exports), 64)
     check.assertTrue(CSV_IDS <= set(fcs.MODELS))
     check.assertEqual(ids, exports | INSIGHT_IDS | {MUVI})
     completed = set()
@@ -142,4 +161,4 @@ def synthetic_ids(registry):
 
 class ResultRoutes(unittest.TestCase):
     def test_data_only_routes(self):
-        self.assertEqual(len(synthetic_ids(BackendRegistry())), 64)
+        self.assertEqual(len(synthetic_ids(BackendRegistry())), 71)

@@ -4,22 +4,35 @@ Search **775 catalog entries across 17 aisles** to see which interfaces are docu
 
 [![The instrument hall, a schematic view of the catalog arranged by laboratory function](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
+## Run a class simulation for any catalog entry
+
+[![775 catalog entries across 52 simulation classes. Six illustrated bench worlds.](twins/card.png)](https://di-omics.github.io/autonomous-lab-instruments/twins/)
+
+[Pick an instrument and run its twin](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) · [How they work](instrument-twins/bench_worlds/README.md)
+
+Start with one of six illustrated examples, replay them together or select a scenario for any entry. Each entry has a stateful twin in a small simulated bench world. A policy that checks every reply solved 18,600 of 18,600 trials. The same steps without checking solved 3,100, only the trials where nothing was wrong.
+
+These are class twins, drawn from 52 kinds of instrument. They use generic operations, synthetic readings and simulated time. 21 entries also have a [twin of a documented wire protocol](instrument-twins/twins/). No class twin has been compared with hardware.
+
 ## Driver coverage
 
-[![775 catalog entries grouped by aisle. 168 have a device adapter, 64 have a data reader only and 543 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
+[![775 catalog entries grouped by aisle. 177 have device-facing code, 71 have a data reader only and 527 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
 
 [Explore the drivers](https://di-omics.github.io/autonomous-lab-instruments/drivers/) · [Source and tests](instrument-twins/) · [Coverage by model](instrument-twins/fleet/results/adapter_coverage.tsv) · [Release checks](instrument-twins/fleet/results/release-check.json) · [Reference trials](instrument-twins/fleet/results/scorecard.json)
 
-The December 12 release covers **232 entries with dedicated code**. Some share an implementation. Device adapters range from a cached identity check to more extensive interfaces. Data readers parse files or results. The other 543 entries accept standardized observations and still need dedicated adapters.
+The registry covers **248 entries with dedicated code**. Of the 177 device-facing entries, 161 cover readbacks and 16 have broader adapter code. Several entries share one implementation. The [Gen5 identity check](instrument-twins/notes/gen5_connector.md) covers seven models. Data readers parse files or results. The other 527 entries accept standardized observations and still need dedicated adapters.
 
-**Simulation only.** All 761 adapter checks passed. A separate scripted policy passed 37,200 reference trials across 775 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
+**Simulation only.** All 793 adapter checks across 248 entries passed. A separate scripted policy passed 37,200 reference trials across 775 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
 
 [What if feedback arrives late?](https://di-omics.github.io/autonomous-lab-instruments/drivers/#timing) Two scripts tied on all 37,200 original cases. In a separate **49,600-case timing challenge**, both stopped too early on all 12,400 delayed cases. Both scripts with a second wait passed every case. The comparison measures a tradeoff between waiting and inspecting under an artificial delay. [Timing results](instrument-twins/fleet/results/timing.json)
+
+[Check saved metadata offline](instrument-twins/README.md#offline-metadata-checks) for seven entries. The [HiG4 connector](instrument-twins/notes/hig_link.md) reports a link flag and the [linear track check](instrument-twins/notes/rail_identity.md) compares cached SDK status with a prior host record. Neither can establish hardware readiness.
 
 To replay the release from this repository, use Python 3.9 or newer. No device, API key or vendor SDK is needed.
 
 ```sh
 cd instrument-twins
+python3 -B -I tools/check_identity.py --demo
 python3 -B -I tools/check_release.py
 python3 -B -I tools/check_timing.py
 ```
@@ -104,4 +117,4 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 The code and compiled data use the [MIT license](LICENSE). Linked and quoted sources retain their authors’ rights. Corrections with model-specific citations are welcome through repository issues.
 
-Di Hu, December 12, 2026.
+Di Hu, December 13, 2026.

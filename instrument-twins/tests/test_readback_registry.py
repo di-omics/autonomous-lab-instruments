@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from drivers.readbacks import binding_for, supported_ids
+from drivers.readbacks import binding_for, supported_ids, gen5_connector
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,8 +16,23 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 105, "serial_readback": 16, "tcp_readback": 8,
-                          "export_identity": 56, "captured_result": 1})
+                         {"sdk_readback": 114, "serial_readback": 16, "tcp_readback": 8,
+                          "export_identity": 63, "captured_result": 1})
+        # Preserve the original access census. A hosted Gen5 connector is
+        # separate from a published standalone device interface.
+        gen5_access = {
+            "agilent-cytation-c10": "licensed_integration",
+            "agilent-biotek-cytation-7": "licensed_integration",
+            "agilent-biotek-epoch": "device_route_listed",
+            "agilent-biotek-synergy-htx": "licensed_integration",
+            "agilent-biotek-synergy-lx": "interface_unverified",
+            "agilent-biotek-synergy-neo2": "licensed_integration",
+            "agilent-lionheart-fx": "vendor_software_only",
+        }
+        self.assertEqual(set(gen5_access), set(gen5_connector.MODELS))
+        for key in gen5_access:
+            self.assertIs(binding_for(key).source_function, gen5_connector.read_identity)
+            self.assertEqual(binding_for(key).kind, "sdk_readback")
         for key in supported_ids():
             with self.subTest(key=key):
                 binding = binding_for(key)
@@ -27,7 +42,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                     expected = ("model_match_required" if key in ("ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
-                    self.assertEqual(data[key]["interface_status"], expected)
+                    self.assertEqual(data[key]["interface_status"], gen5_access.get(key, expected))
                 self.assertTrue(callable(binding.operation))
                 description = binding.describe()
                 self.assertTrue((ROOT / description["notes"]).is_file())

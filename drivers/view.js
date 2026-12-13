@@ -41,6 +41,7 @@ function description(row){
  line('Scripted reference',sim.passed+' of '+sim.seeded_episodes+' trials passed. The simulation uses a shared fixture model and can cover a different operation from the adapter.');
  line('Still needed',row.next_evidence);
  const links=template('div','',p,'buttons');
+ link(links,'Run simulation ↗','../twins/?i='+encodeURIComponent(row.hall_id));
  link(links,'View in hall ↗','../?inst='+encodeURIComponent(row.hall_id)+'&sheet=open#hall');
  if(row.default_method){
    let m=row.default_method, path;
@@ -50,6 +51,7 @@ function description(row){
    link(links,'Source code ↗',base+path);
  }
  if(row.readback_notes)link(links,'Scope notes ↗',base+row.readback_notes);
+ if(row.readback_notes==='notes/gen5_connector.md')link(links,'Connector API ↗','https://docs.unitelabs.io/devices/biotek-gen5/');
  if(row.inventory_notes && row.inventory_notes!==row.readback_notes)link(links,'Inventory notes ↗',base+row.inventory_notes);
  if(/^https?:\/\//.test(row.interface_source))link(links,'Reference ↗',row.interface_source);
  return p;
@@ -152,7 +154,9 @@ async function load(){
  const q=new URLSearchParams(location.search);$('query').value=q.get('q')||'';
  if(q.has('scope'))$('scope').value=q.get('scope');
  render();
- if(state.filtered.length===1)$('rows').firstChild.open=true;
+ const exact=Array.from($('rows').children).find(r=>r.dataset.id===q.get('q'));
+ if(exact)exact.open=true;
+ else if(state.filtered.length===1)$('rows').firstChild.open=true;
  document.body.dataset.loaded='true';
  if(['#timing','#methods','#directory'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
 }

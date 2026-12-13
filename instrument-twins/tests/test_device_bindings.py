@@ -9,8 +9,9 @@ from core import ProtocolError
 from drivers.readbacks import DEVICE_KINDS, gen5_identity, inventory_for, supported_ids
 from fleet.backends import BackendRegistry
 
+from tests import test_hig_link as hig, test_rail_identity as rail
 from tests import test_bmg_status as bmg, test_camera_identity as camera
-from tests import test_gen5_identity as gen5, test_highres_identity as stores
+from tests import test_gen5_connector as connector, test_gen5_identity as gen5, test_highres_identity as stores
 from tests import test_inheco_status as inheco, test_palmsens_identity as palm
 from tests import test_plr_status as plr, test_preciseflex_identity as brooks
 from tests import test_serial_identity as line, test_softmax_status as softmax
@@ -21,7 +22,8 @@ from tests import test_bench_sessions as bench, test_sbi_weight as balances, tes
 
 def fixtures(executor, fault):
     """Supply a fresh handle per ID. Only the simulated reply changes in the fault case."""
-    for module in (modules, ziath, bench, balances, shakers):
+    yield hig.HALL_ID, *hig.fixture(hig.HALL_ID, fault=fault)
+    for module in (rail, modules, ziath, bench, balances, shakers):
         for key in module.MODELS:
             yield key, *module.fixture(key, fault=fault)
     for key in plr.MODELS:
@@ -79,6 +81,9 @@ def fixtures(executor, fault):
         if fault:
             handle.request_serial_number.return_value = "1234"
         yield key, handle, dict(expected_serial=gen5.SERIAL)
+    for key in connector.gen5_connector.MODELS:
+        yield key, connector.fake(key, fault=fault), dict(host_confirmed_hall_id=key,
+                                                          expected_serial=connector.LABEL)
     app = Mock(spec_set=["GetReaderStatus"])
     app.GetReaderStatus.return_value = None if fault else 0
     yield gen5.EPOCH2, app, dict(host_confirmed_hall_id=gen5.EPOCH2)
@@ -111,7 +116,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 110)
+        self.assertEqual(len(expected), 119)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()

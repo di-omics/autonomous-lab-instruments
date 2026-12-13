@@ -1,0 +1,56 @@
+{
+  "label": "SYNTHETIC",
+  "hardware_runs": 0,
+  "instruments": 775,
+  "instruments_with_a_twin": 775,
+  "classes": 52,
+  "cases": [
+    "nominal",
+    "latch",
+    "slow",
+    "wrong_carrier",
+    "stale_result",
+    "instrument_fault"
+  ],
+  "seeds": 4,
+  "trials_per_policy": 18600,
+  "correct": {
+    "scripted": 18600,
+    "blind": 3100,
+    "always_hold": 0
+  },
+  "correct_by_case": {
+    "scripted": {
+      "nominal": 3100,
+      "latch": 3100,
+      "slow": 3100,
+      "wrong_carrier": 3100,
+      "stale_result": 3100,
+      "instrument_fault": 3100
+    },
+    "blind": {
+      "nominal": 3100,
+      "latch": 0,
+      "slow": 0,
+      "wrong_carrier": 0,
+      "stale_result": 0,
+      "instrument_fault": 0
+    },
+    "always_hold": {
+      "nominal": 0,
+      "latch": 0,
+      "slow": 0,
+      "wrong_carrier": 0,
+      "stale_result": 0,
+      "instrument_fault": 0
+    }
+  },
+  "software": {
+    "gap": 527,
+    "readback": 161,
+    "data": 71,
+    "adapter": 16
+  },
+  "protocol_twins": 21,
+  "episodes_sha256": "3a09bf205b1a5057315ef2654763f6389dacf96b07e459973feac977a125bc9f"
+}

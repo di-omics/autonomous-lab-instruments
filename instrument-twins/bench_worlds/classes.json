@@ -1,0 +1,1614 @@
+{
+ "pipetting": {
+  "name": "Liquid handler",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "dispensed volume",
+  "unit": "uL",
+  "values": [
+   10.0,
+   50.0,
+   200.0
+  ],
+  "tolerance": [
+   0.06,
+   0.0
+  ],
+  "seconds": 40,
+  "fault": "partial tip clog",
+  "bias": [
+   -0.3,
+   0.0
+  ],
+  "operations": {
+   "open": "clear_deck_position",
+   "load": "load_labware",
+   "close": "confirm_deck",
+   "start": "dispense",
+   "read": "read_dispensed_volume",
+   "stop": "stop_dispense",
+   "unload": "unload_labware"
+  }
+ },
+ "dispensing": {
+  "name": "Reagent dispenser",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "dispensed volume",
+  "unit": "uL",
+  "values": [
+   1.0,
+   10.0,
+   50.0
+  ],
+  "tolerance": [
+   0.06,
+   0.0
+  ],
+  "seconds": 20,
+  "fault": "air in the line",
+  "bias": [
+   -0.3,
+   0.0
+  ],
+  "operations": {
+   "open": "open_stage",
+   "load": "load_plate",
+   "close": "prime_line",
+   "start": "dispense",
+   "read": "read_dispensed_volume",
+   "stop": "stop_dispense",
+   "unload": "unload_plate"
+  }
+ },
+ "washing": {
+  "name": "Plate washer",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "residual volume",
+  "unit": "uL",
+  "values": [
+   2.0,
+   5.0,
+   10.0
+  ],
+  "tolerance": [
+   0.2,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "blocked aspiration needle",
+  "bias": [
+   1.5,
+   0.0
+  ],
+  "operations": {
+   "open": "release_plate",
+   "load": "load_plate",
+   "close": "prime_washer",
+   "start": "wash",
+   "read": "read_residual_volume",
+   "stop": "stop_wash",
+   "unload": "unload_plate"
+  }
+ },
+ "plate_reading": {
+  "name": "Plate reader",
+  "carrier": "plate",
+  "kind": "sample",
+  "quantity": "reference well signal",
+  "unit": "OD",
+  "values": [
+   0.3,
+   0.8,
+   1.5
+  ],
+  "tolerance": [
+   0.05,
+   0.01
+  ],
+  "seconds": 45,
+  "fault": "detector gain loss",
+  "bias": [
+   -0.3,
+   0.0
+  ],
+  "operations": {
+   "open": "open_drawer",
+   "load": "load_plate",
+   "close": "close_drawer",
+   "start": "read_plate",
+   "read": "get_result",
+   "stop": "stop_read",
+   "unload": "unload_plate"
+  }
+ },
+ "imaging": {
+  "name": "Imager",
+  "carrier": "sample holder",
+  "kind": "sample",
+  "quantity": "reference target intensity",
+  "unit": "a.u.",
+  "values": [
+   400.0,
+   1200.0,
+   2400.0
+  ],
+  "tolerance": [
+   0.08,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "illumination loss",
+  "bias": [
+   -0.5,
+   0.0
+  ],
+  "operations": {
+   "open": "open_stage",
+   "load": "load_sample",
+   "close": "focus",
+   "start": "acquire",
+   "read": "get_image_metrics",
+   "stop": "stop_acquisition",
+   "unload": "unload_sample"
+  }
+ },
+ "cytometry": {
+  "name": "Flow cytometer",
+  "carrier": "tube",
+  "kind": "sample",
+  "quantity": "reference bead peak",
+  "unit": "a.u.",
+  "values": [
+   1000.0,
+   8000.0,
+   30000.0
+  ],
+  "tolerance": [
+   0.08,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "fluorescence gain drift",
+  "bias": [
+   0.4,
+   0.0
+  ],
+  "operations": {
+   "open": "release_tube",
+   "load": "load_tube",
+   "close": "prime_fluidics",
+   "start": "acquire",
+   "read": "get_event_summary",
+   "stop": "stop_acquisition",
+   "unload": "unload_tube"
+  }
+ },
+ "cell_counting": {
+  "name": "Cell counter",
+  "carrier": "slide",
+  "kind": "sample",
+  "quantity": "cell concentration",
+  "unit": "1e6 cells/mL",
+  "values": [
+   0.5,
+   1.2,
+   3.0
+  ],
+  "tolerance": [
+   0.1,
+   0.0
+  ],
+  "seconds": 30,
+  "fault": "focus offset that hides cells",
+  "bias": [
+   -0.4,
+   0.0
+  ],
+  "operations": {
+   "open": "open_chamber",
+   "load": "load_slide",
+   "close": "close_chamber",
+   "start": "count",
+   "read": "get_count",
+   "stop": "stop_count",
+   "unload": "unload_slide"
+  }
+ },
+ "thermal_cycling": {
+  "name": "Thermal cycler",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "block temperature",
+  "unit": "deg C",
+  "values": [
+   55.0,
+   72.0,
+   95.0
+  ],
+  "tolerance": [
+   0.0,
+   0.5
+  ],
+  "seconds": 90,
+  "fault": "block sensor offset",
+  "bias": [
+   0.0,
+   2.0
+  ],
+  "operations": {
+   "open": "open_lid",
+   "load": "load_plate",
+   "close": "close_lid",
+   "start": "run_step",
+   "read": "read_block_temperature",
+   "stop": "abort_run",
+   "unload": "unload_plate"
+  }
+ },
+ "incubation": {
+  "name": "Incubator",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "chamber temperature",
+  "unit": "deg C",
+  "values": [
+   25.0,
+   30.0,
+   37.0
+  ],
+  "tolerance": [
+   0.0,
+   0.5
+  ],
+  "seconds": 600,
+  "fault": "chamber sensor offset",
+  "bias": [
+   0.0,
+   2.5
+  ],
+  "operations": {
+   "open": "open_door",
+   "load": "load_plate",
+   "close": "close_door",
+   "start": "hold_temperature",
+   "read": "read_chamber_temperature",
+   "stop": "stop_hold",
+   "unload": "unload_plate"
+  }
+ },
+ "heating": {
+  "name": "Heating or cooling module",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "block temperature",
+  "unit": "deg C",
+  "values": [
+   4.0,
+   25.0,
+   60.0
+  ],
+  "tolerance": [
+   0.0,
+   0.5
+  ],
+  "seconds": 180,
+  "fault": "contact loss under the plate",
+  "bias": [
+   0.0,
+   -3.0
+  ],
+  "operations": {
+   "open": "clear_block",
+   "load": "load_plate",
+   "close": "seat_plate",
+   "start": "hold_temperature",
+   "read": "read_block_temperature",
+   "stop": "stop_hold",
+   "unload": "unload_plate"
+  }
+ },
+ "shaking": {
+  "name": "Shaker",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "shaking speed",
+  "unit": "rpm",
+  "values": [
+   200.0,
+   500.0,
+   1000.0
+  ],
+  "tolerance": [
+   0.03,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "slipping drive",
+  "bias": [
+   -0.25,
+   0.0
+  ],
+  "operations": {
+   "open": "unlock_plate",
+   "load": "load_plate",
+   "close": "lock_plate",
+   "start": "start_shaking",
+   "read": "read_speed",
+   "stop": "stop_shaking",
+   "unload": "unload_plate"
+  }
+ },
+ "centrifugation": {
+  "name": "Centrifuge",
+  "carrier": "balanced rotor load",
+  "kind": "setting",
+  "quantity": "relative force",
+  "unit": "x g",
+  "values": [
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "tolerance": [
+   0.03,
+   0.0
+  ],
+  "seconds": 300,
+  "fault": "drive speed shortfall",
+  "bias": [
+   -0.25,
+   0.0
+  ],
+  "operations": {
+   "open": "open_lid",
+   "load": "load_rotor",
+   "close": "close_lid",
+   "start": "spin",
+   "read": "read_force",
+   "stop": "stop_spin",
+   "unload": "unload_rotor"
+  }
+ },
+ "storage": {
+  "name": "Automated store",
+  "carrier": "rack",
+  "kind": "identity",
+  "quantity": "item at the port",
+  "unit": "id",
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tolerance": [
+   0.0,
+   0.0
+  ],
+  "seconds": 45,
+  "fault": "unreadable position",
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "operations": {
+   "open": "open_port",
+   "load": "present_item",
+   "close": "close_port",
+   "start": "cycle_inventory",
+   "read": "read_inventory",
+   "stop": "stop_cycle",
+   "unload": "retrieve_item"
+  }
+ },
+ "moving": {
+  "name": "Carrier transport",
+  "carrier": "carrier",
+  "kind": "identity",
+  "quantity": "carrier at the target",
+  "unit": "id",
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tolerance": [
+   0.0,
+   0.0
+  ],
+  "seconds": 15,
+  "fault": "target sensor sees nothing",
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "operations": {
+   "open": "open_gripper",
+   "load": "grip_carrier",
+   "close": "confirm_grip",
+   "start": "move_to_target",
+   "read": "read_target_sensor",
+   "stop": "stop_motion",
+   "unload": "release_carrier"
+  }
+ },
+ "plate_processing": {
+  "name": "Plate processing station",
+  "carrier": "plate",
+  "kind": "identity",
+  "quantity": "processed plate",
+  "unit": "id",
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tolerance": [
+   0.0,
+   0.0
+  ],
+  "seconds": 20,
+  "fault": "process check never confirms",
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "operations": {
+   "open": "open_station",
+   "load": "load_plate",
+   "close": "close_station",
+   "start": "process_plate",
+   "read": "read_process_check",
+   "stop": "stop_process",
+   "unload": "unload_plate"
+  }
+ },
+ "scanning": {
+  "name": "Code reader",
+  "carrier": "labeled card",
+  "kind": "identity",
+  "quantity": "decoded label",
+  "unit": "id",
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tolerance": [
+   0.0,
+   0.0
+  ],
+  "seconds": 3,
+  "fault": "label never decodes",
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "operations": {
+   "open": "clear_view",
+   "load": "present_label",
+   "close": "aim",
+   "start": "scan",
+   "read": "read_code",
+   "stop": "stop_scan",
+   "unload": "remove_label"
+  }
+ },
+ "weighing": {
+  "name": "Balance",
+  "carrier": "check weight",
+  "kind": "sample",
+  "quantity": "mass",
+  "unit": "g",
+  "values": [
+   1.0,
+   20.0,
+   100.0
+  ],
+  "tolerance": [
+   0.0,
+   0.002
+  ],
+  "seconds": 8,
+  "fault": "span drift",
+  "bias": [
+   0.0,
+   0.05
+  ],
+  "operations": {
+   "open": "open_draft_shield",
+   "load": "place_weight",
+   "close": "close_draft_shield",
+   "start": "weigh",
+   "read": "read_weight",
+   "stop": "cancel_weighing",
+   "unload": "remove_weight"
+  }
+ },
+ "chromatography": {
+  "name": "Chromatography system",
+  "carrier": "vial",
+  "kind": "sample",
+  "quantity": "reference peak time",
+  "unit": "min",
+  "values": [
+   2.5,
+   6.0,
+   11.0
+  ],
+  "tolerance": [
+   0.02,
+   0.0
+  ],
+  "seconds": 900,
+  "fault": "pump flow error",
+  "bias": [
+   0.15,
+   0.0
+  ],
+  "operations": {
+   "open": "open_sampler",
+   "load": "load_vial",
+   "close": "equilibrate",
+   "start": "inject",
+   "read": "get_peak_table",
+   "stop": "stop_flow",
+   "unload": "unload_vial"
+  }
+ },
+ "spectrometry": {
+  "name": "Spectrometer",
+  "carrier": "sample holder",
+  "kind": "sample",
+  "quantity": "reference peak position",
+  "unit": "% of scale",
+  "values": [
+   20.0,
+   50.0,
+   80.0
+  ],
+  "tolerance": [
+   0.0,
+   0.5
+  ],
+  "seconds": 120,
+  "fault": "axis calibration shift",
+  "bias": [
+   0.0,
+   4.0
+  ],
+  "operations": {
+   "open": "open_source",
+   "load": "load_sample",
+   "close": "tune",
+   "start": "acquire",
+   "read": "get_spectrum",
+   "stop": "stop_acquisition",
+   "unload": "unload_sample"
+  }
+ },
+ "binding": {
+  "name": "Binding instrument",
+  "carrier": "sample plate",
+  "kind": "sample",
+  "quantity": "reference response",
+  "unit": "relative units",
+  "values": [
+   50.0,
+   200.0,
+   800.0
+  ],
+  "tolerance": [
+   0.05,
+   0.0
+  ],
+  "seconds": 600,
+  "fault": "sensor surface loss",
+  "bias": [
+   -0.4,
+   0.0
+  ],
+  "operations": {
+   "open": "open_sampler",
+   "load": "load_sample",
+   "close": "stabilize_baseline",
+   "start": "run_cycle",
+   "read": "get_trace_summary",
+   "stop": "stop_cycle",
+   "unload": "unload_sample"
+  }
+ },
+ "thermal_analysis": {
+  "name": "Calorimeter or thermal analyzer",
+  "carrier": "reference pan",
+  "kind": "sample",
+  "quantity": "reference transition",
+  "unit": "deg C",
+  "values": [
+   60.0,
+   110.0,
+   157.0
+  ],
+  "tolerance": [
+   0.0,
+   1.0
+  ],
+  "seconds": 900,
+  "fault": "temperature axis offset",
+  "bias": [
+   0.0,
+   6.0
+  ],
+  "operations": {
+   "open": "open_cell",
+   "load": "load_reference",
+   "close": "close_cell",
+   "start": "run_scan",
+   "read": "get_thermogram",
+   "stop": "stop_scan",
+   "unload": "unload_reference"
+  }
+ },
+ "particle_sizing": {
+  "name": "Particle analyzer",
+  "carrier": "cuvette",
+  "kind": "sample",
+  "quantity": "reference particle size",
+  "unit": "nm",
+  "values": [
+   60.0,
+   100.0,
+   200.0
+  ],
+  "tolerance": [
+   0.05,
+   0.0
+  ],
+  "seconds": 120,
+  "fault": "temperature or optics bias",
+  "bias": [
+   0.3,
+   0.0
+  ],
+  "operations": {
+   "open": "open_chamber",
+   "load": "load_cuvette",
+   "close": "close_chamber",
+   "start": "measure",
+   "read": "get_size_result",
+   "stop": "stop_measurement",
+   "unload": "unload_cuvette"
+  }
+ },
+ "material_testing": {
+  "name": "Physical property analyzer",
+  "carrier": "reference sample",
+  "kind": "sample",
+  "quantity": "reference property",
+  "unit": "% of certificate",
+  "values": [
+   90.0,
+   100.0,
+   110.0
+  ],
+  "tolerance": [
+   0.03,
+   0.0
+  ],
+  "seconds": 180,
+  "fault": "zero offset",
+  "bias": [
+   0.15,
+   0.0
+  ],
+  "operations": {
+   "open": "raise_probe",
+   "load": "load_reference",
+   "close": "lower_probe",
+   "start": "measure",
+   "read": "get_result",
+   "stop": "stop_measurement",
+   "unload": "unload_reference"
+  }
+ },
+ "electrochemistry": {
+  "name": "Electrochemical or electrical analyzer",
+  "carrier": "reference cell",
+  "kind": "sample",
+  "quantity": "reference load",
+  "unit": "% of certificate",
+  "values": [
+   90.0,
+   100.0,
+   110.0
+  ],
+  "tolerance": [
+   0.03,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "lead resistance",
+  "bias": [
+   0.2,
+   0.0
+  ],
+  "operations": {
+   "open": "disconnect_cell",
+   "load": "connect_reference",
+   "close": "check_contact",
+   "start": "measure",
+   "read": "get_result",
+   "stop": "stop_measurement",
+   "unload": "remove_reference"
+  }
+ },
+ "electrophoresis": {
+  "name": "Electrophoresis instrument",
+  "carrier": "sample strip",
+  "kind": "sample",
+  "quantity": "reference fragment size",
+  "unit": "bp",
+  "values": [
+   100.0,
+   500.0,
+   1500.0
+  ],
+  "tolerance": [
+   0.08,
+   0.0
+  ],
+  "seconds": 600,
+  "fault": "migration shift",
+  "bias": [
+   0.3,
+   0.0
+  ],
+  "operations": {
+   "open": "open_lid",
+   "load": "load_samples",
+   "close": "close_lid",
+   "start": "run_separation",
+   "read": "get_size_table",
+   "stop": "stop_run",
+   "unload": "unload_samples"
+  }
+ },
+ "extraction": {
+  "name": "Nucleic acid extractor",
+  "carrier": "cartridge",
+  "kind": "sample",
+  "quantity": "control recovery",
+  "unit": "ng",
+  "values": [
+   100.0,
+   500.0,
+   1000.0
+  ],
+  "tolerance": [
+   0.15,
+   0.0
+  ],
+  "seconds": 1200,
+  "fault": "poor bead capture",
+  "bias": [
+   -0.6,
+   0.0
+  ],
+  "operations": {
+   "open": "open_door",
+   "load": "load_cartridge",
+   "close": "close_door",
+   "start": "run_extraction",
+   "read": "get_run_report",
+   "stop": "stop_run",
+   "unload": "unload_cartridge"
+  }
+ },
+ "digital_pcr": {
+  "name": "Digital PCR system",
+  "carrier": "plate",
+  "kind": "sample",
+  "quantity": "control concentration",
+  "unit": "copies/uL",
+  "values": [
+   50.0,
+   500.0,
+   2000.0
+  ],
+  "tolerance": [
+   0.1,
+   0.0
+  ],
+  "seconds": 1800,
+  "fault": "partition misclassification",
+  "bias": [
+   -0.4,
+   0.0
+  ],
+  "operations": {
+   "open": "open_tray",
+   "load": "load_plate",
+   "close": "close_tray",
+   "start": "run_assay",
+   "read": "get_partition_counts",
+   "stop": "stop_run",
+   "unload": "unload_plate"
+  }
+ },
+ "sequencing": {
+  "name": "Sequencer",
+  "carrier": "flow cell",
+  "kind": "sample",
+  "quantity": "control read quality",
+  "unit": "% Q30",
+  "values": [
+   85.0,
+   90.0,
+   94.0
+  ],
+  "tolerance": [
+   0.0,
+   3.0
+  ],
+  "seconds": 3600,
+  "fault": "optics fouling",
+  "bias": [
+   0.0,
+   -20.0
+  ],
+  "operations": {
+   "open": "open_bay",
+   "load": "load_flow_cell",
+   "close": "close_bay",
+   "start": "run_control",
+   "read": "get_run_metrics",
+   "stop": "stop_run",
+   "unload": "unload_flow_cell"
+  }
+ },
+ "library_prep": {
+  "name": "Sample preparation system",
+  "carrier": "cartridge",
+  "kind": "sample",
+  "quantity": "control yield",
+  "unit": "ng",
+  "values": [
+   20.0,
+   50.0,
+   100.0
+  ],
+  "tolerance": [
+   0.15,
+   0.0
+  ],
+  "seconds": 1800,
+  "fault": "blocked channel",
+  "bias": [
+   -0.6,
+   0.0
+  ],
+  "operations": {
+   "open": "open_door",
+   "load": "load_cartridge",
+   "close": "close_door",
+   "start": "run_preparation",
+   "read": "get_run_report",
+   "stop": "stop_run",
+   "unload": "unload_cartridge"
+  }
+ },
+ "synthesis": {
+  "name": "Reactor or synthesizer",
+  "carrier": "vessel",
+  "kind": "setting",
+  "quantity": "vessel temperature",
+  "unit": "deg C",
+  "values": [
+   25.0,
+   60.0,
+   90.0
+  ],
+  "tolerance": [
+   0.0,
+   1.0
+  ],
+  "seconds": 600,
+  "fault": "uneven heat transfer",
+  "bias": [
+   0.0,
+   6.0
+  ],
+  "operations": {
+   "open": "open_vessel",
+   "load": "charge_vessel",
+   "close": "close_vessel",
+   "start": "heat_and_stir",
+   "read": "read_vessel_temperature",
+   "stop": "stop_reaction",
+   "unload": "discharge_vessel"
+  }
+ },
+ "evaporation": {
+  "name": "Evaporator or dryer",
+  "carrier": "sample tube",
+  "kind": "setting",
+  "quantity": "bath temperature",
+  "unit": "deg C",
+  "values": [
+   30.0,
+   40.0,
+   50.0
+  ],
+  "tolerance": [
+   0.0,
+   1.0
+  ],
+  "seconds": 600,
+  "fault": "heater overshoot",
+  "bias": [
+   0.0,
+   5.0
+  ],
+  "operations": {
+   "open": "open_chamber",
+   "load": "load_tube",
+   "close": "close_chamber",
+   "start": "evaporate",
+   "read": "read_bath_temperature",
+   "stop": "stop_evaporation",
+   "unload": "unload_tube"
+  }
+ },
+ "fluid_control": {
+  "name": "Temperature circulator",
+  "carrier": "test loop",
+  "kind": "setting",
+  "quantity": "bath temperature",
+  "unit": "deg C",
+  "values": [
+   15.0,
+   25.0,
+   40.0
+  ],
+  "tolerance": [
+   0.0,
+   0.3
+  ],
+  "seconds": 600,
+  "fault": "bath sensor offset",
+  "bias": [
+   0.0,
+   1.6
+  ],
+  "operations": {
+   "open": "open_loop",
+   "load": "connect_loop",
+   "close": "fill_loop",
+   "start": "circulate",
+   "read": "read_bath_temperature",
+   "stop": "stop_circulation",
+   "unload": "disconnect_loop"
+  }
+ },
+ "pressure_control": {
+  "name": "Pump or pressure controller",
+  "carrier": "test line",
+  "kind": "setting",
+  "quantity": "line pressure",
+  "unit": "mbar",
+  "values": [
+   100.0,
+   300.0,
+   800.0
+  ],
+  "tolerance": [
+   0.03,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "small leak",
+  "bias": [
+   0.25,
+   0.0
+  ],
+  "operations": {
+   "open": "vent_line",
+   "load": "connect_line",
+   "close": "close_vent",
+   "start": "regulate",
+   "read": "read_pressure",
+   "stop": "stop_pump",
+   "unload": "disconnect_line"
+  }
+ },
+ "cryostorage": {
+  "name": "Cryogenic freezer",
+  "carrier": "rack",
+  "kind": "sample",
+  "quantity": "vapor temperature",
+  "unit": "deg C",
+  "values": [
+   -190.0,
+   -185.0,
+   -180.0
+  ],
+  "tolerance": [
+   0.0,
+   3.0
+  ],
+  "seconds": 900,
+  "fault": "nitrogen supply loss",
+  "bias": [
+   0.0,
+   25.0
+  ],
+  "operations": {
+   "open": "open_lid",
+   "load": "store_rack",
+   "close": "close_lid",
+   "start": "monitor",
+   "read": "read_vapor_temperature",
+   "stop": "stop_monitor",
+   "unload": "retrieve_rack"
+  }
+ },
+ "water": {
+  "name": "Water purification system",
+  "carrier": "vessel",
+  "kind": "sample",
+  "quantity": "water resistivity",
+  "unit": "MOhm cm",
+  "values": [
+   18.2,
+   18.2,
+   18.2
+  ],
+  "tolerance": [
+   0.0,
+   0.3
+  ],
+  "seconds": 60,
+  "fault": "ion breakthrough",
+  "bias": [
+   0.0,
+   -6.0
+  ],
+  "operations": {
+   "open": "open_outlet",
+   "load": "place_vessel",
+   "close": "recirculate",
+   "start": "dispense",
+   "read": "read_resistivity",
+   "stop": "stop_dispense",
+   "unload": "remove_vessel"
+  }
+ },
+ "electroporation": {
+  "name": "Electroporator or blotter",
+  "carrier": "cassette",
+  "kind": "setting",
+  "quantity": "delivered voltage",
+  "unit": "V",
+  "values": [
+   20.0,
+   1000.0,
+   1700.0
+  ],
+  "tolerance": [
+   0.03,
+   0.0
+  ],
+  "seconds": 10,
+  "fault": "undercharge",
+  "bias": [
+   -0.3,
+   0.0
+  ],
+  "operations": {
+   "open": "open_dock",
+   "load": "load_cassette",
+   "close": "check_contact",
+   "start": "deliver_pulse",
+   "read": "read_delivered_voltage",
+   "stop": "cancel_pulse",
+   "unload": "unload_cassette"
+  }
+ },
+ "dissociation": {
+  "name": "Homogenizer or dissociator",
+  "carrier": "tube",
+  "kind": "setting",
+  "quantity": "mixing speed",
+  "unit": "rpm",
+  "values": [
+   500.0,
+   1500.0,
+   3000.0
+  ],
+  "tolerance": [
+   0.03,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "slipping drive",
+  "bias": [
+   -0.25,
+   0.0
+  ],
+  "operations": {
+   "open": "open_head",
+   "load": "load_tube",
+   "close": "lock_tube",
+   "start": "run_program",
+   "read": "read_speed",
+   "stop": "stop_program",
+   "unload": "unload_tube"
+  }
+ },
+ "cell_separation": {
+  "name": "Cell or vesicle separator",
+  "carrier": "tube",
+  "kind": "sample",
+  "quantity": "target recovery",
+  "unit": "%",
+  "values": [
+   70.0,
+   80.0,
+   90.0
+  ],
+  "tolerance": [
+   0.05,
+   0.0
+  ],
+  "seconds": 300,
+  "fault": "column overload",
+  "bias": [
+   -0.4,
+   0.0
+  ],
+  "operations": {
+   "open": "release_tube",
+   "load": "load_tube",
+   "close": "prime_column",
+   "start": "separate",
+   "read": "get_run_report",
+   "stop": "stop_separation",
+   "unload": "unload_tube"
+  }
+ },
+ "sectioning": {
+  "name": "Microtome",
+  "carrier": "tissue block",
+  "kind": "setting",
+  "quantity": "section thickness",
+  "unit": "um",
+  "values": [
+   5.0,
+   10.0,
+   20.0
+  ],
+  "tolerance": [
+   0.1,
+   0.0
+  ],
+  "seconds": 10,
+  "fault": "feed backlash",
+  "bias": [
+   0.4,
+   0.0
+  ],
+  "operations": {
+   "open": "release_clamp",
+   "load": "mount_block",
+   "close": "lock_clamp",
+   "start": "cut_section",
+   "read": "read_section_thickness",
+   "stop": "stop_cut",
+   "unload": "remove_block"
+  }
+ },
+ "slide_processing": {
+  "name": "Slide processor",
+  "carrier": "slide",
+  "kind": "sample",
+  "quantity": "control stain intensity",
+  "unit": "% of control",
+  "values": [
+   90.0,
+   100.0,
+   110.0
+  ],
+  "tolerance": [
+   0.08,
+   0.0
+  ],
+  "seconds": 1800,
+  "fault": "reagent not delivered",
+  "bias": [
+   -0.6,
+   0.0
+  ],
+  "operations": {
+   "open": "open_bay",
+   "load": "load_slide",
+   "close": "close_bay",
+   "start": "run_stain",
+   "read": "get_run_report",
+   "stop": "stop_run",
+   "unload": "unload_slide"
+  }
+ },
+ "culture": {
+  "name": "Bioreactor or culture system",
+  "carrier": "culture vessel",
+  "kind": "setting",
+  "quantity": "culture temperature",
+  "unit": "deg C",
+  "values": [
+   30.0,
+   34.0,
+   37.0
+  ],
+  "tolerance": [
+   0.0,
+   0.5
+  ],
+  "seconds": 900,
+  "fault": "probe not in the liquid",
+  "bias": [
+   0.0,
+   -4.0
+  ],
+  "operations": {
+   "open": "open_vessel",
+   "load": "inoculate",
+   "close": "close_vessel",
+   "start": "control_culture",
+   "read": "read_culture_temperature",
+   "stop": "stop_control",
+   "unload": "harvest"
+  }
+ },
+ "light_source": {
+  "name": "Lamp or photoreactor",
+  "carrier": "reference detector",
+  "kind": "setting",
+  "quantity": "light output",
+  "unit": "% of maximum",
+  "values": [
+   25.0,
+   50.0,
+   100.0
+  ],
+  "tolerance": [
+   0.05,
+   0.0
+  ],
+  "seconds": 20,
+  "fault": "lamp aging",
+  "bias": [
+   -0.35,
+   0.0
+  ],
+  "operations": {
+   "open": "open_shutter_box",
+   "load": "place_detector",
+   "close": "close_shutter_box",
+   "start": "illuminate",
+   "read": "read_light_output",
+   "stop": "stop_light",
+   "unload": "remove_detector"
+  }
+ },
+ "sensing": {
+  "name": "Sensor or monitor",
+  "carrier": "reference source",
+  "kind": "sample",
+  "quantity": "reference temperature",
+  "unit": "deg C",
+  "values": [
+   4.0,
+   22.0,
+   37.0
+  ],
+  "tolerance": [
+   0.0,
+   0.5
+  ],
+  "seconds": 60,
+  "fault": "sensor offset",
+  "bias": [
+   0.0,
+   3.0
+  ],
+  "operations": {
+   "open": "expose_sensor",
+   "load": "place_reference",
+   "close": "settle_sensor",
+   "start": "log_reading",
+   "read": "read_sensor",
+   "stop": "stop_log",
+   "unload": "remove_reference"
+  }
+ },
+ "activity_tracking": {
+  "name": "Activity monitor",
+  "carrier": "inert moving target",
+  "kind": "sample",
+  "quantity": "distance moved",
+  "unit": "cm",
+  "values": [
+   50.0,
+   120.0,
+   300.0
+  ],
+  "tolerance": [
+   0.05,
+   0.0
+  ],
+  "seconds": 120,
+  "fault": "blocked sensor beam",
+  "bias": [
+   -0.4,
+   0.0
+  ],
+  "operations": {
+   "open": "open_enclosure",
+   "load": "place_target",
+   "close": "close_enclosure",
+   "start": "track",
+   "read": "get_track_summary",
+   "stop": "stop_tracking",
+   "unload": "remove_target"
+  }
+ },
+ "software": {
+  "name": "Instrument control software",
+  "carrier": "reference record",
+  "kind": "identity",
+  "quantity": "record received",
+  "unit": "id",
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tolerance": [
+   0.0,
+   0.0
+  ],
+  "seconds": 5,
+  "fault": "record never arrives",
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "operations": {
+   "open": "open_session",
+   "load": "queue_record",
+   "close": "confirm_queue",
+   "start": "run_export",
+   "read": "read_record",
+   "stop": "cancel_export",
+   "unload": "clear_record"
+  }
+ },
+ "clinical_analysis": {
+  "name": "Clinical or blood analyzer",
+  "carrier": "sample tube",
+  "kind": "sample",
+  "quantity": "control analyte",
+  "unit": "% of target",
+  "values": [
+   90.0,
+   100.0,
+   110.0
+  ],
+  "tolerance": [
+   0.05,
+   0.0
+  ],
+  "seconds": 180,
+  "fault": "reagent loss",
+  "bias": [
+   -0.3,
+   0.0
+  ],
+  "operations": {
+   "open": "open_sampler",
+   "load": "load_sample",
+   "close": "prime_analyzer",
+   "start": "analyze",
+   "read": "get_result_report",
+   "stop": "stop_analysis",
+   "unload": "unload_sample"
+  }
+ },
+ "airflow": {
+  "name": "Hood or fan unit",
+  "carrier": "anemometer",
+  "kind": "setting",
+  "quantity": "air velocity",
+  "unit": "m/s",
+  "values": [
+   0.3,
+   0.4,
+   0.5
+  ],
+  "tolerance": [
+   0.1,
+   0.0
+  ],
+  "seconds": 60,
+  "fault": "filter loading",
+  "bias": [
+   -0.35,
+   0.0
+  ],
+  "operations": {
+   "open": "open_sash",
+   "load": "place_anemometer",
+   "close": "close_sash",
+   "start": "run_fan",
+   "read": "read_air_velocity",
+   "stop": "stop_fan",
+   "unload": "remove_anemometer"
+  }
+ },
+ "switching": {
+  "name": "Switched outlet",
+  "carrier": "indicator load",
+  "kind": "identity",
+  "quantity": "powered load",
+  "unit": "id",
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tolerance": [
+   0.0,
+   0.0
+  ],
+  "seconds": 2,
+  "fault": "relay does not switch",
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "operations": {
+   "open": "switch_off",
+   "load": "connect_load",
+   "close": "arm_outlet",
+   "start": "switch_on",
+   "read": "read_load_indicator",
+   "stop": "cancel_switch",
+   "unload": "disconnect_load"
+  }
+ },
+ "sonication": {
+  "name": "Ultrasonicator",
+  "carrier": "tube",
+  "kind": "setting",
+  "quantity": "delivered energy",
+  "unit": "J",
+  "values": [
+   100.0,
+   500.0,
+   2000.0
+  ],
+  "tolerance": [
+   0.06,
+   0.0
+  ],
+  "seconds": 120,
+  "fault": "poor acoustic coupling",
+  "bias": [
+   -0.35,
+   0.0
+  ],
+  "operations": {
+   "open": "open_chamber",
+   "load": "load_tube",
+   "close": "close_chamber",
+   "start": "sonicate",
+   "read": "read_delivered_energy",
+   "stop": "stop_sonication",
+   "unload": "unload_tube"
+  }
+ },
+ "positioning": {
+  "name": "Positioner or magnet stage",
+  "carrier": "plate",
+  "kind": "setting",
+  "quantity": "stage position",
+  "unit": "mm",
+  "values": [
+   2.0,
+   5.0,
+   10.0
+  ],
+  "tolerance": [
+   0.0,
+   0.2
+  ],
+  "seconds": 5,
+  "fault": "missed motor steps",
+  "bias": [
+   0.0,
+   -1.5
+  ],
+  "operations": {
+   "open": "clear_stage",
+   "load": "load_plate",
+   "close": "seat_plate",
+   "start": "move_to_position",
+   "read": "read_position",
+   "stop": "stop_motion",
+   "unload": "unload_plate"
+  }
+ },
+ "photometry": {
+  "name": "Spectrophotometer or fluorometer",
+  "carrier": "cuvette or drop",
+  "kind": "sample",
+  "quantity": "reference absorbance",
+  "unit": "AU",
+  "values": [
+   0.2,
+   0.5,
+   1.0
+  ],
+  "tolerance": [
+   0.03,
+   0.005
+  ],
+  "seconds": 10,
+  "fault": "path length error",
+  "bias": [
+   -0.5,
+   0.0
+  ],
+  "operations": {
+   "open": "open_arm",
+   "load": "load_sample",
+   "close": "close_arm",
+   "start": "measure",
+   "read": "get_result",
+   "stop": "cancel_measurement",
+   "unload": "clear_sample"
+  }
+ },
+ "passive": {
+  "name": "Passive accessory",
+  "carrier": "item",
+  "kind": "identity",
+  "quantity": "item seen in position",
+  "unit": "id",
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tolerance": [
+   0.0,
+   0.0
+  ],
+  "seconds": 3,
+  "fault": "item not seated",
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "operations": {
+   "open": "clear_position",
+   "load": "place_item",
+   "close": "seat_item",
+   "start": "observe",
+   "read": "read_observation",
+   "stop": "stop_observation",
+   "unload": "remove_item"
+  }
+ }
+}
