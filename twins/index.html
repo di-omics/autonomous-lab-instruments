@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Instrument worlds | OpenRSI</title>
-<meta name="description" content="Explore a schematic lab, review software coverage and try a synthetic run across 775 catalog entries.">
+<title>Digital twins | OpenRSI</title>
+<meta name="description" content="Explore all 775 digital twin entries, compare software coverage and replay synthetic scenarios.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="OpenRSI | Instrument worlds">
-<meta property="og:description" content="Explore seven instruments in 3D. Search all 775 entries, run synthetic scenarios and inspect the software for each.">
+<meta property="og:title" content="OpenRSI | Digital twins">
+<meta property="og:description" content="Browse 775 entries across 52 shared simulation classes. Open any twin or tour seven instruments in 3D.">
 <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/twins/card.png?v=white1">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -16,27 +16,58 @@
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/twins/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=white1">
+<link rel="stylesheet" href="style.css?v=all1">
+<link rel="stylesheet" href="collection.css?v=all1">
 <script src="catalog.js" defer></script>
 <script src="engine.js" defer></script>
 <script src="instrument-view.js" defer></script>
 <script src="showcase.js?v=white1" defer></script>
 <script src="coverage.js?v=white1" defer></script>
 <script src="replay.js" defer></script>
-<script src="page.js?v=white1" defer></script>
+<script src="collection.js?v=all1" defer></script>
+<script src="page.js?v=all1" defer></script>
 </head>
 <body>
 <a class="skip" href="#bench">Skip to instrument search</a>
 <header>
- <a href="#gallery" class="brand" aria-label="OpenRSI instrument worlds home">
+ <a href="#twins" class="brand" aria-label="OpenRSI digital twins home">
  <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
   <path d="M2 9 16 2l14 7v14L16 30 2 23Z M2 9l14 7 14-7M16 16v14M2 16l14 7 14-7M9 5.5l14 7v14M23 5.5l-14 7v14"/>
  </svg>OpenRSI</a>
- <nav aria-label="Main"><a id="hallLink" href="#gallery">The hall</a><a id="mapLink" href="#coverage">Coverage</a><a id="methodLink" href="#results">Results</a></nav>
+ <nav aria-label="Main"><a id="twinsLink" href="#twins">All twins</a><a id="hallLink" href="#gallery">The hall</a><a id="mapLink" href="#coverage">Coverage</a><a id="methodLink" href="#results">Results</a></nav>
  <button id="browse"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.35" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.9"/><path d="m13 13 5 5"/></svg> <span>Find an instrument</span><kbd>/</kbd></button>
 </header>
 <main>
-<p id="loading" role="status">Opening the hall…</p>
+<p id="loading" role="status">Loading digital twins…</p>
+<section id="collection" aria-labelledby="collectionTitle" hidden>
+ <div class="collectionHead">
+  <div>
+   <h1 id="collectionTitle">Digital twins</h1>
+   <p class="lede" id="collectionInfo"></p>
+  </div>
+  <a class="tourLink" href="#gallery">Explore the 3D hall <span aria-hidden="true">→</span></a>
+ </div>
+ <div class="findTools" role="search" aria-label="Filter all twins">
+  <label class="twinSearch">
+   <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.25" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.9"/><path d="m13 13 5 5"/></svg>
+   <input id="q" type="search" aria-label="Search by maker, model or class" placeholder="Search instruments" autocomplete="off">
+   <kbd>/</kbd>
+  </label>
+  <select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select>
+  <select id="twinClass" aria-label="Simulation class"><option value="">All classes</option></select>
+  <select id="software" aria-label="Software coverage"><option value="">All software</option></select>
+  <div id="modes" role="group" aria-label="Display">
+   <button id="gridMode" title="Grid view" aria-label="Grid view" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 1h6v6H1z M11 1h6v6h-6z M1 11h6v6H1z M11 11h6v6h-6z"/></svg></button>
+   <button id="listMode" title="List view" aria-label="List view" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 3h2m3 0h11M1 9h2m3 0h11M1 15h2m3 0h11"/></svg></button>
+  </div>
+ </div>
+ <div class="resultBar"><span id="count" role="status"></span><button id="clearFilters" class="textBtn" hidden>Clear filters</button>
+  <select id="order" aria-label="Sort twins"><option value="">Featured first</option><option value="maker">Maker, A to Z</option><option value="model">Model, A to Z</option><option value="aisle">By aisle</option></select>
+ </div>
+ <p id="noResults" hidden>No matches. Try a shorter model name or clear the filters.</p>
+ <ul id="twinGrid" aria-label="Digital twin entries"></ul>
+ <div id="endCollection"><span>Illustrations are schematic. Some entries share a generic drawing.</span><a href="#twins">Back to top ↑</a></div>
+</section>
 <div id="gallery" hidden>
  <section id="exhibit" aria-label="Interactive hall">
   <div class="viewport" id="viewport">
@@ -47,16 +78,16 @@
   </div>
   <div id="tourControls">
     <button id="previous" aria-label="Previous instrument">←</button>
-    <label><span class="sr">Tour stop</span><select id="tour"></select></label>
+    <label><span class="sr">Selected instrument</span><select id="tour"></select></label>
     <button id="next" aria-label="Next instrument">→</button>
     <span id="viewLabel"></span>
     <button id="overview" hidden>Full hall</button>
   </div>
  </section>
  <aside id="intro">
-   <span class="eyebrow">The collection</span>
+   <span class="eyebrow">The hall</span>
    <h1>Instrument worlds</h1>
-   <p class="lede">Explore seven instruments in 3D or search all <strong id="total">775</strong> catalog entries. Each has a simulation drawn from one of 52 shared classes.</p>
+   <p class="lede">Explore seven instruments in 3D. Choose a station to inspect its software and simulation, or replay all seven scenarios.</p>
    <div id="stations" aria-label="Featured instruments"></div>
    <div class="actions"><button id="runAll">Replay seven simulations</button><button class="textBtn" id="allEntries">Browse all 775 ↗</button></div>
    <p id="replayNote" role="status"></p>
@@ -110,11 +141,6 @@
 </section>
 </main>
 <footer><span><a href="../#hall">Instrument library</a> &nbsp; / &nbsp; <a href="../drivers/">Drivers</a></span><span>Simulation only</span><a id="repo" href="https://github.com/di-omics/autonomous-lab-instruments">Source on GitHub ↗</a></footer>
-<dialog id="catalog" aria-label="Search the instrument catalog">
- <form method="dialog"><h2>Find an instrument</h2><button aria-label="Close search">Close</button></form>
- <input id="q" type="search" aria-label="Maker, model or class" placeholder="Search by maker, model or class" autocomplete="off">
- <div id="filters"><select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select><select id="software" aria-label="Software"><option value="">All software</option></select></div>
- <div id="count" role="status"></div><ul id="list"></ul>
-</dialog>
+
 </body>
 </html>

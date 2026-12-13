@@ -24,7 +24,7 @@ a,.textBtn{color:var(--accent);text-decoration:none}
 a:hover,.textBtn:hover{text-decoration:underline;text-underline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 header,footer,main{width:min(100%,1720px);margin-inline:auto;padding-inline:clamp(22px,3.5vw,62px)}
-header,footer,nav,.brand,.actions,.head,.tabs,.trace,.foot,#tourControls,#browse,dialog form,#readout{display:flex;align-items:center}
+header,footer,nav,.brand,.actions,.head,.tabs,.trace,.foot,#tourControls,#browse,#readout{display:flex;align-items:center}
 header{height:74px;gap:clamp(30px,4.2vw,72px);border-bottom:1px solid var(--quiet)}
 .brand{gap:10px;color:var(--ink);font-weight:400;letter-spacing:-.04em;font-size:21px;white-space:nowrap}
 .brand:hover{text-decoration:none}.brand svg{color:var(--accent)}
@@ -66,7 +66,7 @@ aside h1{margin-top:12px}
 .station[data-outcome=justified_hold] em,.bad{color:var(--gold)}
 .actions{gap:15px;flex-wrap:wrap}
 #replayNote{font-size:13.5px;color:var(--muted);min-height:21px;margin-top:8px}
-.head,.trace,.foot,dialog form,#readout{justify-content:space-between;gap:12px}
+.head,.trace,.foot,#readout{justify-content:space-between;gap:12px}
 #category{font-size:15px;margin-top:10px}
 .tabs{gap:24px;border-bottom:1px solid var(--line);margin:21px 0}
 .tabs button{border:0;border-bottom:1.5px solid transparent;padding:9px 0 10px;border-radius:0;color:var(--muted);font-size:15px}
@@ -95,17 +95,6 @@ summary{color:var(--accent);font-size:14px}
 #drawingNote,#protocol{margin-top:19px}
 footer{align-items:baseline;gap:24px;color:var(--muted);font-size:13px;min-height:58px;padding-block:18px;border-top:1px solid var(--quiet)}
 footer span:first-child{margin-right:auto}
-dialog{width:min(650px,calc(100vw - 28px));height:min(715px,89svh);border:1px solid var(--line);border-radius:9px;background:white;padding:25px;margin:auto;color:inherit;overflow:hidden}
-dialog[open]{display:flex;flex-direction:column;gap:14px}
-dialog::backdrop{background:rgba(62,84,106,.15);backdrop-filter:blur(3px)}
-#q{width:100%;font-size:17px}
-#filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}#filters select{width:100%}
-#list{list-style:none;padding:0;overflow-y:auto;flex:1}
-#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;width:100%;padding:11px 6px;text-align:left;border:0;border-bottom:1px solid var(--quiet);border-radius:0}
-#list button:hover,#list button:focus-visible{background:var(--soft)}
-#list button strong{font-size:16px;font-weight:400;overflow-wrap:anywhere}
-#list button small,#list button em,#count{font-size:13px;color:var(--muted);font-style:normal}
-#list button em{grid-area:1/2/3/3;align-self:center}
 #coverage,#results{width:min(1230px,100%);margin:auto;padding:46px 0 42px}
 #coverage h1,#results h1{margin-top:12px}
 #views{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 21px;border-bottom:1px solid var(--line)}
@@ -199,10 +188,6 @@ article p{color:var(--muted);margin:12px 0}
  article{margin-top:22px}
  footer{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px}
  footer span:first-child{grid-column:1/-1}
- dialog{padding:16px}
- #filters{grid-template-columns:1fr}
- #list button em{grid-area:auto;grid-column:1;font-size:12px}
- #list button{grid-template-columns:1fr}
  .tabs{gap:20px}
  input,select{font-size:16px}
 }

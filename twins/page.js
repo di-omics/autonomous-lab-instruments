@@ -15,59 +15,6 @@
     const row=el('div',what,'fact');
     row.append(el('b',value));$(id).append(row);
   }
-  const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
-  function setupCatalog({data,classes},select){
-    const aliases={
-      'agilent-cytation-c10':'cytation 10 citation 10 citation c10',
-      'buchi-rotavapor-r-300':'rotavap rotovap rodeovap rotary evaporator',
-      'molecular-devices-imagexpress-micro-confocal':'molecular devices confocal imager',
-      'hamilton-microlab-star':'hamilton star'
-    };
-    const entries=data.twins.map(t=>[t,normalize([t[0],name(t),classes[t[4]].name,data.aisles[t[3]],aliases[t[0]]||''].join(' '))]);
-    const dialog=$('catalog');
-    data.aisles.forEach((title,i)=>$('aisle').add(new Option(title,i)));
-    for(const [role,text] of Object.entries(roles)) $('software').add(new Option(text+' ('+data.meta.software[role]+')',role));
-    function search(){
-      const words=$('q').value.toLowerCase().replace(/\btcan/g,'tecan').split(/\s+/).map(normalize).filter(Boolean);
-      const aisle=$('aisle').value, role=$('software').value;
-      const list=document.createDocumentFragment();
-      let n=0;
-      for(const [t,index] of entries){
-        if((aisle!==''&&+aisle!==t[3])||(role&&t[7]!==role)||!words.every(s=>index.includes(s))) continue;
-        const li=el('li'), button=el('button');
-        button.dataset.id=t[0];
-        button.append(el('strong',name(t)),el('small',data.aisles[t[3]]),el('em',roles[t[7]]));
-        button.onclick=()=>{dialog.close();select(t,role?'code':'sample');};
-        li.append(button);
-        if(words.join('')===normalize(name(t))||words.join('')===normalize(t[0]))list.prepend(li);
-        else list.append(li);
-        n++;
-      }
-      $('list').replaceChildren(list);$('list').scrollTop=0;
-      $('count').textContent=n ? n+' of '+data.twins.length+' entries':'No matches. Try a shorter name or clear a filter.';
-    }
-    $('q').oninput=$('aisle').onchange=$('software').onchange=search;
-    dialog.addEventListener('click',e=>{
-      if(e.target!==dialog)return;
-      const r=dialog.getBoundingClientRect();
-      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
-    });
-    $('q').onkeydown=e=>{
-      if(e.key==='Enter'){e.preventDefault();$('list').querySelector('button')?.click();}
-      if(e.key==='ArrowDown')$('list').querySelector('button')?.focus();
-    };
-    function browse(i=''){
-      $('q').value=$('software').value='';$('aisle').value=i;
-      search();dialog.showModal();$('q').focus();
-    }
-    $('browse').onclick=$('allEntries').onclick=()=>browse();
-    document.addEventListener('keydown',e=>{
-      if(e.key==='/'&&!dialog.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey){
-        e.preventDefault();browse();
-      }
-    });
-    return browse;
-  }
   function results(data){
     const n=data.meta.trials_per_policy;
     for(const [key,title] of [['scripted','Check each reply'],['blind','One pass'],['always_hold','Always stop']]){
@@ -89,7 +36,7 @@
     const {data,classes,scope}=atlas, src=root+'/blob/main/instrument-twins/';
     const items=new Map(data.twins.map(t=>[t[0],t]));
     const stops=FEATURED.map(f=>f[0]), tour=$('tour'), frame=$('room');
-    let active=null,drawing=null,ready=false,view,stopAll,copyTimer,caseKey,seed;
+    let active=null,drawing=null,ready=false,view,stopAll,copyTimer,caseKey,seed,sequence=null;
     const single=createReplay(classes,(s,c,hidden)=>{seed=s;caseKey=c;sync(hidden);});
     function sync(hidden=false){
       const link=new URL('https://di-omics.github.io/autonomous-lab-instruments/twins/');
@@ -98,9 +45,9 @@
         $('copy').dataset.url=link.href;
       }
       if(location.protocol!=='file:'){
-        const here=new URL(location.href);here.search=link.search;here.hash='';
+        const here=new URL(location.href);here.search=link.search;here.hash=active?'':'gallery';
         if(hidden)here.searchParams.delete('case');
-        history.replaceState(null,'',here);
+        history.replaceState(history.state,'',here);
       }
     }
     $('copy').onclick=async()=>{
@@ -170,23 +117,39 @@
       }
       if(e.data?.type!=='select-instrument')return;
       const {id}=e.data;
-      if(id===''||stops.includes(id))select(items.get(id),'sample',{fromRoom:true});
+      if(id===''&&sequence){returnToCollection();return;}
+      if(id===''||stops.includes(id))select(items.get(id),'sample',{fromRoom:true,sequence});
     });
     function show(id){
       if(view!==id){single.pause();if(stopAll)stopAll();}
       view=id;
-      for (const [v,link] of [['gallery','hallLink'],['coverage','mapLink'],['results','methodLink']]){
+      document.body.dataset.view=id;
+      for (const [v,link] of [['collection','twinsLink'],['gallery','hallLink'],['coverage','mapLink'],['results','methodLink']]){
         $(v).hidden=id!==v;
-        if(id===v)$(link).setAttribute('aria-current','page');else $(link).removeAttribute('aria-current');
+        if((id==='gallery'&&sequence?'collection':id)===v)$(link).setAttribute('aria-current','page');else $(link).removeAttribute('aria-current');
       }
       window.scrollTo(0,0);
     }
     function select(t,target='sample',opts={}){
+      sequence=opts.sequence||null;
       show('gallery');single.pause();stopAll();active=t||null;
       $('intro').hidden=!!t;$('stage').hidden=!t;$('overview').hidden=!t;
-      if(tour.length>stops.length+1)tour.remove(stops.length+1);
+      const inCollection=!!sequence;
+      $('overview').textContent=inCollection?'All twins':'Full hall';
+      $('previous').disabled=$('next').disabled=inCollection&&sequence.length===1;
+      if(tour.entriesFor!==sequence){
+        tour.entriesFor=sequence;
+        tour.replaceChildren();
+        if(inCollection){
+          for(const row of sequence)tour.add(new Option(name(row),row[0]));
+        }else{
+          tour.add(new Option('All seven instruments',''));
+          for(const [id,,maker,model] of FEATURED)tour.add(new Option(maker+' '+model,id));
+        }
+      }
+      if(!inCollection&&tour.length>stops.length+1)tour.remove(stops.length+1);
       if(t){
-        if(!stops.includes(t[0]))tour.add(new Option(name(t),t[0]));
+        if(!inCollection&&!stops.includes(t[0]))tour.add(new Option(name(t),t[0]));
         tour.value=t[0];
         $('maker').textContent=FEATURED.find(f=>f[0]===t[0])?.[2]||t[1];$('model').textContent=t[2];
         $('category').textContent=data.aisles[t[3]]+' · '+roles[t[7]];
@@ -198,50 +161,89 @@
       if(t&&opts.play)single.play(opts.fast);
     }
 
-    tour.add(new Option('All seven instruments',''));
     const buttons=FEATURED.map(([id,problem,maker,model],i)=>{
       const b=el('button','','station'), title=el('span');
       title.append(el('b',maker),' '+model);
       b.append(el('small',String(i+1).padStart(2,'0')),title,el('em','↗'));
       b.dataset.id=id;b.onclick=()=>select(items.get(id));
-      $('stations').append(b);tour.add(new Option(maker+' '+model,id));
+      $('stations').append(b);
       return b;
     });
     stopAll=galleryReplay(items,classes,buttons);
-    tour.onchange=()=>select(items.get(tour.value));
+    function selectTour(id){select(items.get(id),'sample',{sequence});}
+    tour.onchange=()=>selectTour(tour.value);
     function move(delta){
       const i=tour.selectedIndex;
-      const size=stops.length+1;
+      const size=sequence?sequence.length:stops.length+1;
       const next=i>=size?(delta>0?1:stops.length):(i+delta+size)%size;
-      select(items.get(tour.options[next].value));
+      selectTour(tour.options[next].value);
     }
     $('previous').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-    $('overview').onclick=()=>select();
-    const browse=setupCatalog(atlas,select);
-    showCoverage(data,select,browse);
+    function returnToCollection(){
+      if(sequence&&history.state?.fromCollection){history.back();return;}
+      route('');
+    }
+    $('overview').onclick=()=>sequence?returnToCollection():select();
+    const collection=twinCollection(atlas,roles,(t,rows,code)=>{
+      history.replaceState({card:t[0],top:window.scrollY},'',location.href);
+      history.pushState({fromCollection:true},'','?i='+encodeURIComponent(t[0])+'&seed=0');
+      select(t,code?'code':'sample',{sequence:rows});
+      $('stage').focus({preventScroll:true});
+    });
+    function route(to){
+      history.pushState(null,'',location.pathname+to);
+      navigate();
+    }
+    function browse(i){
+      if(i!==undefined)route('?aisle='+i);
+      else if(view!=='collection')route('');
+      else window.scrollTo(0,0);
+      $('q').focus({preventScroll:true});
+    }
+    $('browse').onclick=()=>browse();
+    $('allEntries').onclick=()=>route('');
+    document.addEventListener('keydown',e=>{
+      if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.matches('input,textarea,select')){
+        e.preventDefault();browse();
+      }
+    });
+    showCoverage(data,(t,tabName)=>{
+      history.pushState(null,'','?i='+encodeURIComponent(t[0]));
+      select(t,tabName);
+    },browse);
     results(data);
     $('repo').href=root+'/tree/main/instrument-twins/bench_worlds';
     $('loading').hidden=true;
+    history.scrollRestoration='manual';
     function navigate(){
       const target=location.hash.slice(1), params=new URLSearchParams(location.search);
       if(target==='coverage'||target==='results'){show(target);return;}
-      if(target==='bench'){select();browse();return;}
+      if(target==='gallery'){select();return;}
       const startItem=items.get(params.get('i'));
-      if(startItem&&target!=='gallery'){
+      if(startItem&&!['twins','bench'].includes(target)){
         const key=params.get('case'), s=Number(params.get('seed'));
+        const rows=history.state?.fromCollection?collection.current():null;
         select(startItem,'sample',{seed:Number.isSafeInteger(s)&&s>=0&&s<1e9?s:0,
           caseKey:BenchTwin.CASES.includes(key)?key:'surprise',
+          sequence:rows?.includes(startItem)?rows:null,
           play:params.get('play')==='1',fast:params.get('fast')==='1'});
       }else{
-        select();
-        if(params.has('i')&&!startItem){
-          browse();$('count').textContent='Unknown instrument. Choose a catalog entry below.';
-        }
+        active=null;sequence=null;show('collection');
+        collection.show(params,history.state);
+        if(target==='bench')$('q').focus({preventScroll:true});
+        if(params.has('i')&&!startItem)$('count').textContent='Unknown instrument. Choose a twin below.';
       }
     }
-    window.addEventListener('hashchange',navigate);
-    for(const a of document.querySelectorAll('a[href="#gallery"]')){
-      a.onclick=e=>{e.preventDefault();select();};
+    window.addEventListener('popstate',navigate);
+    for(const a of document.querySelectorAll('a[href^="#"]')){
+      a.onclick=e=>{
+        if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        if(a.hash==='#twins'){
+          if(view==='collection'){window.scrollTo(0,0);return;}
+          returnToCollection();
+        }else route(a.hash);
+      };
     }
     navigate();
   }

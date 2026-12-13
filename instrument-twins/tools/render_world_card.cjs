@@ -9,6 +9,7 @@ async function render() {
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']});
   try {
     const p=await browser.newPage({viewport:{width:1200,height:675},deviceScaleFactor:4/3});
+    url.hash='gallery';
     await p.goto(url.href);
     await p.frameLocator('#room').locator('.tag').first().waitFor();
     const h=p.frame({name:'openrsi-embed'});
