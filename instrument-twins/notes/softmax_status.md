@@ -16,7 +16,7 @@ The [reader list in the SoftMax Pro Automation API Reference Guide 7.0, 5049094 
 | `molecular-devices-spectramax-m5e` | `SPECTRAmax M5e` |
 | `molecular-devices-spectramax-paradigm` | `SpectraMax Paradigm` |
 
-The [7.1.2 release notes, page 18](https://www.moleculardevices.com/sites/default/files/en/assets/user-guide/br/softmax-pro-release-notes-7-1-2.pdf#page=18) mention updated documentation for ABS Plus and iD3. Both are absent from the reviewed 7.0 token list. Their automation tokens and applicable version-specific contract remain open.
+The [7.1.2 release notes, page 18](https://www.moleculardevices.com/sites/default/files/en/assets/user-guide/br/softmax-pro-release-notes-7-1-2.pdf#page=18) mention updated documentation for ABS Plus and iD3. Both are absent from the reviewed 7.0 token list. A [separate reader](optics_status.md) covers both under guide 5049094 E only, with independent host confirmation.
 
 ## Host contract
 

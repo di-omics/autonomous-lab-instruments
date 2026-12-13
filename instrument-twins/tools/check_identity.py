@@ -21,6 +21,9 @@ class Route(NamedTuple):
 # Deliberately independent of new registrations. No other ID can select a route.
 ROUTES = {
     "agilent-cary-60": Route("cary_export", "Cary Scan binary", "export", False),
+    "bruker-d8-advance": Route("spectroscopy_export", "D8 BRML DataContainer XML", "host", True),
+    "malvern-panalytical-microcal-itc200": Route("spectroscopy_export", "MicroCal iTC200 header", "host", True),
+    "malvern-panalytical-microcal-vp-itc": Route("spectroscopy_export", "MicroCal VP-ITC header", "host", True),
     "cytiva-amersham-typhoon": Route("imager_export", "Typhoon TIFF", "export", False),
     "element-biosciences-aviti": Route("element_inventory", "saved inventory JSON", "inventory_record", True),
     "element-biosciences-aviti24": Route("element_inventory", "saved inventory JSON", "inventory_record", True),
@@ -39,7 +42,7 @@ class _Parser(argparse.ArgumentParser):
 def _args(argv):
     parser = _Parser(prog="check_identity.py", description=__doc__, allow_abbrev=False)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--list", action="store_true", help="list the seven supported metadata routes")
+    mode.add_argument("--list", action="store_true", help="list the supported metadata routes")
     mode.add_argument("--demo", action="store_true", help="run synthetic matches and mismatches")
     mode.add_argument("--model", metavar="ID", choices=ROUTES, help="use an exact ID from --list")
     parser.add_argument("--file", help="existing regular export file for the selected model")
@@ -60,7 +63,7 @@ def _serial():
     with warnings.catch_warnings():
         # Abort before getpass can fall back to echoed input.
         warnings.simplefilter("error", getpass.GetPassWarning)
-        return getpass.getpass("Independent unit serial (hidden): ")
+        return getpass.getpass("Independent unit identifier (hidden): ")
 
 
 def _fcs_prefix(stream, size, limit):

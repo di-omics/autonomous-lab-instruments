@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from inspect import iscoroutinefunction
 from typing import Callable, Optional
 
+from . import buchi_status, luxendo_status, harvard_identity, imagexpress_export, octet_export, session_status
+from . import optics_status, robot_status, spectroscopy_export
 from . import cary_export, element_inventory, hig_link, imager_export, metrology_export, optical_export, rail_identity
 from . import camera_identity, fcs_identity, gen5_identity, image_metadata
 from . import extra_identity, hettich_identity, fleet_identity, module_identity, potentiostat_identity, reader_identity, robot_identity
@@ -58,6 +60,16 @@ for _key in potentiostat_identity.MODELS:
     _register(_key, "sdk_readback", potentiostat_identity.read_identity,
               "PyPalmSens serial and device-family check on an existing host-confirmed unit or channel.",
               inventory=True)
+for _key, _q in session_status.MODELS.items():
+    _register(_key, "sdk_readback", session_status.read_status, _q.scope)
+for _key, _scope in buchi_status.MODELS.items():
+    _register(_key, "sdk_readback", buchi_status.read_status, _scope)
+for _key, _scope in harvard_identity.MODELS.items():
+    _register(_key, "serial_readback", harvard_identity.read_status, _scope)
+for _key in luxendo_status.MODELS:
+    _register(_key, "sdk_readback", luxendo_status.read_status,
+              "Conditional Luxendo MQTT capabilities via an exclusive Paho session. "
+              "Host must confirm the serial and scope token. Per-model tokens remain unverified.")
 for _key, _q in plr_status.MODELS.items():
     _register(_key, "sdk_readback", plr_status.read_status,
               f"PyLabRobot {_q.method} on an operator-confirmed handle. Returns {_q.field}.")
@@ -132,6 +144,9 @@ for _key, _layout in result_tables.MODELS.items():
               f"Conditional {_layout.name} check. Requires a host export and its run record. No device access.")
 
 for _module, _scope in (
+        (imagexpress_export, "MetaXpress HTD 1.0 plate ID and selection. Host confirms model and reference."),
+        (octet_export, "Conditional Octet FRD header. Host confirms exact type, serial and run UUID."),
+        (spectroscopy_export, "MicroCal ITC header or D8 ADVANCE DataContainer XML. Host confirms model and unit ID."),
         (cary_export, "Cary Scan file with a literal Cary 60 model field."),
         (element_inventory, "Saved Element inventory record with matching model and independent serial."),
         (imager_export, "Single-image TIFF. Typhoon model or iBright family only. Host confirms exact model."),
@@ -145,6 +160,16 @@ _register(hig_link.HALL_ID, "sdk_readback", hig_link.read_link,
 for _key in rail_identity.MODELS:
     _register(_key, "sdk_readback", rail_identity.read_identity,
               "SDK cache compared with an earlier host status. No active query, identity or freshness check.")
+
+for _key, _scope in robot_status.MODELS.items():
+    _register(_key, "sdk_readback", robot_status.read_status, _scope)
+for _key in optics_status.SOFTMAX:
+    _register(_key, "sdk_readback", optics_status.read_status,
+              "SoftMax Pro status only. Requires host confirmation of model, revision E and exact token.")
+_register(optics_status.ABS96, "serial_readback", optics_status.read_status,
+          "Conditional manual reader serial comparison. Host confirms exact reply framing independently.")
+_register(optics_status.L96, "sdk_readback", optics_status.read_l96_status,
+          "API version only. Host confirms a standard L96 on an existing PyLabRobot handle.")
 
 
 def binding_for(hall_id: str) -> Optional[Binding]:

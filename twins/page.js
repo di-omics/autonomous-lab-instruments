@@ -27,6 +27,7 @@
     fact('proofList','Catalog entries',num(data.twins.length));
     fact('proofList','Shared simulation classes',data.meta.classes);
     fact('proofList','Synthetic reference trials passed',num(data.twins.reduce((n,t)=>n+t.evidence.reference,0)));
+    fact('proofList','Shared record checks',num(data.twins.reduce((n,t)=>n+t.evidence.imports,0)));
     fact('proofList','Software checks on dedicated code',sum(8));
     fact('proofList','Protocol simulations',data.meta.protocol_twins);
     fact('proofList','Hardware runs in this benchmark',num(data.twins.reduce((n,t)=>n+t.evidence.hardware,0)));
@@ -76,6 +77,7 @@
       fact('evidenceCounts','Scripted trials passed',t.evidence.passed+' / '+t.evidence.total);
       fact('evidenceCounts','Reference trials passed',t.evidence.reference+' / '+t.evidence.attempts);
       $('directory').href='../drivers/?q='+encodeURIComponent(t[0])+'#directory';
+      fact('evidenceCounts','Shared record checks',t.evidence.imports);
       fact('evidenceCounts','Dedicated software checks',t[8]);
       $('source').href=src+(s.path||'fleet/results/adapter_coverage.tsv');
       $('source').textContent=gap||!s.path?'See the coverage register ↗':'See the implementation ↗';
