@@ -432,7 +432,7 @@
     "drivers/readbacks/reader_identity.py": "eeaf696617049b7e4feb513669f8d62ee16481bafb6008de44335052a5840135",
     "drivers/readbacks/robot_identity.py": "6cd58c668791793ce8f111579009865e76011a726d70f957ef0f30da7d1eb1d0",
     "fleet/backends.py": "51acd710fff8d0a3893b4016a8f7c9e93c06b5531b4c5e1a16e9047380c14b6a",
-    "fleet/interfaces/catalog.json": "552dd05893e14c6d1f8ca8fe471e1be775d46984908321a7e48bdb103f18b021",
+    "fleet/interfaces/catalog.json": "8c4090b7affd3626f530b783e9c951f80455cc29b153703465c88fe1a6ce7bb8",
     "tests/test_extra_identity.py": "c107c7edb6ea82f7edfc13b5c1769edf201e72a33fec1604c8873e3cd2f5bb63",
     "tests/test_fleet_identity.py": "6d017ce34707bb9e0649d93bf700ce0c8b4089d822168da163e4b0bf79fd313e",
     "tests/test_hettich_identity.py": "6270128bc88de0ac56619af88440a3d1cd20745638717191ef91c6b5f2e5e58f",

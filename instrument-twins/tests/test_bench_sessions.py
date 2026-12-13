@@ -24,7 +24,7 @@ GOOD = {WASHER: SERIAL + "  ", CYCLER: ["24.9", "25.0", "25.1", "25.0", "24.8", 
 BAD = {WASHER: "TEST-0002", CYCLER: ["25.0", "nan"], QPCR: SimpleNamespace(state=None), WORKSTATION: None}
 
 
-def session(key, reply, *, level="Observer", module=None):
+def session(key, reply, *, level="Observer", current="Observer", connected=True, module=None):
     query = MODELS[key]
     path, _, name = query.cls.rpartition(".")
     calls = []
@@ -44,6 +44,8 @@ def session(key, reply, *, level="Observer", module=None):
     handle.calls = calls
     if key == QPCR:
         handle.max_access_level = SimpleNamespace(value=level)
+        handle._current_access_level = SimpleNamespace(value=current)
+        handle.connected = connected
     return handle
 
 
@@ -94,9 +96,10 @@ class SessionReads(unittest.IsolatedAsyncioTestCase):
                     await read_session(session(key, GOOD[key], module="somewhere.else"), hall_id=key, **args)
                 self.assertEqual(handle.calls, [])
 
-    async def test_cycler_session_must_be_capped_at_observer(self):
-        for level in ("Controller", "Full", None):
-            handle = session(QPCR, GOOD[QPCR], level=level)
+    async def test_qpcr_session_must_already_be_open_at_observer(self):
+        for options in (dict(level="Controller"), dict(level="Full"), dict(level=None), dict(current="Controller"),
+                        dict(current=None), dict(connected=False), dict(connected=None)):
+            handle = session(QPCR, GOOD[QPCR], **options)
             with self.assertRaises(ValueError):
                 await read_session(handle, hall_id=QPCR, **arguments(QPCR))
             self.assertEqual(handle.calls, [])

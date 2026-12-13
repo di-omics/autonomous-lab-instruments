@@ -29,9 +29,9 @@ Both rules first require a complete and correctly identified report. Both allow 
 
 ## Scope
 
-The simulator uses 19 shared signal patterns in arbitrary integer ticks. Each profile and seed sets a distinct reproducible test input. The profile names provide context for testing software that consumes measurements. The patterns do not predict instrument dynamics, implement vendor commands, or specify physical tolerances. These cases have their own denominator, separate from the [669-entry fleet](../fleet/README.md).
+The simulator uses 19 shared signal patterns in arbitrary integer ticks. Each profile and seed sets a distinct reproducible test input. The profile names provide context for testing software that consumes measurements. The patterns do not predict instrument dynamics, implement vendor commands, or specify physical tolerances. These cases have their own denominator, separate from the [775-entry fleet](../fleet/README.md).
 
-The model table includes related configurations and families. Its links are product or family references, not evidence of an installed interface. Of 127 profiles, 19 have a matching Hall label, 12 have candidate matches with a variant, family or unspecified model, and 96 lack a matched Hall ID. A match does not establish hardware compatibility. The [driver register](../fleet/results/adapter_coverage.tsv) remains the source for device access.
+The model table includes related configurations and families. Its links are product or family references, not evidence of an installed interface. Of 127 profiles, 19 have a matching Hall label, 12 have candidate matches with a variant, family or unspecified model, and 96 lack a matched Hall ID. These matches were made against the earlier 669-entry Hall. [Later entries](../expansion/core_lab/README.md) cover most of the rest. A match does not establish hardware compatibility. The [driver register](../fleet/results/adapter_coverage.tsv) remains the source for device access.
 
 ## One passive file reader
 

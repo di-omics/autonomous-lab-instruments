@@ -6,7 +6,7 @@
 
 ## Supplemental reference checks
 
-[Check 127 equipment profiles](core_lab/README.md) with `python3 -B -I tools/check_core_lab.py`. These synthetic reports use 19 shared signal patterns. An average missed 2,032 faults that a per-channel comparison caught. The supplement also includes a passive Secura file reader and a [separate recovery comparison](core_lab/recovery.tsv). The existing 669-entry fleet and device adapter counts are unchanged.
+[Check 127 equipment profiles](core_lab/README.md) with `python3 -B -I tools/check_core_lab.py`. These synthetic reports use 19 shared signal patterns. An average missed 2,032 faults that a per-channel comparison caught. The supplement also includes a passive Secura file reader and a [separate recovery comparison](core_lab/recovery.tsv). These profiles are separate from the 775-entry fleet, which now includes most of the same instruments.
 
 ## Complete instrument fleet
 
@@ -60,7 +60,7 @@ These trials evaluate how a policy handles simulated discrepancies. Hardware val
 requires independent observations on a matching unit.
 
 [Release check results](fleet/results/release-check.json) were reproduced from the exported source.
-The Python 3.9 suite ran 969 tests with three skipped, including the four timing checks. Two additional checks require
+The Python 3.9 suite ran 980 tests with three skipped, including the four timing checks. Two additional checks require
 development Git history. Both passed in the original source checkout. They verify the
 frozen policies and the optional 118-spec index. No hardware or hosted model was used.
 

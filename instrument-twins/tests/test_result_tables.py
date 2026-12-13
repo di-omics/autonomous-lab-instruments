@@ -69,7 +69,7 @@ FILES = {
     "beckman-coulter-vi-cell-xr": (
         ("Vi-CELL XR 2.06\n\nSample ID : private-sample\nRunDate : " + START.strftime("%d %b %Y  %I:%M:%S %p")
          + "\nUnit S/N : " + UNIT + "\nResults:\nTotal cells : 1000\nViable cells : 950\nNonviable cells : 50\n"
-         "Viability (%) : 95.0\nTotal cells / ml (x 10^6) : 1.25\n").encode(),
+         "Viability (%) : 95.0\nTotal cells / ml (x 10^6) : 1.25\nTotal viable cells / ml (x 10^6) : 1.19\n").encode(),
         b"Nonviable cells : 50", b"Nonviable cells : 70", [1.25]),
     "chemometec-nucleocounter-nc-200": (
         ("Count; ;\nImage;private-sample;\nViability (%);90.0;\nLive (cells/ml);9.0E5;\nDead (cells/ml);1.0E5;\n"
@@ -145,6 +145,26 @@ class TableReads(unittest.TestCase):
         self.assertEqual(self.read(key)["first_local"], START.isoformat())
         with self.assertRaises(ProtocolError):
             self.read(key, earliest=datetime(2026, 1, 1), latest=datetime(2026, 12, 31))
+
+    def test_damaged_files_never_yield_a_plausible_value(self):
+        plate, qubit = "meso-scale-diagnostics-meso-quickplex-sq-120mm", "thermo-fisher-scientific-qubit-4-fluorometer"
+        vicell, view = "beckman-coulter-vi-cell-xr", "chemometec-nucleocounter-nc-202"
+        mu = "\u00b5".encode()
+        cases = [(plate, lambda d: d + d), (plate, lambda d: d[:-2]), (plate, lambda d: d.replace(b"Row :\t12", b"Row :\t20000000")),
+                 (vicell, lambda d: d[:d.index(b"1.25") + 2]), (vicell, lambda d: d + d),
+                 (vicell, lambda d: d.replace(b": 1.25", b": 2.25")),
+                 ("chemometec-nucleocounter-nc-200", lambda d: d + d),
+                 (view, lambda d: d.replace(b"00 000", b"00.000")), (view, lambda d: d.replace(b"300 000,200 000,100 000", b"1 900,0,0")),
+                 ("qiagen-qiacuity", lambda d: d.replace(b"copies/" + mu, b"copies/m")),
+                 (qubit, lambda d: d.replace(b",10,ng/" + mu, b",10,ng/m")), (qubit, lambda d: d.replace(b",10,ng", b',"10,5",ng')),
+                 (qubit, lambda d: d.replace(b",50,ng/mL", b",50,furlongs")),
+                 ("agilent-4150-tapestation", lambda d: d.replace(b'"utf-8"', b'"unknown-9"').replace(b"<?xml", b"<?xml", 1))]
+        for key, damage in cases:
+            data = damage(FILES[key][0])
+            with self.subTest(key=key, tail=data[-30:]):
+                self.assertNotEqual(data, FILES[key][0])
+                with self.assertRaises(ProtocolError):
+                    self.read(key, data)
 
     def test_unreadable_files(self):
         for key in MODELS:
