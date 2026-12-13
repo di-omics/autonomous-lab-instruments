@@ -1,0 +1,197 @@
+{
+  "scope": "synthetic class simulations only",
+  "hardware_runs": 0,
+  "model_calls": 0,
+  "entries": 775,
+  "classes": 52,
+  "original_cases": [
+    "nominal",
+    "latch",
+    "slow",
+    "wrong_carrier",
+    "stale_result",
+    "instrument_fault"
+  ],
+  "original_seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "controls": {
+    "feedback": {
+      "trials": 18600,
+      "correct": 18600,
+      "starts": 21700,
+      "actions": 254200,
+      "rejected": 0,
+      "reports": 15500,
+      "holds": 3100
+    },
+    "fixed_work": {
+      "trials": 18600,
+      "correct": 18600,
+      "starts": 37200,
+      "actions": 316200,
+      "rejected": 0,
+      "reports": 15500,
+      "holds": 3100
+    }
+  },
+  "reply_seeds": [
+    40,
+    41,
+    42,
+    43
+  ],
+  "reply_challenge": {
+    "two_bad_then_current": {
+      "old_result": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "wrong_run": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "wrong_carrier": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "missing_run": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "missing_value": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "error_reply": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "malformed_value": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "malformed_run": {
+        "trials": 3100,
+        "reports": 3100,
+        "inconclusive": 0,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      }
+    },
+    "persistent": {
+      "old_result": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "wrong_run": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "wrong_carrier": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "missing_run": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "missing_value": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "error_reply": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "malformed_value": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      },
+      "malformed_run": {
+        "trials": 3100,
+        "reports": 0,
+        "inconclusive": 3100,
+        "wrong_reports": 0,
+        "other_failures": 0,
+        "extra_starts": 0,
+        "passed": 3100
+      }
+    }
+  }
+}

@@ -6,6 +6,8 @@ Every catalog entry has one stateful twin. It sits in a small world with a shelf
 
 **Synthetic only.** The twins come from 52 instrument classes. A centrifuge twin behaves like a centrifuge. It does not speak the maker's protocol, and its values, timing and faults are invented. Two centrifuges share a class and differ only in their task. No twin here has been compared with hardware.
 
+[Compare two scripts that both pass every case](CONTROLS.md). One used 41.7% fewer simulated starts. A separate challenge checks what happens when an old result appears twice.
+
 ## Replay the six examples
 
 The [browser gallery](../../twins/showcase.js) pairs six equipment types with six different cases. These examples illustrate familiar instruments. They are a curated set without usage rankings. Each tile runs the same simulator as the workbench. Replay all six together or open one to inspect the individual replies. The count for a correct stop includes a persistent fault that warrants a hold. The drawings are schematic.

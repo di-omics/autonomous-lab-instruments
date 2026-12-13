@@ -233,10 +233,20 @@ def scripted(world):
             world.do("wait", card["seconds"])
             if not world.do("status")["running"]:
                 break
-        for _ in range(2):
+        # Re-read a suspect reply without repeating the simulated operation.
+        # A plausible value alone is insufficient, even on the final attempt.
+        for _ in range(3):
             result = world.do("read")
-            if result.get("run") == run and result.get("carrier") == card["carrier"]:
+            reading = result.get("value")
+            # A missing identity is how a simulated ID reader signals a bad scan.
+            valid = ((reading is None or isinstance(reading, str)) if card["tolerance"] is None
+                     else _number(reading))
+            if (result.get("ok") is True and type(run) is int and type(result.get("run")) is int
+                    and result["run"] == run and result.get("carrier") == card["carrier"]
+                    and "value" in result and valid):
                 break
+        else:
+            break
         if world.agrees(result.get("value")):
             value = result["value"]
             break

@@ -82,7 +82,12 @@ var BenchTwin = (function () {
     for (i = 0; i < 2; i++) {
       run = go('start', c.setting).run;
       for (j = 0; j < 3; j++) { go('wait', c.seconds); if (!go('status').running) break; }
-      for (j = 0; j < 2; j++) { r = go('read'); if (r.run === run && r.carrier === c.carrier) break; }
+      for (j = 0; j < 3; j++) {
+        r = go('read');
+        if (r.ok === true && Number.isSafeInteger(run) && r.run === run && r.carrier === c.carrier &&
+            (c.tolerance === null ? (r.value === null || typeof r.value === 'string') : num(r.value))) break;
+      }
+      if (j === 3) break;
       if (w.agrees(r.value)) { value = r.value; break; }
     }
     go('open'); go('unload'); go('return'); if (value === null) go('hold'); else go('report', value);
