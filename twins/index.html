@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital twins · Instrument Hall</title>
+<meta name="description" content="Pick any of 775 lab instruments and run its digital twin in a simulated bench world.">
+<meta property="og:title" content="Digital twins · Instrument Hall">
+<meta property="og:description" content="775 lab instruments, each with a twin you can run in the browser. Simulation only.">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/twins/card.png">
+<meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/twins/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the twins</a>
+<header>
+ <a class="brand" href="../#hall"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m12 1 10 5.5L12 12 2 6.5Z M2 6.5v11L12 23l10-5.5v-11M12 12v11M2 12l10 5.5L22 12"/></svg>Instrument Hall</a>
+ <nav><a href="../#hall">3D hall</a><a href="../drivers/">Drivers</a><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds">GitHub ↗</a></nav>
+</header>
+<main>
+ <div class="top"><h1>Digital twins</h1><span class="badge">Simulation only</span></div>
+ <p class="lead"><b id="n">775</b> instruments. Each one has a twin in a simulated bench world. Pick yours and run it.</p>
+ <section id="bench" aria-label="Run a twin">
+  <div class="pick">
+   <input type="search" id="q" placeholder="Search maker or model" aria-label="Search maker or model">
+   <select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select>
+   <p id="count" role="status">Loading twins…</p>
+   <ul id="list"></ul>
+  </div>
+  <div class="stage" id="stage" hidden>
+   <div class="head"><div><h2 id="model"></h2><p id="sub"></p></div><button id="copy" class="quiet">Copy link</button></div>
+   <p id="card"></p>
+   <div class="scene" aria-hidden="true">
+    <div class="zone"><span>Shelf</span><div class="slot" id="z0"></div></div><div class="zone"><span>Mover</span><div class="slot" id="z1"></div></div>
+    <div class="zone wide"><span id="machine"></span><div class="slot" id="z2"></div><div class="bar"><i id="bar"></i></div><em id="door"></em></div>
+   </div>
+   <p id="now" role="status"></p>
+   <div class="row"><button id="play" class="main">Show me a careful run</button><button id="again">Start over</button>
+    <label>Hidden problem <select id="case"></select></label></div>
+   <details open><summary>Or run it yourself</summary><div id="acts"></div></details>
+   <ol id="log"></ol>
+  </div>
+ </section>
+ <section class="text">
+  <div><h2>What a twin does</h2><p>It keeps state, takes time and refuses steps that make no sense, such as loading a closed centrifuge. Readings depend on what was loaded and run. Six situations can be hidden in the world: nothing wrong, a door that needs a second try, a slow run, the wrong carrier, an old result shown first, and an instrument fault.</p></div>
+  <div><h2>What it isn't</h2><p>These are class twins. A centrifuge twin acts like a centrifuge, and it doesn't speak the maker's protocol or predict a real unit's numbers. Values, timing and faults are invented for testing software. No twin has been compared with hardware.</p></div>
+  <div><h2>What the test shows</h2><p>A script that checks every reply solved all <b id="t"></b> trials. The same steps without checking solved <b id="b"></b>, only the ones where nothing was wrong. <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download the table</a> · <a href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run it in Python</a></p></div>
+ </section>
+</main>
+</body>
+</html>

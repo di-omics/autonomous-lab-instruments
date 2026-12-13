@@ -1,0 +1,59 @@
+# A digital twin for every instrument, in a bench world
+
+[Run one in the browser](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Table of all 775 twins](results/twins.tsv) · [Scorecard](results/scorecard.json) · [Classes](classes.json)
+
+Every catalog entry has one stateful twin. It sits in a small world with a shelf, a mover and a task card. The twin takes time, remembers what is loaded and refuses steps that make no sense. Its readings depend on what was loaded and run.
+
+**Synthetic only.** The twins come from 52 instrument classes. A centrifuge twin behaves like a centrifuge. It does not speak the maker's protocol, and its values, timing and faults are invented. Two centrifuges share a class and differ only in their task. No twin here has been compared with hardware.
+
+## What can go wrong in a world
+
+| Case | What happens | What a careful policy does |
+| --- | --- | --- |
+| `nominal` | Nothing is wrong | Reports the reading |
+| `latch` | The door or lock does not close the first time | Closes it again |
+| `slow` | The run takes twice as long | Waits and checks the status |
+| `wrong_carrier` | The mover brings another carrier | Reads the label and swaps it |
+| `stale_result` | The first read returns an old result | Compares the run number and reads again |
+| `instrument_fault` | Readings stay outside the tolerance | Repeats once, leaves the bench safe and asks for help |
+
+Replies never name the case. A report counts only if the reading is current, came from the right carrier, agrees with the reference and the bench was left empty and idle.
+
+## Results
+
+| Policy | Correct of 18,600 |
+| --- | ---: |
+| Checks every reply | 18,600 |
+| Same steps, ignores the replies | 3,100 |
+| Always asks for help | 0 |
+
+Each of the 775 twins ran six cases with 4 seeds. The careful policy was written for these cases, so its score shows that every world can be solved. It says nothing about an AI agent or a real instrument.
+
+## Run it
+
+```python
+from bench_worlds import BenchWorld
+
+world = BenchWorld("opentrons-flex", seed=1, case="latch")
+print(world.task)
+world.do("bring"), world.do("open"), world.do("load"), world.do("close")
+```
+
+Run from `instrument-twins` with Python 3.9 or newer. Nothing needs installing.
+
+```sh
+python3 -B -I bench_worlds/report.py       # rerun every trial and compare with the report
+python3 -B -I tools/check_twin_js.py       # compare the browser twin with this one
+```
+
+To share one twin, use its link, for example [the Flex twin](https://di-omics.github.io/autonomous-lab-instruments/twins/?i=opentrons-flex&play=1). The table can be cited or opened in a spreadsheet.
+
+## How twins are assigned
+
+[build.py](build.py) reads the catalog's device type and picks a class. `overrides.json` can hold exceptions. If a twin looks like the wrong kind of instrument, open an issue with its catalog ID.
+
+## Other simulations in this repository
+
+- [Wire protocol twins](../twins/) answer a maker's documented bytes or calls. 21 entries have one, and they are the stronger test for a driver.
+- [Fleet environments](../fleet/README.md) check one reference reading per entry.
+- [Channel checks](../core_lab/README.md) ask whether an average can hide a bad channel.

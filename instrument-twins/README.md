@@ -12,6 +12,10 @@
 
 [Browse the 775 instrument entries](fleet/results/index.html) or [run their environments and compare the policies](fleet/README.md). Each entry pairs a modeled reference operation with its interface evidence, open driver work and simulation result.
 
+## A twin for every instrument
+
+[Run a twin in the browser](https://di-omics.github.io/autonomous-lab-instruments/twins/) or [from Python](bench_worlds/README.md). All 775 entries have a class-level twin in a simulated bench world.
+
 ## Drug discovery instrument expansion
 
 [Browse the instrument coverage and run the synthetic benchmarks](expansion/README.md). The expansion adds reference readouts, instrument interface evidence and a reproducible observation corpus for chemistry, biophysics, imaging, organ-chip and in vivo monitoring platforms.
@@ -60,7 +64,7 @@ These trials evaluate how a policy handles simulated discrepancies. Hardware val
 requires independent observations on a matching unit.
 
 [Release check results](fleet/results/release-check.json) were reproduced from the exported source.
-The Python 3.9 suite ran 980 tests with three skipped, including the four timing checks. Two additional checks require
+The Python 3.9 suite ran 987 tests with three skipped, including the four timing checks. Two additional checks require
 development Git history. Both passed in the original source checkout. They verify the
 frozen policies and the optional 118-spec index. No hardware or hosted model was used.
 

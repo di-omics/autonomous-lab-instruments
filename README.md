@@ -4,6 +4,16 @@ Search **775 catalog entries across 17 aisles** to see which interfaces are docu
 
 [![The instrument hall, a schematic view of the catalog arranged by laboratory function](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
+## Every instrument has a twin you can run
+
+[![Digital twins for 775 lab instruments. Simulation only.](twins/card.png)](https://di-omics.github.io/autonomous-lab-instruments/twins/)
+
+[Pick an instrument and run its twin](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) · [How they work](instrument-twins/bench_worlds/README.md)
+
+Each entry has a stateful twin in a small simulated bench world. A policy that checks every reply solved 18,600 of 18,600 trials. The same steps without checking solved 3,100, only the trials where nothing was wrong.
+
+These are class twins, drawn from 52 kinds of instrument. They use generic operations and invented values, not a maker's protocol or a prediction of a real unit. 21 entries also have a [twin of a documented wire protocol](instrument-twins/twins/). No class twin has been compared with hardware.
+
 ## Driver coverage
 
 [![775 catalog entries grouped by aisle. 168 have a device adapter, 64 have a data reader only and 543 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
