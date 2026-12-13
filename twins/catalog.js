@@ -2,7 +2,7 @@
 const WorldCatalog = (function(){
   'use strict';
   async function get(path) {
-    const response=await fetch(path);
+    const response=await fetch(path,{cache:'no-cache'});
     if(!response.ok)throw new Error('Cannot load '+path);
     return response;
   }
@@ -39,7 +39,11 @@ const WorldCatalog = (function(){
       const [passed,total]=trial.scripted_correct.split('/').map(Number);
       if(!Number.isInteger(total)||total<1||!Number.isInteger(passed)||passed<0||passed>total)
         throw new Error('Invalid score for '+id);
-      t.evidence={passed,total,reference:+ref.passed,attempts:+ref.seeded_episodes,hardware:+trial.hardware_runs};
+      const imports=Number(trial.import_checks);
+      if(!Number.isInteger(imports)||imports<0||imports!==t[12]||+ref.passed!==t[11]||
+        +trial.reference_passed!==t[11]||passed!==t[9]||total!==t[10])
+        throw new Error('Inconsistent simulation evidence for '+id);
+      t.evidence={passed,total,reference:+ref.passed,attempts:+ref.seeded_episodes,imports,hardware:+trial.hardware_runs};
       scope[id]={info:r.adapter_scope,todo:r.next_evidence,path:sourcePath(r.default_method)};
     }
     if([sim,reference,coverage].some(rows=>rows.size!==data.twins.length))throw new Error('Catalog and reports differ');

@@ -6,9 +6,15 @@ Every catalog entry has one stateful twin. It sits in a small world with a shelf
 
 **Synthetic only.** The twins come from 52 instrument classes. A centrifuge twin behaves like a centrifuge. It does not speak the maker's protocol, and its values, timing and faults are invented. Two centrifuges share a class and differ only in their task. No twin here has been compared with hardware.
 
+## Browse the digital twins
+
+[All twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) opens the complete catalog in grid or list view. Filter by aisle, simulation class and software coverage. Use the arrows to move through the filtered results. The collection uses catalog illustrations and clearly labeled generic drawings. Each entry opens its own simulation.
+
+For maintainers, [the thumbnail renderer](../tools/render_twin_thumbs.cjs) builds the static WebP sheets and their ID index. After changes to the drawings or catalog IDs, run `node instrument-twins/tools/render_twin_thumbs.cjs` from the repository root with Chrome and playwright-core available. The collection downloads sheets as they come into view.
+
 ## Explore seven instruments
 
-The [interactive hall](../../twins/showcase.js) features seven schematic illustrations across six scenarios. Two examples test a delayed response. Select a numbered instrument for its simulation, software evidence and run log, or replay all seven together. These examples reuse the benchmark trials. A correct stop counts as a successful decision when the readings show a persistent fault.
+The [interactive hall](https://di-omics.github.io/autonomous-lab-instruments/twins/#gallery) features seven schematic illustrations across six scenarios. Two examples test a delayed response. Select a numbered instrument for its simulation, software evidence and run log, or replay all seven together. These examples reuse the benchmark trials. A correct stop counts as a successful decision when the readings show a persistent fault.
 
 The coverage view joins the [per-entry scores](results/twins.tsv), [reference trials](../fleet/results/instrument_results.tsv) and [software register](../fleet/results/adapter_coverage.tsv) by catalog ID. The 3D scene illustrates the instruments. Each simulation uses the behavior of its assigned class.
 

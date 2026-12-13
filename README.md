@@ -8,9 +8,9 @@ Search **775 catalog entries across 17 aisles** to see which interfaces are docu
 
 [![775 catalog entries across 52 simulation classes. Seven instruments in the interactive 3D hall.](twins/card.png)](https://di-omics.github.io/autonomous-lab-instruments/twins/)
 
-[Pick an instrument and run its twin](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) · [How they work](instrument-twins/bench_worlds/README.md)
+[Browse all 775 twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Visit the 3D hall](https://di-omics.github.io/autonomous-lab-instruments/twins/#gallery) · [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) · [How they work](instrument-twins/bench_worlds/README.md)
 
-Explore seven instruments in 3D, replay their simulations together or choose a scenario for any entry. Each entry has a stateful twin in a small simulated bench world. A policy that checks every reply solved 18,600 of 18,600 trials. The single-pass script without retries solved 3,100. These scores describe two specific scripts.
+Browse the illustrated collection by aisle, simulation class or software coverage. Select an entry to run its simulation or replay seven examples together in the 3D hall. The feedback script solved 18,600 of 18,600 trials. A single pass without retries solved 3,100. These scores describe two specific scripts.
 
 [Compare the evidence for every entry](https://di-omics.github.io/autonomous-lab-instruments/twins/#coverage). The shared importer passed 23,250 [record checks](instrument-twins/bench_worlds/results/world_records.tsv). Each ID has a normal report, a stop and eight negative controls in each of three file formats. These checks reuse simulated decisions and carry no driver or hardware credit.
 
