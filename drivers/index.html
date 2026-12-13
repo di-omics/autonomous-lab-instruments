@@ -6,13 +6,13 @@
 <title>Instrument drivers · Instrument Hall</title>
 <meta name="description" content="Explore the code behind 775 instrument entries. See the exact scope of each driver, the synthetic checks and the gaps that still need hardware evidence.">
 <meta property="og:title" content="Instrument drivers · Instrument Hall">
-<meta property="og:description" content="168 entries with device adapters, 64 with data readers and 543 with a shared importer only. Simulation only.">
+<meta property="og:description" content="175 entries with device adapters, 64 with data readers and 536 with a shared importer only. Simulation only.">
 <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/drivers/coverage.png">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/drivers/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css?v=timing1">
-<script src="view.js?v=timing1" defer></script>
+<script src="view.js?v=readers2" defer></script>
 </head>
 <body>
 <a class="skip" href="#directory">Skip to instruments</a>
@@ -22,25 +22,25 @@
 </header>
 <main>
  <section id="card" aria-labelledby="title">
-  <div class="stamp"><span>OpenRSI <i>/</i> Autonomous labs</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+  <div class="stamp"><span>OpenRSI <i>/</i> Autonomous labs</span><time datetime="2026-12-13">13 Dec 2026</time></div>
   <div class="hero"><h1 id="title">Instrument drivers</h1><div class="badge">Simulation only</div></div>
   <p class="lead">775 entries across 17 aisles. One square per entry.</p>
   <div id="map" aria-label="Filter by instrument category"></div>
   <div class="key" aria-label="Filter by code availability">
-   <button data-kind="device_facing"><b>168</b><span><i></i>Device adapters</span></button>
+   <button data-kind="device_facing"><b>175</b><span><i></i>Device-facing code</span></button>
    <button data-kind="data_only"><b>64</b><span><i></i>Data readers only</span></button>
-   <button data-kind="observation_only"><b>543</b><span><i></i>Shared importer only</span></button>
+   <button data-kind="observation_only"><b>536</b><span><i></i>Shared importer only</span></button>
   </div>
-  <div class="footnote"><span>761 adapter checks</span><span>37,200 scripted reference trials</span><span>Hardware validation pending</span></div>
+  <div class="footnote"><span>775 adapter checks</span><span>37,200 scripted reference trials</span><span>Hardware validation pending</span></div>
  </section>
  <p id="hint" role="status">Choose an aisle or a coverage group to filter the directory.</p>
- <p class="summary">Many adapters read only a serial number, firmware version or status. Select an entry to compare what its code does with what the simulation tests. <a href="#timing">See what happened when feedback arrived late ↓</a></p>
+ <p class="summary">159 entries cover readbacks such as serial number, version or status. The other 16 device-facing entries have broader adapter code. Select an entry to compare what its code does with what the simulation tests. <a href="#timing">See what happened when feedback arrived late ↓</a></p>
  <section id="directory">
   <div class="dirhead"><h2>Directory <span id="count"></span></h2><a href="../instrument-twins/fleet/results/adapter_coverage.tsv" download>Download TSV ↓</a></div>
   <div class="filters">
    <input type="search" id="query" aria-label="Search by model, manufacturer or simulated task" placeholder="Search models or simulated tasks">
    <select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select>
-   <select id="scope" aria-label="Coverage"><option value="">All entries</option><option value="ready">With code</option><option value="device_facing">Device adapters</option><option value="data_only">Data readers only</option><option value="observation_only">Shared importer only</option><option value="route">Listed route, missing adapter</option></select>
+   <select id="scope" aria-label="Coverage"><option value="">All entries</option><option value="ready">With code</option><option value="device_facing">Device-facing code</option><option value="data_only">Data readers only</option><option value="observation_only">Shared importer only</option><option value="route">Listed route, missing adapter</option></select>
    <button id="reset">Reset</button>
   </div>
   <p id="state" aria-live="polite">Loading the coverage table…</p>
@@ -68,7 +68,7 @@
   <div><div class="stamp">Evidence</div><h2>What passed?</h2><p>All results here come from software running offline. A catalog entry can be a model, a family, a module or a passive accessory.</p></div>
   <div class="methods">
    <h3>Observation checks</h3><p>All 775 entries accepted a matching synthetic record and rejected a record with a different ID. All entries can use this shared importer, including those without a dedicated adapter.</p>
-   <h3>Adapter checks</h3><p>761 checks covered the 232 entries with dedicated code. The 625 device checks include valid replies, mismatches and errors. Another 136 checks exercised data readers. Some checks cover only a shared family method or a serial number.</p>
+   <h3>Adapter checks</h3><p>775 checks covered the 239 entries with dedicated code. The 639 device checks include valid replies, mismatches and errors. Another 136 checks exercised data readers. Some checks cover only a shared family method or a serial number.</p>
    <h3>Reference trials</h3><p>A scripted policy passed 37,200 synthetic trials across 110 fixture families. Each entry has 16 seeds for each of three conditions, covering normal behavior, a transient discrepancy and a persistent discrepancy. The simulated task can differ from the available driver method. Each directory entry lists the task and its assumptions.</p>
    <h3>What remains open</h3><p>Device compatibility, physical accuracy and agent performance on real equipment need independent evidence. These scores measure software behavior. They do not establish hardware reliability.</p>
    <div class="buttons"><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins#continue-the-driver-inventory">Run the checks ↗</a><a href="../instrument-twins/fleet/results/scorecard.json">Scorecard ↗</a></div>

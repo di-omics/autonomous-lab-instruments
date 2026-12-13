@@ -20,3 +20,10 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--soft);font-size:14.5p
 .text{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:44px 0 70px}.text h2{font-weight:500;font-size:18px;margin-bottom:6px}.text p{color:var(--soft);font-size:15px}.text b{color:var(--ink);font-weight:500}
 @media(max-width:820px){header,main{padding-left:18px;padding-right:18px}#bench,.text{grid-template-columns:1fr}.pick{border-right:0;border-bottom:1px solid var(--line);max-height:330px}.stage{padding:20px 18px}.scene{grid-template-columns:1fr 1fr}.zone{min-height:96px}.zone.wide{grid-column:1/-1}#log li{grid-template-columns:58px 1fr}#log li span:last-child{grid-column:2}.text{gap:24px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.pick,.stage,.head>div,.zone,.row label{min-width:0}
+.head h2,#sub,#list button,#log li span{overflow-wrap:anywhere}
+.evidence{margin-top:10px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 12px}
+#list{min-height:100px;max-height:650px}
+@media(max-width:820px){.pick{padding:14px;max-height:350px}.pick input,.pick select{padding:7px 8px;min-height:38px}.row select{max-width:100%}}
+@media(max-width:540px){header,nav{flex-wrap:wrap;gap:12px}.top{margin-top:26px;flex-wrap:wrap;gap:8px}.top h1{font-size:36px}.lead{font-size:17px;margin-bottom:18px}.head{flex-wrap:wrap;gap:6px}.stage{padding:16px 12px}.stage h2{font-size:22px}.zone{padding:8px 4px}.chip{padding:6px 4px}.row label,.row select{width:100%}}

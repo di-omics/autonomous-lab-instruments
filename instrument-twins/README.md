@@ -42,8 +42,8 @@ for all 775 entries. Run `python3 -B -I run.py fleet backend check` from this di
 to verify the local bindings offline. For one entry, use `python3 -B -I run.py fleet backend show opentrons-flex`.
 Each record distinguishes device access, saved results, host observations and synthetic tasks.
 
-The [coverage table](fleet/results/adapter_coverage.tsv) lists **168** entries with device-facing
-code, **64** with data readers only and **543** with the shared observation importer only.
+The [coverage table](fleet/results/adapter_coverage.tsv) lists **175** entries with device-facing
+code, **64** with data readers only and **536** with the shared observation importer only.
 Some entries are family labels or overlapping variants. A status or serial check does
 not demonstrate instrument control.
 
@@ -56,7 +56,7 @@ python3 -B -I tools/check_release.py
 ```
 
 Both commands check matching and wrong-ID observations for all 775 entries and run
-761 synthetic checks across 232 entries with dedicated code. Of these, 625 checks
+775 synthetic checks across 239 entries with dedicated code. Of these, 639 checks
 exercise device adapters and 136 exercise data readers. Some checks cover only a serial
 guard or a shared family implementation. See the [scope by ID](fleet/results/adapter_coverage.tsv).
 The full replay also checks the 37,200 scripted [reference trials](fleet/README.md).

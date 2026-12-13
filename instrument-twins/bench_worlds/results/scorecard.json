@@ -45,6 +45,12 @@
       "instrument_fault": 0
     }
   },
+  "software": {
+    "gap": 536,
+    "readback": 159,
+    "data": 64,
+    "adapter": 16
+  },
   "protocol_twins": 21,
   "episodes_sha256": "3a09bf205b1a5057315ef2654763f6389dacf96b07e459973feac977a125bc9f"
 }

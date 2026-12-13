@@ -16,13 +16,13 @@ These are class twins, drawn from 52 kinds of instrument. They use generic opera
 
 ## Driver coverage
 
-[![775 catalog entries grouped by aisle. 168 have a device adapter, 64 have a data reader only and 543 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
+[![775 catalog entries grouped by aisle. 175 have device-facing code, 64 have a data reader only and 536 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
 
 [Explore the drivers](https://di-omics.github.io/autonomous-lab-instruments/drivers/) · [Source and tests](instrument-twins/) · [Coverage by model](instrument-twins/fleet/results/adapter_coverage.tsv) · [Release checks](instrument-twins/fleet/results/release-check.json) · [Reference trials](instrument-twins/fleet/results/scorecard.json)
 
-The December 12 release covers **232 entries with dedicated code**. Some share an implementation. Device adapters range from a cached identity check to more extensive interfaces. Data readers parse files or results. The other 543 entries accept standardized observations and still need dedicated adapters.
+The December 13 release covers **239 entries with dedicated code**. Of the 175 device-facing entries, 159 cover readbacks and 16 have broader adapter code. Several entries share one implementation. The new [Gen5 identity check](instrument-twins/notes/gen5_connector.md) covers seven models. Data readers parse files or results. The other 536 entries accept standardized observations and still need dedicated adapters.
 
-**Simulation only.** All 761 adapter checks passed. A separate scripted policy passed 37,200 reference trials across 775 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
+**Simulation only.** All 775 adapter checks across 239 entries passed. A separate scripted policy passed 37,200 reference trials across 775 entries. Those trials exercise simulated fixtures. Hardware compatibility, physical accuracy and agent performance require separate tests.
 
 [What if feedback arrives late?](https://di-omics.github.io/autonomous-lab-instruments/drivers/#timing) Two scripts tied on all 37,200 original cases. In a separate **49,600-case timing challenge**, both stopped too early on all 12,400 delayed cases. Both scripts with a second wait passed every case. The comparison measures a tradeoff between waiting and inspecting under an artificial delay. [Timing results](instrument-twins/fleet/results/timing.json)
 
@@ -114,4 +114,4 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 The code and compiled data use the [MIT license](LICENSE). Linked and quoted sources retain their authors’ rights. Corrections with model-specific citations are welcome through repository issues.
 
-Di Hu, December 12, 2026.
+Di Hu, December 13, 2026.

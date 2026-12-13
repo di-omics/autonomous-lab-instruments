@@ -18,40 +18,42 @@ python3 -B -I tools/check_driver_sim.py
 python3 -B -m unittest fleet.test_backends tests.test_qualification_queue
 ```
 
-`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 232 have additional local code for a device, service or data format.
+`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 239 have additional local code for a device, service or data format.
 
 | Coverage | IDs | What a successful check establishes |
 | --- | ---: | --- |
-| `device_facing` | 168 | A device adapter or readback exists for the stated operation. Many only inspect status or identity. A host still needs to confirm the installed variant, access and behavior. |
+| `device_facing` | 175 | A device adapter or readback exists for the stated operation. Many only inspect status or identity. A host still needs to confirm the installed variant, access and behavior. |
 | `data_only` | 64 | Code can read a compatible export, captured result or results service. For example, the [SevenExcellence XML reader](../../notes/sevenexcellence.md) requires a host-confirmed compatible S470 and an independent timestamp. |
-| `observation_only` | 543 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. Four passive entries require an external observer for physical records. |
+| `observation_only` | 536 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. Four passive entries require an external observer for physical records. |
 
-The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 186. Four NovoCyte models appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
+The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 193. Four NovoCyte models appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
+
+The [Gen5 connector](../../notes/gen5_connector.md) adds seven conditional identity checks through a host-managed service. The original interface census describes standalone routes and prior vendor evidence. A connector does not imply an unrestricted device API. Check the supplemental notes and access prerequisites for each installed model.
 
 ### Reproduce the driver checks
 
 The [coverage table](../results/adapter_coverage.tsv) joins both code paths by exact catalog ID. `tools/check_driver_sim.py` tests matching and wrong-ID observations for all 775 entries. It also runs the device and data reader checks and compares the table byte for byte.
 
-* The default readback fixtures exercise a valid response and a fault on 110 IDs. This gives 220 checks. The column `paired_sim` reports just these pairs.
+* The default readback fixtures exercise a valid response and a fault on 117 IDs. This gives 234 checks. The column `paired_sim` reports just these pairs.
 * The [inventory receipt](../results/inventory_checks.json) covers 68 SDK bindings with 68 matched replies, 182 expected rejections and 77 handled errors. These 327 checks appear in the three `batch_` columns. See the notes for [device and module queries](../../notes/fleet_identity.md), [thermal modules](../../notes/module_identity.md), [potentiostats](../../notes/potentiostat_identity.md), [robots](../../notes/robot_identity.md) [reader and loader checks](../../notes/reader_identity.md), [three version-specific queries](../../notes/extra_identity.md) and [Hettich cached identity](../../notes/hettich_identity.md).
 
-The suites overlap on 49 IDs. Together they exercise 547 cases on **129 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. Seven OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
+The suites overlap on 49 IDs. Together they exercise 561 cases on **136 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. Seven OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
 
 A [data reader suite](../../tests/test_result_routes.py) covers 64 entries and 68 routes with 136 checks. Four NovoCyte entries each have two routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services.
 
-The coverage table records these 761 cases across 232 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 543 entries awaiting their own adapter have zero in this column. The shared observation checks and scripted reference trials have separate counts.
+The coverage table records these 775 cases across 239 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 536 entries awaiting their own adapter have zero in this column. The shared observation checks and scripted reference trials have separate counts.
 
-The table below counts the default supplemental readback for each of the 129 IDs. The [fleet benchmark](../README.md#what-the-benchmark-measures) scores a separate task.
+The table below counts the default supplemental readback for each of the 136 IDs. The [fleet benchmark](../README.md#what-the-benchmark-measures) scores a separate task.
 
 | Supplemental device bindings | IDs | Evidence and limitations |
 | --- | ---: | --- |
-| SDK or controller inventory | 105 | [Opened bench sessions](../../notes/bench_sessions.md), [PyLabRobot](../../notes/plr_status.md), [OT-2 modules](../../notes/ot2_modules.md), [INHECO](../../notes/inheco_status.md), [HighRes](../../notes/highres_identity.md), [UFACTORY](../../notes/ufactory_identity.md), [PalmSens](../../notes/palmsens_identity.md), [SoftMax Pro](../../notes/softmax_status.md), [SPECTROstar Nano](../../notes/bmg_status.md), [VANTAstar](../../notes/vantastar_status.md), [BioTek](../../notes/gen5_identity.md), [cameras](../../notes/camera_identity.md), [additional SDK inventory](../results/inventory_checks.json) |
+| SDK or controller inventory | 112 | [Gen5 identity](../../notes/gen5_connector.md), [Opened bench sessions](../../notes/bench_sessions.md), [PyLabRobot](../../notes/plr_status.md), [OT-2 modules](../../notes/ot2_modules.md), [INHECO](../../notes/inheco_status.md), [HighRes](../../notes/highres_identity.md), [UFACTORY](../../notes/ufactory_identity.md), [PalmSens](../../notes/palmsens_identity.md), [SoftMax Pro](../../notes/softmax_status.md), [SPECTROstar Nano](../../notes/bmg_status.md), [VANTAstar](../../notes/vantastar_status.md), [BioTek](../../notes/gen5_identity.md), [cameras](../../notes/camera_identity.md), [additional SDK inventory](../results/inventory_checks.json) |
 | Serial line | 16 | [Balance weights](../../notes/sbi_weight.md), [shaker readings](../../notes/shaker_serial.md), [QInstruments, KEYENCE and passive line input](../../notes/serial_identity.md) |
 | Host-selected TCP service | 8 | [PreciseFlex version](../../notes/preciseflex_identity.md), [DataPaq scanner type](../../notes/ziath_identity.md) |
 
 Use `registry = fleet.backends.BackendRegistry()` to select an exact contract. The default is `registry.readback(id)`. To select the SDK inventory method explicitly, use `registry.readback(id, inventory=True)`. Inspect `.describe()` and the source note for that method before supplying a handle. On 49 entries the inventory and default contracts differ. On 19 entries the inventory method is the default. The selector never retries a failed read through a different route.
 
-For the next candidates, filter the table for `coverage=observation_only` and `interface_status=device_route_listed`. There are 119 such IDs. Confirm the exact variant and command, record the source and add success and fault fixtures to [the registry test](../../tests/test_device_bindings.py). For changes to the inventory suite, refresh its hashes with `python3 -B -I tools/verify_inventory.py --write` after reviewing the tests. Use `python3 -B -I tools/check_driver_sim.py --out candidate.tsv` to write a new table for review. The separate interface register retains its original classification. For example, DataPaq Express still needs an independent model check.
+For the next candidates, filter the table for `coverage=observation_only` and `interface_status=device_route_listed`. There are 118 such IDs. Confirm the exact variant and command, record the source and add success and fault fixtures to [the registry test](../../tests/test_device_bindings.py). For changes to the inventory suite, refresh its hashes with `python3 -B -I tools/verify_inventory.py --write` after reviewing the tests. Use `python3 -B -I tools/check_driver_sim.py --out candidate.tsv` to write a new table for review. The separate interface register retains its original classification. For example, DataPaq Express still needs an independent model check.
 
 In Python, `fleet.backends.BackendRegistry().adapter(id)` looks up a class or function. The lookup does not authenticate a unit. On the four shared IDs it returns a CSV reader that cannot identify a device. Use `registry.readback(id).operation` for the separate FCS header identity check and follow the linked notes for the required host evidence. The method `registry.reference(id)` selects the synthetic reference environment. Its modeled operation can differ from the available readback.
 

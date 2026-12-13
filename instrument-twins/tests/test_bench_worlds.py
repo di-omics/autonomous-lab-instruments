@@ -23,6 +23,27 @@ class BenchWorlds(unittest.TestCase):
         self.assertEqual(set(rows), set(TWINS))
         self.assertEqual({r["hardware_runs"] for r in rows.values()}, {"0"})
 
+    def test_browser_roles_match_resolved_code_and_receipts(self):
+        from bench_worlds.report import check_role, PAGE
+        from collections import Counter
+        from fleet.backends import BackendRegistry
+        registry = BackendRegistry()
+        page = json.loads(PAGE.read_text(encoding="utf-8"))
+        roles = Counter()
+        with (ROOT / "fleet/results/adapter_coverage.tsv").open(encoding="utf-8", newline="") as stream:
+            table = {row["hall_id"]: row for row in csv.DictReader(stream, delimiter="\t")}
+        self.assertEqual(sorted(t[0] for t in page["twins"]), sorted(TWINS))
+        for twin in page["twins"]:
+            key, role, count = twin[0], twin[7], twin[8]
+            self.assertEqual(role, check_role(registry, key, table[key]), key)
+            self.assertEqual(count, int(table[key]["adapter_checks"]), key)
+            roles[role] += 1
+        self.assertEqual(roles, page["meta"]["software"])
+        key = "agilent-cytation-c10"
+        for change in (dict(coverage="observation_only"), dict(adapter_checks="0")):
+            with self.assertRaises(ValueError):
+                check_role(registry, key, dict(table[key], **change))
+
     def test_class_faults_are_larger_than_their_tolerance(self):
         for key, spec in CLASSES.items():
             self.assertEqual(tuple(spec["operations"]), VERBS, key)

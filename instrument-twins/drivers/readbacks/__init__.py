@@ -11,7 +11,7 @@ from . import highres_identity, inheco_status, serial_identity, softmax_status
 from . import ufactory_identity, vantastar_status
 from . import bmg_status, palmsens_identity, preciseflex_identity
 from . import ot2_modules, ziath_identity
-from . import bench_sessions, result_tables, sbi_weight, shaker_serial
+from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
 
 DEVICE_KINDS = frozenset({"sdk_readback", "serial_readback", "tcp_readback"})
@@ -98,6 +98,9 @@ _register(serial_identity.KEYENCE, "serial_readback", serial_identity.read_motor
           "KEYENCE BL-600HA motor status only on a host-confirmed carriage-return channel.")
 _register(serial_identity.LINE_SCANNER, "serial_readback", serial_identity.match_label,
           "Passive line input compared to a known test label. Cannot identify the scanner.")
+for _key in gen5_connector.MODELS:
+    _register(_key, "sdk_readback", gen5_connector.read_identity,
+              "Conditional UniteLabs Gen5 reader identity only. Requires a host session and independent serial.")
 for _key in gen5_identity._READER_TYPES:
     _register(_key, "sdk_readback", gen5_identity.read_biotek_serial, "PyLabRobot reader serial check.")
 _register("agilent-biotek-epoch-2", "sdk_readback", gen5_identity.read_epoch2_status,
