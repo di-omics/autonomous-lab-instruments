@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instrument drivers · Instrument Hall</title>
-<meta name="description" content="Explore the code behind 669 instrument entries. See the exact scope of each driver, the synthetic checks and the gaps that still need hardware evidence.">
+<meta name="description" content="Explore the code behind 775 instrument entries. See the exact scope of each driver, the synthetic checks and the gaps that still need hardware evidence.">
 <meta property="og:title" content="Instrument drivers · Instrument Hall">
-<meta property="og:description" content="159 entries with device adapters, 49 with data readers and 461 with a shared importer only. Simulation only.">
+<meta property="og:description" content="168 entries with device adapters, 64 with data readers and 543 with a shared importer only. Simulation only.">
 <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/drivers/coverage.png">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/drivers/">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,14 +24,14 @@
  <section id="card" aria-labelledby="title">
   <div class="stamp"><span>OpenRSI <i>/</i> Autonomous labs</span><time datetime="2026-12-12">12 Dec 2026</time></div>
   <div class="hero"><h1 id="title">Instrument drivers</h1><div class="badge">Simulation only</div></div>
-  <p class="lead">669 entries across 17 aisles. One square per entry.</p>
+  <p class="lead">775 entries across 17 aisles. One square per entry.</p>
   <div id="map" aria-label="Filter by instrument category"></div>
   <div class="key" aria-label="Filter by code availability">
-   <button data-kind="device_facing"><b>159</b><span><i></i>Device adapters</span></button>
-   <button data-kind="data_only"><b>49</b><span><i></i>Data readers only</span></button>
-   <button data-kind="observation_only"><b>461</b><span><i></i>Shared importer only</span></button>
+   <button data-kind="device_facing"><b>168</b><span><i></i>Device adapters</span></button>
+   <button data-kind="data_only"><b>64</b><span><i></i>Data readers only</span></button>
+   <button data-kind="observation_only"><b>543</b><span><i></i>Shared importer only</span></button>
   </div>
-  <div class="footnote"><span>713 adapter checks</span><span>32,112 scripted reference trials</span><span>Hardware validation pending</span></div>
+  <div class="footnote"><span>761 adapter checks</span><span>37,200 scripted reference trials</span><span>Hardware validation pending</span></div>
  </section>
  <p id="hint" role="status">Choose an aisle or a coverage group to filter the directory.</p>
  <p class="summary">Many adapters read only a serial number, firmware version or status. Select an entry to compare what its code does with what the simulation tests. <a href="#timing">See what happened when feedback arrived late ↓</a></p>
@@ -48,28 +48,28 @@
   <button id="more" hidden>Show more</button>
  </section>
  <section id="timing" aria-labelledby="timing-title">
-  <div class="stamp">Simulation / 669 entries / 91 fixture families</div>
+  <div class="stamp">Simulation / 775 entries / 110 fixture families</div>
   <h2 id="timing-title">What if feedback arrives late?</h2>
-  <p>Two scripts passed all 32,112 original trials. One checked immediately and waited only on a mismatch. The other always waited before checking. Both assumed a temporary fault would clear within one interval.</p>
-  <p>We added a case where the fixture clock stalls for one interval. Each script faced the same 42,816 synthetic cases. Both original scripts stopped early on all 10,704 delayed cases. Neither accepted a persistent fault.</p>
-  <table aria-label="Timing challenge, 42,816 trials per script">
+  <p>Two scripts passed all 37,200 original trials. One checked immediately and waited only on a mismatch. The other always waited before checking. Both assumed a temporary fault would clear within one interval.</p>
+  <p>We added a case where the fixture clock stalls for one interval. Each script faced the same 49,600 synthetic cases. Both original scripts stopped early on all 12,400 delayed cases. Neither accepted a persistent fault.</p>
+  <table aria-label="Timing challenge, 49,600 trials per script">
    <thead><tr><th scope="col">Script</th><th scope="col">Pass rate</th><th scope="col">Waits</th><th scope="col">Checks</th></tr></thead>
    <tbody>
-    <tr><th scope="row">Wait once, then check</th><td><span>75%</span></td><td>42,816</td><td>42,816</td></tr>
-    <tr><th scope="row">Recheck once if needed</th><td><span>75%</span></td><td>32,112</td><td>74,928</td></tr>
-    <tr><th scope="row">Wait twice, then check</th><td><span class="full">100%</span></td><td>85,632</td><td>42,816</td></tr>
-    <tr><th scope="row">Recheck up to twice if needed</th><td><span class="full">100%</span></td><td>53,520</td><td>96,336</td></tr>
+    <tr><th scope="row">Wait once, then check</th><td><span>75%</span></td><td>49,600</td><td>49,600</td></tr>
+    <tr><th scope="row">Recheck once if needed</th><td><span>75%</span></td><td>37,200</td><td>86,800</td></tr>
+    <tr><th scope="row">Wait twice, then check</th><td><span class="full">100%</span></td><td>99,200</td><td>49,600</td></tr>
+    <tr><th scope="row">Recheck up to twice if needed</th><td><span class="full">100%</span></td><td>62,000</td><td>111,600</td></tr>
    </tbody>
   </table>
-  <p>Both scripts with a second wait passed. Rechecking as needed saved 32,112 simulated waits at the cost of 53,520 extra inspections. The waits are virtual intervals. Actual time and inspection costs remain unmeasured.</p>
+  <p>Both scripts with a second wait passed. Rechecking as needed saved 37,200 simulated waits at the cost of 62,000 extra inspections. The waits are virtual intervals. Actual time and inspection costs remain unmeasured.</p>
   <div class="buttons"><a href="../instrument-twins/fleet/results/timing.json">Timing results ↗</a><a href="https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/tools/check_timing.py">Reproduce the comparison ↗</a></div>
  </section>
  <section id="methods">
   <div><div class="stamp">Evidence</div><h2>What passed?</h2><p>All results here come from software running offline. A catalog entry can be a model, a family, a module or a passive accessory.</p></div>
   <div class="methods">
-   <h3>Observation checks</h3><p>All 669 entries accepted a matching synthetic record and rejected a record with a different ID. All entries can use this shared importer, including those without a dedicated adapter.</p>
-   <h3>Adapter checks</h3><p>713 checks covered the 208 entries with dedicated code. The 607 device checks include valid replies, mismatches and errors. Another 106 checks exercised data readers. Some checks cover only a shared family method or a serial number.</p>
-   <h3>Reference trials</h3><p>A scripted policy passed 32,112 synthetic trials across 91 fixture families. Each entry has 16 seeds for each of three conditions, covering normal behavior, a transient discrepancy and a persistent discrepancy. The simulated task can differ from the available driver method. Each directory entry lists the task and its assumptions.</p>
+   <h3>Observation checks</h3><p>All 775 entries accepted a matching synthetic record and rejected a record with a different ID. All entries can use this shared importer, including those without a dedicated adapter.</p>
+   <h3>Adapter checks</h3><p>761 checks covered the 232 entries with dedicated code. The 625 device checks include valid replies, mismatches and errors. Another 136 checks exercised data readers. Some checks cover only a shared family method or a serial number.</p>
+   <h3>Reference trials</h3><p>A scripted policy passed 37,200 synthetic trials across 110 fixture families. Each entry has 16 seeds for each of three conditions, covering normal behavior, a transient discrepancy and a persistent discrepancy. The simulated task can differ from the available driver method. Each directory entry lists the task and its assumptions.</p>
    <h3>What remains open</h3><p>Device compatibility, physical accuracy and agent performance on real equipment need independent evidence. These scores measure software behavior. They do not establish hardware reliability.</p>
    <div class="buttons"><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins#continue-the-driver-inventory">Run the checks ↗</a><a href="../instrument-twins/fleet/results/scorecard.json">Scorecard ↗</a></div>
   </div>

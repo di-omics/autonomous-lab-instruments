@@ -2,6 +2,8 @@
 
 The December 11 run exercised 171 instrument profiles across 21 simulation families. It adds 116 individually indexed models or marketed configurations to the public hall's 553 entries and brings a reference task to 55 existing entries. The combined local inventory has 669 entries. A model may share its controller, sensor physics and test with several other profiles. Some newly indexed models previously appeared by name in a related hall entry's family notes.
 
+**December 12 update.** [Shared core-lab instruments](core_lab/README.md) add 106 entries and 19 fixture families. The scorecard now covers 277 profiles, 2,010 model and scenario combinations and 64,320 episodes, all matching the expected decision. The figures below describe the December 11 run.
+
 [Combined inventory and driver evidence](results/coverage.tsv) | [Per-model scorecard](results/scorecard.json) | [Pinned public hall](https://github.com/di-omics/autonomous-lab-instruments/blob/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json)
 
 ## What ran

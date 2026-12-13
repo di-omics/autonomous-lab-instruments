@@ -126,7 +126,7 @@ async function load(){
   if(fixtures.has(f.id)||!f.modeled_operation||!f.model_assumptions||!f.seeded_episodes||!f.passed)throw Error('invalid simulation row');
   fixtures.set(f.id,f);
  }
- if(fixtures.size!==669)throw Error('simulation inventory');
+ if(fixtures.size!==775)throw Error('simulation inventory');
  const [header,...lines]=tsv.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
  state.titles=meta.aisles;state.groups=meta.aisles.map(()=>[]);
  state.rows=lines.map(values=>{
@@ -137,7 +137,7 @@ async function load(){
   if(!r.sim)throw Error('missing simulation');
   r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],r.sim.modeled_operation].join(' ').toLowerCase();return r;
  });
- if(state.rows.length!==669||new Set(state.rows.map(r=>r.hall_id)).size!==669)throw Error('coverage inventory');
+ if(state.rows.length!==775||new Set(state.rows.map(r=>r.hall_id)).size!==775)throw Error('coverage inventory');
  state.rows.sort((x,y)=>kinds.indexOf(x.coverage)-kinds.indexOf(y.coverage)||x.manufacturer.localeCompare(y.manufacturer)||x.model.localeCompare(y.model));
  state.rows.forEach(r=>state.groups[r.aisle].push(r));
  meta.aisles.forEach((name,i)=> $('aisle').add(new Option(pad(i)+'  '+name,i)));
