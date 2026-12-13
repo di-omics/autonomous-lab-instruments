@@ -2,71 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital twins · Instrument Hall</title>
-<meta name="description" content="Explore 775 catalog entries in 52 shared simulations. Replay six scripted challenges in the browser.">
-<meta property="og:title" content="Digital twins · Instrument Hall">
-<meta property="og:description" content="775 catalog entries, 52 shared simulation classes and six interactive examples. Synthetic results only.">
-<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/twins/card.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Instrument worlds | OpenRSI</title>
+<meta name="description" content="Explore a schematic lab, review software coverage and try a synthetic run across 775 catalog entries.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="OpenRSI | Instrument worlds">
+<meta property="og:description" content="Explore seven instruments in 3D. Search all 775 entries, run synthetic scenarios and inspect the software for each.">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/twins/card.png?v=white1">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Seven schematic instruments on three white laboratory benches">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/twins/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=white1">
+<script src="catalog.js" defer></script>
 <script src="engine.js" defer></script>
-<script src="showcase.js" defer></script>
-<script src="page.js" defer></script>
+<script src="instrument-view.js" defer></script>
+<script src="showcase.js?v=white1" defer></script>
+<script src="coverage.js?v=white1" defer></script>
+<script src="replay.js" defer></script>
+<script src="page.js?v=white1" defer></script>
 </head>
 <body>
-<a class="skip" href="#bench">Skip to the twins</a>
+<a class="skip" href="#bench">Skip to instrument search</a>
 <header>
- <a class="brand" href="../#hall"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m12 1 10 5.5L12 12 2 6.5Z M2 6.5v11L12 23l10-5.5v-11M12 12v11M2 12l10 5.5L22 12"/></svg>Instrument Hall</a>
- <nav><a href="../#hall">3D hall</a><a href="../drivers/">Drivers</a><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds">GitHub ↗</a></nav>
+ <a href="#gallery" class="brand" aria-label="OpenRSI instrument worlds home">
+ <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+  <path d="M2 9 16 2l14 7v14L16 30 2 23Z M2 9l14 7 14-7M16 16v14M2 16l14 7 14-7M9 5.5l14 7v14M23 5.5l-14 7v14"/>
+ </svg>OpenRSI</a>
+ <nav aria-label="Main"><a id="hallLink" href="#gallery">The hall</a><a id="mapLink" href="#coverage">Coverage</a><a id="methodLink" href="#results">Results</a></nav>
+ <button id="browse"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.35" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.9"/><path d="m13 13 5 5"/></svg> <span>Find an instrument</span><kbd>/</kbd></button>
 </header>
 <main>
- <section class="gallery" id="gallery" aria-label="Bench world demonstrations">
-  <div class="mast"><span class="sig">OpenRSI &nbsp; / &nbsp; Bench worlds</span><span class="flag">Simulation only</span></div>
-  <h1>Digital twins <span>for <b id="n">775</b> entries</span></h1>
-  <p class="intro">52 shared simulation classes. Try six familiar instruments below or <a href="#bench">search the full catalog</a>.</p>
-  <div id="examples" aria-label="Six interactive examples"></div>
-  <div class="transport">
-   <button id="runSix" disabled>Replay all six</button>
-   <span id="progress" role="status">Loading the examples…</span>
+<p id="loading" role="status">Opening the hall…</p>
+<div id="gallery" hidden>
+ <section id="exhibit" aria-label="Interactive hall">
+  <div class="viewport" id="viewport">
+   <iframe id="room" name="openrsi-embed" title="Model of seven instruments in a laboratory" hidden></iframe>
+   <canvas id="drawing" aria-label="Rotate the instrument drawing by dragging" hidden></canvas>
+   <div id="noDrawing" hidden>A 3D drawing is unavailable here. You can still explore the catalog and simulations.</div>
+   <button id="resetView" class="glass" hidden>Reset view</button>
   </div>
-  <div class="benchStats">
-   <div><strong id="score">…</strong> correct with feedback</div>
-   <div><strong id="fixed">…</strong> correct with a fixed script</div>
-   <div><strong>0</strong> hardware trials in this test</div>
+  <div id="tourControls">
+    <button id="previous" aria-label="Previous instrument">←</button>
+    <label><span class="sr">Tour stop</span><select id="tour"></select></label>
+    <button id="next" aria-label="Next instrument">→</button>
+    <span id="viewLabel"></span>
+    <button id="overview" hidden>Full hall</button>
   </div>
  </section>
- <div class="benchTitle"><h2>Explore a bench world</h2><a href="#gallery">See the six examples ↑</a></div>
- <section id="bench" aria-label="Run a twin">
-  <div class="pick">
-   <input type="search" id="q" placeholder="Search maker or model" aria-label="Search maker or model">
-   <select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select>
-   <select id="software" aria-label="Driver coverage"><option value="">All driver coverage</option></select>
-   <p id="count" role="status">Loading twins…</p>
-   <ul id="list"></ul>
-  </div>
-  <div class="stage" id="stage" tabindex="-1" hidden>
-   <div class="head"><div><h2 id="model"></h2><p id="sub"></p></div><button id="copy" title="Share this instrument, scenario and starting task" class="quiet">Copy link</button></div>
-   <div class="evidence"><span id="role"></span> <a id="source">Driver details ↗</a></div>
-   <p id="card"></p>
-   <div class="scene" aria-hidden="true">
-    <div class="zone"><span>Shelf</span><div class="slot" id="z0"></div></div><div class="zone"><span>Mover</span><div class="slot" id="z1"></div></div>
-    <div class="zone wide"><span id="machine"></span><div class="slot" id="z2"></div><div class="bar"><i id="bar"></i></div><em id="door"></em></div>
+ <aside id="intro">
+   <span class="eyebrow">The collection</span>
+   <h1>Instrument worlds</h1>
+   <p class="lede">Explore seven instruments in 3D or search all <strong id="total">775</strong> catalog entries. Each has a simulation drawn from one of 52 shared classes.</p>
+   <div id="stations" aria-label="Featured instruments"></div>
+   <div class="actions"><button id="runAll">Replay seven simulations</button><button class="textBtn" id="allEntries">Browse all 775 ↗</button></div>
+   <p id="replayNote" role="status"></p>
+ </aside>
+ <aside id="stage" hidden tabindex="-1">
+   <div class="head"><span class="eyebrow" id="maker"></span><button id="copy" class="textBtn">Copy link</button></div>
+   <h1 id="model"></h1>
+   <div id="category"></div>
+   <div class="tabs" aria-label="Instrument views">
+    <button id="sampleTab">Simulation</button><button id="codeTab">Software</button><button id="logTab">Run log</button>
    </div>
-   <p id="now" role="status"></p>
-   <div class="row"><button id="play" class="main">Show me a careful run</button><button id="again">Start over</button>
-    <label>Hidden problem <select id="case"></select></label></div>
-   <details open><summary>Or run it yourself</summary><div id="acts"></div></details>
-   <ol id="log"></ol>
-  </div>
- </section>
- <section class="text">
-  <div><h2>What a twin does</h2><p>It keeps state, takes time and refuses steps that make no sense, such as loading a closed centrifuge. Readings depend on what was loaded and run. Try six cases, from a normal run to a persistent fault. Copy link shares the starting task and the exact case.</p></div>
-  <div><h2>Where the model stops</h2><p>The six examples illustrate common equipment types. The drawings are schematic. Each entry shares the behavior of its instrument class. Readings, timing and faults are synthetic. Hardware validation is pending. For 21 instruments, a separate simulator also checks a documented protocol.</p></div>
-  <div><h2>What the test shows</h2><p>A script written for these cases solved all <b id="t"></b> trials. A fixed script that ignored feedback solved <b id="b"></b>, only the ones where nothing was wrong. <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download the table</a> · <a href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run it in Python</a></p></div>
- </section>
+   <section id="sample">
+    <label for="case">Scenario</label><select id="case"></select>
+    <div id="scenarioDesc"></div>
+    <div class="trace"><span id="phase">Ready</span><span id="clock"></span></div>
+    <div class="trace state"><span id="carrier"></span><span id="door"></span></div>
+    <progress max="1" value="0" id="bar" aria-label="Scripted replay progress"></progress>
+    <p id="now" role="status"></p>
+    <div class="actions"><button id="play">Watch a run</button><button id="again">New task</button></div>
+    <details id="manual"><summary>Try it yourself</summary><p id="task"></p><div id="acts"></div></details>
+   </section>
+   <section id="code" hidden>
+     <h2 id="role"></h2><p id="scope"></p>
+     <div id="evidenceCounts"></div>
+     <p id="missing"></p><a id="directory">Driver details ↗</a> &nbsp; <a id="source" target="_blank" rel="noopener">See the implementation ↗</a>
+     <p class="fine" id="protocol"></p>
+   </section>
+   <section id="logPanel" hidden><p id="emptyLog">A replay or a manual action will start the log.</p><ol id="log"></ol><button id="logReplay">Watch a run</button></section>
+   <p class="fine" id="drawingNote"></p>
+ </aside>
+</div>
+<section id="coverage" hidden>
+ <div class="eyebrow">Catalog coverage</div>
+ <h1>What has been tested?</h1>
+ <p class="lede">Each mark is one catalog entry. Select an aisle to browse its instruments or a mark to see the evidence.</p>
+ <div id="views"></div>
+ <div id="legend"></div>
+ <div id="matrix" role="group" aria-label="Coverage across 17 aisles"></div>
+ <div id="readout"><span id="hoverName"></span><button id="openMark">Inspect entry →</button></div>
+ <div class="foot"><p id="scopeNote"></p><a id="perEntry" href="../instrument-twins/bench_worlds/results/twins.tsv">Per-entry results ↗</a></div>
+</section>
+<section id="results" hidden>
+ <div class="eyebrow">Simulation results</div>
+ <h1>What the scripts did</h1>
+ <p class="lede">Six scenarios and four starting conditions for each of 775 entries. These runs use synthetic readings and timing.</p>
+ <div class="resultsGrid">
+  <article><h2>When to try again</h2><p>One script checked each reply and retried when needed. Another took one pass and reported the last reading. A third always stopped.</p><div id="comparisons"></div><p class="fine">A correct decision can mean reporting a verified reading or stopping when the evidence shows a persistent fault. These scores apply to the three scripts tested.</p></article>
+  <article><h2>What the tests cover</h2><div id="proofList"></div></article>
+ </div>
+ <div class="foot"><a id="scorecard" href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard ↗</a><a href="../instrument-twins/fleet/results/instrument_results.tsv">Reference trials ↗</a><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run in Python ↗</a><a href="#coverage">See coverage →</a></div>
+</section>
 </main>
+<footer><span><a href="../#hall">Instrument library</a> &nbsp; / &nbsp; <a href="../drivers/">Drivers</a></span><span>Simulation only</span><a id="repo" href="https://github.com/di-omics/autonomous-lab-instruments">Source on GitHub ↗</a></footer>
+<dialog id="catalog" aria-label="Search the instrument catalog">
+ <form method="dialog"><h2>Find an instrument</h2><button aria-label="Close search">Close</button></form>
+ <input id="q" type="search" aria-label="Maker, model or class" placeholder="Search by maker, model or class" autocomplete="off">
+ <div id="filters"><select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select><select id="software" aria-label="Software"><option value="">All software</option></select></div>
+ <div id="count" role="status"></div><ul id="list"></ul>
+</dialog>
 </body>
 </html>
