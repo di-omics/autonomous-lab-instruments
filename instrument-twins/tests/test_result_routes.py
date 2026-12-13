@@ -1,6 +1,6 @@
 """Exercise data-only routes on synthetic exports and mocked responses.
 
-There are 49 catalog IDs and 53 routes. Four NovoCyte entries expose both
+There are 64 catalog IDs and 68 routes. Four NovoCyte entries expose both
 a CSV column reader and an independent FCS identity check. The CSV and
 Insight parsers cannot identify an instrument. Captured file labels and
 host-supplied identity remain conditional. These checks cannot establish
@@ -20,7 +20,7 @@ from expansion.imaging import luxendo
 from fleet.backends import BackendRegistry
 from tests import test_fcs_identity as fcs, test_image_metadata as image
 from tests import test_sevenexcellence as meter, test_spectrum_metadata as spectrum
-from tests import test_trios_identity as trios
+from tests import test_result_tables as tables, test_trios_identity as trios
 
 
 CSV_IDS = {"agilent-novocyte-" + s for s in ("advanteon", "opteon", "penteon", "quanteon")}
@@ -50,6 +50,9 @@ def _insight_pair(check, key, read):
 
 def _export_pair(check, key, model, read):
     """Return only after a bound reader accepts a fixture and rejects a fault."""
+    if key in tables.MODELS:
+        tables.accept_and_reject(check, key, read)
+        return
     if key in fcs.MODELS:
         payload = fcs._TEXT.replace(b"CytoFLEX LX", model.encode())
         args = (fcs._header(payload), payload)
@@ -100,8 +103,9 @@ def synthetic_ids(registry):
     """Replay the exact registered routes, returning each covered data-only ID once."""
     check = unittest.TestCase()
     ids = {key for key in registry.entries if registry.describe(key)["coverage"] == "data_only"}
-    exports = set(fcs.MODELS) | set(spectrum.TERMS) | set(trios.MODELS) | set(MICROSCOPES) | {meter.HALL_ID}
-    check.assertEqual(len(exports), 42)
+    exports = (set(fcs.MODELS) | set(spectrum.TERMS) | set(trios.MODELS) | set(MICROSCOPES) | {meter.HALL_ID}
+               | set(tables.MODELS))
+    check.assertEqual(len(exports), 57)
     check.assertTrue(CSV_IDS <= set(fcs.MODELS))
     check.assertEqual(ids, exports | INSIGHT_IDS | {MUVI})
     completed = set()
@@ -138,4 +142,4 @@ def synthetic_ids(registry):
 
 class ResultRoutes(unittest.TestCase):
     def test_data_only_routes(self):
-        self.assertEqual(len(synthetic_ids(BackendRegistry())), 49)
+        self.assertEqual(len(synthetic_ids(BackendRegistry())), 64)

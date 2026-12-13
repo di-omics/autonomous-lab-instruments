@@ -271,7 +271,7 @@ def make_catalog(hall):
         status, exact, gaps = assess(row, refs, dossier, routes)
         open_rows = [r["id"] for r in refs if r["backend"]["level"] == "open_driver"]
         entry = dict(id=key, manufacturer=row["manufacturer"], model=row["model"], domain=row["domain"],
-                     inventory=row["inventory"], device_type=inst.get("device_type") or p.get("family", ""),
+                     inventory=row["inventory"], device_type=inst.get("device_type") or p.get("device_type") or p.get("family", ""),
                      interface_status=status, scope=SCOPES[status],
                      exact_external_contract_unresolved=status not in ("device_route_listed", "device_readback", "no_native_interface"),
                      hall_backend=row["hall_backend"], hall_open_driver_rows=open_rows, dossier_model_match=exact,
@@ -296,7 +296,7 @@ def make_catalog(hall):
         raise ValueError("Indexed driver occurrences differ from the pinned source")
     if Counter(r["id"] for r in hall["rows"]) != Counter(rid for e in result.values() for rid in e["source_rows"]):
         raise ValueError("Source row missing or duplicated")
-    if len(result) != 669 or len(instruments) != 553:
+    if len(result) != 775 or len(instruments) != 553:
         raise ValueError("Combined instrument count differs from the pinned registry")
     counts = Counter(e["interface_status"] for e in result.values())
     return dict(schema_version=1, public_hall_commit=HALL_PIN, public_hall_url=HALL_URL,

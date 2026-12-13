@@ -96,3 +96,22 @@ CHECKED += [
       scope="The published software images show save location and export. Obtain a native resistance export and a field dictionary.",
       access="Public supporting information", license="Vendor software")),
 ]
+
+ALLOTROPY = "https://github.com/Benchling-Open-Source/allotropy/tree/99469e2fd092934173e1937026dbf921c985e6c9/src/allotropy/parsers/"
+for _parser, _models in {
+        "agilent_tapestation_analysis": "agilent-4150-tapestation agilent-4200-tapestation",
+        "appbio_absolute_q": "thermo-fisher-scientific-quantstudio-absolute-q",
+        "beckman_vi_cell_xr": "beckman-coulter-vi-cell-xr",
+        "chemometec_nc_view": "chemometec-nucleocounter-nc-202",
+        "chemometec_nucleoview": "chemometec-nucleocounter-nc-200",
+        "luminex_intelliflex": "luminex-xmap-intelliflex",
+        "methodical_mind": "meso-scale-diagnostics-meso-quickplex-sq-120mm",
+        "msd_workbench": "meso-scale-diagnostics-meso-quickplex-sq-120",
+        "qiacuity_dpcr": "qiagen-qiacuity",
+        "revvity_matrix": "revvity-cellaca-mx revvity-cellometer-k2",
+        "thermo_fisher_nanodrop_one": "thermo-fisher-scientific-nanodrop-one thermo-fisher-scientific-nanodrop-onec",
+        "thermo_fisher_qubit4": "thermo-fisher-scientific-qubit-4-fluorometer"}.items():
+    CHECKED += [(_model, {"name": "allotropy " + _parser, "role": "file_parser", "url": ALLOTROPY + _parser,
+                          "scope": "Open parser for a result export from this instrument's software. No device control.",
+                          "access": "Public source. The owner exports the result file.", "license": "MIT"})
+                for _model in _models.split()]

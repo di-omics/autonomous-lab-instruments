@@ -11,6 +11,7 @@ from . import highres_identity, inheco_status, serial_identity, softmax_status
 from . import ufactory_identity, vantastar_status
 from . import bmg_status, palmsens_identity, preciseflex_identity
 from . import ot2_modules, ziath_identity
+from . import bench_sessions, result_tables, sbi_weight, shaker_serial
 
 
 DEVICE_KINDS = frozenset({"sdk_readback", "serial_readback", "tcp_readback"})
@@ -116,6 +117,15 @@ for _models, _fn, _scope in (
     for _key in _models:
         _register(_key, "export_identity", _fn,
                   f"Conditional {_scope} check. Requires a matching host export. No device access.")
+for _key, _q in bench_sessions.MODELS.items():
+    _register(_key, "sdk_readback", bench_sessions.read_session, _q.scope)
+for _key, _q in sbi_weight.MODELS.items():
+    _register(_key, "serial_readback", sbi_weight.read_weight, _q.scope)
+for _key, _scope in shaker_serial.MODELS.items():
+    _register(_key, "serial_readback", shaker_serial.read_shaker, _scope)
+for _key, _layout in result_tables.MODELS.items():
+    _register(_key, "export_identity", result_tables.read_result,
+              f"Conditional {_layout.name} check. Requires a host export and its run record. No device access.")
 
 
 def binding_for(hall_id: str) -> Optional[Binding]:

@@ -13,9 +13,9 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 from core.scenario import seed_for
-from . import biophysics, chemistry, circulators, cytometry, gap_readback, imaging, monitoring, plate_readers
+from . import biophysics, chemistry, circulators, core_lab, cytometry, gap_readback, imaging, monitoring, plate_readers
 
-PACKAGES = (biophysics, chemistry, circulators, cytometry, gap_readback, imaging, monitoring, plate_readers)
+PACKAGES = (biophysics, chemistry, circulators, core_lab, cytometry, gap_readback, imaging, monitoring, plate_readers)
 ROOT = Path(__file__).resolve().parents[1]
 HALL_PIN = "72eed81a29aa6abeb9f336df4bef75f9e5cb73cb"
 HALL_URL = "https://github.com/di-omics/autonomous-lab-instruments/blob/" + HALL_PIN + "/data/inventory.json"
@@ -72,7 +72,7 @@ def metric(expected, decision):
 
 def package_digest():
     digest = hashlib.sha256()
-    for path in sorted((ROOT / "expansion").rglob("*.py")):
+    for path in sorted([*(ROOT / "expansion").rglob("*.py"), core_lab.MODELS]):
         digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()
 
@@ -193,7 +193,7 @@ def coverage_rows(hall):
                                   for d in r["backend"].get("drivers", []) if d.get("url")})
         rows.append(dict(
             id=key, model=b.get("model") or p["model"], manufacturer=b.get("manufacturer") or p["manufacturer"],
-            inventory="public_hall" if b else "local_addition", domain=b.get("category") or pkg.__name__.split(".")[-1],
+            inventory="public_hall" if b else "local_addition", domain=b.get("category") or p.get("domain") or pkg.__name__.split(".")[-1],
             hall_backend=b.get("backend", ""), hall_backend_sources=" ".join(backend_sources),
             hall_twin_class=b.get("twin", ""), hall_hardware_class=b.get("hardware", ""),
             hall_gap_scope=interface_scope(b, public_rows) if b.get("backend") in ("none_found","vendor_software_only") else "",

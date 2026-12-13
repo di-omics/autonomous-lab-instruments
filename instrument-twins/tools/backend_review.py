@@ -170,7 +170,7 @@ def audit(registry, hall, claude, queue):
     _, replay = check_drivers(registry)
     paired = paired_ids(registry)
     entries = registry.entries
-    ensure(len(entries) == 669, "review the scope if the Hall changes")
+    ensure(len(entries) == 775, "review the scope if the Hall changes")
     reconcile(json.loads(hall.read_text())["instruments"], "id", entries, "Hall")
     partners = reconcile(table(claude / "LEDGER.tsv"), "hall_id", entries, "Claude")
     notes = verify_dossiers(claude, partners)

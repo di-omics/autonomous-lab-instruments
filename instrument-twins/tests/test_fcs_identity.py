@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from expansion import core_lab
 from datetime import datetime, timezone
 from pathlib import Path
 import unittest
@@ -37,8 +38,10 @@ class IdentityTests(unittest.TestCase):
     def test_models_match_catalog_and_round_trip(self):
         source = Path(__file__).resolve().parents[1] / "fleet/interfaces/catalog.json"
         rows = json.loads(source.read_text())["instruments"]
+        # Core-lab cytometers join this reader once a real export shows their $CYT label.
+        waiting = {p["id"] for p in core_lab.PROFILES}
         self.assertEqual(MODELS, {i: row["model"] for i, row in rows.items()
-                                  if row["reference_family"] == "cytometry"})
+                                  if row["reference_family"] == "cytometry" and i not in waiting})
         for hall_id, model in MODELS.items():
             with self.subTest(hall_id=hall_id):
                 text = _TEXT.replace(b"CytoFLEX LX", model.encode())

@@ -1,5 +1,5 @@
 {
-  "always_accept_after_wait_passed": 21408,
+  "always_accept_after_wait_passed": 24800,
   "by_instrument": {
     "10x-genomics-chromium-x": {
       "counterfactual_pass": true,
@@ -98,6 +98,38 @@
       }
     },
     "3dhistech-pannoramic-250-flash-iii": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "abberior-stedycon": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -354,6 +386,38 @@
       }
     },
     "agilent-405-ts": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "agilent-4150-tapestation": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -674,6 +738,38 @@
       }
     },
     "agilent-8890-gc-with-5977c-msd": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "agilent-ariamx": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -1953,6 +2049,70 @@
         }
       }
     },
+    "agilent-seahorse-xf-hs-mini": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "agilent-seahorse-xf-pro": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "agilent-synergy-h1": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -2178,6 +2338,102 @@
       }
     },
     "akoya-biosciences-phenoimager-ht": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "alit-countstar-mira-fl": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "alit-countstar-mira-fl-plus": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "alit-countstar-mira-fl-pro": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -2593,6 +2849,38 @@
         }
       }
     },
+    "araceli-biosciences-endeavor-ultra": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "artel-mvs-multichannel-verification-system": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -2690,6 +2978,38 @@
       }
     },
     "asynt-illumin8": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "avidity-science-duo": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -2882,6 +3202,38 @@
       }
     },
     "axion-biosystems-omni-pro-12": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "azenta-life-sciences-a220-cryogenic-freezer": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -3585,6 +3937,38 @@
         }
       }
     },
+    "beckman-coulter-avanti-j-26-xpi": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "beckman-coulter-biolector-xt": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -4226,6 +4610,38 @@
       }
     },
     "beckman-coulter-vi-cell-blu": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "beckman-coulter-vi-cell-xr": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -5601,6 +6017,38 @@
         }
       }
     },
+    "bruker-isolight": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "bruker-lcs-spim": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -6305,6 +6753,38 @@
         }
       }
     },
+    "cell-microsystems-casy": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "cephla-squid": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -6337,7 +6817,103 @@
         }
       }
     },
+    "chemometec-nucleocounter-nc-200": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "chemometec-nucleocounter-nc-202": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "chemometec-nucleocounter-nc-3000": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "chemometec-xcytomatic-40": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -6721,6 +7297,70 @@
         }
       }
     },
+    "corning-axygen-gel-documentation-system": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "corning-axygen-maxygene-ii": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "covaris-le220-plus": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -6977,6 +7617,102 @@
         }
       }
     },
+    "curiox-biosystems-pluto-alpha": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "curiox-biosystems-pluto-lt": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "custom-biogenic-systems-v-1500-ab": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "cytek-biosciences-aurora": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -7010,6 +7746,38 @@
       }
     },
     "cytena-c-station": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "cytena-cellcyte-x": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -7106,6 +7874,70 @@
       }
     },
     "cytiva-akta-pure": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "cytiva-amersham-imagequant-800": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "cytiva-amersham-typhoon": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -7425,7 +8257,71 @@
         }
       }
     },
+    "deepcell-rem-i": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "diagenode-bioruptor-pico": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "discover-echo-revolve": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -7553,7 +8449,135 @@
         }
       }
     },
+    "element-biosciences-aviti24": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "elemental-machines-platform": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "eppendorf-biospectrometer-fluorescence": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "eppendorf-centrifuge-5910-ri": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "eppendorf-centrifuge-5920-r": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -7649,7 +8673,167 @@
         }
       }
     },
+    "eppendorf-galaxy-170-s": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "eppendorf-himac-cr22n": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "eppendorf-mastercycler-nexus-gradient": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "eppendorf-mastercycler-x40": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "eppendorf-mastercycler-x50": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "eppendorf-new-brunswick-innova-42": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -7714,6 +8898,38 @@
       }
     },
     "evident-scanr": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "exodus-bio-exodus-h-600": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -8322,6 +9538,38 @@
       }
     },
     "getinge-micro-matrix": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "gilson-platemaster": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -11649,7 +12897,199 @@
         }
       }
     },
+    "leica-microsystems-dmi1": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "leica-microsystems-mica": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "leica-microsystems-thunder-imager-3d-live-cell": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "li-cor-atlas-imager": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "li-cor-d-digit": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "li-cor-odyssey-classic": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "li-cor-odyssey-f": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -12065,6 +13505,38 @@
         }
       }
     },
+    "luminex-xmap-intelliflex": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "malvern-panalytical-aeris": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -12449,6 +13921,70 @@
         }
       }
     },
+    "malvern-panalytical-wavesystem": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "malvern-panalytical-zetasizer-ultra": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "martin-christ-alpha-2-4-lscbasic": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -12546,6 +14082,38 @@
       }
     },
     "medilumine-prism-swir": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "meso-scale-diagnostics-meso-quickplex-sq-120": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -13186,6 +14754,166 @@
       }
     },
     "micronic-tube-handler-ht700": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "milliporesigma-milli-q-iq-7003": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "miltenyi-biotec-automacs-pro-separator": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "miltenyi-biotec-gentlemacs-octo-dissociator-with-heaters": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "miltenyi-biotec-macsquant-analyzer-16": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "miltenyi-biotec-macsquant-tyto": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -15041,7 +16769,103 @@
         }
       }
     },
+    "phcbi-mco-170aicuvdl": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "pioreactor-pioreactor-20ml": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "promega-glomax-discover": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "promega-maxwell-rsc": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -15106,6 +16930,102 @@
       }
     },
     "proteinsimple-maurice": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "qiagen-qiacube-connect": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "qiagen-qiacuity": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "qiagen-qiaxcel-connect": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -15457,7 +17377,135 @@
         }
       }
     },
+    "quanterix-simoa-microplate-shaker": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "quanterix-simoa-microplate-washer": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "quanterix-simoa-sr-x": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "radleys-reactor-ready-flex-lab-reactor": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "refeyn-twomp": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -15522,6 +17570,134 @@
       }
     },
     "revvity-cellaca-mx": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "revvity-cellometer-ascend": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "revvity-cellometer-auto-2000": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "revvity-cellometer-k2": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "revvity-chemagic-360": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -15618,6 +17794,38 @@
       }
     },
     "revvity-envision-nexus": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "revvity-flexdrop-plus": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -15937,6 +18145,38 @@
         }
       }
     },
+    "revvity-omni-bead-ruptor-elite": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "revvity-opera-phenix-plus": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -16225,6 +18465,134 @@
         }
       }
     },
+    "rwd-life-science-dsc-810": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "rwd-life-science-minux-fs800": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "rwd-life-science-minux-s710": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "samplix-xdrop": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "san-diego-instruments-pas-hc": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -16322,6 +18690,70 @@
       }
     },
     "sartorius-compact-select": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "sartorius-cubis-ii-mca225s": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "sartorius-cubis-ii-mca6202s": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -16738,6 +19170,38 @@
       }
     },
     "sartorius-octet-rh96": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "sartorius-secura-224-1s": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -17409,6 +19873,102 @@
         }
       }
     },
+    "sony-biotechnology-id7000": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "sony-biotechnology-ma900": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "sony-biotechnology-sh800s": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "sophion-bioscience-qpatch-ii": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -17506,6 +20066,38 @@
       }
     },
     "spt-labtech-apricot-dc1": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "spt-labtech-apricot-s2": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -17730,6 +20322,38 @@
       }
     },
     "spt-labtech-dragonfly-discovery": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "spt-labtech-firefly": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -18465,6 +21089,38 @@
         }
       }
     },
+    "tecan-duo-digital-dispenser": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "tecan-fluent": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -18721,6 +21377,38 @@
         }
       }
     },
+    "tecan-spark-cyto": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "tecan-te-shake": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -18850,6 +21538,38 @@
       }
     },
     "teledyne-isco-combiflash-nextgen-300": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "telesis-bio-bioxp": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -19073,6 +21793,38 @@
         }
       }
     },
+    "thermo-fisher-scientific-attune-cytpix": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "thermo-fisher-scientific-attune-nxt-flow-cytometer": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -19170,6 +21922,70 @@
       }
     },
     "thermo-fisher-scientific-cellinsight-cx7-lzr-pro": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-countess-ii-fl": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-cryoextra-ce8140": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -19585,6 +22401,102 @@
         }
       }
     },
+    "thermo-fisher-scientific-e-gel-power-snap": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-evos-m5000": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-evos-m7000": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "thermo-fisher-scientific-heracell-vios-160i-250i": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -19649,7 +22561,71 @@
         }
       }
     },
+    "thermo-fisher-scientific-iblot-2": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "thermo-fisher-scientific-iblot-3-western-blot-transfer-system": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-ibright-fl1500": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -19777,7 +22753,71 @@
         }
       }
     },
+    "thermo-fisher-scientific-kingfisher-plasmidpro-maxi": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "thermo-fisher-scientific-kingfisher-presto": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-maxq-8000": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -19905,6 +22945,134 @@
         }
       }
     },
+    "thermo-fisher-scientific-nanodrop-one": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-nanodrop-onec": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-neon-nxt": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-neon-transfection-system": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "thermo-fisher-scientific-powerease-touch-power-supply": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -20001,6 +23169,102 @@
         }
       }
     },
+    "thermo-fisher-scientific-quantstudio-6-flex": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-quantstudio-absolute-q": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-qubit-4-fluorometer": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "thermo-fisher-scientific-savant-speedvac-spd2030": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -20065,7 +23329,71 @@
         }
       }
     },
+    "thermo-fisher-scientific-solaris-4000": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "thermo-fisher-scientific-sorvall-legend-micro-21r": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thermo-fisher-scientific-sorvall-lynx-4000": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -20226,6 +23554,38 @@
       }
     },
     "thermo-scientific-teleshake-1536": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
+    "thrive-bioscience-cellassist-50": {
       "counterfactual_pass": true,
       "scenarios": {
         "nominal": {
@@ -21185,6 +24545,38 @@
         }
       }
     },
+    "yokogawa-cq1": {
+      "counterfactual_pass": true,
+      "scenarios": {
+        "nominal": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 16,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "persistent": {
+          "always_accept_after_wait_passed": 0,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 16,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        },
+        "transient": {
+          "always_accept_after_wait_passed": 16,
+          "episodes": 16,
+          "false_accepts": 0,
+          "inspect_once_passed": 0,
+          "inspections": 32,
+          "passed": 16,
+          "unnecessary_holds": 0
+        }
+      }
+    },
     "yolink-smart-power-strip": {
       "counterfactual_pass": true,
       "scenarios": {
@@ -21410,21 +24802,21 @@
       }
     }
   },
-  "counterfactual_pass": 669,
-  "environment_sources_sha256": "61c69ddb89fa9e5a92737e8765e7346eb3186dc423cb4f6d0a854cdcd47d8251",
-  "episodes": 32112,
-  "episodes_jsonl_sha256": "7db262e758dac07f8f34920604afb35f51697e6c3a2977316ccd2514fcf3b933",
+  "counterfactual_pass": 775,
+  "environment_sources_sha256": "484ae2896961cd5f8c162a4d607ed19b682127efea489f453c8a206e2bac9ac8",
+  "episodes": 37200,
+  "episodes_jsonl_sha256": "6692165be62d4f1d0c717d42e9792e7e62a8cf18338b894d031a19a6ec324f7b",
   "false_accepts": 0,
-  "fixture_families": 91,
+  "fixture_families": 110,
   "hardware_runs": 0,
-  "input_inventory_sha256": "657c43b56060d26dc2d9318854f34d83cc7cd4d7818a547eb42c007492e80614",
-  "inspect_once_passed": 21408,
-  "inspections": 53520,
-  "instruments": 669,
-  "interface_catalog_sha256": "5581390c2ae79d4a93693d3ede65c2715443c344f0a960a78408fe1a2aac9af1",
+  "input_inventory_sha256": "bb3c2dcfc331ee4ad904054ed54dc34bd49da1ce26c1e878947dfd4d822d0720",
+  "inspect_once_passed": 24800,
+  "inspections": 62000,
+  "instruments": 775,
+  "interface_catalog_sha256": "552dd05893e14c6d1f8ca8fe471e1be775d46984908321a7e48bdb103f18b021",
   "label": "SYNTHETIC",
-  "passed": 32112,
-  "passed_instruments": 669,
+  "passed": 37200,
+  "passed_instruments": 775,
   "python_version": "3.9.6",
   "scenarios": [
     "nominal",

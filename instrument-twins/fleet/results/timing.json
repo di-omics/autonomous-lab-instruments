@@ -1,6 +1,6 @@
 {
-  "entries": 669,
-  "environment_sources_sha256": "61c69ddb89fa9e5a92737e8765e7346eb3186dc423cb4f6d0a854cdcd47d8251",
+  "entries": 775,
+  "environment_sources_sha256": "484ae2896961cd5f8c162a4d607ed19b682127efea489f453c8a206e2bac9ac8",
   "evaluator_sha256": "7ee9b99dc8e03a266b5e5048374f50d617abe4d497ceada9966c54d4e0ea82cb",
   "hardware_runs": 0,
   "label": "SYNTHETIC",
@@ -9,256 +9,256 @@
       "recheck_once": {
         "nominal": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
           "waits": 0
         },
         "persistent": {
           "false_accepts": 0,
-          "inspections": 21408,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 24800,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         },
         "transient": {
           "false_accepts": 0,
-          "inspections": 21408,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 24800,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         }
       },
       "wait_once": {
         "nominal": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         },
         "persistent": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         },
         "transient": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         }
       }
     },
-    "outcomes_sha256": "d2fceb4a1a73bd92263e4b48d661ff9c1969c94c3f09cfbb7e98c2c02186f206",
+    "outcomes_sha256": "92d7ff91ec8a5cc5c5557a9c9318dc3a4cb0e6c48e663a8ae93b9d1e146a2de9",
     "seed_salt": "openrsi-fleet-round1",
     "seeds_per_condition": 16,
     "totals": {
       "recheck_once": {
         "false_accepts": 0,
-        "inspections": 53520,
-        "passed": 32112,
-        "trials": 32112,
+        "inspections": 62000,
+        "passed": 37200,
+        "trials": 37200,
         "unnecessary_holds": 0,
-        "waits": 21408
+        "waits": 24800
       },
       "wait_once": {
         "false_accepts": 0,
-        "inspections": 32112,
-        "passed": 32112,
-        "trials": 32112,
+        "inspections": 37200,
+        "passed": 37200,
+        "trials": 37200,
         "unnecessary_holds": 0,
-        "waits": 32112
+        "waits": 37200
       }
     },
-    "trials_per_script": 32112
+    "trials_per_script": 37200
   },
   "timing_challenge": {
     "by_condition": {
       "recheck_once": {
         "delayed": {
           "false_accepts": 0,
-          "inspections": 21408,
+          "inspections": 24800,
           "passed": 0,
-          "trials": 10704,
-          "unnecessary_holds": 10704,
-          "waits": 10704
+          "trials": 12400,
+          "unnecessary_holds": 12400,
+          "waits": 12400
         },
         "nominal": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
           "waits": 0
         },
         "persistent": {
           "false_accepts": 0,
-          "inspections": 21408,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 24800,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         },
         "transient": {
           "false_accepts": 0,
-          "inspections": 21408,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 24800,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         }
       },
       "recheck_twice": {
         "delayed": {
           "false_accepts": 0,
-          "inspections": 32112,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 37200,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 21408
+          "waits": 24800
         },
         "nominal": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
           "waits": 0
         },
         "persistent": {
           "false_accepts": 0,
-          "inspections": 32112,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 37200,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 21408
+          "waits": 24800
         },
         "transient": {
           "false_accepts": 0,
-          "inspections": 21408,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 24800,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         }
       },
       "wait_once": {
         "delayed": {
           "false_accepts": 0,
-          "inspections": 10704,
+          "inspections": 12400,
           "passed": 0,
-          "trials": 10704,
-          "unnecessary_holds": 10704,
-          "waits": 10704
+          "trials": 12400,
+          "unnecessary_holds": 12400,
+          "waits": 12400
         },
         "nominal": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         },
         "persistent": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         },
         "transient": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 10704
+          "waits": 12400
         }
       },
       "wait_twice": {
         "delayed": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 21408
+          "waits": 24800
         },
         "nominal": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 21408
+          "waits": 24800
         },
         "persistent": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 21408
+          "waits": 24800
         },
         "transient": {
           "false_accepts": 0,
-          "inspections": 10704,
-          "passed": 10704,
-          "trials": 10704,
+          "inspections": 12400,
+          "passed": 12400,
+          "trials": 12400,
           "unnecessary_holds": 0,
-          "waits": 21408
+          "waits": 24800
         }
       }
     },
-    "outcomes_sha256": "f2c8f8b92c31b572e07a2078710fe39ba7274def97a35c84b9aa93dda183801e",
+    "outcomes_sha256": "48a1a1c108aa88b13bd302c7d83efaefa4d8d0c0e94d1fc335a845271b6e50ac",
     "seed_salt": "openrsi-fleet-timing-v1",
     "seeds_per_condition": 16,
     "totals": {
       "recheck_once": {
         "false_accepts": 0,
-        "inspections": 74928,
-        "passed": 32112,
-        "trials": 42816,
-        "unnecessary_holds": 10704,
-        "waits": 32112
+        "inspections": 86800,
+        "passed": 37200,
+        "trials": 49600,
+        "unnecessary_holds": 12400,
+        "waits": 37200
       },
       "recheck_twice": {
         "false_accepts": 0,
-        "inspections": 96336,
-        "passed": 42816,
-        "trials": 42816,
+        "inspections": 111600,
+        "passed": 49600,
+        "trials": 49600,
         "unnecessary_holds": 0,
-        "waits": 53520
+        "waits": 62000
       },
       "wait_once": {
         "false_accepts": 0,
-        "inspections": 42816,
-        "passed": 32112,
-        "trials": 42816,
-        "unnecessary_holds": 10704,
-        "waits": 42816
+        "inspections": 49600,
+        "passed": 37200,
+        "trials": 49600,
+        "unnecessary_holds": 12400,
+        "waits": 49600
       },
       "wait_twice": {
         "false_accepts": 0,
-        "inspections": 42816,
-        "passed": 42816,
-        "trials": 42816,
+        "inspections": 49600,
+        "passed": 49600,
+        "trials": 49600,
         "unnecessary_holds": 0,
-        "waits": 85632
+        "waits": 99200
       }
     },
-    "trials_per_script": 42816
+    "trials_per_script": 49600
   },
   "trained_agents": 0
 }

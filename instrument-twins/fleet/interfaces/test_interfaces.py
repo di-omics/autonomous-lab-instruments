@@ -73,7 +73,7 @@ class InterfaceRegisterTests(unittest.TestCase):
         self.assertEqual(len(source_ids), self.catalog["indexed_hall_rows"])
         self.assertEqual(n_hall_refs, self.catalog["hall_driver_occurrences"])
         self.assertEqual((len(self.entries), len(source_ids), n_hall_refs, n_plr, n_sources),
-                         (669, 706, 1217, 212, 3504))
+                         (775, 706, 1217, 212, 3504))
 
     def test_narrow_interfaces_keep_their_scope(self):
         scopes = {
