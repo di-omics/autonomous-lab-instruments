@@ -39,7 +39,7 @@ def _fix(value):
 
 
 def _number(value):
-    return type(value) in (int, float) and math.isfinite(value)
+    return (type(value) is int and abs(value) <= 2**53 - 1) or (type(value) is float and math.isfinite(value))
 
 
 class BenchWorld:
@@ -90,6 +90,8 @@ class BenchWorld:
     def _bring(self, _):
         if self.mover:
             return {"error": "the mover is already holding a carrier"}
+        if self.occupied == self.task["carrier"]:
+            return {"error": "the requested carrier is already loaded"}
         self._brought += 1
         wrong = self._case == "wrong_carrier" and self._brought == 1
         self.mover = self._other if wrong else self.task["carrier"]
@@ -172,7 +174,8 @@ class BenchWorld:
             old = "ref-earlier" if self.spec["kind"] == "identity" else self.task["expected"]
             return {"run": self.run - 1, "carrier": "ref-earlier", "value": old}
         self._seen = dict(self._result)
-        if not self.agrees(self._seen["value"]) and self.run not in self._bad:
+        if (self._seen["carrier"] == self.task["carrier"] and self._setting == self.task["setting"]
+                and not self.agrees(self._seen["value"]) and self.run not in self._bad):
             self._bad.append(self.run)
         return dict(self._result)
 
@@ -203,6 +206,7 @@ class BenchWorld:
     def _report(self, value):
         seen = self._seen
         good = (seen is not None and seen["run"] == self.run and seen["carrier"] == self.task["carrier"]
+                and self._setting == self.task["setting"]
                 and value == seen["value"] and self.agrees(value) and self._case != "instrument_fault")
         return self._end(good, "pass" if good else "wrong_report")
 

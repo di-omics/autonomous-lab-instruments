@@ -2,22 +2,30 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); }, data, classes, pick, world, timer, last = null, seed = 0;
   var NAMES = { nominal: 'Nothing wrong', latch: 'Door needs a second try', slow: 'Slow run', wrong_carrier: 'Wrong carrier', stale_result: 'Old result first', instrument_fault: 'Instrument fault' };
-  var DRIVER = ['No driver yet', 'Reads exported results', 'Device reader available'], params = new URLSearchParams(location.search);
+  var DRIVER = ['No dedicated adapter', 'File reader only', 'Device code · hardware unverified'], params = new URLSearchParams(location.search);
   function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
   function show(v, unit) { return v === null || v === undefined ? 'no reading' : typeof v === 'number' ? (+v.toFixed(3)).toLocaleString('en-US') + ' ' + unit : v; }
   function words(op) { op = op.replace(/_/g, ' '); return op.charAt(0).toUpperCase() + op.slice(1); }
   function label(a) { var o = world.spec.operations; return { bring: 'Bring carrier', 'return': 'Put carrier back', wait: 'Wait', status: 'Check status', report: 'Report last reading', hold: 'Stop and ask for help' }[a] || words(o[a]); }
   function list() {
-    var q = $('q').value.trim().toLowerCase().split(/\s+/), a = $('aisle').value, hits = data.twins.filter(function (t) { var s = (t[1] + ' ' + t[2] + ' ' + classes[t[4]].name).toLowerCase(); return (a === '' || t[3] === +a) && q.every(function (w) { return s.indexOf(w) >= 0; }); });
+    var q = $('q').value.trim().toLowerCase().split(/\s+/), a = $('aisle').value, hits = data.twins.filter(function (t) { var s = (t[0] + ' ' + t[1] + ' ' + t[2] + ' ' + classes[t[4]].name).toLowerCase(); return (a === '' || t[3] === +a) && q.every(function (w) { return s.indexOf(w) >= 0; }); });
     $('count').textContent = hits.length + (hits.length === 1 ? ' twin' : ' twins'); $('list').textContent = '';
     hits.slice(0, 120).forEach(function (t) { var li = el('li'), b = el('button', t[2]); b.appendChild(el('small', t[1])); if (pick && pick[0] === t[0]) b.setAttribute('aria-current', 'true'); b.onclick = function () { choose(t); }; li.appendChild(b); $('list').appendChild(li); });
     if (hits.length > 120) $('list').appendChild(el('li', 'Search to see the other ' + (hits.length - 120) + '.'));
   }
-  function choose(t, play) { pick = t; seed = 0; history.replaceState(null, '', '?i=' + encodeURIComponent(t[0])); list(); restart(); if (play) careful(); }
+  function choose(t, play, startSeed) {
+    pick = t; seed = startSeed || 0; list(); restart(); if (play) careful();
+  }
+  function url(reveal) {
+    var query = new URLSearchParams({ i: pick[0], seed: String(seed) });
+    if (reveal || $('case').value !== 'surprise') query.set('case', world._case);
+    return location.origin + location.pathname + '?' + query.toString();
+  }
   function kase() { var c = $('case').value; return c === 'surprise' ? BenchTwin.CASES[Math.floor(Math.random() * BenchTwin.CASES.length)] : c; }
   function restart(k) {
     clearInterval(timer); timer = null; last = null; world = new BenchTwin.World(pick[0], classes[pick[4]], seed, k || kase());
-    var c = world.task, s = world.spec; $('stage').hidden = false; $('model').textContent = pick[2]; $('sub').textContent = pick[1] + ' · ' + s.name + ' twin · ' + DRIVER[pick[5]];
+    history.replaceState(null, '', url(false));
+    var c = world.task, s = world.spec; $('stage').hidden = false; $('model').textContent = pick[2]; $('sub').textContent = pick[1] + ' · ' + s.name + ' class simulation · ' + DRIVER[pick[5]] + (pick[6] ? ' · Separate protocol twin' : '');
     $('card').textContent = 'Task: use ' + s.carrier + ' ' + c.carrier + (c.setting !== null ? ', set ' + show(c.setting, c.unit) : '') + '. Expect ' + (c.tolerance === null ? 'the same label back.' : s.quantity + ' of ' + show(c.expected, c.unit) + ', within ' + (show(c.tolerance, c.unit) + '.').replace('..', '.'));
     $('machine').textContent = s.name; $('log').textContent = ''; $('acts').textContent = '';
     ['bring', 'open', 'load', 'close', 'start', 'wait', 'status', 'read', 'stop', 'unload', 'return', 'report', 'hold'].forEach(function (a) { var b = el('button', label(a)); b.onclick = function () { act(a, a === 'start' ? c.setting : a === 'wait' ? c.seconds : a === 'report' ? last : null); }; $('acts').appendChild(b); });
@@ -47,7 +55,7 @@
     else say(label(a) + ': ' + text); draw();
   }
   function careful() {
-    var k = kase(), log = BenchTwin.scripted(new BenchTwin.World(pick[0], classes[pick[4]], seed, k)).log, i = 0, fast = params.get('fast') === '1'; restart(k);
+    var k = world._case, log = BenchTwin.scripted(new BenchTwin.World(pick[0], classes[pick[4]], seed, k)).log, i = 0, fast = params.get('fast') === '1'; restart(k);
     if (fast) { log.forEach(function (s) { act(s.action, s.value); }); return; }
     timer = setInterval(function () { var s = log[i++]; if (i >= log.length) { clearInterval(timer); timer = null; } act(s.action, s.value); }, 420); draw();
   }
@@ -57,9 +65,12 @@
     $('n').textContent = m.instruments; $('t').textContent = f(m.trials_per_policy); $('b').textContent = f(m.correct.blind);
     data.aisles.forEach(function (a, i) { var o = el('option', a); o.value = i; $('aisle').appendChild(o); });
     [['surprise', 'Surprise me']].concat(BenchTwin.CASES.map(function (c) { return [c, NAMES[c]]; })).forEach(function (c) { var o = el('option', c[1]); o.value = c[0]; $('case').appendChild(o); });
-    if (NAMES[params.get('case')]) $('case').value = params.get('case');
+    if (BenchTwin.CASES.indexOf(params.get('case')) >= 0) $('case').value = params.get('case');
     $('q').oninput = $('aisle').onchange = list; $('again').onclick = function () { seed++; restart(); }; $('play').onclick = careful; $('case').onchange = function () { restart(); };
-    $('copy').onclick = function () { var b = this, u = location.origin + location.pathname + '?i=' + encodeURIComponent(pick[0]); navigator.clipboard.writeText(u).then(function () { b.textContent = 'Copied'; }, function () { prompt('Copy this link', u); }); setTimeout(function () { b.textContent = 'Copy link'; }, 1600); };
-    var want = params.get('i'); choose(data.twins.filter(function (t) { return t[0] === want; })[0] || data.twins.filter(function (t) { return t[0] === 'opentrons-flex'; })[0], params.get('play') === '1');
+    $('copy').onclick = function () { var b = this, u = url(true); if (!navigator.clipboard) { prompt('Copy this link', u); return; } navigator.clipboard.writeText(u).then(function () { b.textContent = 'Copied'; }, function () { prompt('Copy this link', u); }); setTimeout(function () { b.textContent = 'Copy link'; }, 1600); };
+    var want = params.get('i') || 'opentrons-flex', selected = data.twins.find(function (t) { return t[0] === want; });
+    if (!selected) { list(); $('count').textContent = 'Unknown instrument. Choose a twin below.'; return; }
+    var startSeed = Number(params.get('seed'));
+    choose(selected, params.get('play') === '1', Number.isSafeInteger(startSeed) && startSeed >= 0 && startSeed < 1e9 ? startSeed : 0);
   }).catch(fail);
 })();

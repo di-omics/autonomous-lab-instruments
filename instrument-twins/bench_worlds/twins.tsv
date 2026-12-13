@@ -344,7 +344,7 @@ hiperistaltic-hiperistaltic	pressure_control
 horiba-duetta	spectrometry
 horiba-partica-la-960v2	particle_sizing
 hse-ag-evifluor-duo	photometry
-huber-petite-fleur	synthesis
+huber-petite-fleur	fluid_control
 hudson-robotics-platecrane-ex	moving
 idexx-procyte-dx	clinical_analysis
 ika-microstar-7-5-control	shaking
@@ -460,7 +460,7 @@ micronic-dr710	scanning
 micronic-push-cap-capper-cp600	plate_processing
 micronic-rd235	scanning
 micronic-screw-cap-recapper-cs700	plate_processing
-micronic-tube-handler-ht700	cytometry
+micronic-tube-handler-ht700	moving
 milliporesigma-milli-q-iq-7003	water
 miltenyi-biotec-automacs-pro-separator	cell_separation
 miltenyi-biotec-gentlemacs-octo-dissociator-with-heaters	dissociation
@@ -631,7 +631,7 @@ spt-labtech-apricot-s2	pipetting
 spt-labtech-arktic	storage
 spt-labtech-biomicrolab-labelpro	plate_processing
 spt-labtech-biomicrolab-volumecheck-384	material_testing
-spt-labtech-biomicrolab-xl20	cytometry
+spt-labtech-biomicrolab-xl20	moving
 spt-labtech-compiler	storage
 spt-labtech-compound	storage
 spt-labtech-dragonfly-discovery	dispensing

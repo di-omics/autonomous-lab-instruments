@@ -29,7 +29,7 @@ heating|Heating or cooling module|plate|setting|block temperature|deg C|4 25 60|
 shaking|Shaker|plate|setting|shaking speed|rpm|200 500 1000|0.03 0|60|slipping drive|-0.25 0|unlock_plate load_plate lock_plate start_shaking read_speed stop_shaking unload_plate
 centrifugation|Centrifuge|balanced rotor load|setting|relative force|x g|300 1000 3000|0.03 0|300|drive speed shortfall|-0.25 0|open_lid load_rotor close_lid spin read_force stop_spin unload_rotor
 storage|Automated store|rack|identity|item at the port|id|0 0 0|0 0|45|unreadable position|0 0|open_port present_item close_port cycle_inventory read_inventory stop_cycle retrieve_item
-moving|Arm or rail|plate|identity|carrier at the target|id|0 0 0|0 0|15|target sensor sees nothing|0 0|open_gripper grip_plate confirm_grip move_to_target read_target_sensor stop_motion release_plate
+moving|Carrier transport|carrier|identity|carrier at the target|id|0 0 0|0 0|15|target sensor sees nothing|0 0|open_gripper grip_carrier confirm_grip move_to_target read_target_sensor stop_motion release_carrier
 plate_processing|Plate processing station|plate|identity|processed plate|id|0 0 0|0 0|20|process check never confirms|0 0|open_station load_plate close_station process_plate read_process_check stop_process unload_plate
 scanning|Code reader|labeled card|identity|decoded label|id|0 0 0|0 0|3|label never decodes|0 0|clear_view present_label aim scan read_code stop_scan remove_label
 weighing|Balance|check weight|sample|mass|g|1 20 100|0 0.002|8|span drift|0 0.05|open_draft_shield place_weight close_draft_shield weigh read_weight cancel_weighing remove_weight

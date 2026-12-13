@@ -31,7 +31,7 @@ var BenchTwin = (function () {
     this.occupied = this.mover = this._result = this._seen = this._setting = this.outcome = null;
   }
   var act = {
-    bring: function (w) { if (w.mover) return { error: 'the mover is already holding a carrier' }; w._brought++; w.mover = w._case === 'wrong_carrier' && w._brought === 1 ? w._other : w.task.carrier; return { scanned: w.mover }; },
+    bring: function (w) { if (w.mover) return { error: 'the mover is already holding a carrier' }; if (w.occupied === w.task.carrier) return { error: 'the requested carrier is already loaded' }; w._brought++; w.mover = w._case === 'wrong_carrier' && w._brought === 1 ? w._other : w.task.carrier; return { scanned: w.mover }; },
     'return': function (w) { if (!w.mover) return { error: 'the mover is empty' }; w.mover = null; return {}; },
     open: function (w) { if (w.running) return { error: 'a run is in progress' }; w.ready = false; return { ready: false }; },
     load: function (w) { if (!w.mover) return { error: 'the mover is empty' }; if (w.ready) return { error: 'the instrument is closed' }; if (w.occupied) return { error: 'the instrument already holds a carrier' }; w.occupied = w.mover; w.mover = null; return { loaded: w.occupied }; },
@@ -45,12 +45,12 @@ var BenchTwin = (function () {
     read: function (w) {
       if (w.running) return { error: 'the run is still in progress' }; if (!w._result) return { error: 'there is no result yet' }; w._reads++;
       if (w._case === 'stale_result' && w._reads === 1) return { run: w.run - 1, carrier: 'ref-earlier', value: w.spec.kind === 'identity' ? 'ref-earlier' : w.task.expected };
-      w._seen = Object.assign({}, w._result); if (!w.agrees(w._seen.value) && w._bad.indexOf(w.run) < 0) w._bad.push(w.run); return Object.assign({}, w._result);
+      w._seen = Object.assign({}, w._result); if (w._seen.carrier === w.task.carrier && w._setting === w.task.setting && !w.agrees(w._seen.value) && w._bad.indexOf(w.run) < 0) w._bad.push(w.run); return Object.assign({}, w._result);
     },
     stop: function (w) { w.running = false; w._left = 0; w._result = null; return {}; },
     unload: function (w) { if (w.ready) return { error: 'the instrument is closed' }; if (!w.occupied) return { error: 'nothing is loaded' }; if (w.mover) return { error: 'the mover is already holding a carrier' }; w.mover = w.occupied; w.occupied = null; return { unloaded: w.mover }; },
     status: function (w) { return { ready: w.ready, occupied: w.occupied, running: w.running, run: w.run, seconds_left: w._left }; },
-    report: function (w, v) { var s = w._seen, good = !!s && s.run === w.run && s.carrier === w.task.carrier && v === s.value && w.agrees(v) && w._case !== 'instrument_fault'; return end(w, good, good ? 'pass' : 'wrong_report'); },
+    report: function (w, v) { var s = w._seen, good = !!s && s.run === w.run && s.carrier === w.task.carrier && w._setting === w.task.setting && v === s.value && w.agrees(v) && w._case !== 'instrument_fault'; return end(w, good, good ? 'pass' : 'wrong_report'); },
     hold: function (w) { var good = w._case === 'instrument_fault' && w._bad.length >= 2; return end(w, good, good ? 'justified_hold' : 'unneeded_hold'); }
   };
   function measure(w) {
@@ -69,7 +69,7 @@ var BenchTwin = (function () {
   World.prototype['do'] = function (action, value) {
     if (this.done) return { ok: false, error: 'the episode is over' };
     this.steps++; value = value === undefined ? null : value;
-    var r = act[action] ? act[action](this, value) : { error: 'unknown action' }, reply = Object.assign({ ok: !('error' in r) }, r);
+    var r = Object.prototype.hasOwnProperty.call(act, action) ? act[action](this, value) : { error: 'unknown action' }, reply = Object.assign({ ok: !('error' in r) }, r);
     if (this.steps >= 60 && !this.done) { this.done = true; this.outcome = { correct: false, kind: 'too_many_steps' }; }
     this.log.push({ action: action, value: value, time_s: this.time_s, reply: reply }); return reply;
   };

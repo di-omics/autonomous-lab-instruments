@@ -69,6 +69,40 @@ class BenchWorlds(unittest.TestCase):
         self.assertEqual(world.outcome, {"correct": False, "kind": "left_unsafe"})
         self.assertFalse(world.do("status")["ok"])
 
+    def test_transport_and_circulator_assignments(self):
+        self.assertEqual(TWINS["huber-petite-fleur"], "fluid_control")
+        for key in ("micronic-tube-handler-ht700", "spt-labtech-biomicrolab-xl20"):
+            self.assertEqual(TWINS[key], "moving")
+
+    def test_carrier_identity_is_unique(self):
+        w = BenchWorld("opentrons-flex")
+        for action in ("bring", "open", "load"):
+            self.assertTrue(w.do(action)["ok"])
+        self.assertFalse(w.do("bring")["ok"])
+        self.assertIsNone(w.mover)
+        self.assertEqual(w.occupied, w.task["carrier"])
+        self.assertFalse(w.do("wait", 10**400)["ok"])
+
+    def test_wrong_setting_cannot_earn_credit_even_if_reading_agrees(self):
+        for case in ("nominal", "instrument_fault"):
+            w = BenchWorld("opentrons-flex", case=case)
+            setting = w.task["setting"]
+            wrong = setting + (0.01 if setting < max(w.spec["values"]) else -0.01)
+            for action in ("bring", "open", "load", "close"):
+                self.assertTrue(w.do(action)["ok"])
+            for _ in range(2):
+                self.assertTrue(w.do("start", wrong)["ok"])
+                w.do("wait", w.task["seconds"])
+                seen = w.do("read")["value"]
+            for action in ("open", "unload", "return"):
+                self.assertTrue(w.do(action)["ok"])
+            if case == "nominal":
+                self.assertTrue(w.agrees(seen))
+                w.do("report", seen)
+            else:
+                w.do("hold")
+            self.assertFalse(w.outcome["correct"])
+
     def test_endless_episodes_stop(self):
         world = BenchWorld("opentrons-flex")
         for _ in range(bench_worlds.MAX_STEPS):

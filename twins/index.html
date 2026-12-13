@@ -23,7 +23,7 @@
 </header>
 <main>
  <div class="top"><h1>Digital twins</h1><span class="badge">Simulation only</span></div>
- <p class="lead"><b id="n">775</b> instruments. Each one has a twin in a simulated bench world. Pick yours and run it.</p>
+ <p class="lead"><b id="n">775</b> instruments share 52 types of simulation. Pick an instrument and try a run.</p>
  <section id="bench" aria-label="Run a twin">
   <div class="pick">
    <input type="search" id="q" placeholder="Search maker or model" aria-label="Search maker or model">
@@ -32,7 +32,7 @@
    <ul id="list"></ul>
   </div>
   <div class="stage" id="stage" hidden>
-   <div class="head"><div><h2 id="model"></h2><p id="sub"></p></div><button id="copy" class="quiet">Copy link</button></div>
+   <div class="head"><div><h2 id="model"></h2><p id="sub"></p></div><button id="copy" title="Share this instrument, scenario and starting task" class="quiet">Copy link</button></div>
    <p id="card"></p>
    <div class="scene" aria-hidden="true">
     <div class="zone"><span>Shelf</span><div class="slot" id="z0"></div></div><div class="zone"><span>Mover</span><div class="slot" id="z1"></div></div>
@@ -46,9 +46,9 @@
   </div>
  </section>
  <section class="text">
-  <div><h2>What a twin does</h2><p>It keeps state, takes time and refuses steps that make no sense, such as loading a closed centrifuge. Readings depend on what was loaded and run. Six situations can be hidden in the world: nothing wrong, a door that needs a second try, a slow run, the wrong carrier, an old result shown first, and an instrument fault.</p></div>
-  <div><h2>What it isn't</h2><p>These are class twins. A centrifuge twin acts like a centrifuge, and it doesn't speak the maker's protocol or predict a real unit's numbers. Values, timing and faults are invented for testing software. No twin has been compared with hardware.</p></div>
-  <div><h2>What the test shows</h2><p>A script that checks every reply solved all <b id="t"></b> trials. The same steps without checking solved <b id="b"></b>, only the ones where nothing was wrong. <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download the table</a> · <a href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run it in Python</a></p></div>
+  <div><h2>What a twin does</h2><p>It keeps state, takes time and refuses steps that make no sense, such as loading a closed centrifuge. Readings depend on what was loaded and run. Try six cases, from a normal run to a persistent fault. Copy link shares the starting task and the exact case.</p></div>
+  <div><h2>Where the model stops</h2><p>Each model uses the behavior of its instrument class. Readings, timing and faults are synthetic. Hardware validation is pending. For 21 instruments, a separate simulator also checks a documented protocol.</p></div>
+  <div><h2>What the test shows</h2><p>A script written for these cases solved all <b id="t"></b> trials. A fixed script that ignored feedback solved <b id="b"></b>, only the ones where nothing was wrong. <a href="../instrument-twins/bench_worlds/results/twins.tsv" download>Download the table</a> · <a href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run it in Python</a></p></div>
  </section>
 </main>
 </body>

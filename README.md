@@ -12,7 +12,7 @@ Search **775 catalog entries across 17 aisles** to see which interfaces are docu
 
 Each entry has a stateful twin in a small simulated bench world. A policy that checks every reply solved 18,600 of 18,600 trials. The same steps without checking solved 3,100, only the trials where nothing was wrong.
 
-These are class twins, drawn from 52 kinds of instrument. They use generic operations and invented values, not a maker's protocol or a prediction of a real unit. 21 entries also have a [twin of a documented wire protocol](instrument-twins/twins/). No class twin has been compared with hardware.
+These are class twins, drawn from 52 kinds of instrument. They use generic operations, synthetic readings and simulated time. 21 entries also have a [twin of a documented wire protocol](instrument-twins/twins/). No class twin has been compared with hardware.
 
 ## Driver coverage
 

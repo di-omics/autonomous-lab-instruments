@@ -403,8 +403,8 @@
   }
  },
  "moving": {
-  "name": "Arm or rail",
-  "carrier": "plate",
+  "name": "Carrier transport",
+  "carrier": "carrier",
   "kind": "identity",
   "quantity": "carrier at the target",
   "unit": "id",
@@ -425,12 +425,12 @@
   ],
   "operations": {
    "open": "open_gripper",
-   "load": "grip_plate",
+   "load": "grip_carrier",
    "close": "confirm_grip",
    "start": "move_to_target",
    "read": "read_target_sensor",
    "stop": "stop_motion",
-   "unload": "release_plate"
+   "unload": "release_carrier"
   }
  },
  "plate_processing": {

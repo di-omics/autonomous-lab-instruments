@@ -17,7 +17,7 @@ Every catalog entry has one stateful twin. It sits in a small world with a shelf
 | `stale_result` | The first read returns an old result | Compares the run number and reads again |
 | `instrument_fault` | Readings stay outside the tolerance | Repeats once, leaves the bench safe and asks for help |
 
-Replies never name the case. A report counts only if the reading is current, came from the right carrier, agrees with the reference and the bench was left empty and idle.
+Replies never name the case. A report counts only if the reading is current, came from the right carrier, used the requested setting, agrees with the reference and the bench was left empty and idle.
 
 ## Results
 
@@ -46,7 +46,7 @@ python3 -B -I bench_worlds/report.py       # rerun every trial and compare with 
 python3 -B -I tools/check_twin_js.py       # compare the browser twin with this one
 ```
 
-To share one twin, use its link, for example [the Flex twin](https://di-omics.github.io/autonomous-lab-instruments/twins/?i=opentrons-flex&play=1). The table can be cited or opened in a spreadsheet.
+Copy link preserves the exact case and seed, so another person can start with the same task. To share a random case, use an instrument link, for example [the Flex twin](https://di-omics.github.io/autonomous-lab-instruments/twins/?i=opentrons-flex&play=1). The table can be cited or opened in a spreadsheet.
 
 ## How twins are assigned
 
