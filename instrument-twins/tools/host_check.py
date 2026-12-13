@@ -65,7 +65,8 @@ async def balance(args):
     # Factory RS-232 settings of the MCA models. A USB virtual COM port ignores them.
     with _serial(args.port, args.baud or 9600, parity="O", rtscts=args.hardware_handshake) as port:
         session = BalanceSession(port, host_confirmed_hall_id=args.model, with_header=not args.no_header,
-                                 stable_output=True, automatic_output_off=True)
+                                 stable_output=True, automatic_output_off=True,
+                                 tare_after_print_off=True)
         return binding_for(args.model).operation(session)
 
 
@@ -91,7 +92,8 @@ async def export(args):
 CHECKS = {f.__name__: f for f in (flex, washer, balance, shaker, qpcr, export)}
 CONFIRM = {
     "flex": "the robot is idle", "washer": "the washer is idle and its usual software is closed",
-    "balance": "SBI is selected, output is set to stable values and automatic output is off",
+    "balance": "SBI is selected, output is set to stable values, automatic output is off "
+               "and tare after print is off",
     "shaker": "the owner agreed to this connection and the port settings match",
     "qpcr": "the owner gave you an Observer password and the instrument is idle",
 }

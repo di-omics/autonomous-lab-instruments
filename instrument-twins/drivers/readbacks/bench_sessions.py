@@ -105,6 +105,10 @@ async def read_session(handle, *, hall_id, host_confirmed_hall_id, expected_seri
         level = getattr(handle, "max_access_level", None)
         if getattr(level, "value", level) != "Observer":
             raise ValueError("cap the session at Observer access first")
+        # An idle client would connect by itself, and lowering the cap later keeps the old access.
+        current = getattr(handle, "_current_access_level", None)
+        if getattr(handle, "connected", None) is not True or getattr(current, "value", current) != "Observer":
+            raise ValueError("open the session at Observer access before reading")
     try:
         reply = getattr(handle, query.method)(**arguments)
         if isawaitable(reply):

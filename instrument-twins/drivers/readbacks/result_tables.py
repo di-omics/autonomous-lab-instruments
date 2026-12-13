@@ -41,9 +41,21 @@ def _number(text, *, optional=False):
         value = float(text)
         if math.isfinite(value):
             return value
-    if optional:
+    if optional and (text[:1] in ("<", ">") or not re.search("[0-9]", text)):
         return None
     raise ProtocolError("expected a number in the export")
+
+
+def _fields(pairs, needed):
+    found = {}
+    for key, value in pairs:
+        if key in needed:
+            if key in found:
+                raise ProtocolError("repeated field in the export")
+            found[key] = value
+    if len(found) != len(needed):
+        raise ProtocolError("missing field in the export")
+    return found
 
 
 def _close(a, b, relative, absolute=0.0):
@@ -70,14 +82,20 @@ def _rows(text, header, *, delimiter=","):
     return [c.strip() for c in rows[0]], rows[1:]
 
 
+# Nanograms per microliter in one printed unit.
+_PER_UL = {"pg/\u00b5L": 1e-3, "ng/mL": 1e-3, "ng/\u00b5L": 1.0, "\u00b5g/mL": 1.0, "mg/mL": 1e3}
+
+
 def _qubit(text):
     _, rows = _rows(text, ("Run ID", "Assay Name", "Test Name", "Test Date", "Qubit\u00ae tube conc.", "Units",
                            "Original sample conc.", "Units", "Sample Volume (\u00b5L)", "Dilution Factor"))
     values = []
     for row in rows:
         tube, stock, dilution = (_number(row[i], optional=True) for i in (4, 6, 9))
-        if None not in (tube, stock, dilution) and (row[5], row[7]) == ("ng/mL", "ng/\u00b5L"):
-            _agree(_close(tube * dilution / 1000, stock, 0.02), "tube and stock concentrations")
+        if row[5] not in _PER_UL or row[7] not in _PER_UL:
+            raise ProtocolError("unsupported concentration unit")
+        if None not in (tube, stock, dilution):
+            _agree(_close(tube * _PER_UL[row[5]] * dilution, stock * _PER_UL[row[7]], 0.02), "tube and stock concentrations")
         values.append(stock)
     return Result(values, _only([r[7] for r in rows], "concentration unit"), [(r[3], _US) for r in rows])
 
@@ -99,7 +117,7 @@ def _qiacuity(text):
     if not first.startswith("sep=,"):
         raise ProtocolError("missing separator line")
     header, rows = _rows(rest, ("", "Sample/NTC/Control"))
-    matches = [i for i, name in enumerate(header) if re.fullmatch(r"Conc(?:entration|\.) [\[(]copies/.{1,2}L[\])]", name)]
+    matches = [i for i, name in enumerate(header) if re.fullmatch(r"Conc(?:entration|\.) [\[(]copies/(?:[u\u00b5\u03bc]|\ufffd.?)L[\])]", name)]
     names = ("Partitions (valid)", "Partitions (positive)", "Partitions (negative)")
     if len(matches) != 1 or any(header.count(name) != 1 for name in names):
         raise ProtocolError("unexpected partition columns")
@@ -135,13 +153,16 @@ def _workbench(text):
 
 
 def _methodical(text):
-    head, marker, body = re.split(r"\n=+(Data)=+\n", text, maxsplit=1) if "Data=" in text else (text, "", "")
-    fields = dict(re.findall(r"(?m)^([A-Za-z0-9# ]+?) *:[ \t]*(.*?)[ \t]*$", head))
-    if not marker or not {"Read Time", "Serial #", "Wells Per Row", "Wells Per Col", "Spots Per Well"} <= fields.keys():
-        raise ProtocolError("unexpected plate report")
+    if len(re.findall(r"(?m)^=+Data=+$", text)) != 1:
+        raise ProtocolError("expected exactly one plate per file")
+    head, body = re.split(r"\n=+Data=+\n", text, maxsplit=1)
+    fields = _fields(((k.strip(), v.strip()) for k, _, v in (line.partition(":") for line in head.split("\n"))),
+                     ("Read Time", "Serial #", "Wells Per Row", "Wells Per Col", "Spots Per Well"))
     if fields["Spots Per Well"] != "1":
         raise ProtocolError("only single-spot plates are supported")
     across, down = int(_number(fields["Wells Per Row"])), int(_number(fields["Wells Per Col"]))
+    if (across, down) not in ((12, 8), (24, 16)):
+        raise ProtocolError("unexpected plate size")
     lines = [[c.strip() for c in line.split("\t") if c.strip()] for line in body.split("\n") if line.strip()]
     if not lines or lines[0] != [str(i + 1) for i in range(across)]:
         raise ProtocolError("unexpected plate columns")
@@ -150,7 +171,7 @@ def _methodical(text):
         if len(cells) != across + 1 or cells[0] != "ABCDEFGHIJKLMNOP"[index]:
             raise ProtocolError("incomplete plate row")
         values.extend(_number(c) for c in cells[1:])
-    if len(values) != across * down:
+    if len(values) != across * down or len(lines) == down + 1 and not body.endswith("\n"):
         raise ProtocolError("incomplete plate")
     clock = re.sub(r"\s+", " ", fields["Read Time"]).rpartition(" ")[0]
     return Result(values, "ECL counts", [(clock, ("%m/%d/%Y %H:%M:%S", "%d/%m/%Y %H:%M:%S"))], fields["Serial #"])
@@ -169,30 +190,25 @@ def _intelliflex(text):
 def _vi_cell(text):
     if not re.match(r"Vi-CELL XR [0-9.]+\s", text):
         raise ProtocolError("unexpected Vi-CELL report")
-    fields = dict(re.findall(r"(?m)^([^:\n]+?) *: *(.*?) *$", text))
-    try:
-        total, live, dead, viability, density = (_number(fields[k]) for k in (
-            "Total cells", "Viable cells", "Nonviable cells", "Viability (%)", "Total cells / ml (x 10^6)"))
-        clock, serial = re.sub(r" +", " ", fields["RunDate"]), fields["Unit S/N"]
-    except KeyError as exc:
-        raise ProtocolError("missing Vi-CELL field") from exc
+    numeric = ("Total cells", "Viable cells", "Nonviable cells", "Viability (%)", "Total cells / ml (x 10^6)",
+               "Total viable cells / ml (x 10^6)")
+    fields = _fields(((k.strip(), v.strip()) for k, _, v in (line.partition(":") for line in text.split("\n"))),
+                     (*numeric, "RunDate", "Unit S/N"))
+    total, live, dead, viability, density, live_density = (_number(fields[k]) for k in numeric)
+    clock, serial = " ".join(fields["RunDate"].split()), fields["Unit S/N"]
     _agree(total == live + dead and total > 0, "cell counts")
     _agree(abs(viability - 100 * live / total) <= 0.2, "viability")
+    _agree(_close(density * viability / 100, live_density, 0.02, 0.02), "cell densities")
     return Result([density], "1e6 cells/mL", [(clock, ("%d %b %Y %I:%M:%S %p",))], serial)
 
 
 def _nucleoview(text):
-    fields = {}
-    for line in text.split("\n"):
-        key, _, value = line.rstrip(";, \r").partition(";")
-        if value:
-            fields.setdefault(key.strip(), value.strip())
-    try:
-        live, dead, total, viability = (_number(fields[k]) for k in (
-            "Live (cells/ml)", "Dead (cells/ml)", "Total (cells/ml)", "Viability (%)"))
-        kind, serial, clock = (fields[k] for k in ("Instrument type", "Instrument s/n", "Date time"))
-    except KeyError as exc:
-        raise ProtocolError("missing NucleoView field") from exc
+    numeric = ("Live (cells/ml)", "Dead (cells/ml)", "Total (cells/ml)", "Viability (%)")
+    named = ("Instrument type", "Instrument s/n", "Date time")
+    fields = _fields(((k.strip(), v.strip()) for k, _, v in
+                      (line.rstrip(";, ").partition(";") for line in text.split("\n"))), numeric + named)
+    live, dead, total, viability = (_number(fields[k]) for k in numeric)
+    kind, serial, clock = (fields[k] for k in named)
     if "NC-200" not in kind:
         raise ProtocolError("export names another NucleoCounter")
     _agree(total > 0 and _close(live + dead, total, 0.02), "cell concentrations")
@@ -211,8 +227,10 @@ def _nc_view(text):
         if row[status] != "OK":
             values.append(None)
             continue
+        if any(re.fullmatch(r"[0-9]{1,3}(?:\.[0-9]{3})+", row[i].strip()) for i in (total, live, dead)):
+            raise ProtocolError("ambiguous thousands separator")
         a, b, c = (_number(row[i]) for i in (total, live, dead))
-        _agree(_close(b + c, a, 0.02, 2000), "cell concentrations")
+        _agree(_close(b + c, a, 0.02), "cell concentrations")
         values.append(a)
     return Result(values, "cells/mL", [], re.sub(r"^S/N:\s*", "", _only([r[unit] for r in rows], "instrument")))
 
@@ -318,7 +336,7 @@ def read_result(data, *, hall_id, host_confirmed_hall_id, expected_instrument=No
         text = data.decode("cp1252", errors="replace")
     try:
         result = layout.parse(text.replace("\r\n", "\n").replace("\r", "\n"))
-    except (csv.Error, IndexError, ValueError) as exc:
+    except (csv.Error, LookupError, ValueError) as exc:
         raise ProtocolError("unreadable export") from exc
     if layout.identified and result.instrument != expected_instrument:
         raise ProtocolError("export names a different instrument")

@@ -10,7 +10,7 @@ from .sbi_weight import finite_timeout
 INNOVA = "eppendorf-new-brunswick-innova-42"
 MAXQ = "thermo-fisher-scientific-maxq-8000"
 MODELS = {
-    INNOVA: "Innova 42 / 42R report of measured values (RV) with character echo. Needs the port in Slave mode.",
+    INNOVA: "Innova 42 / 42R report of measured values (RV) with character echo. Needs the port in Monitor or Slave mode.",
     MAXQ: "MaxQ 8000 time, speed and temperature line requested with XON. The maker documents no other query.",
 }
 _NUMBER = re.compile(rb" *(-?[0-9]{1,4}(?:\.[0-9]+)?) *")
@@ -83,10 +83,12 @@ def _maxq_values(frame):
     if match is None:
         raise ProtocolError("invalid MaxQ data line")
     try:
-        hours, speed, temperature = (float(match[i].decode("ascii").strip()) for i in (1, 3, 4))
+        timer, speed, temperature = (float(match[i].decode("ascii").strip()) for i in (1, 3, 4))
     except ValueError as exc:
         raise ProtocolError("blank MaxQ value") from exc
-    return {"speed_rpm": speed, "temperature_c": temperature, "timer_hours": hours,
+    return {"speed_rpm": speed, "temperature_c": temperature,
+            # The manual does not say whether the last two digits are minutes or hundredths.
+            "timer_field": f"{timer:.2f}",
             "timer_mode": "count_up" if match[2] == b"H" else "countdown"}
 
 

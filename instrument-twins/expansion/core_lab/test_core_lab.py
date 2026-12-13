@@ -44,3 +44,7 @@ class CoreLabFixtures(unittest.TestCase):
                 obs = copy.deepcopy(good)
                 change(obs)
                 self.assertEqual(core_lab.decide(p, obs), "hold", p["family"])
+            for obs in (None, [], {"unit": good["unit"], "channels": [None]},
+                        dict(good, channels=[dict(good["channels"][0], label=["a"])]),
+                        dict(good, channels=[dict(r, measured=10 ** 400) for r in good["channels"]])):
+                self.assertEqual(core_lab.decide(p, obs), "hold", p["family"])

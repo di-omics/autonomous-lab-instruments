@@ -64,7 +64,7 @@ class ShakerReads(unittest.TestCase):
     def test_maxq_timer_mode(self):
         for line, mode in ((LINE, "count_up"), (LINE.replace(b"H", b""), "countdown"), (LINE.replace(b"H", b" "), "countdown")):
             report = read_shaker(session(MAXQ, line)[0], hall_id=MAXQ)
-            self.assertEqual((report["timer_mode"], report["timer_hours"]), (mode, 1.5))
+            self.assertEqual((report["timer_mode"], report["timer_field"]), (mode, "1.50"))
 
     def test_wrong_echo_stops_before_the_command_completes(self):
         handle, port = session(INNOVA, echo=b"?")

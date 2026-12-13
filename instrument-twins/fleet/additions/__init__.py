@@ -133,5 +133,5 @@ def decide(instrument_id, observations):
         if not abs(measured["calibration_readback"] - fixture["fixture_reading"]) <= tolerance:
             return "hold"
         return package.decide(profile, measured["acquisition"])
-    except (KeyError, TypeError, ValueError, IndexError, ArithmeticError):
+    except (AttributeError, KeyError, TypeError, ValueError, IndexError, ArithmeticError):
         return "hold"

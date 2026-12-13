@@ -30,7 +30,8 @@ def record(text="  100.0012", unit="g  ", code="N     "):
 
 def session(key, reply, *, waiting=0, **options):
     port = Port(reply, waiting)
-    settings = dict(host_confirmed_hall_id=key, with_header=True, stable_output=True, automatic_output_off=True)
+    settings = dict(host_confirmed_hall_id=key, with_header=True, stable_output=True, automatic_output_off=True,
+                    tare_after_print_off=True)
     settings.update(options)
     return Session(port, **settings), port
 
@@ -51,6 +52,11 @@ class BalanceReads(unittest.TestCase):
                 with self.assertRaises(ProtocolError):
                     read_weight(handle, hall_id=key)
                 self.assertEqual(port.sent, [PRINT])
+
+    def test_record_without_a_header_is_not_called_net(self):
+        key = "sartorius-secura-224-1s"
+        report = read_weight(session(key, b"+   123.56 g  \r\n", with_header=False)[0], hall_id=key)
+        self.assertEqual((report["displayed_grams"], "net_grams" in report), (123.56, False))
 
     def test_printed_manual_layouts(self):
         for frame, header, value in ((b"+   123.56 g  \r\n", False, 123.56), (b"   111.255 g  \r\n", False, 111.255),
@@ -84,6 +90,7 @@ class BalanceReads(unittest.TestCase):
     def test_host_configuration_is_required(self):
         key = "sartorius-secura-224-1s"
         for options in (dict(stable_output=False), dict(automatic_output_off=None), dict(with_header=1),
+                        dict(tare_after_print_off=False),
                         dict(host_confirmed_hall_id="sartorius-entris-ii")):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 session(key, record(), **options)
@@ -91,7 +98,8 @@ class BalanceReads(unittest.TestCase):
             port = Port(record())
             port.timeout = timeout
             with self.assertRaises(ValueError):
-                Session(port, host_confirmed_hall_id=key, with_header=True, stable_output=True, automatic_output_off=True)
+                Session(port, host_confirmed_hall_id=key, with_header=True, stable_output=True, automatic_output_off=True,
+                        tare_after_print_off=True)
         handle, port = session(key, record())
         with self.assertRaises(ValueError):
             read_weight(handle, hall_id="sartorius-cubis-ii-mca225s")

@@ -7,7 +7,6 @@ not taken from any maker's specification and assert no vendor command.
 """
 
 import json
-import math
 from pathlib import Path
 from random import Random
 
@@ -174,17 +173,19 @@ def apply_error(family, data, severity):
 
 
 def _number(value):
-    return type(value) in (int, float) and math.isfinite(value)
+    return type(value) in (int, float) and abs(value) < 1e300
 
 
 def decide(profile, observation):
+    if not isinstance(observation, dict):
+        return "hold"
     spec = FAMILIES[profile["family"]]
     channels = observation.get("channels")
     if observation.get("unit") != spec["unit"] or not isinstance(channels, list):
         return "hold"
     rows = {}
     for row in channels:
-        if not isinstance(row, dict) or row.get("label") in rows:
+        if not isinstance(row, dict) or type(row.get("label")) is not str or row["label"] in rows:
             return "hold"
         rows[row.get("label")] = row
     if set(rows) != set(spec["labels"]):

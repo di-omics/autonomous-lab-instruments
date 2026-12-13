@@ -1,4 +1,8 @@
-"""One SBI print request to a Sartorius laboratory balance. It never tares, zeroes or adjusts."""
+"""One SBI print request to a Sartorius laboratory balance.
+
+It sends no tare, zero or adjustment command. A balance can be set to tare itself after
+printing, so the host must confirm that option is off.
+"""
 
 from datetime import datetime, timezone
 import re
@@ -36,13 +40,16 @@ def finite_timeout(value):
 class Session:
     """One exclusive, idle port already in SBI mode. The host opens and configures it."""
 
-    def __init__(self, port, *, host_confirmed_hall_id, with_header, stable_output, automatic_output_off):
+    def __init__(self, port, *, host_confirmed_hall_id, with_header, stable_output, automatic_output_off,
+                 tare_after_print_off):
         if type(host_confirmed_hall_id) is not str or host_confirmed_hall_id not in MODELS:
             raise ValueError("unsupported balance")
         if type(with_header) is not bool:
             raise ValueError("state whether the balance prints the ID code header")
         if stable_output is not True or automatic_output_off is not True:
             raise ValueError("set SBI output to stable values and automatic output to off")
+        if tare_after_print_off is not True:
+            raise ValueError("confirm that the balance does not tare itself after printing")
         if not finite_timeout(getattr(port, "timeout", None)) or not finite_timeout(getattr(port, "write_timeout", None)):
             raise ValueError("open the port with finite read and write timeouts")
         self.hall_id = host_confirmed_hall_id
@@ -101,9 +108,9 @@ def grams(frame, *, with_header, capacity_g):
 
 
 def read_weight(session, *, hall_id):
-    """Read one settled net weight. The host supplies all identity evidence."""
+    """Read one settled weight. Without the ID code the record does not say net or gross."""
     if type(session) is not Session or type(hall_id) is not str or session.hall_id != hall_id:
         raise ValueError("require a session for this host-confirmed balance")
     value = grams(session.exchange(), with_header=session.with_header, capacity_g=MODELS[hall_id].capacity_g)
-    return {"hall_id": hall_id, "readback": "ESC P", "net_grams": value, "identity_source": "host",
+    return {"hall_id": hall_id, "readback": "ESC P", "net_grams" if session.with_header else "displayed_grams": value, "identity_source": "host",
             "hardware_verified": False, "host_read_utc": datetime.now(timezone.utc).isoformat()}

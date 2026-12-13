@@ -28,7 +28,7 @@ python3 -B -I tools/check_timing.py
 
 [Explore 127 equipment profiles](instrument-twins/core_lab/README.md) · [Model references](instrument-twins/core_lab/models.tsv) · [Synthetic results](instrument-twins/core_lab/receipt.json)
 
-The channel checker made the expected decision in all 14,224 synthetic cases. The average alone missed 2,032 faulty reports. These are separate software fixtures. No hardware was connected and the profiles do not add to the 669-entry Hall count.
+The channel checker made the expected decision in all 14,224 synthetic cases. The average alone missed 2,032 faulty reports. These are separate software fixtures. No hardware was connected and the profiles do not add to the 775-entry Hall count.
 
 ```sh
 cd instrument-twins
