@@ -41,15 +41,33 @@ def check_role(registry, key, row):
     return {"device_facing": "readback", "data_only": "data", "observation_only": "gap"}[row["coverage"]]
 
 
+def read_results(path, column):
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    if sorted(row[column] for row in rows) != sorted(TWINS):
+        raise ValueError(f"missing, extra or duplicate IDs in {path.name}")
+    return {row[column]: row for row in rows}
+
+
+def evidence(key, reference, record):
+    if (reference["id"] != key or reference["status"] != "pass" or reference["false_accepts"] != "0"
+            or reference["unnecessary_holds"] != "0" or reference["seeded_episodes"] != "48"
+            or reference["passed"] != reference["seeded_episodes"]):
+        raise ValueError(f"unexpected reference result for {key}")
+    if (record["hall_id"] != key or record["class"] != TWINS[key] or record["hardware_runs"] != "0"
+            or [record[c] for c in ("reports", "holds", "rejected")] != ["3", "3", "24"]
+            or len(bytes.fromhex(record["trace_sha256"])) != 32):
+        raise ValueError(f"unexpected import result for {key}")
+    return int(reference["passed"]), sum(int(record[c]) for c in ("reports", "holds", "rejected"))
+
+
 def build():
     hall = json.loads((ROOT.parent / "data/inventory.json").read_text(encoding="utf-8"))
     entries = {e["id"]: e for e in hall["instruments"]}
     catalog = json.loads((ROOT / "fleet/interfaces/catalog.json").read_text(encoding="utf-8"))["instruments"]
-    with (ROOT / "fleet/results/adapter_coverage.tsv").open(encoding="utf-8", newline="") as stream:
-        records = list(csv.DictReader(stream, delimiter="\t"))
-    by_id = {r["hall_id"]: r for r in records}
-    if len(by_id) != len(records):
-        raise ValueError("duplicate adapter records")
+    by_id = read_results(ROOT / "fleet/results/adapter_coverage.tsv", "hall_id")
+    references = read_results(ROOT / "fleet/results/instrument_results.tsv", "id")
+    imports = read_results(HERE / "results/world_records.tsv", "hall_id")
     registry = BackendRegistry()
     coverage = {k: row["coverage"] for k, row in by_id.items()}
     roles = {key: check_role(registry, key, row) for key, row in by_id.items()}
@@ -70,15 +88,18 @@ def build():
         adapter = catalog[key]["local_adapter"]
         wire = bool(adapter) and adapter.isidentifier() and (ROOT / "twins" / (adapter + ".py")).is_file()
         trials = len(CASES) * SEEDS
+        ref_passed, import_checks = evidence(key, references[key], imports[key])
         rows.append([key, entry["manufacturer"], entry["model"], hall["meta"]["category_names"][entry["category"]], spec["name"],
                      spec["carrier"], spec["quantity"], spec["unit"], " ".join(spec["operations"].values()),
-                     f"{won['scripted']}/{trials}", f"{won['blind']}/{trials}", "yes" if wire else "no", coverage[key], 0, roles[key], by_id[key]["adapter_checks"]])
+                     f"{won['scripted']}/{trials}", f"{won['blind']}/{trials}", "yes" if wire else "no", coverage[key], 0, roles[key], by_id[key]["adapter_checks"],
+                     ref_passed, import_checks])
         page.append([key, entry["manufacturer"], entry["model"], aisles.index(entry["category"]), TWINS[key], COVERAGE[coverage[key]], int(wire),
-                     roles[key], int(by_id[key]["adapter_checks"])])
+                     roles[key], int(by_id[key]["adapter_checks"]), won["scripted"], trials, ref_passed, import_checks])
     out = io.StringIO()
     writer = csv.writer(out, delimiter="\t", lineterminator="\n")
     writer.writerow(["hall_id", "manufacturer", "model", "aisle", "twin_class", "carrier", "quantity", "unit", "operations",
-                     "scripted_correct", "blind_correct", "protocol_twin", "driver_coverage", "hardware_runs", "software_role", "adapter_checks"])
+                     "scripted_correct", "blind_correct", "protocol_twin", "driver_coverage", "hardware_runs", "software_role", "adapter_checks",
+                     "reference_passed", "import_checks"])
     writer.writerows(rows)
     trials = len(TWINS) * len(CASES) * SEEDS
     card = {"label": "SYNTHETIC", "hardware_runs": 0, "instruments": len(TWINS), "instruments_with_a_twin": len(rows),

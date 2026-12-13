@@ -146,9 +146,13 @@ class ObservationBackend:
     def read(self, capture, *, raw=None):
         """Return a receipt. A failed observation stays a failure and has no reading."""
         path = Path(capture)
-        payload = path.read_bytes()
+        return self.read_payload(path.read_bytes(), suffix=path.suffix.lower(), raw=raw)
+
+    def read_payload(self, payload, *, suffix, raw=None):
+        """Use the file reader's validation path on already captured bytes."""
+        if type(payload) is not bytes:
+            raise ValueError("capture must contain bytes")
         text = payload.decode("utf-8-sig")
-        suffix = path.suffix.lower()
         if suffix == ".json":
             record = json.loads(text, object_pairs_hook=_unique, parse_float=_decimal)
             _exact_fields(record, CAPTURE_FIELDS, "capture")
