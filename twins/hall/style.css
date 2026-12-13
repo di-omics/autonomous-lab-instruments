@@ -1,0 +1,12 @@
+*{margin:0;box-sizing:border-box} :root{--ink:#17212a;--muted:#526376;--light:#cdd7e2;--blue:#385d8b;--hair:1px solid var(--light);--pad:clamp(18px,4vw,64px)}
+html,body{width:100%;height:100%;background:white;color:var(--ink);font:300 16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{height:100dvh;display:flex;flex-direction:column}
+button,select,a{font:inherit;color:inherit} button,select{background:white;cursor:pointer;border:var(--hair);padding:8px 13px;border-radius:6px;transition:color 180ms,border-color 180ms;min-height:38px;font-weight:400}button:hover,a:hover,select:hover{color:var(--blue);border-color:#6787a9}
+#stage{position:relative;isolation:isolate;width:100%;flex:1;min-height:0;overflow:hidden;background:#fff}
+#viewport{mask-image:linear-gradient(0deg,transparent,#000 6%,#000 94%,transparent);display:block;height:100%;width:100%;cursor:grab;touch-action:pan-y}#viewport:active{cursor:grabbing}
+.tag{display:flex;gap:6px;align-items:center;padding:4px 8px 4px 5px;position:absolute;min-height:0;transform:translate(-50%,-100%);color:#294462;pointer-events:auto;white-space:nowrap;font-size:13px;line-height:1.15;letter-spacing:-.01em;background:#fffffff5;border-color:#bccddde8;border-radius:4px;box-shadow:0 2px 5px #4d698609}
+.tag span{display:inline-block;color:#4b6380;font-size:11px;font-variant-numeric:tabular-nums}.tag:after{content:"";height:var(--stem,14px);width:1px;background:#819ab4;position:absolute;top:50%;left:50%;pointer-events:none;clip-path:inset(var(--clip,0px) 0 0 0);transform-origin:50% 0;transform:rotate(var(--theta,0rad));z-index:-1}.tag:hover,.tag.hot{background:#edf3f9;color:#111}.tag:hover span,.tag.hot span{color:#24466c}
+#still{position:absolute;inset:0;height:100%;width:100%;object-fit:contain} [hidden]{display:none!important}
+.tag.point{width:25px;height:25px;justify-content:center;padding:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #24466225}.tag.point span{font-size:11px;color:var(--ink)}
+#tags{position:absolute;inset:0;pointer-events:none}
+:focus-visible{outline:2px solid #365c83;outline-offset:2px}

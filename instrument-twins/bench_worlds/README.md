@@ -6,9 +6,11 @@ Every catalog entry has one stateful twin. It sits in a small world with a shelf
 
 **Synthetic only.** The twins come from 52 instrument classes. A centrifuge twin behaves like a centrifuge. It does not speak the maker's protocol, and its values, timing and faults are invented. Two centrifuges share a class and differ only in their task. No twin here has been compared with hardware.
 
-## Replay the six examples
+## Explore seven instruments
 
-The [browser gallery](../../twins/showcase.js) pairs six equipment types with six different cases. These examples illustrate familiar instruments. They are a curated set without usage rankings. Each tile runs the same simulator as the workbench. Replay all six together or open one to inspect the individual replies. The count for a correct stop includes a persistent fault that warrants a hold. The drawings are schematic.
+The [interactive hall](../../twins/showcase.js) features seven schematic illustrations across six scenarios. Two examples test a delayed response. Select a numbered instrument for its simulation, software evidence and run log, or replay all seven together. These examples reuse the benchmark trials. A correct stop counts as a successful decision when the readings show a persistent fault.
+
+The coverage view joins the [per-entry scores](results/twins.tsv), [reference trials](../fleet/results/instrument_results.tsv) and [software register](../fleet/results/adapter_coverage.tsv) by catalog ID. The 3D scene illustrates the instruments. Each simulation uses the behavior of its assigned class.
 
 ## Which entries have drivers?
 
