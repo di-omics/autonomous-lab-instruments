@@ -44,15 +44,15 @@ class CheckIdentity(unittest.TestCase):
         code, out, err = invoke("--list")
         self.assertEqual((code, err), (0, ""))
         rows = json.loads(out)["models"]
-        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows), 13)
         self.assertEqual({r["hall_id"] for r in rows}, set(METADATA_PAIRS))
-        self.assertEqual(sum(r["serial_required"] for r in rows), 7)
+        self.assertEqual(sum(r["serial_required"] for r in rows), 10)
         script = Path(__file__).resolve().parents[1] / "tools" / "check_identity.py"
         result = subprocess.run([sys.executable, "-B", "-I", str(script), "--demo"],
                                 stdin=subprocess.DEVNULL, capture_output=True, check=True, timeout=30)
         self.assertFalse(result.stderr)
         demo = json.loads(result.stdout)
-        self.assertEqual((demo["mode"], demo["accepted"], demo["rejected"]), ("synthetic", 10, 10))
+        self.assertEqual((demo["mode"], demo["accepted"], demo["rejected"]), ("synthetic", 13, 13))
         self.assertFalse(demo["hardware_verified"])
         self.assertEqual({row["hall_id"] for row in demo["results"]}, set(cli.ROUTES))
         self.assertTrue(all(row["mismatch_rejected"] for row in demo["results"]))
@@ -139,13 +139,18 @@ class CheckIdentity(unittest.TestCase):
                 opened.assert_not_called()
 
     def test_fcs_reads_only_header_and_primary_text(self):
-        prefix = METADATA_PAIRS[SONY](SONY)[0]
-        start = int(prefix[10:18])
-        raw = prefix[:58] + b"x" * (start - 58) + prefix[start:] + b"PRIVATE-TRAILER"
-        stream = Mock(wraps=io.BytesIO(raw))
-        self.assertEqual(cli._fcs_prefix(stream, len(raw), optical_export._LIMIT), prefix)
-        self.assertEqual([c.args for c in stream.read.call_args_list], [(58,), (len(prefix) - start,)])
-        stream.seek.assert_called_once_with(start)
+        for key in optical_export.MODELS:
+            with self.subTest(key=key):
+                prefix = METADATA_PAIRS[key](key)[0]
+                start = int(prefix[10:18])
+                raw = prefix[:58] + b"x" * (start - 58) + prefix[start:] + b"PRIVATE-TRAILER"
+                stream = Mock(wraps=io.BytesIO(raw))
+                self.assertEqual(cli._fcs_prefix(stream, len(raw), optical_export._LIMIT), prefix)
+                self.assertEqual([c.args for c in stream.read.call_args_list], [(58,), (len(prefix) - start,)])
+                stream.seek.assert_called_once_with(start)
+
+    def test_fcs_rejects_bad_header_before_reading_text(self):
+        raw = METADATA_PAIRS[SONY](SONY)[0]
         for invalid in (raw[:57], raw[:18] + b"99999999" + raw[26:],
                         raw[:26] + b"     100" + raw[34:], raw[:10] + b"00000+58" + raw[18:]):
             stream = Mock(wraps=io.BytesIO(invalid))

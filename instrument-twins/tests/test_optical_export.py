@@ -9,7 +9,13 @@ from drivers.readbacks.optical_export import MODELS, read_identity
 
 KEY = "sony-biotechnology-ma900"
 LABEL = "0001982"
-_OTHER = "thermo-fisher-scientific-attune-cytpix"
+_OTHER = "thermo-fisher-scientific-attune-nxt-flow-cytometer"
+_LABELS = {
+    KEY: ("MA900", "LE-MA900", "LE-MA900FP"),
+    "sony-biotechnology-sh800s": ("SH800S",),
+    "sony-biotechnology-id7000": ("ID7000",),
+    "thermo-fisher-scientific-attune-cytpix": ("Attune CytPix Flow Cytometer",),
+}
 
 
 def _prefix(model="LE-MA900FP", serial=LABEL, extra=b"", offset=256):
@@ -21,9 +27,10 @@ def _prefix(model="LE-MA900FP", serial=LABEL, extra=b"", offset=256):
 
 
 def pair(key):
-    if key != KEY:
+    if key not in _LABELS:
         raise ValueError("unknown synthetic optical export")
-    return _prefix(), _prefix(serial="0001983"), {"expected_serial": LABEL}
+    name = _LABELS[key][-1]
+    return _prefix(name), _prefix(name, serial="0001983"), {"expected_serial": LABEL}
 
 
 def _read(data, expected=LABEL, key=KEY, host=KEY):
@@ -32,15 +39,48 @@ def _read(data, expected=LABEL, key=KEY, host=KEY):
 
 class OpticalExportChecks(unittest.TestCase):
     def test_allowlist_and_minimal_receipt(self):
-        self.assertEqual(set(MODELS), {KEY})
-        for name in ("MA900", "LE-MA900", "LE-MA900FP"):
-            prefix = _prefix(name)
-            expected = {"hall_id": KEY, "format": "FCS3.1", "identity_source": "export",
+        self.assertEqual(MODELS, _LABELS)
+        for key, names in _LABELS.items():
+            expected = {"hall_id": key, "format": "FCS3.1", "identity_source": "export",
                         "serial_match": True, "hardware_verified": False}
-            self.assertEqual(_read(prefix), expected)
-            self.assertEqual(_read(prefix + b"\xffignored"), expected)
-            self.assertNotIn(LABEL, json.dumps(expected))
-            self.assertNotIn("private", json.dumps(expected))
+            for name in names:
+                with self.subTest(key=key, name=name):
+                    prefix = _prefix(name)
+                    receipt = _read(prefix, key=key, host=key)
+                    self.assertEqual(receipt, expected)
+                    self.assertEqual(_read(prefix + b"\xffignored", key=key, host=key), expected)
+                    self.assertNotIn(LABEL, json.dumps(receipt))
+                    self.assertNotIn("private", json.dumps(receipt))
+
+    def test_models_are_not_interchangeable(self):
+        for key, names in _LABELS.items():
+            for other, aliases in _LABELS.items():
+                if key == other:
+                    continue
+                with self.subTest(key=key, other=other):
+                    with self.assertRaises(ValueError):
+                        _read(_prefix(names[0]), key=key, host=other)
+                    for alias in aliases:
+                        with self.assertRaises(ProtocolError):
+                            _read(_prefix(alias), key=key, host=key)
+            for guess in ("SH800", "LE-SH800S", "ID7000S", "Sony ID7000", "Attune",
+                          "Attune CytPix", "Attune NxT", "Attune NxT Flow Cytometer",
+                          names[0].lower(), names[0] + " ", names[0] + "-X"):
+                with self.subTest(key=key, guess=guess), self.assertRaises(ProtocolError):
+                    _read(_prefix(guess), key=key, host=key)
+
+    def test_each_model_requires_both_fields_and_an_independent_serial(self):
+        for key, names in _LABELS.items():
+            model = names[0]
+            p = _prefix(model)
+            with self.subTest(key=key):
+                for bad in (p.replace(b"3.1", b"3.0"), p.replace(b"$CYTSN", b"NOSERN"),
+                            p.replace(b"$CYT|", b"NAME|"), _prefix(model, serial="1982"),
+                            _prefix(model, extra=b"$cyt|different|"), _prefix(model, extra=b"$cytsn|0001982|")):
+                    with self.assertRaises(ProtocolError):
+                        _read(bad, key=key, host=key)
+                with self.assertRaises(ValueError):
+                    _read(_prefix(model, serial="unknown"), "unknown", key=key, host=key)
 
     def test_wrong_identity_and_bad_input(self):
         for name in ("LE-SH800", "LE-MA900FP-X", "MA900FP", "Sony", "ma900", " MA900"):

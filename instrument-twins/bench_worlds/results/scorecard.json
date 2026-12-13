@@ -46,11 +46,11 @@
     }
   },
   "software": {
-    "gap": 491,
+    "gap": 488,
     "readback": 184,
-    "data": 84,
+    "data": 87,
     "adapter": 16
   },
   "protocol_twins": 21,
-  "episodes_sha256": "3a09bf205b1a5057315ef2654763f6389dacf96b07e459973feac977a125bc9f"
+  "episodes_sha256": "c73836cad8b476e0e2d5aab4f88ee1c1bbcccdaec84d8b9409bc9995ff72cf85"
 }

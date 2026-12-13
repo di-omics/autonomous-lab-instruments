@@ -150,11 +150,14 @@ for _module, _scope in (
         (cary_export, "Cary Scan file with a literal Cary 60 model field."),
         (element_inventory, "Saved Element inventory record with matching model and independent serial."),
         (imager_export, "Single-image TIFF. Typhoon model or iBright family only. Host confirms exact model."),
-        (metrology_export, "ZS Xplorer metadata JSON. Host confirms Ultra and supplies an independent serial."),
-        (optical_export, "MA900 FCS 3.1 header and primary TEXT with independent serial.")):
+        (metrology_export, "ZS Xplorer metadata JSON. Host confirms Ultra and supplies an independent serial.")):
     for _key in _module.MODELS:
         _register(_key, "export_identity", _module.read_identity,
                   _scope + " No device access or measurement validation.")
+for _key, _labels in optical_export.MODELS.items():
+    _register(_key, "export_identity", optical_export.read_identity,
+              f"{_labels[0]} FCS 3.1 header and primary TEXT with independent serial. "
+              "No device access or measurement validation.")
 _register(hig_link.HALL_ID, "sdk_readback", hig_link.read_link,
           "Host-confirmed HiG4 connector link flag only. Cannot infer model or readiness.", False)
 for _key in rail_identity.MODELS:

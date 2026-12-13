@@ -680,7 +680,7 @@ thermo-fisher-scientific-alps-3000	plate_processing
 thermo-fisher-scientific-alps-5000	plate_processing
 thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	thermal_cycling
 thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	thermal_cycling
-thermo-fisher-scientific-attune-cytpix	imaging
+thermo-fisher-scientific-attune-cytpix	cytometry
 thermo-fisher-scientific-attune-nxt-flow-cytometer	cytometry
 thermo-fisher-scientific-automated-thermal-cycler-atc	thermal_cycling
 thermo-fisher-scientific-capit-all-flex	plate_processing

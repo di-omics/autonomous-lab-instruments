@@ -8,6 +8,8 @@ Every catalog entry has one stateful twin. It sits in a small world with a shelf
 
 [Compare two scripts that both pass every case](CONTROLS.md). One used 41.7% fewer simulated starts. A separate challenge checks what happens when an old result appears twice.
 
+The [Attune CytPix](https://assets.thermofisher.com/TFS-Assets/BID/Reference-Materials/attune-flow-cytometer-systems-specifications.pdf#page=4) uses the flow cytometer class. This model also takes images. Its secondary imaging capability is outside the simulation.
+
 ## Browse the digital twins
 
 [All twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) opens the complete catalog in grid or list view. Filter by aisle, simulation class and software coverage. Use the arrows to move through the filtered results. The collection uses catalog illustrations and clearly labeled generic drawings. Each entry opens its own simulation.
@@ -28,8 +30,8 @@ The browser filter and the downloadable table use the same registry. Each simula
 | --- | ---: | --- |
 | `adapter` | 16 | Device methods beyond a status or identity check. Scope varies by model. |
 | `readback` | 184 | A limited query or SDK cache check, such as a serial number, version or status. |
-| `data` | 84 | File, result or metadata access only. |
-| `gap` | 491 | Only the shared observation importer is available. |
+| `data` | 87 | File, result or metadata access only. |
+| `gap` | 488 | Only the shared observation importer is available. |
 
 [Inspect each implementation and its tests](../fleet/results/adapter_coverage.tsv). The report resolves all 775 registry entries without constructing a device. It checks that each code claim has a callable and offline evidence. The seven Gen5 models share [one conditional identity adapter](../notes/gen5_connector.md).
 

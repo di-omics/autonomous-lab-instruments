@@ -20,7 +20,7 @@ python3 -B -I tools/check_identity.py --demo
 | [Amersham Typhoon and iBright FL1500](notes/imager_export.md) | Model and software tags for Typhoon or a family tag for iBright | Host confirms the exact iBright model |
 | [AVITI and AVITI24](notes/element_inventory.md) | Saved inventory JSON with an exact model string | Independent serial |
 | [Zetasizer Ultra](notes/metrology_export.md) | Redacted schema 3 metadata JSON only | Host confirms model and independent nine-digit serial |
-| [MA900](notes/optical_export.md) | FCS 3.1 header and primary TEXT | Independent serial |
+| [MA900, SH800S, ID7000 and Attune CytPix](notes/optical_export.md) | FCS 3.1 header and primary TEXT | Independent serial |
 
 For an existing local file, replace `ID` and `FILE` below. Use the flag only if the host independently confirmed the exact catalog entry and approved the file. The checker prompts privately for a unit identifier when required. It omits paths, serials and raw fields from the report. A mismatch or unsupported format is inconclusive.
 
@@ -69,7 +69,7 @@ to verify the local bindings offline. For one entry, use `python3 -B -I run.py f
 Each record distinguishes device access, saved results, host observations and synthetic tasks.
 
 The [coverage table](fleet/results/adapter_coverage.tsv) lists **200** entries with device-facing
-code, **84** with data readers only and **491** with the shared observation importer only.
+code, **87** with data readers only and **488** with the shared observation importer only.
 Some entries are family labels or overlapping variants. A status or serial check does
 not demonstrate instrument control.
 
@@ -82,8 +82,8 @@ python3 -B -I tools/check_release.py
 ```
 
 Both commands check matching and wrong-ID observations for all 775 entries and run
-865 synthetic checks across 284 entries with dedicated code. Of these, 689 checks
-exercise device adapters and 176 exercise data readers. Some checks cover only a serial
+871 synthetic checks across 287 entries with dedicated code. Of these, 689 checks
+exercise device adapters and 182 exercise data readers. Some checks cover only a serial
 guard or a shared family implementation. See the [scope by ID](fleet/results/adapter_coverage.tsv).
 The full replay checks 23,250 [shared imports](bench_worlds/README.md#can-the-shared-importer-preserve-a-report-and-a-stop) across all 775 entries. These checks use simulated outputs in JSON, CSV and TSV.
 The full replay also checks the 37,200 scripted [reference trials](fleet/README.md).
