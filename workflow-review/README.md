@@ -1,12 +1,12 @@
 # Can one bad record block a batch?
 
-[Run the interactive review](https://di-omics.github.io/autonomous-lab-instruments/workflow-review/) · [Machine-readable scores](scores.json) · [Source](review.js)
+[Interactive page](index.html) · [Machine-readable scores](scores.json) · [Source](review.js)
 
 The task is to reconcile a run log and a quality record with an expected ticket. Can several lookups share a request without changing which records pass? The experiment covers a fixed set of **775 catalog entries**. Everything here runs on synthetic records. There are no hardware calls, AI agent scores, or claims about device performance.
 
 ## Try it
 
-Choose a batch size of 16 and select **Split and recheck**. Then go to **Results** and inspect a false accept. Toggle the comparison to see which review was separated from its ticket. The simulated failures are deliberately assigned across the entire catalog. They are unrelated to the reliability of any instrument or vendor.
+Download or clone the repository at this revision, then open `workflow-review/index.html` directly in a browser. The review works offline. Choose a batch size of 16 and select **Split and recheck**. Then go to **Results** and inspect a false accept. Toggle the comparison to see which review was separated from its ticket. The simulated failures are deliberately assigned across the entire catalog. They are unrelated to the reliability of any instrument or vendor.
 
 The interactive page and the command-line runner use the same code. With Node.js 20 or newer, run the following commands from the repository root. No packages or network access are needed.
 

@@ -18,7 +18,7 @@ These are class twins, drawn from 52 kinds of instrument. They use generic opera
 
 ## Can one bad record block a batch?
 
-[Run the interactive record review](https://di-omics.github.io/autonomous-lab-instruments/workflow-review/) · [Reproduce the benchmark](workflow-review/)
+[Open the benchmark and scores](workflow-review/). To try the interactive review, open `workflow-review/index.html` in a local copy of this repository.
 
 Across 775 entries, grouping lookups by ticket preserved all 12,400 synthetic decisions and their reasons. Batches of 16 used 1,696 simulated requests instead of 27,125. Matching by position let a conflicting record through. Try splitting a faulty batch to see how many valid records can be cleared without repeating the whole review.
 
