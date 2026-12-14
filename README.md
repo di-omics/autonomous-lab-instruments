@@ -16,6 +16,12 @@ Browse the illustrated collection by aisle, simulation class or software coverag
 
 These are class twins, drawn from 52 kinds of instrument. They use generic operations, synthetic readings and simulated time. 21 entries also have a [twin of a documented wire protocol](instrument-twins/twins/). No class twin has been compared with hardware.
 
+## Can one bad record block a batch?
+
+[Run the interactive record review](https://di-omics.github.io/autonomous-lab-instruments/workflow-review/) · [Reproduce the benchmark](workflow-review/)
+
+Across 775 entries, grouping lookups by ticket preserved all 12,400 synthetic decisions and their reasons. Batches of 16 used 1,696 simulated requests instead of 27,125. Matching by position let a conflicting record through. Try splitting a faulty batch to see how many valid records can be cleared without repeating the whole review.
+
 ## Driver coverage
 
 [![775 catalog entries grouped by aisle. 200 have device-facing code, 87 have a data reader only and 488 await dedicated adapters.](drivers/coverage.png)](https://di-omics.github.io/autonomous-lab-instruments/drivers/)

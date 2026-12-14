@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Can one bad record block a batch? | OpenRSI</title>
+<meta name="description" content="Test whether grouped requests preserve the evidence behind 12,400 synthetic decisions across 775 instrument catalog entries.">
+<meta property="og:title" content="Can one bad record block a batch?">
+<meta property="og:description" content="Compare individual and grouped record checks in the OpenRSI simulator.">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/workflow-review/bench.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjQgMjY0Ij4KICA8cmVjdCB3aWR0aD0iMjY0IiBoZWlnaHQ9IjI2NCIgcng9IjUyIiBmaWxsPSIjMTcxNzE3Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMyIDEzMikgc2NhbGUoLjc4KSB0cmFuc2xhdGUoLTQwMS41IC0zMTAuOSkiPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTQ5NS45ODYgMzExLjE5MkM0OTcuMDQgMzA5LjgzNiA0OTkuMjMxIDMxMC45NzQgNDk4LjYzOSAzMTIuNTg3QzQ4Mi40NTggMzU2LjcxIDQ1Mi40MzUgMzk1LjUxMiA0MDMuOTIzIDQyNS41NjNDNDAzLjQ4NCA0MjUuODM0IDQwMi45MyA0MjUuODYyIDQwMi40NjggNDI1LjYzMUMzODEuNzc0IDQxNS4yODMgMzY0LjQ5NyA0MDEuNjQ0IDM1MC4xODYgMzg2LjE1MkMzNDkuMzA0IDM4NS4xOTggMzUwLjAxIDM4My42NiAzNTEuMzA5IDM4My42NDZDNDE5LjUwNCAzODIuODY1IDQ2Ny4zOTQgMzQ3Ljk3NyA0OTUuOTg2IDMxMS4xOTJaTTMzMS41MiAyMDkuNTI5QzMzMi43OTggMjA5LjE1IDMzMy44ODkgMjEwLjUyIDMzMy4yOCAyMTEuNzA2QzMxMy4yIDI1MC44MjQgMzE1LjcxNiAzMDkuMjA4IDMyNy45MDQgMzUxLjQ5MkMzMjguMzkxIDM1My4xODEgMzI2LjA3OCAzNTQuMjY5IDMyNS4xNjcgMzUyLjc2N0MyOTkuMDY5IDMwOS43NTYgMjg5LjM3MiAyNjEuMyAyODkuMjEzIDIyOS4zNjFDMjg5LjIxIDIyOC44NTYgMjg5LjQ2MyAyMjguMzk2IDI4OS44ODYgMjI4LjEyMkMzMDEuOTY1IDIyMC4yNzMgMzE2LjEzMiAyMTQuMDgxIDMzMS41MiAyMDkuNTI5Wk0zNzAuMzEyIDIwNC43NDZDMzY4LjQ5OCAyMDQuNjExIDM2OC4zMzkgMjAxLjk3NyAzNzAuMTQ2IDIwMS43NjZDNDIwLjkxMSAxOTUuODU1IDQ3Ni41NDggMjA0LjgxMSA1MTMuMTA2IDIyOC4xNDlDNTEzLjU0NyAyMjguNDMgNTEzLjgwMiAyMjguOTIxIDUxMy43ODcgMjI5LjQ0M0M1MTMuMzE3IDI0NS41NDcgNTExLjY1OSAyNjEuMjk5IDUwOC42NTEgMjc2LjU3N0M1MDguMzc4IDI3Ny45NjQgNTA2LjQ5IDI3OC4yMyA1MDUuNzg4IDI3Ny4wMDJDNDg3LjA5IDI0NC4yODEgNDM5LjcwNSAyMDkuOTI5IDM3MC4zMTIgMjA0Ljc0NloiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="review.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to the simulation</a>
+<header>
+  <div class="brand"><svg width="26" height="26" viewBox="269.5 178.9 264 264" aria-hidden="true" focusable="false"><path fill="#171717" d="M495.986 311.192C497.04 309.836 499.231 310.974 498.639 312.587C482.458 356.71 452.435 395.512 403.923 425.563C403.484 425.834 402.93 425.862 402.468 425.631C381.774 415.283 364.497 401.644 350.186 386.152C349.304 385.198 350.01 383.66 351.309 383.646C419.504 382.865 467.394 347.977 495.986 311.192ZM331.52 209.529C332.798 209.15 333.889 210.52 333.28 211.706C313.2 250.824 315.716 309.208 327.904 351.492C328.391 353.181 326.078 354.269 325.167 352.767C299.069 309.756 289.372 261.3 289.213 229.361C289.21 228.856 289.463 228.396 289.886 228.122C301.965 220.273 316.132 214.081 331.52 209.529ZM370.312 204.746C368.498 204.611 368.339 201.977 370.146 201.766C420.911 195.855 476.548 204.811 513.106 228.149C513.547 228.43 513.802 228.921 513.787 229.443C513.317 245.547 511.659 261.299 508.651 276.577C508.378 277.964 506.49 278.23 505.788 277.002C487.09 244.281 439.705 209.929 370.312 204.746Z"/></svg>OpenRSI</div>
+ <nav aria-label="Project"><a href="#compare">Results</a><a href="#cases">Cases</a><a href="../twins/">All twins</a><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/workflow-review">GitHub ↗</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div>
+   <div class="kicker"><i></i> Workflow review &nbsp; / &nbsp; Simulation</div>
+   <h1>Can one bad record block a batch?</h1>
+   <p class="lead">A log and a quality review arrive for each run. Try grouping the requests, then see what happens when one reply has the wrong ticket.</p>
+   <div class="actions"><a href="#experiment" class="primary">Try the simulation ↓</a><a href="#method">How it works</a></div>
+  </div>
+  <figure><img src="bench.png" alt="A laboratory balance and an optical scanner on a bright bench" width="1536" height="1024"><figcaption>AI-generated illustration · No hardware connected</figcaption></figure>
+ </section>
+ <noscript>Enable JavaScript to run this offline simulation.</noscript>
+ <div id="error" role="alert" hidden>Simulation incomplete. Reload the page or use the Node replay linked below.</div>
+ <section id="experiment">
+  <div class="line leadrow">
+   <div><div class="eyebrow">01 &nbsp;/&nbsp; One misrouted reply</div><h2>Isolate the error</h2></div>
+   <div class="controls"><span id="sizeLabel">Batch size</span><div class="switch" id="sizes" role="group" aria-labelledby="sizeLabel">
+     <button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="true">16</button><button type="button" aria-pressed="false">64</button>
+   </div></div>
+  </div>
+  <div class="lab">
+   <article class="boxes">
+    <div class="line"><h3>First group</h3><button id="move" class="link">Move error ↻</button></div>
+    <div id="tiles" aria-label="Tickets in the first group"></div>
+    <div class="legend"><span><i class="bad"></i>Bad ticket</span><span><i class="held"></i>Also held</span><span><i class="ok"></i>Cleared</span></div>
+    <p id="hint" class="minor"></p>
+   </article>
+   <div class="result" aria-live="polite">
+    <div class="eyebrow" id="state">Whole group on hold</div>
+    <div id="headline"></div>
+    <p id="explain" class="copy"></p>
+    <div class="actions"><button id="split" class="primary">Split and recheck</button><button class="link" id="reset">Reset</button></div>
+   </div>
+  </div>
+  <p class="note" id="tradeoff"></p>
+ </section>
+ <section id="compare">
+  <div class="line leadrow">
+   <div><div class="eyebrow">02 &nbsp;/&nbsp; Full benchmark</div><h2>Do the decisions change?</h2></div>
+   <button class="secondary" id="run">Run all cases ↻</button>
+  </div>
+  <p class="copy">Each of 775 catalog entries faces the same 16 synthetic cases, from a renamed export to a missing or conflicting review. Only the way requests are grouped changes between the two strict methods.</p>
+  <div class="metrics" id="metrics"></div>
+  <div class="line order"><label><input type="checkbox" id="shuffled" checked> Return replies out of order</label><span id="progress" role="status">Preparing synthetic records…</span></div>
+  <div class="results">
+   <table aria-label="Review strategies"><thead><tr><th>Method</th><th>Correct<br>decisions</th><th>False<br>accepts</th><th>False<br>holds</th><th>Source<br>requests</th></tr></thead><tbody id="strategies"></tbody></table>
+  </div>
+  <p class="note" id="diagnosis"></p>
+  <div class="actions"><button class="link" id="failure">Inspect an error ↓</button><button class="link" id="save">Save results JSON ↓</button></div>
+ </section>
+ <section id="cases">
+   <div class="eyebrow">03 &nbsp;/&nbsp; Record inspector</div>
+   <h2>Follow one ticket</h2>
+   <p class="copy">Choose an entry and a scenario. The faults are invented for every entry. They say nothing about a particular manufacturer.</p>
+   <div class="pick">
+    <label>Catalog entry<select id="instrument"></select></label>
+    <label>Scenario<select id="scenario"></select></label>
+    <label>Method<select id="policy"><option value="1">Grouped by ticket</option><option value="0">One at a time</option><option value="2">By position</option><option value="3">Status only</option></select></label>
+   </div>
+   <div id="verdict" aria-live="polite"></div>
+   <table id="detail"><thead><tr><th>Field</th><th>Ticket</th><th>Run log</th><th>Review</th></tr></thead><tbody></tbody></table>
+   <div class="actions"><button class="link" id="contrast">Compare with ticket matching</button><a id="openTwin">Open catalog twin ↗</a></div>
+ </section>
+ <section id="method">
+   <div class="eyebrow">04 &nbsp;/&nbsp; Method</div>
+   <h2>What the scores measure</h2>
+   <div class="info">
+    <article><h3>Record integrity</h3><p>Both strict methods match the unit, run, item and synthetic trace fingerprint to the ticket. They check timestamps, completion, reviewer aliases and prior credit. Each missing source gets one follow-up. Contradictions stay on hold.</p></article>
+    <article><h3>Two weaker controls</h3><p>The positional method assigns replies by their place in the response before checking the fields. The status rule looks up records by ticket but trusts only the first completion and quality flags. These controls test different mistakes.</p></article>
+    <article><h3>Limits</h3><p>One request can ask for several records. Fewer calls do not imply faster hardware or lower cost. The case frequencies are deliberate. No device commands, live records, biological results or AI agent scores are involved.</p></article>
+   </div>
+   <p class="note">The one-error experiment starts with a separate clean set of 775 tickets and changes one reply. Its requests are excluded from the full benchmark. The catalog contributes IDs, names and stored simulation fingerprints. Fingerprint agreement alone cannot prove real file contents or reviewer independence.</p>
+   <div class="actions"><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/workflow-review">Reproduce the checks ↗</a><a href="scores.json">All scores ↗</a></div>
+ </section>
+</main>
+<footer><span>OpenRSI &nbsp; / &nbsp; Workflow review</span><a href="#experiment">Back to simulation ↑</a></footer>
+</body></html>
