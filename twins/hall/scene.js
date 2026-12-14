@@ -16,20 +16,71 @@ const layout=[
  [-1310,-1840,2190,1110],[-1360,0,2090,1110],[370,-1840,1170,1110],
  [95,0,820,1110],[1165,0,1320,1110],[-1400,1840,1450,1040],[1110,1840,1570,1040]
 ];
-const paint={shell:'#e2eaf3', frame:'#bdcad8', rail:'#849aaf', edge:'#5c7389',metal:'#a7b6c7',blue:'#769ac0',ink:'#31495f'};
+// The builders supply sRGB swatches. Keep accent colours and neutralise the
+// blue cast on pale housings before doing illumination in linear light.
+function finish(col){
+ const c=new T.Color(col),lo=Math.min(c.r,c.g,c.b),hi=Math.max(c.r,c.g,c.b);
+ if(hi-lo<.17)c.lerp(new T.Color().setScalar((c.r+2*c.g+c.b)/4),.62);
+ return c.convertSRGBToLinear();
+}
 const mats=new Map(),geos=new Map();
+// On orthographic views a distant environment alone looks flat on panes.
+// Project nearby strip lights onto the glazing, shifting with the view.
+function windowReflection(){
+ const c=document.createElement('canvas');c.width=256;c.height=128;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='black';ctx.fillRect(0,0,256,128);
+ ctx.transform(1,0,-.25,1,0,0);
+ const bands=ctx.createLinearGradient(0,0,256,0);
+ for(const [x,v] of [[0,0],[.34,0],[.35,.85],[.44,.55],[.45,0],[.46,0],[.47,.36],[.51,.3],[.52,0],[.66,0],[.68,.13],[.79,0],[1,0]])
+  bands.addColorStop(x,'rgba(255,255,255,'+v+')');
+ ctx.fillStyle=bands;ctx.fillRect(0,0,256,128);
+ const fade=ctx.createLinearGradient(0,0,0,128);
+ fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(1,'black');
+ ctx.fillStyle=fade;ctx.fillRect(0,0,288,128);
+ const t=new T.CanvasTexture(c);t.repeat.x=.55;
+ return t;
+}
+const glazing=windowReflection();
 function material(col,op=1){
  const key=col+'|'+op;
- if(!mats.has(key))mats.set(key,new T.MeshLambertMaterial({color:col,opacity:op,transparent:op<1,depthWrite:op>=1,side:op<1?T.DoubleSide:T.FrontSide}));
+ if(!mats.has(key)){
+  const color=finish(col);
+  if(op<1)mats.set(key,new T.MeshStandardMaterial({
+   color,opacity:Math.min(1,op*1.26),transparent:true,depthWrite:false,
+   roughness:.1,metalness:.06,emissive:0xffffff,emissiveMap:glazing,emissiveIntensity:2
+  }));
+  else mats.set(key,new T.MeshLambertMaterial({color})); // Batched in pack().
+  mats.get(key).userData.linear=true;
+ }
  return mats.get(key);
 }
-const edgeMat=new T.LineBasicMaterial({color:'#4a5d72',transparent:true,opacity:.33,depthWrite:false});
-const paleEdge=new T.LineBasicMaterial({color:'#637990',transparent:true,opacity:.2,depthWrite:false});
+const edgeMat=new T.LineBasicMaterial({color:finish('#4a5d72'),transparent:true,opacity:.086,depthWrite:false});
+const paleEdge=new T.LineBasicMaterial({color:finish('#637990'),transparent:true,opacity:.052,depthWrite:false});
 const boxGeo=new T.BoxGeometry(1,1,1),boxEdge=new T.EdgesGeometry(boxGeo);
+// Small physical bevels catch the light at grazing angles. Keep the many
+// markings, vents and internal details as cheap, flat geometry.
+function housing(W,H,D){
+ const key='shell:'+W+':'+H+':'+D;
+ if(geos.has(key))return geos.get(key);
+ const g=new T.BoxGeometry(W,H,D,3,3,3),{position,normal}=g.attributes;
+ const r=Math.min(8,Math.min(W,H,D)*.17,Math.max(W,H,D)*.012);
+ const hx=W/2-r,hy=H/2-r,hz=D/2-r,n=new V();
+ for(let i=0;i<position.count;i++){
+  const x=position.getX(i),y=position.getY(i),z=position.getZ(i);
+  n.set(Math.abs(x)>hx?Math.sign(x):0,Math.abs(y)>hy?Math.sign(y):0,Math.abs(z)>hz?Math.sign(z):0).normalize();
+  position.setXYZ(i,Math.sign(x)*hx+r*n.x,Math.sign(y)*hy+r*n.y,Math.sign(z)*hz+r*n.z);
+  normal.setXYZ(i,n.x,n.y,n.z);
+ }
+ geos.set(key,g);return g;
+}
 function group(p,x=0,y=0,z=0){let a=new T.Group(); a.position.set(x,y,z); if(p)p.add(a);return a;}
 function box(p,x,y,z,W,H,D,col,edges=true,o=1){
- const m=new T.Mesh(boxGeo,material(col,o));m.scale.set(W,H,D);m.position.set(x,y,z);p.add(m);
- if(edges){let e=new T.LineSegments(boxEdge,Math.min(W,H,D)<15?paleEdge:edgeMat);e.renderOrder=3;m.add(e)}
+ const rounded=o===1&&Math.min(W,H,D)>=13&&Math.max(W,H,D)>=100;
+ const m=new T.Mesh(rounded?housing(W,H,D):boxGeo,material(col,o));
+ if(!rounded)m.scale.set(W,H,D);
+ m.position.set(x,y,z);p.add(m);
+ if(edges&&!rounded){let e=new T.LineSegments(boxEdge,Math.min(W,H,D)<15?paleEdge:edgeMat);e.renderOrder=3;m.add(e)}
  return m
 }
 function cyl(p,x,y,z,rt,rb,H,col,n=24,o=1){
@@ -38,12 +89,12 @@ function cyl(p,x,y,z,rt,rb,H,col,n=24,o=1){
  const m=new T.Mesh(geos.get(key),material(col,o));m.position.set(x,y,z);p.add(m);return m
 }
 function line(p,arr,col){
- const m=new T.Line(new T.BufferGeometry().setFromPoints(arr.map(a=>new V(...a))),new T.LineBasicMaterial({color:col}));p.add(m);return m;
+ const m=new T.Line(new T.BufferGeometry().setFromPoints(arr.map(a=>new V(...a))),new T.LineBasicMaterial({color:finish(col)}));p.add(m);return m;
 }
 function label(p,txt,x,y,z,W,H,col='#31495f'){
  const c=document.createElement('canvas');c.height=128;c.width=clamp(Math.round(W/H*128),192,1536);
  const ctx=c.getContext('2d');ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='500 94px "Helvetica Neue",Helvetica,Arial';
- ctx.fillText(txt,c.width/2,67,c.width*.98);const tex=new T.CanvasTexture(c);tex.anisotropy=4;
+ ctx.fillText(txt,c.width/2,67,c.width*.98);const tex=new T.CanvasTexture(c);tex.anisotropy=4;tex.encoding=T.sRGBEncoding;
  const m=new T.Mesh(new T.PlaneGeometry(W,H), new T.MeshBasicMaterial({map:tex,alphaTest:.15,transparent:true,depthWrite:false,side:T.DoubleSide}));m.renderOrder=6;m.position.set(x,y,z);p.add(m);return m;
 }
 function plate(p,x,y,z,W=128,D=86,H=15){
@@ -58,7 +109,9 @@ function pack(root){
  root.traverse(o=>{
   const wire=o.isLineSegments,m=o.material;
   if((!o.isMesh&&!wire)||!m||m.map||Array.isArray(m)||(!wire&&(!m.isMeshLambertMaterial||m.transparent)))return;
-  const id=wire?m.uuid:'solid';if(!buckets.has(id))buckets.set(id,{p:[],n:[],c:[],wire,m});
+  const aluminium=!wire&&m.color.g>.19&&m.color.g<.68&&m.color.b-m.color.r<.25;
+  const id=wire?m.uuid:aluminium?'metal':'paint';
+  if(!buckets.has(id))buckets.set(id,{p:[],n:[],c:[],wire,m,aluminium});
   const b=buckets.get(id),g=o.geometry,mat=new T.Matrix4().multiplyMatrices(undo,o.matrixWorld),norm=new T.Matrix3().getNormalMatrix(mat),v=new V();
   const P=g.attributes.position,N=g.attributes.normal;const len=g.index?g.index.count:P.count;
   for(let i=0;i<len;i++){
@@ -75,7 +128,7 @@ function pack(root){
  for(const b of buckets.values()){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));let m;
   if(b.wire){m=new T.LineSegments(g,b.m);m.renderOrder=3}
-  else{g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;m.receiveShadow=true}
+  else{g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:b.aluminium?.32:.47,metalness:b.aluminium?.52:.055}));m.castShadow=true;m.receiveShadow=true}
   root.add(m);
  }
 }
@@ -83,6 +136,7 @@ const floor=group(scene);
 const white='#eaf1f7',metal='#c3cfdd',steel='#829aaf',dark='#485868';
 function table(p,W,D){
  const h=offsetY;
+ contact(p,0,3,0,W*.72,D*.6,460,.082);
  box(p,0,h-18,0,W,36,D,white);
  box(p,0,h-52,0,W-45,31,D-40,'#d1dce8');
  for(let s of [-1,1]){
@@ -91,6 +145,7 @@ function table(p,W,D){
    box(p,x,(h-54)/2+13,t*z,48,h-80,48,metal);
    cyl(p,x,16,t*z,18,18,30,steel,12);
    cyl(p,x,6,t*z,27,27,10,dark,16);
+   contact(p,x,4,t*z,38,38,75,.24);
    box(p,x,h-115,t*z,50,8,50,'#a5b6c9',false);
   }
   box(p,x,184,0,40,37,D-125,metal);
@@ -152,24 +207,77 @@ function setDressing(){
  }
 }
 const heights=[903,970,840,316,468,654,905],zoff=[-37,-74,-46,-14,-30,-44,-25];
+// A small, procedural studio reflection map. It lights rounded trim and
+// windows but never changes the white background or fetches external assets.
+function studio(){
+ const cube=new T.CubeTexture(Array.from({length:6},(_,face)=>{
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const ctx=c.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,128);
+  g.addColorStop(0,'#adb6bf');g.addColorStop(.56,'#25303a');g.addColorStop(1,'#7f8489');
+  ctx.fillStyle=face===2?'#c1c5c8':face===3?'#7f8489':g;
+  ctx.fillRect(0,0,128,128);
+  ctx.fillStyle='#fff';
+  if(face!==3){
+   ctx.fillRect(12,8,22,66);ctx.fillRect(37,8,17,66);
+   ctx.fillRect(77,10,37,11);
+  }
+  return c;
+ }));
+ cube.needsUpdate=true;
+ return cube;
+}
+// Local ambient shadows stay attached to each unit when other units fade.
+const shadowTextures=new Map();
+function contact(p,x,y,z,width,depth,blur,alpha){
+ const w=width+2*blur,d=depth+2*blur,key=[width,depth,blur].join(':');
+ if(!shadowTextures.has(key)){
+  const c=document.createElement('canvas');c.width=c.height=96;
+  const ctx=c.getContext('2d'),im=ctx.createImageData(96,96);
+  for(let j=0;j<96;j++)for(let i=0;i<96;i++){
+   const dx=Math.max(0,Math.abs((i+.5)/96-.5)*w-width/2);
+   const dz=Math.max(0,Math.abs((j+.5)/96-.5)*d-depth/2);
+   im.data[4*(96*j+i)+3]=255*(1-smooth(Math.hypot(dx,dz)/blur));
+  }
+  ctx.putImageData(im,0,0);
+  shadowTextures.set(key,new T.CanvasTexture(c));
+ }
+ const mat=new T.MeshBasicMaterial({map:shadowTextures.get(key),transparent:true,opacity:alpha,depthWrite:false});
+ const plane=new T.Mesh(new T.PlaneGeometry(w,d),mat);
+ plane.rotation.x=-Math.PI/2;plane.position.set(x,y,z);plane.raycast=()=>{};
+ p.add(plane);
+}
+const rim=new T.PointLight(0xe8f3ff,.95,0,1.3);
+const softbox=new T.PointLight(0xf7fbff,.63,0,1.65);
 function makeScene(){
  scene.background=new T.Color('#ffffff');
- const light=new T.HemisphereLight(0xfafeff,0xe4e8f1,.832);
- const key=new T.DirectionalLight(0xfffef8,.225);key.position.set(-2600,6800,3400);
- key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-4350,right:4350,top:4500,bottom:-4500,near:200,far:15300});key.shadow.camera.updateProjectionMatrix();
- key.shadow.normalBias=2;key.shadow.bias=-.00024;key.shadow.radius=3;
- scene.add(light,key);
- const shade=new T.Mesh(new T.PlaneGeometry(20000,20000),new T.ShadowMaterial({color:'#6a7980',opacity:.174}));shade.rotation.x=-Math.PI/2;shade.position.y=2;shade.receiveShadow=true;floor.add(shade);
- const grid=new T.GridHelper(26000,94,0xc6d7e6,0xc6d7e6);grid.position.y=0;
- grid.material.transparent=true;grid.material.opacity=.29;grid.material.depthWrite=false;floor.add(grid);
- for(let j=0;j<3;j++){
-  const strip=new T.Mesh(new T.PlaneGeometry(4960,1310),new T.MeshBasicMaterial({color:'#cae4e6',transparent:true,opacity:.2,depthWrite:false}));
-  strip.rotation.x=-Math.PI/2;strip.position.set(-145,1,(j-1)*1840);strip.renderOrder=1;floor.add(strip);
- }
+ scene.environment=studio();
+ const light=new T.HemisphereLight(0xffffff,0xd0d5dc,.275);
+ const key=new T.DirectionalLight(0xffffff,.446);key.position.set(-3100,7000,3600);
+ key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-4000,right:4000,top:4000,bottom:-4000,near:200,far:15300});key.shadow.camera.updateProjectionMatrix();
+ key.shadow.normalBias=3;key.shadow.bias=-.00032;key.shadow.radius=2;
+ const fill=new T.PointLight(0xffffff,.19);fill.position.set(-900,2700,4500);
+
+ scene.add(light,key,fill,rim,softbox);
+ const shade=new T.Mesh(new T.PlaneGeometry(20000,20000),new T.ShadowMaterial({color:finish('#59616b'),opacity:.068}));shade.rotation.x=-Math.PI/2;shade.position.y=2;shade.receiveShadow=true;floor.add(shade);
+ const grid=new T.GridHelper(26000,94,0x94a2ac,0x94a2ac);grid.position.y=0;
+ grid.material.transparent=true;grid.material.opacity=.19;grid.material.depthWrite=false;floor.add(grid);
  keys.forEach((k,i)=>{
   const [x,z,W,D]=layout[i], station=group(assembly,x,0,z);
   table(station,W,D);
   let model=(i<3?window.liquidModel:i<6?window.opticalModel:window.rotavapModel)(k,K);
+  const foot=new T.Box3(),bounds=new T.Box3();
+  model.updateMatrixWorld(true);
+  model.traverse(o=>{
+   if(!o.isMesh)return;
+   if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+   bounds.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+   if(bounds.min.y<50)foot.union(bounds);
+  });
+  if(!foot.isEmpty()){
+   const size=foot.getSize(new V()),mid=foot.getCenter(new V());
+   contact(station,mid.x,offsetY+.6,mid.z+zoff[i],size.x*.97,size.z*.95,74,.28);
+  }
   model.position.set(0,offsetY,zoff[i]);station.add(model);station.userData.index=i;
   pack(station);
   units.push(station);allGroups.push(station);
@@ -179,7 +287,14 @@ function makeScene(){
  for(const a of allGroups){
   const own=new Map();
   a.traverse(o=>{if(!o.material)return;const mat=o.material;
-   if(!own.has(mat)){const m=mat.clone();m.userData={opacity:m.opacity,trans:m.transparent,depth:m.depthWrite};own.set(mat,m)}
+   if(!own.has(mat)){
+    const m=mat.clone();
+    if(m.isMeshStandardMaterial){
+     if(!m.vertexColors&&!mat.userData.linear)m.color=finish(m.color);
+     m.envMapIntensity=m.transparent?1.5:.24;
+    }
+    m.userData={opacity:m.opacity,trans:m.transparent,depth:m.depthWrite};own.set(mat,m)
+   }
    o.material=own.get(mat);
   });
   a.userData.batch=Array.from(own.values());
@@ -250,6 +365,11 @@ function draw(p=view,a=p.hot,b=p.hot,t=1){
   const alpha=A===B?+A:A?1-smooth(t/.52):smooth((t-.48)/.52);
   lightingFade(g,alpha)
  }
+ // Move the studio lights with the framing, keeping smooth transitions.
+ glazing.offset.x=.09+.36*Math.sin(p.az);
+ const dist=clamp(span,900,2700);
+ softbox.position.set(p.x-dist*.48,p.y+dist*.31,p.z+dist*.68);softbox.distance=dist*1.3;
+ rim.position.set(p.x+dist*.81,p.y+dist*.64,p.z-dist*.59);rim.distance=dist*1.96;
  renderer.render(scene,cam);placeTags();
 }
 function resize(){
@@ -330,7 +450,7 @@ function fallback(i){
  stage.style.cssText='display:flex;flex-direction:column;justify-content:center';
  btns.forEach((b,k)=>{b.classList.remove('point');b.style.cssText='position:relative;transform:none;--stem:0px;pointer-events:auto;min-height:28px';b.lastChild.textContent=tags[k];b.classList.toggle('hot',k===i)});
  {
-  const img=$('still'); img.src='station-'+(i+1)+'.webp';img.hidden=false;
+  const img=$('still'); img.src='station-'+(i+1)+'.webp?v=studio1';img.hidden=false;
   img.style.cssText='position:relative;flex:1;min-height:0;height:auto';
   img.alt=i<0?'Seven instruments on three benches':titles[i];
  }
@@ -346,8 +466,9 @@ function init(){
   return;
  }
  canvas.addEventListener('webglcontextlost',()=>{fallback(selected);window.hallReady='fallback'},{once:true});
+ renderer.outputEncoding=T.sRGBEncoding;
  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+ renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  makeScene();
  resize();
  new ResizeObserver(()=>{
