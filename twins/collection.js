@@ -4,7 +4,7 @@ function twinCollection({data,classes},roles,open){
   const grid=$('twinGrid'), norm=text=>text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
   const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
   const controls={q:$('q'),aisle:$('aisle'),class:$('twinClass'),role:$('software'),order:$('order')};
-  const featured=FEATURED.map(f=>f[0]);
+  const featured=FEATURED.map(f=>f[0]).concat('agilent-lionheart-fx');
   const aliases={
     'agilent-cytation-c10':'cytation 10 citation 10 citation c10',
     'buchi-rotavapor-r-300':'rotavap rotovap rodeovap rotary evaporator',
@@ -35,7 +35,7 @@ function twinCollection({data,classes},roles,open){
     const slot=items[node.dataset.id];
     if(!slot)return;
     const x=slot.index%columns, y=Math.floor(slot.index/columns);
-    node.style.backgroundImage='url("thumbs/'+slot.sheet+'.webp")';
+    node.style.backgroundImage='url("thumbs/'+slot.sheet+'.webp?v=studio1")';
     node.style.backgroundSize=columns*100+'% '+rows*100+'%';
     node.style.backgroundPosition=(x*100/(columns-1))+'% '+(y*100/(rows-1))+'%';
   }
@@ -120,7 +120,7 @@ function twinCollection({data,classes},roles,open){
     search(false);
     if(initial){
       initial=false;
-      fetch('thumbs/index.json').then(r=>r.json()).then(manifest=>{
+      fetch('thumbs/index.json?v=studio1').then(r=>r.json()).then(manifest=>{
         if(!manifest.items||!manifest.columns||!manifest.rows)throw Error('Invalid thumbnail index');
         index=manifest;
         for (const node of grid.querySelectorAll('.thumbnail')){

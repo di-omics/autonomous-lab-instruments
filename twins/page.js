@@ -92,7 +92,7 @@
       frame.hidden=!useRoom;$('drawing').hidden=!!useRoom;
       $('noDrawing').hidden=true;$('resetView').hidden=true;
       if(useRoom){
-        if(!frame.hasAttribute('src'))frame.src='hall/';
+        if(!frame.hasAttribute('src'))frame.src='hall/?v=studio1';
         if(!fromRoom)focusHall();
         $('viewLabel').textContent=frame.contentWindow.hallReady==='fallback'?'Still illustration':active?'Drag to rotate':'Select an instrument';
       }else{
@@ -107,7 +107,19 @@
         $('drawing').hidden=!ok;$('resetView').hidden=!ok;$('noDrawing').hidden=!!ok;
         $('viewLabel').textContent=ok?'Drag to rotate':'';
       }
-      $('drawingNote').textContent=(useRoom?'Schematic 3D illustration.':spec?.generic?'Generic illustration for this instrument class.':'Illustration based on the catalog drawing.')+' The simulation models responses only.';
+      const note=$('drawingNote');
+      if(useRoom)note.textContent='Illustrated workcell.';
+      else if(!spec)note.textContent='Drawing unavailable.';
+      else if(id==='agilent-lionheart-fx'){
+        const link=document.createElement('a');
+        link.href='https://www.agilent.com/cs/library/specifications/public/Lionheart-FX-technical-details-5994-3591EN-agilent.pdf#page=2';
+        link.textContent='Agilent dimensions';
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        note.replaceChildren('Open-cover illustration. Interior details are approximate. ',link,'.');
+      }else if(spec.generic)note.textContent='Generic illustration for this instrument class.';
+      else note.textContent=spec.dims_status==='published'?'Illustration with published dimensions.':'Illustration with estimated dimensions.';
+      note.append(' The simulation models responses only.');
     }
     $('resetView').onclick=()=>drawing?.reset();
     window.addEventListener('message',e=>{
