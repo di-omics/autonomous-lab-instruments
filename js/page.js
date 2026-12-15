@@ -265,11 +265,17 @@
     return out;
   }
 
-  /* selection: 1 instrument is always selected once the data is in */
+  /* The overview has no selection. Open the panel before fitting the camera to its new width. */
+  function setPanelVisible(visible) {
+    var panel = $('panel');
+    panel.hidden = !visible;
+    panel.parentNode.classList.toggle('overview', !visible);
+  }
   function select(id, o) {
     o = o || {};
     if (!instById[id]) return;
     var changed = S.sel !== id, row = (o.row && rowById[o.row] && rowById[o.row].inst === id) ? o.row : null;
+    setPanelVisible(true);
     S.sel = id; S.row = row;
     if (o.from && o.from !== 'history' && W.history.replaceState) {
       var url = new URL(W.location.href);
@@ -284,18 +290,6 @@
     if (!MEASURE[k]) return;
     S.measure = k;
     emit('measure', k);
-  }
-  function defaultInstrument() {
-    var best = null, bs = -1;
-    INST.forEach(function (it) {
-      var b = lv('backend', it.backend), t = lv('twin', it.twin), h = lv('hardware', it.hardware), s = lv('s2r', it.s2r);
-      function sc(L, n) { return L.unknown ? 0 : (n - 1 - L.rank) / (n - 1); }
-      /* prefer one whose compared row shows both sides: what the simulator predicted and what the instrument did */
-      var both = it._rows.some(function (r) { return r._s2r !== 'none_found' && str(r.sim_to_real.sim_predicted) && str(r.sim_to_real.real_observed); }) ? 0.6 : 0;
-      var v = sc(b, 5) + sc(t, 5) + (it.hardware === 'documented_failure' ? 0.3 : sc(h, 5)) + sc(s, 3) + both + Math.min(it._rows.length, 9) * 0.001;
-      if (v > bs) { bs = v; best = it; }
-    });
-    return best;
   }
 
   /* ------------------------------------------------------------------ header and funnel */
@@ -1009,7 +1003,8 @@
     }
     if (sel && sel.min) place(sel, true);
     HALL.floorLabels.forEach(function (m) { var fb = floorBox(m, w, h); if (fb) placed.push(fb); });
-    if (HALL.ppm > LAB_PPM) {
+    /* A large screen can exceed the text threshold even at the overview scale. */
+    if (HALL.ppm > LAB_PPM && (sel || HALL.pressed || v.cur.dist < HALL.homeDist * 0.99)) {
       labCam.copy(cam.position);
       for (i = 0; i < HALL.items.length; i++) {
         o = HALL.items[i];
@@ -1125,6 +1120,25 @@
     canvas.addEventListener('pointerleave', function () { hideTip(); });
     W.addEventListener('scroll', function () { engaged = false; }, { passive: true });
     function hideTip() { tip.style.display = 'none'; hoverId = null; canvas.classList.remove('pick'); }
+    function resetView() {
+      hideTip();
+      note.hidden = true;
+      $('find').value = '';
+      if (S.sel) {
+        S.sel = S.row = null;
+        setPanelVisible(false);
+        markSelection();
+        drawRows(true);
+        if (W.history.replaceState) {
+          var url = new URL(W.location.href);
+          url.searchParams.delete('inst');
+          url.searchParams.delete('row');
+          url.hash = 'hall';
+          W.history.replaceState(W.history.state, '', url);
+        }
+      }
+      goHome(true);
+    }
     canvas.addEventListener('pointerup', function (e) {
       canvas.classList.remove('drag');
       if (v.lastDragDistance > 6) { armOnly = false; return; }
@@ -1159,13 +1173,13 @@
       if (e.key === 'ArrowLeft') g.az += 0.14; else if (e.key === 'ArrowRight') g.az -= 0.14;
       else if (e.key === 'ArrowUp') g.el = clamp(g.el + 0.08, 0.07, 1.55); else if (e.key === 'ArrowDown') g.el = clamp(g.el - 0.08, 0.07, 1.55);
       else if (e.key === '+' || e.key === '=') g.dist *= 0.8; else if (e.key === '-' || e.key === '_') g.dist /= 0.8;
-      else if (e.key === 'Home' || e.key === '0') goHome(true); else if (e.key === 'Escape') { engaged = false; canvas.blur(); }
+      else if (e.key === 'Home' || e.key === '0') resetView(); else if (e.key === 'Escape') { engaged = false; canvas.blur(); }
       else used = false;
       if (used) { e.preventDefault(); v.dirty = true; if (e.key !== 'Home' && e.key !== '0') HALL.refit = null; }
     });
     $('zin').addEventListener('click', function () { v.goal.dist *= 0.72; v.dirty = true; HALL.refit = null; });
     $('zout').addEventListener('click', function () { v.goal.dist /= 0.72; v.dirty = true; HALL.refit = null; });
-    $('reset').addEventListener('click', function () { goHome(true); });
+    $('reset').addEventListener('click', resetView);
     W.addEventListener('resize', function () { v.dirty = true; });
     listeners.select.push(function (it, o) {
       markSelection();
@@ -2557,10 +2571,12 @@
     var hashId = W.location.hash.slice(1);
     if (!Q.inst && instById[hashId]) { Q.inst = hashId; if (!Q.scroll) Q.scroll = 'hall'; }
     if (MEASURE[Q.colour || Q.color]) S.measure = Q.colour || Q.color;
-    def = instById[Q.inst] || (rowById[Q.row] && instById[rowById[Q.row].inst]) || defaultInstrument() || INST[0];
-    S.sel = def.id;
+    def = instById[Q.inst] || (rowById[Q.row] && instById[rowById[Q.row].inst]);
+    if (def) S.sel = def.id;
+    setPanelVisible(!!def);
     renderHeader(); renderFunnel(); renderColourBy(); renderAisles(); wireFind();
-    wirePanel(); renderDetail(def);
+    wirePanel();
+    if (def) renderDetail(def);
     renderTable();
     renderAnswer(); renderBenchmark();
     renderReal();
@@ -2569,8 +2585,9 @@
     W.setTimeout(function () {
       initHall(function () {
         initMini();
-        if (MINI.ok) showMini(def);
-        if (HALL.ok && Q.inst && HALL.byId[def.id] && HALL.byId[def.id].min) flyToItem(HALL.byId[def.id]);
+        var selected = instById[S.sel];
+        if (MINI.ok && selected) showMini(selected);
+        if (HALL.ok && selected && HALL.byId[S.sel] && HALL.byId[S.sel].min) flyToItem(HALL.byId[S.sel]);
         renderReal();
         renderShareLimits();
         renderWorlds();
