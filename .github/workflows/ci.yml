@@ -22,6 +22,13 @@ jobs:
           node tools/workcells/build.mjs --check
           node tools/workcells/check-handoffs.mjs
           node tools/workcells/check-workflow.mjs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Compare PyLabRobot virtual plate ownership with the player
+        run: |
+          python -m pip install pylabrobot==0.2.2
+          node tools/workcells/check-protocol.mjs
 
   offline-checks:
     runs-on: ubuntu-24.04  # the last image with Python 3.9

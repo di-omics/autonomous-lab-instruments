@@ -48,6 +48,7 @@
         <button data-tab="schedule" aria-pressed="true">Schedule</button>
         <button data-tab="map" aria-pressed="false">Plate map</button>
         <button data-tab="results" aria-pressed="false">Results</button>
+        <button data-tab="code" aria-pressed="false">Code</button>
       </div>
       <div id="body">
         <section id="schedule"><div class="head"><strong id="schedTitle"></strong><span>Elapsed</span></div><div id="steps"></div></section>
@@ -58,6 +59,27 @@
           <label>Source to assay plate<select id="lane"></select></label><p id="wellInfo"></p>
         </section>
         <section id="results" hidden></section>
+        <section id="code" hidden>
+          <div class="codehead">
+            <div><h3>PyLabRobot</h3><small>Simulation only</small></div>
+            <button class="python" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .py</button>
+          </div>
+          <select id="codeStep" aria-label="Jump to protocol step"></select>
+          <div id="route" class="mono"></div>
+          <div id="phases" aria-label="Virtual PF400 handoff"></div>
+          <div class="editor">
+            <div><span id="lineRef"></span><button id="expand" disabled>Full file ↗</button></div>
+            <pre tabindex="0" aria-label="Selected Python method" id="snippet">Loading Python…</pre>
+          </div>
+          <details id="points">
+            <summary>PF400 teach points <span id="coverage"></span></summary>
+            <p>These names come from the 3D recording. No calibrated PF400 positions are available here. The rail arm is a visual proxy.</p>
+            <ul id="anchors"></ul>
+            <p>The incubator and hotel use a separate virtual slot per plate. The recording shows one representative slot.</p>
+          </details>
+          <p id="instructions">With <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> installed, run <code>uv run openrsi.py</code> in the download folder. The file replays virtual plate transfers for the full schedule, including the repeat.</p>
+          <p id="sourceError" hidden role="alert">Python source unavailable. <button id="retrySource">Try again</button></p>
+        </section>
       </div>
     </section>
   </section>
@@ -75,12 +97,21 @@
   <details>
     <summary>Model assumptions and sources</summary>
     <p>This is a synthetic run. No device connections, calibrated timing or measured potency. The schedule models a shared rail arm, one port per station and separate waiting slots. Each row tracks one plate. Long holds are compressed for playback and the schedule bars. The clock shows elapsed simulated time.</p>
-    <p>The 3D view follows one plate using the hall’s recorded 96-well motions. Its rail arm stands in for the proposed YAM. The map shows the selected well format. Media exchange and buffer changes are state updates at the STAR deck. They have no separate motion recording.</p>
+    <p>The 3D view follows one plate using the hall’s recorded 96-well motions. The rail arm illustrates the virtual PF400 dispatcher. Its movements do not represent calibrated PF400 kinematics. The map shows the selected well format. Media exchange and buffer changes are state updates at the STAR deck. They have no separate motion recording.</p>
     <p>The 24-hour overnight hold, PBS wash and one-hour stimulation are example assumptions. The <a href="https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf" target="_blank" rel="noopener">Revvity IP-One Gq manual</a> describes an inverse signal and a one-hour detection hold at room temperature. The example’s proposed 37 °C detection hold is excluded.</p>
     <p>Each series has 11 synthetic levels and a reserved position. The normalized 665/620 ratios use arbitrary endpoints. Lower fitted midpoints within the same window rank first. Three initial hits enter a mock stability queue. Out-of-range curves get a new simulated run on a shifted scale, while flat traces stay under review. No stability experiment is performed.</p>
     <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units" target="_blank" rel="noopener">Source and checks ↗</a>
   </details>
 </main>
+<dialog id="file" aria-labelledby="fileName">
+  <div class="codehead">
+    <div><h3 id="fileName">openrsi.py</h3><small>PyLabRobot · Simulation only</small></div>
+    <button class="python" disabled>Download .py</button>
+    <button id="closeFile" aria-label="Close file">✕</button>
+  </div>
+  <div class="jumpbar"><button id="jumpMethod">Method</button><button id="jumpStep">Step data</button><button id="jumpRun">Replay loop</button><button id="jumpTransfer">PyLabRobot</button></div>
+  <pre id="fullCode" tabindex="0" aria-label="Complete Python file"></pre>
+</dialog>
 <noscript>Enable JavaScript to run this synthetic workflow.</noscript>
 <script src="../layouts.js"></script>
 <script src="../scene-data.js"></script>

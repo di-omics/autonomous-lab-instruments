@@ -2,7 +2,7 @@
 import {curves} from './curves.js'
 export const names = {
   el406:'EL406', stx220:'LiCONiC', star:'Hamilton STAR', hotel:'Dark hotel',
-  pherastar:'PHERAstar', arm:'Rail arm', qc:'Curve review', out:'Complete'
+  pherastar:'PHERAstar', arm:'PF400 sim', qc:'Curve review', out:'Complete'
 }
 export const modes = {normal:'Standard run', delay:'Reader busy', retry:'Nest occupied'}
 const hour = 3600
@@ -98,8 +98,11 @@ export function state(plate,now) {
   if (!event) return {location:'Queued',progress:0}
   const progress = Math.max(0,Math.min(1,(now-event.start)/(event.end-event.start)))
   const {from,to,pick,set,station,clip} = event
-  const at = progress===1?'out':!from?station:progress<pick?from:progress<set?'arm':to
-  const location = event.key==='series'?names.stx220:at==='qc'?names.pherastar:names[at]
+  // Compare on the same elapsed clock as the Python callbacks. Dividing
+  // back to a fraction can put an exact seek just before the handoff.
+  const elapsed=u=>event.start+(event.end-event.start)*u
+  const at = progress===1?'out':!from?station:now<elapsed(pick)?from:now<elapsed(set)?'arm':to
+  const location = event.key==='series'?names.stx220:names[at]
   return {event,progress,location,frame:clip[0]+(clip[1]-clip[0])*progress}
 }
 

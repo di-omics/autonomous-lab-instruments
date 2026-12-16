@@ -156,3 +156,71 @@ details+details{margin-top:12px}
   #download{white-space:nowrap}
   #download svg{display:none}
 }
+
+/* Follow the selected protocol step in the downloadable Python source. */
+.tabs{gap:6px;padding:0 15px}
+.tabs button{font-size:13px}
+.codehead,.editor>div,#phases,.jumpbar{display:flex;align-items:center;gap:8px}
+.codehead small,#code p{color:var(--muted);font-size:12px}
+.codehead small{display:block;margin-top:2px}
+.codehead h3{font-size:19px}
+.python{margin-left:auto;background:var(--blue);border-color:var(--blue);color:white;font-size:13px}
+.python:hover{background:#103bb8}
+button:disabled{cursor:wait;opacity:.55}
+#codeStep{margin-top:13px;font-size:13px}
+#route{color:var(--muted);margin:11px 0;font-size:12px;overflow-wrap:anywhere}
+#phases{padding:3px;border-radius:8px;background:var(--wash);gap:2px;margin-bottom:12px}
+#phases button{flex:1;padding:6px 0;font-size:12px;border:0;background:transparent;color:var(--muted)}
+#phases button[aria-pressed=true]{color:var(--blue);background:white;border-radius:6px;font-weight:600;box-shadow:0 1px 4px #19295324}
+#phases button:hover{color:var(--blue)}
+.editor,#file pre{background:#13213a;color:#e6ecff}
+.editor{overflow:hidden;border-radius:10px}
+.editor>div{padding:6px 13px;justify-content:space-between;background:#1f3050}
+#lineRef,.editor button{font-size:12px}
+.editor button{padding:3px 0;color:#c6dbff;background:none;border:0}
+.editor button:hover{text-decoration:underline}
+pre{margin:0;overflow:auto;tab-size:4;scrollbar-width:thin;scrollbar-color:#516488 transparent}
+.pyline{position:relative;display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,Menlo,Consolas,monospace;min-height:1.65em}
+.pyline:before{content:attr(data-number);position:absolute;left:8px;top:0;width:3ch;text-align:right;color:#92a4c4;user-select:none}
+.keyword{color:#ceb4ff}
+.comment{color:#97b3da}
+.string{color:#8ae1c9}
+#snippet{padding:12px 0}
+#snippet .pyline{padding:0 10px 0 40px}
+#points{margin:13px 0 10px;color:var(--ink)}
+#coverage{display:inline-block;font-size:12px;font-weight:400;color:var(--muted);margin-left:4px}
+#anchors{list-style:none;padding:0;margin:0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--muted)}
+#anchors li{display:flex;justify-content:space-between}
+#anchors li:after{content:"Uncalibrated";font:12px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#anchors .used{color:var(--blue);font-weight:600}
+#instructions{line-height:1.65}
+#instructions code{color:var(--ink);background:var(--wash);padding:3px 5px;border-radius:4px;white-space:nowrap}
+#file{padding:0;border:0;border-radius:15px;color:var(--ink);width:min(920px,94vw);height:min(90dvh,900px);max-width:100%;max-height:95%;overflow:hidden}
+#file[open]{display:flex;flex-direction:column}
+#file::backdrop{background:#091125a3}
+#file .codehead{padding:17px 19px 11px}
+#closeFile{padding:7px 10px}
+.jumpbar{padding:0 13px 7px;gap:4px}
+.jumpbar button{border:0;padding:6px;color:var(--blue);font-size:13px}
+#fullCode{position:relative;flex:1;padding:15px 0;overflow:auto;overscroll-behavior:contain}
+#fullCode .pyline{font-size:13px;padding:0 15px 0 48px}
+.pyline.focus{background:#263f67;box-shadow:inset 3px 0 #72a4ff}
+body:has(dialog[open]){overflow:hidden}
+@media(min-width:781px){
+  .bench.coding{grid-template-columns:minmax(0,1fr) minmax(345px,39%)}
+}
+@media(max-width:780px){
+  .coding .panel{height:550px}
+  #body #code{padding:14px}
+}
+@media(max-width:450px){
+  .tabs{padding:0 10px}
+  .tabs button{font-size:12px}
+  .python{padding:7px 9px;font-size:12px}
+  .jumpbar{padding:0 6px 7px;justify-content:space-evenly;gap:0}
+  .jumpbar button{font-size:11px;padding:5px 3px}
+  #file .codehead{padding:13px 10px 9px}
+  #file .codehead small{font-size:10px}
+  #file .codehead h3{font-size:16px}
+  .pyline,#fullCode .pyline{font-size:11px;padding-left:40px}
+}

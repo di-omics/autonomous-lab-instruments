@@ -28,11 +28,32 @@ Pick a study and watch its protocol run in 3D. 1 scripted agent runs the whole w
 
 The [scheduler](workflow/model.js) reserves one arm, each device port, and a separate waiting slot for each plate. It moves an entire route to the earliest available start that preserves the holds. Source preparation overlaps the end of the overnight hold. The two fault scenarios delay the first plate and reserve the affected device until it is available. The clock reports simulated elapsed time. The player compresses holds and displays one plate at a time.
 
-The 3D view reuses the first six recorded transfers from Cell assays. The seventh transfer in the original tour moves a different plate. The hall shows a rail arm as a stand-in for a proposed YAM and a 96-well plate for all formats. The selected layout appears on **Plate map**. The wash and buffer steps update the model at the STAR deck without their own motion recordings.
+The 3D view reuses the first six recorded transfers from Cell assays. The seventh transfer in the original tour moves a different plate. A generic rail arm illustrates the simulated PF400 handoffs. The recording shows a 96-well plate for all formats. The selected layout appears on **Plate map**. The wash and buffer steps update the model at the STAR deck without their own motion recordings.
 
 The [Revvity IP-One Gq manual](https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf) describes an inverse signal and a one-hour room-temperature detection hold. The proposed 37 °C detection hold was excluded. Other timing and handling choices are illustrative. This software has no device transport, validated lab method or experimental measurements.
 
 The [curve model](workflow/curves.js) generates 11 synthetic channel pairs per series and averages copies after normalization. A least-squares search compares fixed-endpoint sigmoid curves. The midpoint is an arbitrary level index. The three lowest passing initial midpoints enter a mock stability queue. Flat and poorly fitted signals stay under review. Missing plateaus trigger one repeat with a different simulated window, preserving the original trace. Repeat midpoints stay outside the initial ranking because the scales differ.
+
+## Replay the virtual plates with PyLabRobot
+
+[Open Code at the first transfer](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?view=code) and press **Play**. Pick any step, or use **Reserve**, **Pick**, **Place** and **Verify** to seek to a particular callback. **Full file** shows the exact Python download. Use **Step data** to see the selected booking, **Replay loop** for dispatch order and **PyLabRobot** for the custody change.
+
+Choose **Download .py** and run the following in your download directory with [uv](https://docs.astral.sh/uv/) installed. The first run may download Python and [PyLabRobot 0.2.2](https://pypi.org/project/PyLabRobot/0.2.2/).
+
+```sh
+uv run openrsi.py
+uv run openrsi.py --json
+```
+
+The [browser projection](workflow/protocol.js) includes every plate and the projected repeat, regardless of the playhead. The [Python replay](workflow/protocol.py) reads the embedded schedule or the `protocol` field in a **Run JSON** download. To use the repository copy, pass the exported file as an argument, for example `uv run functional-units/workflow/protocol.py openrsi-ip-one-384-normal.json`.
+
+| Code | What the replay checks |
+| --- | --- |
+| `start_plate`, `checkpoint`, `hold`, `parallel_work`, `wait` | Register the plate or verify that it remains with its expected owner. Device work, holds and blocked reservations are scheduled events. |
+| `dispatch`, `take`, `place`, `verify` | Reserve the virtual PF400, reassign the PyLabRobot plate between holders and verify delivery. The arm stays booked through the end of the transfer. |
+| `review` | Release the virtual reader and record completion. The browser computes the synthetic curves, QC decisions and repeat schedule. |
+
+The five names under **PF400 teach points** identify scene locations. All five physical values are `null`. The incubator and hotel have a separate virtual slot for each plate. The replay rejects unknown endpoints, conflicting arm reservations and occupied destinations. It runs on elapsed simulation time without sleeping. It has no PF400 driver, commissioned poses, liquid-handling commands or device connection.
 
 ## How a plate changes hands
 
@@ -71,3 +92,9 @@ node tools/workcells/check-workflow.mjs --benchmark
 ```
 
 The checks cover the five recordings, all 36 combinations of layout, plate count and scenario, and an optional 100,000-curve software benchmark. The benchmark measures synthetic generation and classification on the local CPU. It does not predict laboratory throughput.
+
+The additional Python check compares all 36 schedules against the browser callback times and virtual plate owners. It exercises both download formats and rejects invalid plans.
+
+```sh
+uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-protocol.mjs
+```

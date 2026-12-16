@@ -2,6 +2,8 @@ import {schedule,state,names,ledger} from './model.js'
 import {mapping,decisions} from './curves.js'
 import {plateMap,showResults} from './panels.js'
 import {world} from './world.js'
+import {protocol} from './protocol.js'
+import {inspector,download} from './inspector.js'
 
 const $=id=>document.getElementById(id)
 const clock=t=>[Math.floor(t/3600), Math.floor(t/60)%60, Math.floor(t)%60].map(x=>String(x).padStart(2,'0')).join(':')
@@ -11,6 +13,9 @@ const palette=['blue','hold','move','fault','read']
 const kind=e=>e.fault?3:e.from?2:['qc','read'].includes(e.key)?4:e.end-e.start>=3600?1:0
 const color=i=>'var(--'+palette[i]+')'
 const jobs=sceneData.jobs
+const code=inspector(t=>go(plate,t),pause)
+let plan
+let showCode=new URLSearchParams(location.search).get('view')==='code'
 let run,plate,now,playing=false,speed=1,tab='schedule',shown,lastTime,request,stamp,scale,log,logged
 
 // Compress long holds. All tracks use the same piecewise linear axis.
@@ -46,7 +51,9 @@ function configure() {
   pause()
   run=schedule({format:$('format').value,count:Number($('count').value),scenario:$('scenario').value},jobs)
   plate=run.plates[0]
-  now=0
+  plan=protocol(run,jobs)
+  code.configure(plan)
+  now=showCode?plate.events.find(e=>e.key==='move0').start:0
   scale=axis(run.plates)
   log=ledger(run,jobs)
   logged=-1
@@ -73,11 +80,13 @@ function configure() {
     return lane
   }))
   selectPlate(plate)
-  openTab('schedule')
+  openTab(showCode || tab==='code'?'code':'schedule')
+  showCode=false
 }
 
 function selectPlate(p) {
   plate=p
+  code.select(p)
   shown=null
   stamp=null
   $('schedTitle').textContent=p.id+(p.repeat?' · Repeat':' · Primary')+' · '+p.events.length+' steps'
@@ -98,6 +107,7 @@ function go(p,t){
 }
 function openTab(name){
   tab=name
+  document.querySelector('.bench').classList.toggle('coding',name==='code')
   for(const b of document.querySelectorAll('[data-tab]')) {
     b.setAttribute('aria-pressed',b.dataset.tab===tab)
     $(b.dataset.tab).hidden=b.dataset.tab!==tab
@@ -206,6 +216,7 @@ function paint(){
     }))
   }
   const key=plate.id+e.key+Math.floor(s.progress*11)+':'+run.plates.filter(p=>p.end<=now).length
+  if(tab==='code') code.paint(e,now)
   if(tab==='map' && key!==stamp) plateMap(run,plate,s)
   if(tab==='results' && stamp!==key.split(':')[1]) showResults(run,now,resultAction)
   stamp=tab==='results'?key.split(':')[1]:key
@@ -215,18 +226,13 @@ function paint(){
 $('download').onclick=()=>{
   const {format,count,scenario,plates,end,ready}=run
   const trace={simulation:true,units:'elapsed seconds',scene:sceneData.version,format,count,scenario,ready,end,
-    at:now,scope:'Complete synthetic projection, including conditional repeats',replies:log,
+    at:now,scope:'Complete synthetic projection, including conditional repeats',replies:log,protocol:plan,
     ...decisions(run,end),plates:plates.map(p=>({
       id:p.id,events:p.events,repeat:p.repeat,
       layout:p.data.map(c=>({code:c.code,wells:Array.from({length:12},(_,i)=>
         Array.from({length:format==='quad'?4:1},(_,r)=>mapping(format,c.lane,i,r)))}))
     }))}
-  const url=URL.createObjectURL(new Blob([JSON.stringify(trace,null,2)],{type:'application/json'}))
-  const link=document.createElement('a')
-  link.href=url
-  link.download='openrsi-ip-one-'+format+'-'+scenario+'.json'
-  link.click()
-  setTimeout(()=>URL.revokeObjectURL(url),10000)
+  download('openrsi-ip-one-'+format+'-'+scenario+'.json',JSON.stringify(trace,null,2),'application/json')
 }
 for(const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>openTab(b.dataset.tab)
 for(const [i,item] of [...$('legend').children].entries()) item.style.setProperty('--color',color(i))
