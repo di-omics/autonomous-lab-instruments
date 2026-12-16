@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fff">
-  <title>Workcells · One lab, five studies · OpenRSI</title>
-  <meta name="description" content="Select a study to see which instruments light up in the simulated hall. Explore five proposed workcells and the hardware they share.">
-  <meta property="og:title" content="One lab, five studies">
-  <meta property="og:description" content="Explore five proposed workcells in one simulated lab.">
+  <title>Simulated workcells | OpenRSI</title>
+  <meta name="description" content="5 simulated workcells in 1 lab, part of the OpenRSI instrument hall. Select a study to light up its instruments and see which ones are shared.">
+  <meta property="og:title" content="OpenRSI | 5 simulated workcells">
+  <meta property="og:description" content="1 lab, 5 studies. Select a study to light up its instruments and see which ones are shared. Part of the OpenRSI instrument hall.">
   <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/preview.jpg">
   <meta property="og:image:alt" content="A simulated lab with instruments arranged around a shared workbench.">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,10 @@
 </head>
 <body>
   <header>
-    <h1>Functional units</h1>
+    <hgroup>
+      <p class="series"><a href="../">OpenRSI</a> · Simulated workcells</p>
+      <h1>Functional units</h1>
+    </hgroup>
     <div>
       <button class="labels toggler" id="labels" aria-pressed="true" hidden>Hide labels</button>
       <a class="watch" id="watch" href="workcells.mp4">Watch film <small>0:24</small></a>
@@ -30,7 +33,7 @@
     <section id="scene" aria-label="Simulated workcell layout">
       <div class="window">
         <div id="images">
-          <img id="fallback" src="preview.jpg" alt="Five study layouts share a simulated lab with a central workbench and two side benches.">
+          <img id="fallback" src="preview.jpg" alt="5 study layouts share 1 simulated lab with a central workbench and 2 side benches.">
           <div id="stations"></div>
         </div>
       </div>
@@ -41,7 +44,7 @@
           <button class="toggler" id="whole">Full hall</button>
         </div>
       </div>
-      <noscript><p>View the <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units#five-workcells">five layouts and instrument lists</a> or open the film above.</p></noscript>
+      <noscript><p>View the <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units#openrsi-simulated-workcells">5 layouts and instrument lists</a> or open the film above.</p></noscript>
     </section>
   </main>
   <footer>
@@ -52,8 +55,8 @@
     </div>
   </footer>
   <dialog aria-label="Workcell film" id="theater">
-    <div>One lab, five studies <a href="workcells.mp4" download>MP4 ↓</a><button id="close" aria-label="Close film">×</button></div>
-    <video src="workcells.mp4" poster="preview.jpg" controls playsinline muted preload="none" aria-label="Five uses for a simulated lab">
+    <div>1 lab, 5 studies <a href="workcells.mp4" download>MP4 ↓</a><button id="close" aria-label="Close film">×</button></div>
+    <video src="workcells.mp4" poster="preview.jpg" controls playsinline muted preload="none" aria-label="5 uses for 1 simulated lab">
       <a href="workcells.mp4">Download the film</a>
     </video>
   </dialog>

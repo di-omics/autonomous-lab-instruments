@@ -2397,7 +2397,7 @@
     });
     add(box, el('p', null, 'The scripted reference passed ' + num(passed) + ' of ' + num(runs) + ' seeded episodes across ' +
       num(tested.length) + ' catalog entries. These entries share ' + plural(families.size, 'fixture family', 'fixture families') + '. The tests used synthetic data and recorded ' + plural(hardware, 'hardware run') + '.'));
-    add(box, add(el('p'), 'A separate Studio 45 case study records nine dye-and-water starts on one physical Flex. Six finished and three stopped. ',
+    add(box, add(el('p'), 'A separate case study records 9 dye-and-water starts on 1 physical Flex. 6 finished and 3 stopped. ',
       link('https://di-omics.github.io/flex-assay-bench/sim-to-real/', 'Replay the physical Flex runs')));
     bRoot = foldInto(box, 'Original benchmark proposal and task pool');
     box = bRoot;

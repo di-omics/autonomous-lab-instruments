@@ -1,8 +1,10 @@
-# Five workcells
+# OpenRSI simulated workcells
 
-[Open the interactive hall](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) · [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) · [Browse the instrument catalog](https://di-omics.github.io/autonomous-lab-instruments/#hall)
+**5 workcells in 1 simulated lab, part of the [OpenRSI Instrument Hall](https://github.com/di-omics/autonomous-lab-instruments).**
 
-[![One simulated lab with a shared central workbench and two side benches](preview.jpg)](https://di-omics.github.io/autonomous-lab-instruments/functional-units/)
+[Open the interactive hall](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Browse the instrument catalog](https://di-omics.github.io/autonomous-lab-instruments/#hall)
+
+[![1 simulated lab with a shared central workbench and 2 side benches](preview.jpg)](https://di-omics.github.io/autonomous-lab-instruments/functional-units/)
 
 Choose a study to highlight its equipment. Select an instrument to zoom in, see where else it appears and open a representative catalog record.
 
