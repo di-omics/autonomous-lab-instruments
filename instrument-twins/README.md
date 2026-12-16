@@ -88,12 +88,15 @@ guard or a shared family implementation. See the [scope by ID](fleet/results/ada
 The full replay checks 23,250 [shared imports](bench_worlds/README.md#can-the-shared-importer-preserve-a-report-and-a-stop) across all 775 entries. These checks use simulated outputs in JSON, CSV and TSV.
 The full replay also checks the 37,200 scripted [reference trials](fleet/README.md).
 These trials evaluate how a policy handles simulated discrepancies. Hardware validation
-requires independent observations on a matching unit.
+requires independent observations on a matching unit. Every outcome must match on any
+computer. The fingerprint of the raw log is only compared on an Apple silicon Mac, because
+other math libraries can round the last digit of a reading differently.
 
 [Release check results](fleet/results/release-check.json) were reproduced from the exported source.
-The Python 3.9 suite ran 1,055 tests, with 1,052 passes and three skips. Two optional
-checks need additional Git history for the frozen policies and the 118-spec index. The
-third requires the optional pySerial package for a synthetic pseudoterminal. No hardware or hosted model was used.
+The unit tests run on [every push](https://github.com/di-omics/autonomous-lab-instruments/actions/workflows/ci.yml)
+with Python 3.9 and 3.13. Three of them are skipped there. Two need additional Git history for the frozen
+policies and the 118-spec index. The third requires the optional pySerial package for a synthetic
+pseudoterminal. No hardware or hosted model is used.
 
 The [timing challenge](fleet/README.md#what-if-feedback-arrives-late) replays the reference with a matched fixed-wait script. It also compares four scripts against the same 49,600 synthetic conditions, including delayed updates. Reproduce the [timing results](fleet/results/timing.json) with `python3 -B -I tools/check_timing.py`.
 

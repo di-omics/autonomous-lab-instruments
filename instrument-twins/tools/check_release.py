@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import platform
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -14,10 +15,12 @@ from tools.check_driver_sim import check as check_drivers, inventory_report, REP
 
 RESULTS = ROOT / "fleet/results"
 COVERAGE = REPORT
+# The reference was recorded on an Apple silicon Mac. Another C math library can round the last
+# digit of exp() differently, which changes the fingerprint of the raw log but no outcome.
+SAME_MATH = (platform.system(), platform.machine()) == ("Darwin", "arm64")
 
 
-
-def compare_replay(expected, observed):
+def compare_replay(expected, observed, same_math=True):
     for name, card in (("baseline", expected), ("replay", observed)):
         if (card["label"] != "SYNTHETIC" or card["hardware_runs"] != 0
                 or card["instruments"] != len(card["by_instrument"])
@@ -25,6 +28,8 @@ def compare_replay(expected, observed):
                 or card["unnecessary_holds"] or card["counterfactual_pass"] != card["instruments"]):
             raise ValueError(f"invalid {name} scorecard")
     keys = (set(expected) | set(observed)) - {"python_version"}
+    if not same_math:
+        keys.discard("episodes_jsonl_sha256")
     changed = sorted(k for k in keys if k not in expected or k not in observed or expected[k] != observed[k])
     if changed:
         raise ValueError(f"reference replay drift in {changed}")
@@ -47,9 +52,12 @@ def check(write_table=False):
         subprocess.run([sys.executable, "-B", "-I", str(ROOT / "run.py"), "fleet", "bench",
                         "--n", str(expected["seeds_per_scenario"]), "--salt", expected["seed_salt"],
                         "--out", str(out)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-        compare_replay(expected, json.loads((out / "scorecard.json").read_bytes()))
+        compare_replay(expected, json.loads((out / "scorecard.json").read_bytes()), SAME_MATH)
         if (out / "instrument_results.tsv").read_bytes() != (RESULTS / "instrument_results.tsv").read_bytes():
             raise ValueError("instrument-level results differ from replay")
+    if not SAME_MATH:
+        print("Every outcome matches. The raw log fingerprint is only compared on an Apple silicon Mac.",
+              file=sys.stderr)
     if write_table:
         COVERAGE.write_bytes(table)
     return dict(stats, synthetic_reference_trials=expected["episodes"],
