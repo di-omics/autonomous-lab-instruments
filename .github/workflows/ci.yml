@@ -26,6 +26,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Front page matches its data
         run: python -B -I tools/check_front_page.py
+      - name: Let the browser test use Chromium's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Unit tests
         run: python -B -I run.py test
       - name: Browser twins match the Python twins
