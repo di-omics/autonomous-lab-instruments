@@ -8,7 +8,7 @@ status code and the position out parameter. The adapter accepts a successful
 finite angle from 0 to 360 degrees, and distinguishes device errors from missing
 or malformed readings. [Agilent ActiveX methods](https://automation.help.agilent.com/AutomationSolutionsKB14/Labware%20MiniHub%20User%20Guide/ActiveX.09.4.html)
 
-Run the offline cases from the repository root.
+Run the offline cases from the `instrument-twins` folder.
 
 ```sh
 python3 -I run.py test test_agilent_minihub

@@ -439,9 +439,8 @@ function setup(){
   if(selected<0)view.span=Math.max(5550,(7200/ratio),5100*Math.sin(view.el)+2080);
   if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw(view)})}
  };
- canvas.onpointerup=e=>{if(!drag)return;const click=!drag.moved;drag=null;if(click)pick(selected<0?under(e):-1)};
+ canvas.onpointerup=e=>{if(!drag)return;const click=!drag.moved;drag=null;if(click&&selected<0){const i=under(e);if(i>=0)pick(i)}};
  canvas.onpointercancel=()=>drag=null;
- canvas.addEventListener('dblclick',()=>pick(-1));
 }
 function fallback(i){
  cancelAnimationFrame(anim);anim=0;renderer=null;canvas.hidden=true;
@@ -452,7 +451,7 @@ function fallback(i){
  {
   const img=$('still'); img.src='station-'+(i+1)+'.webp?v=studio1';img.hidden=false;
   img.style.cssText='position:relative;flex:1;min-height:0;height:auto';
-  img.alt=i<0?'Seven instruments on three benches':titles[i];
+  img.alt=i<0?'7 instruments on 3 benches':titles[i];
  }
 }
 function init(){

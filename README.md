@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/di-omics/autonomous-lab-instruments/actions/workflows/ci.yml/badge.svg)](https://github.com/di-omics/autonomous-lab-instruments/actions/workflows/ci.yml)
 
-**775 catalog entries in a searchable 3D hall, a simulated twin for every entry, and 5 simulated workcells that share them.** Pick an instrument to see which software interfaces are documented for it, which operations they cover, and where the evidence ends.
+**775 catalog entries in a searchable 3D hall of lab instruments, a simulated twin for every entry, and 5 simulated workcells that use 13 of them.** Pick an instrument to see which software interfaces are documented for it, which operations they cover, and where the evidence ends.
 
 <table>
 <tr>
@@ -12,12 +12,12 @@
 </td>
 <td width="50%" valign="top">
 <a href="https://di-omics.github.io/autonomous-lab-instruments/functional-units/"><img src="functional-units/preview.jpg" alt="1 simulated lab with a shared central workbench and 2 side benches"></a>
-<p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/functional-units/">5 simulated workcells</a></b><br>1 lab, 5 studies in live 3D. An agent hands each plate from instrument to instrument.</p>
+<p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/functional-units/">5 simulated workcells</a></b><br>1 lab, 5 studies in live 3D. A scripted agent hands each plate from instrument to instrument.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://di-omics.github.io/autonomous-lab-instruments/twins/"><img src="twins/card.png" alt="775 catalog entries across 52 simulation classes, with 7 instruments in an interactive 3D hall"></a>
+<a href="https://di-omics.github.io/autonomous-lab-instruments/twins/"><img src="twins/card.png" alt="Digital twins: 775 catalog entries across 52 simulation classes, with 7 instruments in an interactive 3D tour"></a>
 <p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/twins/">Digital twins</a></b><br>Run a simulation for any entry in the browser.</p>
 </td>
 <td width="50%" valign="top">
@@ -27,17 +27,17 @@
 </tr>
 </table>
 
-**Simulation only.** Hardware validation is pending, and every result below says what it does not show.
+**Simulation only.** Hardware validation is pending, and every result below says what it does not show. The same pages are also on [Hugging Face](https://huggingface.co/spaces/di-omics/autonomous-lab-instruments).
 
 ## 5 simulated workcells
 
-1 lab, 5 studies that share its instruments. An agent runs each protocol: it tells an instrument what to do, waits for the answer, then moves the plate on. [Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
+1 lab, 5 studies that share its instruments. A scripted agent runs each protocol, with fixed rules and no AI model: it tells an instrument what to do, waits for the answer, then moves the plate on. [Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
 
 | Study | Research focus | Instruments in the layout |
 | --- | --- | --- |
 | [Cell assays](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#cell) | Peptide therapeutics | EL406, LiCONiC STX220, Hamilton STAR, dark hotel, PHERAstar FSX, LC-MS |
 | [Small molecules](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#small) | Hallmarks of aging | EL406, LiCONiC STX220, Hamilton STAR, Cytation C10, ImageXpress Confocal |
-| [Cell Painting](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#paint) | Cancer cell perturbations | LiCONiC STX220, Hamilton STAR, ImageXpress Confocal |
+| [Cell Painting](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#paint) | Perturbations in cancer | LiCONiC STX220, Hamilton STAR, ImageXpress Confocal |
 | [Sequencing](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#seq) | Perturbation genomics | Hamilton STAR, PHERAstar FSX, AVITI, NextSeq 2000 |
 | [Flow cytometry](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#flow) | Directed differentiation | Hamilton STAR, VSpin, SH800S, CytoFLEX |
 
@@ -75,8 +75,8 @@ To open the hall on your own computer, run `python3 -m http.server 8000 --bind 1
 | Project | What it adds to the hall |
 | --- | --- |
 | [robot-lab-handling](https://github.com/di-omics/robot-lab-handling) | The hands between the instruments: 2 YAM arms in simulation. [YAM plate-placement benchmark and dexterity tests](https://di-omics.github.io/robot-lab-handling/yam/) |
-| [flex-assay-bench](https://github.com/di-omics/flex-assay-bench) | Sim to real on 1 liquid handler: 9 dye-and-water starts on 1 Flex, 6 completed and 3 stopped. [Physical Flex replay](https://di-omics.github.io/flex-assay-bench/sim-to-real/) |
-| [lab-automation-evals](https://github.com/di-omics/lab-automation-evals) | 9 liquid-handling tasks that grade an AI agent by what ends up in the wells |
+| [flex-assay-bench](https://github.com/di-omics/flex-assay-bench) | Sim to real on 1 liquid handler: 9 dye-and-water starts on 1 Flex, 6 completed and 3 stopped. These are physical runs from a separate project, and no well volume was measured. [Physical Flex replay](https://di-omics.github.io/flex-assay-bench/sim-to-real/) |
+| [lab-automation-evals](https://github.com/di-omics/lab-automation-evals) | 9 simulated liquid-handling tasks for AI agents, each with an automatic grader |
 | [plr-lab-world](https://github.com/di-omics/plr-lab-world) | 9 simulated stations driven step by step, and a small cell-assay loop |
 
 ## The evidence in detail
@@ -99,9 +99,9 @@ To open the hall on your own computer, run `python3 -m http.server 8000 --bind 1
 
 <br>
 
-[Browse all 775 twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) / [Visit the 3D hall](https://di-omics.github.io/autonomous-lab-instruments/twins/#gallery) / [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) / [How they work](instrument-twins/bench_worlds/README.md)
+[Browse all 775 twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) / [Tour 7 instruments in 3D](https://di-omics.github.io/autonomous-lab-instruments/twins/#gallery) / [Table of all 775 twins](instrument-twins/bench_worlds/results/twins.tsv) / [How they work](instrument-twins/bench_worlds/README.md)
 
-These are class twins, drawn from 52 kinds of instrument. 21 entries also have a [twin of a documented wire protocol](instrument-twins/twins/). The trial scores describe 2 specific scripts.
+These are class twins, drawn from 52 kinds of instrument. 21 entries also have a [twin that answers documented device commands or driver calls](instrument-twins/twins/). The trial scores describe 2 specific scripts.
 
 [Compare the evidence for every entry](https://di-omics.github.io/autonomous-lab-instruments/twins/#coverage). The shared importer passed 23,250 [record checks](instrument-twins/bench_worlds/results/world_records.tsv). Each ID has a normal report, a stop and 8 negative controls in each of 3 file formats. These checks reuse simulated decisions and carry no driver or hardware credit.
 
@@ -191,12 +191,12 @@ The first inventory covered 553 entries in 706 rows. Its broad access taxonomy i
 | Earlier evidence step | Original entries | Scope of the closer read |
 | --- | ---: | --- |
 | Documented callable interface | 279 | A closer read could not confirm a public driver call for 2 entries. |
-| Same driver calls accepted by a software twin | 112 | Of 107 reread, 72 supported the stateful assessment and 31 only echoed calls. 5 entries added later were outside the closer read. |
+| Same driver calls accepted by a software twin | 112 | The closer read agreed for 72 of the 107 entries it covered. 31 of those 72 twins only echo the call. 5 entries added later were outside the closer read. |
 | Independently measured physical outcome in the same evidence ladder | 9 | 5 were graded operation by operation. None of those 5 met that test. |
 | Comparison of twin and instrument | 1 | The measured outcome and the comparison concerned different operations. The review found no comparison numbers. |
 | Sim-to-real gap within a stated tolerance | 0 | The historical cohort supplied no passing result. |
 
-A second reader reviewed all 706 original rows, recording 360 confirmed, 320 corrected and 26 unconfirmed. The closer read covered 112 entries, including 91 evaluated operation by operation. Its 762 claim checks comprised 663 confirmed, 52 corrected and 47 unconfirmed. 1 confirmed item was later corrected. 7 split operations duplicate some check tags when counted directly in the underlying records. 2 Cytation readers also have imaging rows. A category filter in the operation table can therefore include entries filed under a different instrument aisle. The earlier reviews used PyLabRobot at [7570815](https://github.com/PyLabRobot/pylabrobot/tree/757081535b9897dc0de94cd946c90e6ee9ab6d18).
+The readers were AI agents working under the author's rules. A second agent reviewed all 706 original rows, recording 360 confirmed, 320 corrected and 26 unconfirmed. The closer read covered 112 entries, including 91 evaluated operation by operation. Its 762 claim checks comprised 663 confirmed, 52 corrected and 47 unconfirmed. 1 confirmed item was later corrected. 7 split operations duplicate some check tags when counted directly in the underlying records. 2 Cytation readers also have imaging rows. A category filter in the operation table can therefore include entries filed under a different instrument aisle. The earlier reviews used PyLabRobot at [7570815](https://github.com/PyLabRobot/pylabrobot/tree/757081535b9897dc0de94cd946c90e6ee9ab6d18).
 
 3 legacy family records sit beside 2 named models in each family. 1 passive Opentrons Magnetic Block was counted as callable under the historical taxonomy because its deck position was addressable. Counts refer to catalog entries, and a source marked unverified can change as documentation becomes available.
 

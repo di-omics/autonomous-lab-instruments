@@ -70,7 +70,7 @@ PAGE = r"""<!doctype html>
 :root {font-family:system-ui,-apple-system,sans-serif;color:#1d2c29;background:#f6f7f4;line-height:1.5}
 body {margin:0} header {background:#183832;color:#fff;padding:1.6rem clamp(1rem,4vw,4rem)}
 h1 {font-size:clamp(1.7rem,4vw,2.4rem);margin:0;letter-spacing:-.045em;font-weight:650}
-header p {font-variant-numeric:tabular-nums;margin:.25rem 0 0;color:#d2e8df}
+header p {font-variant-numeric:tabular-nums;margin:.25rem 0 0;color:#d2e8df} header a {color:inherit}
 main {max-width:96rem;margin:auto;padding:1rem clamp(1rem,4vw,4rem) 3rem}
 .filters {display:grid;grid-template-columns:2fr repeat(3,minmax(9rem,1fr));gap:.8rem;margin:.55rem 0 1.4rem}
 label {display:grid;gap:.3rem;font-size:.85rem;font-weight:650}
@@ -102,7 +102,7 @@ summary {font-weight:600;color:#195f4e} noscript {display:block;background:white
 article dl:not(.stats){grid-template-columns:1fr;gap:0}article dd{margin-bottom:.4rem}}
 @media(max-width:420px){.filters{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>OpenRSI instrument simulations</h1><p id="overview"></p></header>
+<header><h1>OpenRSI instrument simulations</h1><p id="overview"></p><p><a href="https://di-omics.github.io/autonomous-lab-instruments/#hall">Instrument Hall</a></p></header>
 <noscript>Enable JavaScript in this local file to search the instrument records.</noscript>
 <main>
 <form class="filters" aria-label="Filter instruments">
@@ -176,7 +176,7 @@ function renderDetail(r) {
   const gaps=element('ul');for(const gap of r.gaps)gaps.append(element('li',gap));d.append(gaps);
   facts(d,[['Track',r.plan.track],['Prerequisite',r.plan.prerequisite],['First adapter',r.plan.first_adapter],
     ['Reference artifact',r.plan.reference_artifact],['Bench acceptance',r.plan.bench_acceptance]]);
-  d.append(element('h3','Replay from the repository'),element('code','python3 run.py fleet demo '+r.id+' --scenario transient'));
+  d.append(element('h3','Replay from the instrument-twins folder'),element('code','python3 run.py fleet demo '+r.id+' --scenario transient'));
 }
 function render() {
   const choices=el('choices');choices.replaceChildren();

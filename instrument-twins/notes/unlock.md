@@ -33,18 +33,6 @@ Hardware validation: pending.
 - The zpcrweb USB document describes a C1000 Touch with a CFX96 optical head; RTSTATUS? belongs to the
   optical head, so it is left out of the C1000 read-only list.
 
-## Web use (6 searches allowed, 5 used)
-- Searched: CVC 3000 with the ME 4C NT VARIO pump (no tie found); Microplate Centrifuge G5405 documents
-  (document numbers found; the index page was read and does not name VSpin in its text); Cytomat 24
-  interface (nothing found); C1000 non-touch PC control (a search summary names C1000 Manager Software,
-  catalog 1844000; the maker's page refused the fetch); Synergy LX connection (manual 1501000N and device
-  guide D0003471 found by title; both fetches failed).
-- Not opened: every maker PDF named in the ledger as "found, not opened".
-
-## Open items for the owner
-- Which units a host lab can offer, and the D0 access sheet for each.
-- Whether hall entries agilent-microplate-centrifuge and agilent-vspin are 1 instrument (a type plate
-  and user guide G5405-90001 settle it).
-
-## core change
-None.
+## Open question
+- Whether hall entries agilent-microplate-centrifuge and agilent-vspin are 1 instrument. A type plate
+  and user guide G5405-90001 would settle it.

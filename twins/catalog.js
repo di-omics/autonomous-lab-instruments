@@ -59,11 +59,11 @@ const WorldCatalog = (function(){
     });
   }
   async function visual(id){
-    viewer??=script('../js/three.min.js').then(()=>script('../js/twins.js'));
-    drawings??=json('../data/twins.json').then(d=>new Map(d.specs.map(s=>[s.twin_id,s])));
+    viewer??=script('../js/three.min.js').then(()=>script('../js/twins.js')).catch(e=>{viewer=null;throw e;});
+    drawings??=json('../data/twins.json').then(d=>new Map(d.specs.map(s=>[s.twin_id,s]))).catch(e=>{drawings=null;throw e;});
     const [,specs]=await Promise.all([viewer,drawings]);
     if(specs.has(id))return specs.get(id);
-    inventory??=json('../data/inventory.json').then(d=>new Map(d.instruments.map(s=>[s.id,s])));
+    inventory??=json('../data/inventory.json').then(d=>new Map(d.instruments.map(s=>[s.id,s]))).catch(e=>{inventory=null;throw e;});
     const {physical:p,manufacturer,model}= (await inventory).get(id);
     const archetype=p.archetype||'generic_box';
     const sizes={chem_benchtop:[560,560,540],lc_stack:[530,650,1240],benchtop_analyzer:[620,580,520],

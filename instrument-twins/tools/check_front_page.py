@@ -1,9 +1,11 @@
-"""Compare the counts and local links on the front page with the files behind them.
+"""Compare the counts and local links on the front page, and the parts of the workcells page,
+with the files behind them.
 
 Offline, standard library only. Run from instrument-twins:
     python3 -B -I tools/check_front_page.py
 """
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -83,15 +85,44 @@ def broken_links(page):
                 yield link
 
 
+def workcells():
+    """The workcells page, its data file, its stills and its catalog links have to agree."""
+    folder = REPO / "functional-units"
+    page, layouts = read("functional-units/index.html"), read("functional-units/layouts.js")
+    layouts = json.loads(layouts[layouts.index("{"):layouts.rindex("}") + 1])
+    units, stations = (json.loads(text) for text in re.search(
+        r"const PRE = \{ units: (\[.*?\]), stations: (\{.*?\}), views: ", page).groups())
+    hall = {item["id"] for item in json.loads(read("data/inventory.json"))["instruments"]}
+    for key, model in layouts["models"].items():
+        if model["catalogId"] not in hall:
+            yield f"layouts.js: {key} has no catalog entry {model['catalogId']}"
+    if stations.keys() != layouts["models"].keys():
+        yield "layouts.js and the workcells page list different instruments"
+    names = [[(unit["id"], unit["name"], unit["purpose"]) for unit in side]
+             for side in (units, layouts["units"])]
+    if names[0] != names[1]:
+        yield "layouts.js and the workcells page name different studies"
+    data = (folder / "hall.bin").read_bytes()
+    if f"hall.bin?v={sha256(data).hexdigest()[:8]}'" not in page:
+        yield "functional-units/index.html asks for another version of hall.bin"
+    if f"const SIZE = {len(data)};" not in page:
+        yield "functional-units/index.html has the wrong size for hall.bin"
+    for name in (f"{shape}-{i}.webp" for shape in ("wide", "tall") for i in range(len(units) + 1)):
+        if not (folder / "stills" / name).is_file():
+            yield f"functional-units/stills/{name} is missing"
+
+
 def check():
     front = read("README.md")
     claims = counted()
     problems = [f"README.md does not say: {text}" for text in claims if text not in front]
     for page in PAGES:
         problems += [f"{page}: broken link {link}" for link in broken_links(page)]
+    problems += workcells()
     if problems:
         raise SystemExit("\n".join(problems))
-    return f"{len(claims)} statements match their data files, and no broken local link on {len(PAGES)} pages"
+    return (f"{len(claims)} statements match their data files, no broken local link on {len(PAGES)} pages, "
+            "and the workcells page matches its files")
 
 
 if __name__ == "__main__":

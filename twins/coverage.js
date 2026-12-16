@@ -2,15 +2,15 @@
 function showCoverage(data, select, browse) {
   const byId = id => document.getElementById(id);
   const labels = {
-    adapter:'Device adapter', readback:'Read-only interface', data:'File reader',
+    adapter:'Device adapter', readback:'Read-only interface', data:'Data reader',
     gap:'No dedicated code', sim:'Passed scripted trials', hardware:'Includes hardware runs'
   };
   const roles = Object.keys(labels);
   const layers = [
     {name:'Dedicated software', mark:t=>t[7],
-     note:'Device adapters, read-only interfaces and file readers are counted separately. A file reader works on an export. It cannot operate a device.'},
+     note:'Device adapters, read-only interfaces and data readers are counted separately. A data reader works on an export. It cannot operate a device.'},
     {name:'Simulation', mark:t=>t.evidence.passed===t.evidence.total && t.evidence.reference===t.evidence.attempts ? 'sim':'gap',
-     note:'Each entry uses one of 52 shared behavior classes. The checks cover synthetic readings and reference tasks.'},
+     note:'Each entry uses 1 of 52 shared behavior classes. The checks cover synthetic readings and reference tasks.'},
     {name:'Hardware validation', mark:t=>t.evidence.hardware>0?'hardware':'gap',
      note:'This benchmark contains no independently verified runs on hardware. Prior field work is outside this score.'}
   ];

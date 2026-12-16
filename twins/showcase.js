@@ -8,7 +8,7 @@ const BENCH_EXAMPLES = [
   ['molecular-devices-imagexpress-micro-confocal', 'instrument_fault', 'Molecular Devices', 'ImageXpress Micro Confocal']
 ];
 const FEATURED = BENCH_EXAMPLES.concat([
-  ['buchi-rotavapor-r-300', 'slow', 'BÜCHI', 'Rotavapor R-300']
+  ['buchi-rotavapor-r-300', 'slow', 'BUCHI', 'Rotavapor R-300']
 ]);
 
 function galleryReplay(items, classes, buttons) {
@@ -27,7 +27,7 @@ function galleryReplay(items, classes, buttons) {
       buttons[i].removeAttribute('data-outcome');
     });
     status.textContent = '';
-    run.textContent = 'Replay seven simulations';
+    run.textContent = 'Replay 7 simulations';
   }
   function tick() {
     let done = 0, correct = 0, held = 0;
@@ -55,7 +55,7 @@ function galleryReplay(items, classes, buttons) {
     }
     if (!paused) reset();
     paused = false;
-    status.textContent = 'Seven independent scripted simulations.';
+    status.textContent = '7 independent scripted simulations.';
     run.textContent = 'Pause';
     timer = setInterval(tick,450);
     tick();

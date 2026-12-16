@@ -9,7 +9,7 @@ The [readback](../drivers/readbacks/ziath_identity.py) checks whether an existin
 | `ziath-datapaq-express-dp5-express` | DataPaq Express | `CAMERA` |
 | `ziath-datapaq-mirage-dp5-mirage` | DataPaq Mirage | `MIRAGE` |
 
-The [Ziath DataPaq Remote Control User Manual v3.18, pp. 21–22](https://ziath.com/images/pdf/Ziath_DataPaq_Remote_Control_User_Manual_v3.18_Rev1.pdf#page=21) defines the query, type mapping, pipe delimiters, empty list and error 33. The catalog's [pinned PyLabRobot implementation](https://github.com/PyLabRobot/pylabrobot/blob/e56afb861afd88729874ac8e70492083e8224555/pylabrobot/ziath/datapaq.py#L333-L340) corroborates these tokens. The readback uses the vendor protocol directly and has no dependency on that pull request.
+The [Ziath DataPaq Remote Control User Manual v3.18, pp. 21 to 22](https://ziath.com/images/pdf/Ziath_DataPaq_Remote_Control_User_Manual_v3.18_Rev1.pdf#page=21) defines the query, type mapping, pipe delimiters, empty list and error 33. The catalog's [pinned PyLabRobot implementation](https://github.com/PyLabRobot/pylabrobot/blob/e56afb861afd88729874ac8e70492083e8224555/pylabrobot/ziath/datapaq.py#L333-L340) corroborates these tokens. The readback uses the vendor protocol directly and has no dependency on that pull request.
 
 A generic Cube label does not establish its generation. For Express, the host must exclude Express 2 before use. The hall's DP5 aliases alone cannot establish support for the DataPaq protocol on a particular installation.
 

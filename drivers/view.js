@@ -1,7 +1,8 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const kinds = ['device_facing','data_only','observation_only'];
-const statusNames = ['Device adapter','Data reader','Shared importer only'];
+const statusNames = ['Device-facing code','Data reader','Shared importer only'];
+const plain=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
 const base='https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/';
 const template=(tag,txt,parent,css='')=>{
  const el=document.createElement(tag); if(css)el.className=css;
@@ -11,6 +12,12 @@ const link=(parent,txt,url)=>{const a=template('a',txt,parent);a.href=url;return
 const route=r=>r.coverage==='observation_only' && r.interface_status==='device_route_listed';
 const shortNames=['Compound\nmgmt','Storage','Liquid\nhandling','Dispense\n& wash','Cell\nculture','Incubate','Thermal\n& shake','Plate\nlogistics','Arms\n& rails','Plate\nreaders','Imaging','Flow\ncytometry','Protein\nscience','Genomics','Analytical\n& LC-MS','DMPK\n& more','Utilities'];
 const pad=n=>String(n+1).padStart(2,'0');
+// These families share a generic reference check. Their stored operation is the everyday use of the instrument.
+const generic=new Set(['absorbance_standard','bead_population','binding_trace','block_temperature','chamber_temperature','check_weight','cryo_temperature','dispense_gravimetry','electrical_delivery','fluorescence_standard','fragment_ladder','holder_seating','image_target','mass_calibration','particle_count','rotation_speed','section_thickness','size_standard','water_resistivity'].map(f=>'additions/'+f));
+const task=sim=>{
+ const text=generic.has(sim.model_family)?'Check synthetic '+sim.model_family.split('/').pop().replace(/_/g,' ')+' readings against a reference.':sim.modeled_operation;
+ return text.replace(/\b(one|two|four)\b/g,w=>({one:1,two:2,four:4}[w])).replace(/[^.]$/,'$&.');
+};
 
 const svgNS='http://www.w3.org/2000/svg';
 const state={rows:[],groups:[],filtered:[],shown:0};
@@ -30,13 +37,13 @@ function description(row){
  if(row.hall_id==='ika-rv-10')evidence.push('The fixture covers only the V-C variant.');
  if(row.hall_id==='opentrons-temperature-module')evidence.push('The fixture covers GEN2 only.');
  if(row.paired_sim==='reply_and_fault_pass')evidence.push('The readback passed a valid reply and a simulated fault.');
- if(row.batch_synthetic_matches) evidence.push('The inventory check accepted the expected reply, rejected '+ row.batch_expected_rejections +' invalid cases and handled '+row.batch_handled_errors+' simulated '+(row.batch_handled_errors==='1'?'error.':'errors.'));
+ if(row.batch_synthetic_matches) evidence.push('The inventory check accepted the expected reply, rejected '+ row.batch_expected_rejections +(row.batch_expected_rejections==='1'?' invalid case':' invalid cases')+' and handled '+row.batch_handled_errors+' simulated '+(row.batch_handled_errors==='1'?'error.':'errors.'));
  if(row.coverage==='data_only')evidence.push('The reader passed checks with synthetic data and an invalid input. Installed export support still needs verification.');
  if(row.coverage==='observation_only')evidence.push('The shared importer accepted the matching record and rejected the wrong instrument ID.');
  if(!evidence.length)evidence.push('This entry is outside the supplemental readback checks. The shared importer passed both ID checks.');
  line('Offline evidence',evidence.join(' '));
  const sim=row.sim;
- line('Simulated operation',sim.modeled_operation);
+ line('Simulated operation',task(sim));
  line('Fixture assumptions',sim.model_assumptions);
  line('Scripted reference',sim.passed+' of '+sim.seeded_episodes+' trials passed. The simulation uses a shared fixture model and can cover a different operation from the adapter.');
  line('Still needed',row.next_evidence);
@@ -78,7 +85,7 @@ function hint(g){
  return g.length?state.titles[g[0].aisle]+' · '+g.length+' entries · '+n[0]+' device · '+n[1]+' data only · '+n[2]+' shared importer only':'';
 }
 function render(){
- const s=$('scope').value, a=$('aisle').value, terms=$('query').value.toLowerCase().trim().split(/\s+/);
+ const s=$('scope').value, a=$('aisle').value, terms=$('query').value.split(/\s+/).map(plain);
  state.filtered=state.rows.filter(r=>{
   const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only');
   const hit=group&&(a===''||r.aisle===Number(a))&&terms.every(t=>r.search.includes(t));
@@ -116,10 +123,12 @@ function draw(){
 async function load(){
  const get=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error(url);return r};
  const results='../instrument-twins/fleet/results/';
- const [tsv,meta,sim]=await Promise.all([
+ const [tsv,meta,sim,worlds]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
-  get(results+'instrument_results.tsv').then(x=>x.text())
+  get(results+'instrument_results.tsv').then(x=>x.text()),
+  get('../instrument-twins/bench_worlds/results/twins.tsv').then(x=>x.text()).catch(()=>'')
  ]);
+ const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
  const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
  const fixtures=new Map();
  for(const values of records){
@@ -137,7 +146,7 @@ async function load(){
   if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
   r.sim=fixtures.get(r.hall_id);
   if(!r.sim)throw Error('missing simulation');
-  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],r.sim.modeled_operation].join(' ').toLowerCase();return r;
+  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],types.get(r.hall_id)||'',task(r.sim)].map(plain).join(' ');return r;
  });
  if(state.rows.length!==775||new Set(state.rows.map(r=>r.hall_id)).size!==775)throw Error('coverage inventory');
  state.rows.sort((x,y)=>kinds.indexOf(x.coverage)-kinds.indexOf(y.coverage)||x.manufacturer.localeCompare(y.manufacturer)||x.model.localeCompare(y.model));

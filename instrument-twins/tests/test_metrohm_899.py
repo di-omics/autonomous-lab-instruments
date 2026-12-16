@@ -1,4 +1,4 @@
-"""Protocol conformance fixtures from 8.899.8001EN §§9.8–9.8.1 and synthetic faults."""
+"""Protocol conformance fixtures from 8.899.8001EN §§9.8 to 9.8.1 and synthetic faults."""
 
 import json
 from pathlib import Path

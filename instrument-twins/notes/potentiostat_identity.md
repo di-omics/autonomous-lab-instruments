@@ -23,4 +23,4 @@ Model references include the [EmStat4 family](https://dev.palmsens.com/es4/es4_m
 
 ## Offline verification
 
-Run `python3 -B -m unittest tests.test_potentiostat_identity` from the repository root. The tests use synthetic handles and exercise serial mismatches, family and channel mismatch, disconnected handles, timeouts and changes during the read. No vendor runtime or physical instrument was used. A host-side comparison with the exact selected unit and channel remains outstanding.
+Run `python3 -B -m unittest tests.test_potentiostat_identity` from the `instrument-twins` folder. The tests use synthetic handles and exercise serial mismatches, family and channel mismatch, disconnected handles, timeouts and changes during the read. No vendor runtime or physical instrument was used. A host-side comparison with the exact selected unit and channel remains outstanding.

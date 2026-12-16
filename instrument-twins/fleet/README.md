@@ -1,13 +1,13 @@
 # OpenRSI instrument simulation benchmark
 
-[Browse the fleet](results/index.html) to find an instrument by manufacturer, model, or driver. Each entry links its source, identifies its simulated operation and assumptions, and gives the next step for qualifying an interface on hardware. The catalog covers 553 entries from the pinned public hall and 222 additions. Together they include 775 IDs across 22 inventory categories. An ID can represent a model, a grouped configuration, software, or a passive accessory. Some products appear under more than one brand. [Pinned hall inventory](https://github.com/di-omics/autonomous-lab-instruments/blob/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json)
+[Browse the fleet](https://di-omics.github.io/autonomous-lab-instruments/instrument-twins/fleet/results/index.html) to find an instrument by manufacturer, model, or driver. Each entry links its source, identifies its simulated operation and assumptions, and gives the next step for qualifying an interface on hardware. The catalog covers 553 entries from the pinned public hall and 222 additions. Together they include 775 IDs. These tables use 22 category labels, and the hall sorts the same IDs into 17 aisles. An ID can represent a model, a grouped configuration, software, or a passive accessory. Some products appear under more than one brand. [Pinned hall inventory](https://github.com/di-omics/autonomous-lab-instruments/blob/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json)
 
 For device and file access, see the [backend guide](interfaces/README.md#use-a-backend).
 The offline registry check validates all 775 bindings without starting a benchmark or contacting instruments.
 
 ## What the benchmark measures
 
-Given an instrument indication and a separate simulated reference, can a policy accept a ready fixture, allow a temporary discrepancy to settle and hold a persistent fault? The evaluator runs the same three conditions for every ID. The policy sees readouts, the allowed actions and their history. The evaluator keeps the condition and terminal labels separate.
+Given an instrument indication and a separate simulated reference, can a policy accept a ready fixture, allow a temporary discrepancy to settle and hold a persistent fault? The evaluator runs the same 3 conditions for every ID. The policy sees readouts, the allowed actions and their history. The evaluator keeps the condition and terminal labels separate.
 
 | Instrument entries | What changes in the environment |
 | ---: | --- |
@@ -20,7 +20,7 @@ The instrument result lists the implemented operation. Family members share equa
 
 ## Results and comparison policies
 
-Each policy gets the same 16 seeded worlds in each of three conditions for each entry. The adaptive reference policy inspects the fixture, accepts a match, and waits one interval and reinspects after a mismatch. One baseline decides after a single inspection. Another waits, inspects, and always accepts. A successful terminal decision requires an inspection at the current tick. The action check also tests repeated time steps, missing evidence and stale inspections for every ID. [Full scorecard and per-condition counts](results/scorecard.json)
+Each policy gets the same 16 seeded worlds in each of 3 conditions for each entry. The adaptive reference policy inspects the fixture, accepts a match, and waits one interval and reinspects after a mismatch. One baseline decides after a single inspection. Another waits, inspects, and always accepts. A successful terminal decision requires an inspection at the current tick. The action check also tests repeated time steps, missing evidence and stale inspections for every ID. [Full scorecard and per-condition counts](results/scorecard.json)
 
 | Policy | Nominal | Transient discrepancy | Persistent fault | Overall |
 | --- | ---: | ---: | ---: | ---: |
@@ -34,7 +34,7 @@ The designed transient resolves after one virtual interval. The 16 seeds vary pa
 
 A stronger control changes how to interpret the original score. On the original seeds, **waiting once and then checking** also passed all 37,200 trials. It used 37,200 inspections and 37,200 waits. The original script checked immediately and rechecked only on a mismatch. It used 62,000 inspections and 24,800 waits.
 
-The timing challenge uses a separate set of seeds. Each script gets the same 775 entries, 16 seed indices and four equally weighted conditions. The first three conditions are the original nominal, transient and persistent fixtures. The fourth replays the transient seed exactly, except the first wait leaves the fixture clock unchanged. The second wait advances it. This models a delay in receiving a changed reading. No device timing was measured. The two transient variants are paired, so the 49,600 cases are not independent samples.
+The timing challenge uses a separate set of seeds. Each script gets the same 775 entries, 16 seed indices and 4 equally weighted conditions. The first 3 conditions are the original nominal, transient and persistent fixtures. The fourth replays the transient seed exactly, except the first wait leaves the fixture clock unchanged. The second wait advances it. This models a delay in receiving a changed reading. No device timing was measured. The 2 transient variants are paired, so the 49,600 cases are not independent samples.
 
 | Script | Passed / 49,600 | False accepts | Unnecessary holds | Waits | Inspections |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -43,7 +43,7 @@ The timing challenge uses a separate set of seeds. Each script gets the same 775
 | Wait twice, then check | 49,600 | 0 | 0 | 99,200 | 49,600 |
 | Check immediately and recheck up to twice | 49,600 | 0 | 0 | 62,000 | 111,600 |
 
-A script sees the observations and its action counts. A pass requires a current inspection, acceptance only after the fixture is ready, and a hold for a persistent fault. The one-wait scripts held every delayed case too early. Whether an early hold is costly or appropriate on a real instrument depends on the application. The 75% pass rate reflects the four equally weighted synthetic conditions. It is not a failure-rate estimate for a lab.
+A script sees the observations and its action counts. A pass requires a current inspection, acceptance only after the fixture is ready, and a hold for a persistent fault. The one-wait scripts held every delayed case too early. Whether an early hold is costly or appropriate on a real instrument depends on the application. The 75% pass rate reflects the 4 equally weighted synthetic conditions. It is not a failure-rate estimate for a lab.
 
 For this delay schedule, rechecking up to twice trades 62,000 extra inspections for 37,200 fewer waits compared with waiting twice. No wall-clock savings, hardware support or learned-agent advantage follows from this result.
 
@@ -53,13 +53,13 @@ Run `python3 -B -I tools/check_timing.py` from the instrument-twins directory to
 
 The [driver and API register](interfaces/driver_register.tsv) preserves all 1,217 named driver mentions from the pinned hall. Its rows also include indexed PyLabRobot interfaces, subsequent source checks, product evidence, known parsers and local adapters. Some software appears under multiple instruments or operations. The [driver roadmap](interfaces/driver_roadmap.tsv) gives every entry a prerequisite, a proposed first implementation or qualification step, reference evidence and an independent physical acceptance check.
 
-For 286 entries a source names a device interface for at least one operation. Four more have narrowly scoped readbacks. Four are passive or documented without a native port. For the other 481, the standalone device interface remains unresolved. Their classifications distinguish licensed scheduler integrations, vendor software, unpublished contracts, model-match leads, monitoring, host exchange, result access and undocumented configurations. Installed versions, licenses and firmware can change what an individual lab can run. [Machine-readable catalog and evidence](interfaces/catalog.json)
+For 286 entries a source names a device interface for at least one operation. 4 more have narrowly scoped readbacks. 4 are passive or documented without a native port. For the other 481, the standalone device interface remains unresolved. Their classifications distinguish licensed scheduler integrations, vendor software, unpublished contracts, model-match leads, monitoring, host exchange, result access and undocumented configurations. Installed versions, licenses and firmware can change what an individual lab can run. [Machine-readable catalog and evidence](interfaces/catalog.json)
 
 The offline release reproduces the reference trials from source. Add `--traces` to generate the full episode archive locally. For a register rebuild, follow the [pinned inventory instructions](interfaces/README.md#reproduce-and-verify).
 
 ## Run locally
 
-Use Python 3.9 or later from the repository root. The fleet is offline and uses the standard library. The benchmark requires a new output directory. Retain the seed salt and Python version from the scorecard for repeat runs.
+Use Python 3.9 or later from the `instrument-twins` folder. The fleet is offline and uses the standard library. The benchmark requires a new output directory. Retain the seed salt and Python version from the scorecard for repeat runs.
 
 ```sh
 python3 -I run.py fleet list
@@ -71,4 +71,4 @@ python3 fleet/viewer.py ./fleet-repeat/instrument_results.tsv fleet/interfaces/c
 
 `episodes.jsonl.gz` holds the adaptive policy's full action/observation trajectories with terminal labels for evaluation. Baseline counts are stored by instrument and condition. To replay a trajectory, use its instrument ID, scenario and index with the recorded salt. In Python, `fleet.env.FleetEnv` exposes `reset(seed, scenario)` and `step(action)`. Actions are `observe`, `advance`, `inspect`, `accept` and `hold`. Keep evaluator state and terminal labels outside the policy inputs. [Environment API](env.py)
 
-A [two-reader reference-plate proposal](pilot.md) specifies a first physical benchmark with independent grading, held-out scans and explicit denominators. Host participation and physical data collection are open.
+A [2-reader reference-plate proposal](pilot.md) specifies a first physical benchmark with independent grading, held-out scans and explicit denominators. Host participation and physical data collection are open.

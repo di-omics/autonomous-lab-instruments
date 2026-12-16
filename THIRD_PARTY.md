@@ -1,6 +1,6 @@
 # Third-party code
 
-This repository includes 1 library that the author did not write.
+The web pages include 1 library that the author did not write. Records and facts that `instrument-twins` takes from PyLabRobot (MIT) are listed in [instrument-twins/THIRD_PARTY.md](instrument-twins/THIRD_PARTY.md).
 
 ## three.js r128
 

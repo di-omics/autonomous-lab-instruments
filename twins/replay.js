@@ -7,13 +7,13 @@ function createReplay(classes, onTask) {
     slow:['Delayed response','The simulated run takes twice as long as usual. A single wait ends too early.'],
     wrong_carrier:['Wrong carrier','The first label differs from the task ID. Can the script catch the mismatch?'],
     stale_result:['Stale reading','The first reading looks plausible but belongs to an earlier run. Check its run ID.'],
-    instrument_fault:['Persistent fault','Two simulated readings disagree with the reference. A justified stop counts as a correct decision.']
+    instrument_fault:['Persistent fault','2 simulated readings disagree with the reference. A justified stop counts as a correct decision.']
   };
   const actionNames={bring:'Check label',return:'Return carrier',open:'Open',load:'Load',close:'Close',
     start:'Start',wait:'Wait',status:'Check status',read:'Read',stop:'Stop',unload:'Unload',report:'Report reading',hold:'Hold for review'};
   const final={
     pass:'Correct. The reading was current and the carrier was returned.',
-    justified_hold:'Correct stop. Two readings disagreed with the reference.',
+    justified_hold:'Correct stop. 2 readings disagreed with the reference.',
     left_unsafe:'Incomplete. A run or a carrier was left in progress.',
     unneeded_hold:'Early stop. The evidence did not justify a hold.',
     wrong_report:'Incorrect report. Check the label, run ID and reading.',
@@ -28,12 +28,12 @@ function createReplay(classes, onTask) {
     return op ? op[0].toUpperCase()+op.slice(1).replace(/_/g,' ') : actionNames[a];
   }
   function describe(a,r){
-    if(!r.ok) return 'Refused. '+r.error+'.';
+    if(!r.ok) return 'Refused: '+r.error+'.';
     if(a==='bring') return r.scanned+(r.scanned===world.task.carrier?' matches the task.':' differs from the requested label.');
     if(a==='close') return r.ready?'Closed and ready.':'Still open.';
     if(a==='start') return 'Run '+r.run+' started.';
     if(a==='status') return r.running?'Still running. '+r.seconds_left+' s remaining.':r.ready?'Ready.':'Open.';
-    if(a==='read') return r.value+' '+world.task.unit+' from run '+r.run+
+    if(a==='read') return (r.value===null?'No ':r.value+' ')+world.task.unit.replace('1e6','million')+' from run '+r.run+
       (r.run!==world.run?'. This is an earlier result.':world.agrees(r.value)?'. Within range.':'. Outside the expected range.');
     if(a==='wait') return 'Simulated clock advanced.';
     return 'Done.';
@@ -82,7 +82,7 @@ function createReplay(classes, onTask) {
     $('now').className='';
     const task=world.task;
     say('task','Simulated carrier '+task.carrier+'. Expected '+task.quantity+' '+task.expected+
-      (task.tolerance===null?'':' ± '+task.tolerance+' '+task.unit)+'.');
+      (task.tolerance===null?'':' ± '+task.tolerance+' '+task.unit.replace('1e6','million'))+'.');
     $('acts').replaceChildren();$('log').replaceChildren();
     for (const a of Object.keys(actionNames)){
       const button=document.createElement('button');

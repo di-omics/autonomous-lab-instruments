@@ -18,7 +18,7 @@ window.workcells = {
     {
       "id": "small",
       "name": "Small molecules",
-      "purpose": "Targeting hallmarks of aging",
+      "purpose": "Hallmarks of aging",
       "color": "#067c51",
       "keys": [
         "el406",
@@ -31,7 +31,7 @@ window.workcells = {
     {
       "id": "paint",
       "name": "Cell Painting",
-      "purpose": "Cancer cell perturbations",
+      "purpose": "Perturbations in cancer",
       "color": "#c4236b",
       "keys": [
         "stx220",

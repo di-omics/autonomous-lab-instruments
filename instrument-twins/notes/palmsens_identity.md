@@ -30,4 +30,4 @@ Call `read_identity(handle, hall_id=key, host_confirmed_hall_id=host_id, expecte
 
 The [PyPalmSens 1.11.0 wheel](https://pypi.org/project/pypalmsens/1.11.0/#files) requires Python 3.10 or newer. The reviewed wheel was `pypalmsens-1.11.0-py3-none-any.whl`, SHA-256 `437e3bb16608e1cfd951ec8ec810483f6eaee98ff037a411986c77d8e1224028`. Static source inspection confirmed the synchronous manager class and both no-argument methods in `pypalmsens/_instruments/instrument_manager.py`. The vendor package was neither installed nor executed for these tests.
 
-Run `python3 -B -m unittest tests.test_palmsens_identity` from the repository root. The standard-library fixtures simulate all nine IDs and failure conditions. A future host check still needs independent model, firmware, connection and serial evidence.
+Run `python3 -B -m unittest tests.test_palmsens_identity` from the `instrument-twins` folder. The standard-library fixtures simulate all 9 IDs and failure conditions. A future host check still needs independent model, firmware, connection and serial evidence.

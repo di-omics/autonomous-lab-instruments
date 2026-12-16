@@ -8,7 +8,7 @@ The register covers 775 instrument identities in the OpenRSI build. It joins 553
 
 ## Use a backend
 
-Run these commands from the repository root with Python 3.9 or newer. They work offline and never open a device.
+Run these commands from the `instrument-twins` folder with Python 3.9 or newer. They work offline and never open a device.
 
 ```sh
 python3 -B -I run.py fleet backend check
@@ -24,26 +24,26 @@ python3 -B -m unittest fleet.test_backends tests.test_qualification_queue
 | --- | ---: | --- |
 | `device_facing` | 200 | A device adapter or readback exists for the stated operation. Many only inspect status or identity. A host still needs to confirm the installed variant, access and behavior. |
 | `data_only` | 87 | Code can read a compatible export, captured result or results service. For example, the [SevenExcellence XML reader](../../notes/sevenexcellence.md) requires a host-confirmed compatible S470 and an independent timestamp. |
-| `observation_only` | 488 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. Four passive entries require an external observer for physical records. |
+| `observation_only` | 488 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. 4 passive entries require an external observer for physical records. |
 
-The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 238. Four NovoCyte models appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
+The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 241. 4 NovoCyte models appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
 
-The [Gen5 connector](../../notes/gen5_connector.md) adds seven conditional identity checks through a host-managed service. The original interface census describes standalone routes and prior vendor evidence. A connector does not imply an unrestricted device API. Check the supplemental notes and access prerequisites for each installed model.
+The [Gen5 connector](../../notes/gen5_connector.md) adds 7 conditional identity checks through a host-managed service. The original interface census describes standalone routes and prior vendor evidence. A connector does not imply an unrestricted device API. Check the supplemental notes and access prerequisites for each installed model.
 
 ### Reproduce the driver checks
 
 The [coverage table](../results/adapter_coverage.tsv) joins both code paths by exact catalog ID. `tools/check_driver_sim.py` tests matching and wrong-ID observations for all 775 entries. It also runs the device and data reader checks and compares the table byte for byte.
 
 * The default readback fixtures exercise a valid response and a fault on 142 IDs. This gives 284 checks. The column `paired_sim` reports just these pairs.
-* The [inventory receipt](../results/inventory_checks.json) covers 68 SDK bindings with 68 matched replies, 182 expected rejections and 77 handled errors. These 327 checks appear in the three `batch_` columns. See the notes for [device and module queries](../../notes/fleet_identity.md), [thermal modules](../../notes/module_identity.md), [potentiostats](../../notes/potentiostat_identity.md), [robots](../../notes/robot_identity.md) [reader and loader checks](../../notes/reader_identity.md), [three version-specific queries](../../notes/extra_identity.md) and [Hettich cached identity](../../notes/hettich_identity.md).
+* The [inventory receipt](../results/inventory_checks.json) covers 68 SDK bindings with 68 matched replies, 182 expected rejections and 77 handled errors. These 327 checks appear in the 3 `batch_` columns. See the notes for [device and module queries](../../notes/fleet_identity.md), [thermal modules](../../notes/module_identity.md), [potentiostats](../../notes/potentiostat_identity.md), [robots](../../notes/robot_identity.md) [reader and loader checks](../../notes/reader_identity.md), [3 version-specific queries](../../notes/extra_identity.md) and [Hettich cached identity](../../notes/hettich_identity.md).
 
-The suites overlap on 49 IDs. Together they exercise 611 cases on **161 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. Seven OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
+The suites overlap on 49 IDs. Together they exercise 611 cases on **161 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. 7 OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
 
-A [data reader suite](../../tests/test_result_routes.py) covers 87 entries and 91 routes with 182 checks. Four NovoCyte entries each have two routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services. [Replay 13 metadata checks offline](../../README.md#offline-metadata-checks).
+A [data reader suite](../../tests/test_result_routes.py) covers 87 entries and 91 routes with 182 checks. 4 NovoCyte entries each have 2 routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services. [Replay 13 metadata checks offline](../../README.md#offline-metadata-checks).
 
-[MetaXpress HTD](../../notes/imagexpress_export.md) checks four microscope profiles against an independent plate record. [Octet FRD](../../notes/octet_export.md) checks six conditional file profiles against a run UUID, instrument type and serial. Host confirmation is required for the installed format. The model-specific tokens for Octet FRD and Luxendo remain unverified.
+[MetaXpress HTD](../../notes/imagexpress_export.md) checks 4 microscope profiles against an independent plate record. [Octet FRD](../../notes/octet_export.md) checks 6 conditional file profiles against a run UUID, instrument type and serial. Host confirmation is required for the installed format. The model-specific tokens for Octet FRD and Luxendo remain unverified.
 
-The coverage table records these 871 cases across 287 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 488 entries awaiting their own adapter have zero in this column. The shared observation checks and scripted reference trials have separate counts.
+The coverage table records these 871 cases across 287 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 488 entries awaiting their own adapter have 0 in this column. The shared observation checks and scripted reference trials have separate counts.
 
 The table below counts the default supplemental readback for each of the 161 IDs. The [fleet benchmark](../README.md#what-the-benchmark-measures) scores a separate task.
 
@@ -55,11 +55,9 @@ The table below counts the default supplemental readback for each of the 161 IDs
 
 Use `registry = fleet.backends.BackendRegistry()` to select an exact contract. The default is `registry.readback(id)`. To select the SDK inventory method explicitly, use `registry.readback(id, inventory=True)`. Inspect `.describe()` and the source note for that method before supplying a handle. On 49 entries the inventory and default contracts differ. On 19 entries the inventory method is the default. The selector never retries a failed read through a different route.
 
-For the next candidates, filter the table for `coverage=observation_only` and `interface_status=device_route_listed`. There are 109 such IDs. Confirm the exact variant and command, record the source and add success and fault fixtures to [the registry test](../../tests/test_device_bindings.py). For changes to the inventory suite, refresh its hashes with `python3 -B -I tools/verify_inventory.py --write` after reviewing the tests. Use `python3 -B -I tools/check_driver_sim.py --out candidate.tsv` to write a new table for review. The separate interface register retains its original classification. For example, DataPaq Express still needs an independent model check.
+For the next candidates, filter the table for `coverage=observation_only` and `interface_status=device_route_listed`. There are 91 such IDs. Confirm the exact variant and command, record the source and add success and fault fixtures to [the registry test](../../tests/test_device_bindings.py). For changes to the inventory suite, refresh its hashes with `python3 -B -I tools/verify_inventory.py --write` after reviewing the tests. Use `python3 -B -I tools/check_driver_sim.py --out candidate.tsv` to write a new table for review. The separate interface register retains its original classification. For example, DataPaq Express still needs an independent model check.
 
-In Python, `fleet.backends.BackendRegistry().adapter(id)` looks up a class or function. The lookup does not authenticate a unit. On the four shared IDs it returns a CSV reader that cannot identify a device. Use `registry.readback(id).operation` for the separate FCS header identity check and follow the linked notes for the required host evidence. The method `registry.reference(id)` selects the synthetic reference environment. Its modeled operation can differ from the available readback.
-
-In a Git checkout with the optional Claude snapshot available locally, `python3 -B -I run.py fleet backend check --specs` verifies 118 synthetic specs and 1,789 command entries at `8093dd4ad9c66aff5af2dd1062ff9d7b68872e30`. Use `show ID --specs` to see a matching spec's hash and command names. This checks metadata only. Plain `check` works independently of the snapshot.
+In Python, `fleet.backends.BackendRegistry().adapter(id)` looks up a class or function. The lookup does not authenticate a unit. On the 4 shared IDs it returns a CSV reader that cannot identify a device. Use `registry.readback(id).operation` for the separate FCS header identity check and follow the linked notes for the required host evidence. The method `registry.reference(id)` selects the synthetic reference environment. Its modeled operation can differ from the available readback.
 
 ### Import a single observation
 
@@ -93,7 +91,7 @@ Each model appears once in the status tally. Its additional routes remain search
 | `interface_unverified` | 206 | The indexed evidence leaves the external API unresolved. |
 | `no_native_interface` | 4 | A passive fixture or equipment without a computer interface needs observation through its host or another sensor. |
 
-The source inventory classified at least one operation as `open_driver` for 192 models. That count records the upstream assessment. It includes partial implementations and cases subsequently identified as sibling-only. Check `hall_open_driver_rows`, `dossier_model_match`, and all route licenses before selecting a driver. The roadmap flag is false for the 286 listed device routes, four readbacks and four items where a native API is inapplicable. A false flag by itself says nothing about complete device control.
+The source inventory classified at least one operation as `open_driver` for 192 models. That count records the upstream assessment. It includes partial implementations and cases subsequently identified as sibling-only. Check `hall_open_driver_rows`, `dossier_model_match`, and all route licenses before selecting a driver. The roadmap flag is false for the 286 listed device routes, 4 readbacks and 4 items where a native API is inapplicable. A false flag by itself says nothing about complete device control.
 
 The pinned inventory contributes all 706 source rows, 1,217 named driver occurrences, 212 named PyLabRobot API surfaces and 3,504 discovery-reference occurrences. The catalog also includes 112 upstream implementation dossiers, model-level expansion evidence and 48 supplemental review records covering 47 models. Rows with multiple operations keep their original IDs and driver order. A search link in discovery references identifies a prior search. A `row_evidence` or `product_reference` entry supplies provenance for a gap. Neither is a driver. The `license` column preserves the cited terms or identifies an unknown. Public documentation for a commercial integration does not grant a runtime entitlement.
 
@@ -108,7 +106,7 @@ The pinned inventory contributes all 706 source rows, 1,217 named driver occurre
 
 ## Reproduce and verify
 
-Run from the repository root with Python 3.9 or later. The build reads the existing expansion profiles, local adapter evidence and the pinned public inventory. The script verifies its SHA-256 and checks that every original named driver occurrence retains its row, ordinal, name, URL and license. It accepts an alternate output directory with `--out`.
+Run from the `instrument-twins` folder with Python 3.9 or later. The build reads the existing expansion profiles, local adapter evidence and the pinned public inventory. The script verifies its SHA-256 and checks that every original named driver occurrence retains its row, ordinal, name, URL and license. It accepts an alternate output directory with `--out`.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/di-omics/autonomous-lab-instruments/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json -o /tmp/openrsi-hall-72eed81.json
@@ -117,18 +115,6 @@ python3 -I fleet/interfaces/test_interfaces.py
 ```
 
 The offline tests check record identities, route projections, roadmap coverage and representative cases where a result reader, operator GUI or sibling implementation could be counted as device control. New evidence belongs in [updates.py](updates.py), with the exact instrument ID, scope, access conditions and a primary reference. Regenerate the catalog after modifying any inputs. [Pinned public hall](https://github.com/di-omics/autonomous-lab-instruments/blob/72eed81a29aa6abeb9f336df4bef75f9e5cb73cb/data/inventory.json)
-
-## Coordinate driver work and review
-
-Build a private work queue from this catalog, the existing synthetic reference results and the Claude spec and simulator ledger.
-
-```sh
-python3 -I tools/qualification_queue.py --claude-ledger /path/to/LEDGER.tsv --out /path/to/new-qualification.tsv
-```
-
-The join checks exact instrument IDs, model names and manufacturers, accepting two known manufacturer display variants. It prints the input hashes. Filter `backend_coverage`, `readback_kind` and `interface_prerequisite` to plan the next check. The owner column proposes Codex for evidence gaps and new fixtures, and Claude for review of existing adapters and receipts. Separate columns retain the synthetic reference result, simulator receipt, loopback, wire-level work and physical evidence. Review physical claims against their original records.
-
-To carry over document reviews, append `--loopback-review /path/to/loopbacks/batch.json` with its matching `receipts/` directory beside it. The join checks the exchange hash, ID, source revision and current driver and twin hashes. A `pending_evidence` row has open questions about the exact model. A `document_match_only` row still needs a physical check. A blank means this batch supplied no review for the ID.
 
 ## Update the driver map preview
 
