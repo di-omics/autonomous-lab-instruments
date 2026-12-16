@@ -9,8 +9,8 @@ agilent-novocyte-penteon	Agilent	NovoCyte Penteon	peak_pattern	agilent-novocyte-
 agilent-seahorse-xf-pro	Agilent	Seahorse XF Pro	alignment		unmapped	https://www.agilent.com/en/product/cell-analysis/real-time-cell-metabolic-analysis/xf-analyzers/seahorse-xf-pro-analyzer-1980223
 agilent-xcelligence-rtca-esight	Agilent	xCELLigence RTCA eSight	response_trace	agilent-xcelligence-rtca-esight	exact	https://www.agilent.com/lifesciences/eSight
 araceli-endeavor-ultra	Araceli	Endeavor Ultra	image_steps		unmapped	https://www.aracelibio.com/product-documentation/araceli-endeavor-ultra-brochure/
-avidity-science-duo-dual	Avidity Science	Duo Dual	resistivity		unmapped	https://www.avidityscience.com/water-systems/water-purification/i-series-lab-water-purification
-axygen-maxygene-ii	Axygen	MaxyGene II	block_offset		unmapped	https://www.fisherbiotec.com.au/products/instruments-laboratory-equipment/gradient-thermal-cycler-maxygene-ii/
+avidity-science-duo-dual	Avidity Science	Duo Dual	resistivity		unmapped	https://web.archive.org/web/20250316070935/https://www.avidityscience.com/water-systems/water-purification/i-series-lab-water-purification
+axygen-maxygene-ii	Axygen	MaxyGene II	block_offset		unmapped	https://web.archive.org/web/20250524184147/https://www.fisherbiotec.com.au/products/instruments-laboratory-equipment/gradient-thermal-cycler-maxygene-ii/
 azenta-a220	Azenta	A220	cold_storage		unmapped	https://www.azenta.com/products/a220-e264-high-efficiency-cryogenic-freezer
 beckman-coulter-vi-cell-blu	Beckman Coulter	Vi-CELL BLU	count_pattern	beckman-coulter-vi-cell-blu	exact	https://www.beckman.com/cell-counters-and-analyzers/vi-cell-blu
 bio-rad-qx600	Bio-Rad	QX600	peak_pattern	bio-rad-qx600-droplet-digital-pcr-system	exact	https://info.bio-rad.com/qx600-ddpcr-system-benefits.html
@@ -38,9 +38,9 @@ eppendorf-5920-r	Eppendorf	5920 R	relative_speed		unmapped	https://www.eppendorf
 eppendorf-biospectrometer-fluorescence	Eppendorf	BioSpectrometer Fluorescence	emission		unmapped	https://www.eppendorf.com/product-media/doc/en/168493_Operating-Manual/Detection_Operating-manual_BioSpectrometer-fluorescence.pdf
 eppendorf-cr22n	Eppendorf	CR22N	relative_speed		unmapped	https://www.eppendorf.com/us-en/Products/Centrifugation/High-Speed-Centrifuges/Centrifuge-CR22N-p-PF-923313
 eppendorf-galaxy-incubators	Eppendorf	Galaxy incubators	chamber_offset		unmapped	https://www.eppendorf.com/media/MAIN/03-Service-Support/Product-Catalog/Eppendorf-Catalog-2022_AK01005121_APA-comp.pdf#page=169
-eppendorf-mastercycler-nexus-gradient	Eppendorf	Mastercycler Nexus Gradient	block_offset		unmapped	https://www.fishersci.com/shop/products/eppendorf-mastercycler-nexus-thermal-cycler-10/E6334000026
+eppendorf-mastercycler-nexus-gradient	Eppendorf	Mastercycler Nexus Gradient	block_offset		unmapped	https://web.archive.org/web/20260530233255/https://www.fishersci.com/shop/products/eppendorf-mastercycler-nexus-thermal-cycler-10/E6334000026
 eppendorf-mastercycler-x40	Eppendorf	Mastercycler X40	block_offset		unmapped	https://www.fishersci.com/shop/products/mastercycler-x40-pcr-thermal-cycler/01671105
-eppendorf-new-brunswick-innova-42	Eppendorf	New Brunswick Innova 42	chamber_offset		unmapped	https://www.eppendorf.com/product-media/doc/en/11245129/General_Catalog_Price-List-2025-IVD-prices-euros.pdf#page=75
+eppendorf-new-brunswick-innova-42	Eppendorf	New Brunswick Innova 42	chamber_offset		unmapped	https://web.archive.org/web/20251216004007/https://www.eppendorf.com/product-media/doc/en/11245129/General_Catalog_Price-List-2025-IVD-prices-euros.pdf#page=75
 exodus-h-600	Exodus	H-600	alignment		unmapped	https://www.exodusbio.com/exodus-h-600/
 gilson-platemaster	Gilson	Platemaster	relative_mass		unmapped	https://www.gilson.com/platemaster.html
 isoplexis-isolight	IsoPlexis	IsoLight	emission		unmapped	https://isoplexis.com/solutions/isolight-system/
@@ -88,10 +88,10 @@ sartorius-cubis-ii-analytical-balances	Sartorius	Cubis II analytical balances	lo
 sartorius-cubis-ii-mca225s-2s00-i	Sartorius	Cubis II MCA225S-2S00-I	load_cell		unmapped	https://www.sartorius.com/en/products/weighing/laboratory-balances/cubis-ii
 sartorius-cubis-ii-mca6202s-2s00-0	Sartorius	Cubis II MCA6202S-2S00-0	load_cell		unmapped	https://www.sartorius.com/en/products/weighing/laboratory-balances/cubis-ii
 sartorius-incucyte-s3	Sartorius	Incucyte S3	image_steps	sartorius-incucyte-s3	exact	https://www.sartorius.com/en/products/live-cell-imaging-analysis/live-cell-analysis-instruments/s3-live-cell-analysis-instrument
-sartorius-secura-analytical-balances	Sartorius	Secura analytical balances	load_cell		unmapped	https://www.sartorius.com/shop/us/en/usd/applications-laboratory-weighing-laboratory-balances/secura-analytical-balance-220-g-x-0-1-mg/p/SECURA224-1S
+sartorius-secura-analytical-balances	Sartorius	Secura analytical balances	load_cell		unmapped	https://shop.sartorius.com/us/p/secura-laboratory-balances/M_Secura_Laboratory_Balances
 sony-id7000	Sony	ID7000	peak_pattern		unmapped	https://www.sonybiotechnology.com/instruments/id7000-spectral-cell-analyzer
 sony-ma900	Sony	MA900	peak_pattern		unmapped	https://go.sonybiotechnology.com/ma900
-sony-sh800s	Sony	SH800S	peak_pattern		unmapped	https://stagingv2.sonybiotechnology.com/wordpress/wp-content/uploads/2017/08/April_SH800S_Cell_Sorter_4rsweb.pdf#page=2
+sony-sh800s	Sony	SH800S	peak_pattern		unmapped	https://www.richmondscientific.com/manual-file/2026/05/Brochure-1.pdf#page=3
 spt-labtech-apricot-s2	SPT Labtech	apricot S2	relative_mass		unmapped	https://www.sptlabtech.com/products/apricot
 spt-labtech-firefly	SPT Labtech	firefly	relative_mass		unmapped	https://www.sptlabtech.com/products/firefly
 tecan-duo	Tecan	Duo	relative_mass		unmapped	https://lifesciences.tecan.com/products/liquid_handling_and_automation/duo-digital-dispenser

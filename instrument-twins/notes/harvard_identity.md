@@ -3,7 +3,7 @@
 [Adapter](../drivers/readbacks/harvard_identity.py) | [Synthetic checks](../tests/test_harvard_identity.py)
 
 The [PHD ULTRA manual, page 89](https://acmerevival.com/wp-content/uploads/2021/06/Harvard-Apparatus-PHD-Ultra-Syringe-PumpUserManual.pdf#page=89)
-and [Pump 11 Elite manual, page 54](https://olivier.jossoud.pages.in2p3.fr/humgen/_downloads/cb4f27221e95330a6b855639a1d83dad/users_manual_5420-002REV1.0.pdf#page=54)
+and [Pump 11 Elite manual, page 54](https://www.harvardapparatus.com/media/manuals/Product%20Manuals/11%20Elite%20Manual_5420-002REV1.0.pdf#page=54)
 document different model tokens and firmware formats in the short version replies.
 The adapter accepts three firmware components for the PHD ULTRA and four for
 the Pump 11 Elite. It checks the full version reply against the short reply
@@ -19,7 +19,7 @@ chained devices, pending input, unsolicited prompts and mismatches are rejected.
 The adapter sends only two version queries. It never opens the connection,
 resets the device, changes a setting, retries or requests motion.
 
-The [Pump 11 Elite communication conventions](https://olivier.jossoud.pages.in2p3.fr/humgen/_downloads/cb4f27221e95330a6b855639a1d83dad/users_manual_5420-002REV1.0.pdf#page=51)
+The [Pump 11 Elite communication conventions](https://www.harvardapparatus.com/media/manuals/Product%20Manuals/11%20Elite%20Manual_5420-002REV1.0.pdf#page=51)
 and [PHD ULTRA pump chain documentation](https://acmerevival.com/wp-content/uploads/2021/06/Harvard-Apparatus-PHD-Ultra-Syringe-PumpUserManual.pdf#page=83)
 describe addressing and prompts. A delayed but valid reply from the same unit
 could still be stale. The serial check does not establish freshness, readiness,

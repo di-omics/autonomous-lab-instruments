@@ -16,8 +16,15 @@ RESULT_FIELDS = (
 COUNTS = ("seeded_episodes", "passed", "false_accepts", "unnecessary_holds")
 
 
+# Retain the original evidence addresses in the pinned catalog and restore
+# working links when rendering the viewer. An empty value means withdrawn.
+SOURCE_LINKS = json.loads(Path(__file__).with_name("source_links.json").read_text(encoding="utf-8"))
+
+
 def public_link(value):
     """Return only explicit HTTP(S) links, without embedded credentials."""
+    if isinstance(value, str):
+        value = SOURCE_LINKS.get(value, value)
     if not isinstance(value, str) or any(ord(char) < 32 or char in "\\ " for char in value):
         return ""
     try:
@@ -52,7 +59,14 @@ def load_records(results, catalog):
             item.update({field: entry[field] for field in (
                 "device_type", "scope", "exact_external_contract_unresolved", "local_adapter", "gaps", "plan",
             )})
-            item["routes"] = [dict(route, url=public_link(route["url"])) for route in entry["routes"]]
+            item["routes"] = []
+            for original in entry["routes"]:
+                route = dict(original, url=public_link(original["url"]))
+                if original["url"] in SOURCE_LINKS and not route["url"]:
+                    route["access"] = "The cited repository is no longer public."
+                item["routes"].append(route)
+            if "starting_url" in item["plan"]:
+                item["plan"]["starting_url"] = public_link(item["plan"]["starting_url"])
             item["evidence_source"] = public_link(item["evidence_source"])
             records[key] = item
     if records.keys() != interfaces.keys():
