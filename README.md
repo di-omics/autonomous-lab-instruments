@@ -1,8 +1,16 @@
 # Autonomous Lab Instruments
 
-Search **775 catalog entries across 17 aisles** to see which interfaces are documented for an instrument, which operations they cover, and where the evidence ends. The inventory has **928 evidence rows**. An entry can describe a model, a family, a controller or a passive accessory. [Explore the instrument hall](https://di-omics.github.io/autonomous-lab-instruments/#hall)
+Search **775 catalog entries across 17 aisles** to see which interfaces are documented for an instrument, which operations they cover, and where the evidence ends. The inventory has **928 evidence rows**. An entry can describe a model, a family, a controller or a passive accessory.
+
+[Instrument hall](https://di-omics.github.io/autonomous-lab-instruments/#hall) · [Five workcells](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) · [Digital twins](https://di-omics.github.io/autonomous-lab-instruments/twins/) · [Drivers](https://di-omics.github.io/autonomous-lab-instruments/drivers/)
 
 [![The instrument hall, a schematic view of the catalog arranged by laboratory function](hall.png)](https://di-omics.github.io/autonomous-lab-instruments/#hall)
+
+## One lab, five workcells
+
+[Explore the layouts](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) · [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) · [Study links and source files](functional-units/)
+
+Select a study to highlight its instruments, then choose an instrument to see which other studies share it. The five configurations are simulated. Hardware integration and physical results remain unverified.
 
 ## Run a class simulation for any catalog entry
 
