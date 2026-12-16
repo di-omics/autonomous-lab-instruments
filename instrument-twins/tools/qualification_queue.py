@@ -179,7 +179,7 @@ def main():
     parser.add_argument("--loopback-review", type=Path, help="optional review batch beside receipts/")
     parser.add_argument("--catalog", type=Path, default=ROOT / "fleet/interfaces/catalog.json")
     parser.add_argument("--reference", type=Path, default=ROOT / "fleet/results/instrument_results.tsv")
-    parser.add_argument("--out", required=True, type=Path, help="new TSV path for private review")
+    parser.add_argument("--out", required=True, type=Path, help="new TSV path")
     args = parser.parse_args()
     try:
         snapshots = {key: path.read_bytes() for key, path in (
