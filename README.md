@@ -31,6 +31,8 @@
 
 ## 5 simulated workcells
 
+[**Run the IP-One simulation**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/) to schedule up to four plates, follow the arm in 3D and inspect synthetic dose curves. Try a busy reader or occupied nest and compare the time and custody log. [Model and checks](functional-units/README.md)
+
 1 lab, 5 studies that share its instruments. A scripted agent runs each protocol, with fixed rules and no AI model: it tells an instrument what to do, waits for the answer, then moves the plate on. [Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
 
 | Study | Research focus | Instruments in the layout |

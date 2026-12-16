@@ -1,0 +1,99 @@
+:root { color-scheme: light; --ink: #15181b; --soft: #6b7177; --line: #e3e6e9; --c: #15181b; --t: #15181b; } /* --c: the colour of the study, --t: its darker tone for small text */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #fff; color: var(--ink); overflow: hidden; }
+body { font: 400 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 4px; }
+#stage { position: fixed; inset: 0; overflow: hidden; } #side { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; background: #fff; z-index: 2; opacity: 0; transition: opacity .6s; pointer-events: none; } body.near #side { opacity: 1; } #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -3px; opacity: 0; }
+#view.on { opacity: 1; } #view.drag { cursor: grabbing; }
+#still { position: absolute; left: 0; top: 0; pointer-events: none; transition: opacity .35s; } #still.off { opacity: 0; } #still img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; } #still img.on { opacity: 1; }
+#units { position: fixed; left: 40px; top: 34px; width: 250px; z-index: 3; }
+#units h1 { color: var(--soft); font-size: 14px; font-weight: 400; padding: 0 0 12px; }
+#units button { display: block; width: 100%; padding: 5px 0; font-weight: 300; font-size: 29px; line-height: 1.14; letter-spacing: -.022em; transition: color .35s; }
+#units button b { font-weight: 300; } body:not(.run) #units button b::after { content: ""; display: inline-block; margin-left: 11px; border-left: 9px solid currentColor; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; transform: translateY(-3px); opacity: .5; }
+#units button span { display: block; font-size: 14px; letter-spacing: 0; line-height: 1.45; font-weight: 400; color: var(--ink); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.3,.7,.2,1), opacity .35s; }
+#units button em { font-style: normal; color: var(--soft); display: block; padding: 3px 0 8px; }
+#units button.on { color: var(--u); } #units button.on span { max-height: 110px; opacity: 1; }
+#units.some button:not(.on) { color: #7b8288; } #units.some button:not(.on):hover { color: var(--ink); }
+#card { position: fixed; right: 28px; bottom: 28px; width: 482px; padding: 20px 22px 12px; background: rgba(255,255,255,.965); border-radius: 18px; box-shadow: 0 8px 34px rgba(20,30,40,.14); z-index: 3; }
+#card .top { display: flex; gap: 18px; justify-content: space-between; min-height: 152px; } #card .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#cUnit { color: var(--t); font-weight: 500; font-size: 14px; } #cStep { font-weight: 300; font-size: 28px; line-height: 1.12; letter-spacing: -.022em; margin-top: 3px; } #cWay { color: var(--soft); font-size: 13.5px; margin-top: 6px; min-height: 19px; }
+#deck { width: 172px; height: 0; margin-top: auto; } #plate { width: 218px; height: 152px; flex: none; }
+#agent { display: none; width: 262px; height: 152px; flex: none; font-size: 13px; line-height: 19px; } #agent p { color: var(--t); font-weight: 500; } #talk { list-style: none; } #talk li { display: grid; grid-template-columns: 62px 104px 1fr; white-space: nowrap; animation: say .28s ease-out; } #talk i { font-style: normal; color: var(--soft); } #talk b { font-weight: 400; } #talk em { font-style: normal; text-align: right; opacity: 0; transition: opacity .25s; } #talk li.said em { opacity: 1; } #talk li:not(.said) { position: relative; } #talk li:not(.said)::after { content: ''; position: absolute; right: 2px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--c); animation: wait 1s ease-in-out infinite; }
+@keyframes say { from { opacity: 0; transform: translateY(5px); } } @keyframes wait { 50% { opacity: .25; } } #card.talks #agent { display: block; } #card.talks #plate, #card.talks #deck, #card.talks #cList { display: none !important; } @media (prefers-reduced-motion: reduce) { #talk li, #talk li::after { animation: none !important; } }
+#cList { list-style: none; margin-top: auto; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 3px 14px; font-size: 13.5px; } #cList li { display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .3s; } #cList li i { width: 8px; height: 8px; border-radius: 50%; flex: none; } #cList li.wait { color: var(--soft); } #cList li.now { color: var(--t); font-weight: 500; } #cList.one { grid-template-columns: 1fr; }
+.bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+#play { width: 34px; height: 34px; margin-left: -9px; display: grid; place-items: center; flex: none; } #play svg { width: 15px; height: 15px; fill: var(--ink); }
+#line { flex: 1; display: flex; gap: 3px; height: 34px; } #line button { position: relative; min-width: 6px; height: 100%; } #line button::before, #line button i { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: #dde1e5; } #line button i { background: var(--c); right: auto; width: 0; } #line button:hover::before { background: #c3c9cf; }
+#speed { width: 34px; height: 34px; text-align: right; font-size: 13.5px; color: var(--soft); flex: none; } #speed:hover { color: var(--ink); }
+#mode { position: fixed; left: 40px; bottom: 74px; z-index: 3; display: flex; gap: 20px; } #mode button { font-size: 14px; color: var(--soft); padding: 6px 0; } #mode button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; } #mode button:hover { color: var(--ink); } #mode[hidden], #card[hidden] { display: none; }
+#more { position: fixed; left: 40px; bottom: 34px; font-size: 14px; color: var(--soft); z-index: 2; pointer-events: none; } #more a { color: inherit; text-decoration: none; pointer-events: auto; margin-right: 14px; } #more a:hover, #labels a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } #more nav { margin-top: 8px; } #labels a, #list a { color: inherit; text-decoration: none; } #labels .on a, #list.on a { pointer-events: auto; }
+#labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; } #labels div { position: absolute; left: 0; top: 0; font-size: 12.5px; line-height: 1; color: var(--ink); white-space: nowrap; transition: opacity .35s, visibility .35s; opacity: 0; visibility: hidden; } #labels div.on { opacity: 1; visibility: visible; } #labels div.on.dim { opacity: .6; } #labels em { font-style: normal; color: var(--t); } #labels em:not(:empty) { margin-left: 7px; } #labels div b { font-weight: 400; display: block; transform: translate(-50%, -100%); padding: 4px 7px; border-radius: 5px; background: rgba(255,255,255,.94); } #labels div::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: var(--h, 14px); background: rgba(21,24,27,.5); }
+#load { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 5; transition: opacity .5s; pointer-events: none; } #load i { display: block; height: 100%; width: 0; background: var(--c); transition: width .2s; } #load.off { opacity: 0; pointer-events: none; } #load.err { left: 250px; top: auto; bottom: 34px; height: auto; text-align: center; color: var(--soft); font-size: 14px; }
+#list { display: none; } .none { position: fixed; left: 40px; bottom: 60px; font-size: 14px; z-index: 6; }
+@media (max-width: 1080px) and (min-width: 761px) { #side { width: 250px; } #units { left: 24px; width: 216px; } #units button { font-size: 25px; } #card { width: 420px; right: 16px; bottom: 16px; } #card .top { gap: 14px; } #cStep { font-size: 22.5px; margin-top: 4px; } #deck { width: 150px; } #plate { width: 204px; } #more, #mode { left: 24px; } }
+@media (max-width: 760px) {
+  #units { left: 18px; right: 18px; top: 16px; width: auto; } #units h1 { padding-bottom: 5px; } #units button { font-size: 31px; padding: 4px 0; } #units button span { display: none; }
+  body.run #units { left: 0; right: 0; top: 0; display: flex; gap: 20px; overflow-x: auto; padding: 14px 18px 0; scrollbar-width: none; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; } #units::-webkit-scrollbar { display: none; }
+  body.run #units h1 { display: none; } body.run #units button { width: auto; flex: none; font-size: 23px; white-space: nowrap; padding: 4px 0 6px; } body.run #units button span { display: block; max-height: none; opacity: 0; font-size: 13.5px; height: 20px; } body.run #units button.on span { opacity: 1; } #units button em { display: none; }
+  #card { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 15px 16px 6px; border-radius: 16px; } #card .top { gap: 12px; min-height: 124px; } #cStep { font-size: clamp(19px, 5.7vw, 24px); } #cUnit { display: none; } #cWay { font-size: 12.5px; line-height: 1.35; margin-top: 4px; }
+  #plate { width: 42vw; max-width: 164px; height: 124px; } #deck { width: 142px; } #cList { font-size: 11.5px; gap: 2px 9px; } #cList li { gap: 5px; } .bar { margin-top: 8px; padding-top: 2px; }
+  #side { display: none; } #stage { top: 262px; } body.run #stage { top: 82px; } #mode { left: auto; bottom: auto; top: 90px; right: 10px; gap: 14px; padding: 0 12px; background: rgba(255,255,255,.9); border-radius: 14px; } #mode button { font-size: 12.5px; padding: 5px 0; } #more { left: 18px; bottom: 18px; } #labels { display: none; } #list b { display: block; font-weight: 400; font-size: 17px; color: var(--ink); } body.run #list b { display: none; } #list { display: block; position: absolute; left: 18px; right: 18px; color: var(--soft); font-size: 14px; line-height: 1.5; opacity: 0; visibility: hidden; pointer-events: none; } #list.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+}
+@media (max-width: 760px) { #card .top { min-height: 163px; align-items: flex-end; } #card .txt { align-self: stretch; } #card.talks .top { display: block; } #card.talks .txt { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; } #card.talks #cStep { font-size: 19px; margin: 0; white-space: nowrap; } #card.talks #cWay { margin: 0; min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #agent { width: auto; height: 136px; margin-top: 5px; font-size: 12.5px; line-height: 17px; } #talk li { grid-template-columns: 70px 1fr auto; } }
+@media (max-width: 760px) and (max-height: 620px) { #agent { height: 119px; } #agent p { display: none; } #card .top { min-height: 146px; } }
+@media (max-width: 760px) and (max-height: 700px) { #units { top: 10px; } #units button { font-size: 25px; padding: 3px 0; } body:not(.run) #stage { top: 216px; } }
+@media (max-width: 760px) and (max-height: 620px) { #plate { width: 144px; height: 100px; } #deck { width: 118px; } }
+@media (max-height: 560px) and (min-width: 761px) { #units { top: 16px; } #units button { font-size: 20px; padding: 2px 0; } #units button em { display: none; } #card { bottom: 12px; right: 12px; } #mode { bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
+
+/* Keep the workflow and return links usable while a study plays. */
+#more #workflow {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 13px; margin: 0; border-radius: 9px;
+  color: #fff; background: #1f5bc4; font-weight: 500; white-space: nowrap;
+}
+#more #workflow:hover { background: #174795; text-decoration: none; }
+#workflow span { font-size: 17px; }
+#more nav { display: flex; gap: 16px; }
+#more nav a { margin: 0; }
+#mode { bottom: 110px; }
+
+@media (max-width: 760px) {
+  #load.err { bottom: 51px; left: 18px; text-align: left; }
+  #mode { bottom: auto; }
+  #more { display: flex; align-items: center; gap: 14px; bottom: 12px; font-size: 13px; }
+  #more nav { margin: 0; gap: 12px; }
+  #more #workflow { padding: 0 10px; min-height: 34px; }
+  body.run #more {
+    flex-direction: column; align-items: flex-start; gap: 0; left: 10px; top: 86px;
+    bottom: auto; background: rgba(255,255,255,.94); border-radius: 10px;
+  }
+  body.run #more nav a { padding: 5px 9px; font-size: 12.5px; }
+  body.run #more nav a:first-child::before { content: '← '; content: '← ' / ''; }
+  body.run #more nav a + a { display: none; }
+}
+@media (max-width: 360px) {
+  #more { left: 8px; gap: 9px; font-size: 12px; }
+  #more #workflow { padding: 0 8px; gap: 5px; }
+  #more nav { gap: 9px; }
+  #mode { gap: 10px; padding: 0 6px; }
+  body.run #more { top: 71px; }
+  body.run #more nav a { padding-block: 2px; }
+}
+/* On a short landscape screen the plate card sits beside the hall. */
+@media (max-width: 760px) and (max-height: 560px) and (orientation: landscape) {
+  body:not(.run) #units { right: auto; width: 212px; }
+  body:not(.run) #stage { top: 0; left: 230px; }
+  #load.err { left: 242px; top: 12px; bottom: auto; }
+  body:not(.run) #more { flex-direction: column; align-items: flex-start; gap: 6px; }
+  #card { left: auto; width: 340px; }
+  body.run #more { top: 71px; }
+  #mode { left: auto; right: 10px; top: 71px; }
+  #mode button { padding-block: 4px; }
+  body.run #list { right: 368px; }
+}
+@media (max-height: 560px) and (min-width: 761px) {
+  #mode { bottom: 12px; }
+  #more { bottom: 51px; }
+}

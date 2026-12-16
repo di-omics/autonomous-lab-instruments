@@ -1,0 +1,252 @@
+import {schedule,state,names,ledger} from './model.js'
+import {mapping,decisions} from './curves.js'
+import {plateMap,showResults} from './panels.js'
+import {world} from './world.js'
+
+const $=id=>document.getElementById(id)
+const clock=t=>[Math.floor(t/3600), Math.floor(t/60)%60, Math.floor(t)%60].map(x=>String(x).padStart(2,'0')).join(':')
+const duration=t=>t>=3600?t/3600+' h':t>=60?t/60+' min':t+' s'
+const scene=world($('scene'),$('camera'),$('load'))
+const palette=['blue','hold','move','fault','read']
+const kind=e=>e.fault?3:e.from?2:['qc','read'].includes(e.key)?4:e.end-e.start>=3600?1:0
+const color=i=>'var(--'+palette[i]+')'
+const jobs=sceneData.jobs
+let run,plate,now,playing=false,speed=1,tab='schedule',shown,lastTime,request,stamp,scale,log,logged
+
+// Compress long holds. All tracks use the same piecewise linear axis.
+function axis(plates) {
+  const events=plates.flatMap(p=>p.events)
+  const breaks=[...new Set(events.flatMap(e=>[e.start,e.end]))].sort((a,b)=>a-b)
+  const ranges=[]
+  let total=0
+  for(let i=1;i<breaks.length;i++){
+    const a=breaks[i-1],b=breaks[i]
+    const active=events.filter(e=>e.start<=a&&e.end>=b)
+    const seconds=Math.max(...active.map(e=>{
+      const length=e.end-e.start
+      return (b-a)/length*(e.from?5:length>=3600?4:e.key==='dose'?5:2.5)
+    }))
+    ranges.push({a,b,from:total,to:total+seconds})
+    total+=seconds
+  }
+  return {
+    total,
+    pos(t){
+      const r=ranges.find(q=>t<q.b)
+      return r?r.from+(r.to-r.from)*(t-r.a)/(r.b-r.a):total
+    },
+    time(x){
+      const r=ranges.find(q=>x<q.to)
+      return r?r.a+(r.b-r.a)*(x-r.from)/(r.to-r.from):breaks.at(-1)
+    }
+  }
+}
+
+function configure() {
+  pause()
+  run=schedule({format:$('format').value,count:Number($('count').value),scenario:$('scenario').value},jobs)
+  plate=run.plates[0]
+  now=0
+  scale=axis(run.plates)
+  log=ledger(run,jobs)
+  logged=-1
+  $('scrub').max=scale.total
+  $('duration').textContent=clock(run.ready)+' primary · '+clock(run.end)+' total'
+  const n=run.plates.filter(p=>!p.repeat).reduce((a,p)=>a+p.data.length,0)
+  $('summary').textContent=n+' initial curves · '+(run.count*6)+' primary handoffs · One shared arm. Long holds are compressed. R01 is the projected repeat plate.'
+  $('lanes').replaceChildren(...run.plates.map(p=>{
+    const lane=document.createElement('div')
+    lane.className='lane'
+    lane.innerHTML='<button>'+p.id+'</button><div class="track"></div><small></small>'
+    lane.firstChild.onclick=()=>go(p,Math.max(p.start,Math.min(p.end,now)))
+    const bar=lane.children[1]
+    for (const [i,e] of p.events.entries()){
+      const b=document.createElement('button')
+      const a=scale.pos(e.start), end=scale.pos(Math.min(p.events[i+1]?.start??e.end,e.end))
+      b.style.cssText='--color:'+color(kind(e))+';left:'+100*a/scale.total+'%;width:'+100*(end-a)/scale.total+'%'
+      b.title=p.id+' · '+e.title+' · '+clock(e.start)
+      b.setAttribute('aria-label',b.title)
+      b.onclick=()=>go(p,e.start)
+      bar.append(b)
+    }
+    bar.append(document.createElement('i'))
+    return lane
+  }))
+  selectPlate(plate)
+  openTab('schedule')
+}
+
+function selectPlate(p) {
+  plate=p
+  shown=null
+  stamp=null
+  $('schedTitle').textContent=p.id+(p.repeat?' · Repeat':' · Primary')+' · '+p.events.length+' steps'
+  $('steps').replaceChildren(...p.events.map((e,i)=>{
+    const b=document.createElement('button')
+    b.className='row'+(e.fault?' fault':'')
+    b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+e.title+'<small>'+names[e.station]+' · '+duration(e.end-e.start)+'</small></span><span class="time">'+clock(e.start)+'</span>'
+    b.onclick=()=>go(p,e.start)
+    return b
+  }))
+}
+function go(p,t){
+  pause()
+  now=t
+  if (p!==plate) selectPlate(p)
+  if (tab==='results' && t<p.end) openTab('schedule')
+  else paint()
+}
+function openTab(name){
+  tab=name
+  for(const b of document.querySelectorAll('[data-tab]')) {
+    b.setAttribute('aria-pressed',b.dataset.tab===tab)
+    $(b.dataset.tab).hidden=b.dataset.tab!==tab
+  }
+  $('body').scrollTop=0
+  shown=stamp=null
+  paint()
+}
+function sync(){
+  const text=playing?'Pause':now>=run?.end?'Replay':'Play'
+  if ($('play').querySelector('span').textContent===text) return
+  $('play').querySelector('span').textContent=text
+  $('play').setAttribute('aria-label',text+' simulation')
+  $('play').querySelector('path').setAttribute('d',playing?'M4 3h4v14H4zm8 0h4v14h-4z':'M5 2.8v14.4L17 10z')
+}
+function pause(){
+  playing=false
+  cancelAnimationFrame(request)
+  sync()
+}
+function play(){
+  if (playing) return pause()
+  if(now>=run.end) go(run.plates[0],0)
+  if(now>=run.ready && !plate.repeat) selectPlate(run.plates.at(-1))
+  if(tab==='results') openTab('schedule')
+  playing=true
+  sync()
+  lastTime=performance.now()
+  request=requestAnimationFrame(tick)
+}
+function tick(t) {
+  if (!playing) return
+  const until=plate.repeat?run.end:run.ready
+  now=Math.min(until,scale.time(scale.pos(now)+Math.min(.15,(t-lastTime)/1000)*speed))
+  lastTime=t
+  if (now>=until-.0001) return complete(until)
+  if (now>=plate.end) selectPlate(run.plates.find(p=>p.end>now))
+  paint()
+  request=requestAnimationFrame(tick)
+}
+function complete(t){
+  now=t
+  pause()
+  selectPlate(run.plates.find(p=>p.end===now))
+  openTab('results')
+}
+function resultAction(repeat){
+  if(!repeat) return complete(run.ready)
+  go(run.plates.at(-1),run.ready)
+  play()
+}
+function paint(){
+  const s=state(plate,now)
+  const e=s.event, done=now>=plate.end
+  scene(s)
+  $('clock').textContent=clock(now)
+  $('scrub').value=scale.pos(now)
+  $('scrub').setAttribute('aria-valuetext',clock(now)+' · '+e.title)
+  $('custody').textContent=plate.id+' · '+s.location
+  $('finish').textContent=now<run.ready?'Skip to QC':now<run.end?'See refits':'Restart'
+  if(shown!==e || done){
+    shown=e
+    $('action').textContent=done?(plate.repeat?'Repeat complete':'Plate complete'):e.title
+    const model=window.workcells.models[e.station]
+    $('instrument').textContent=names[e.station]
+    if(model){
+      const a=document.createElement('a')
+      a.href='../../index.html?inst='+encodeURIComponent(model.catalogId)+'#hall'
+      a.target='_blank'
+      a.rel='noopener'
+      a.textContent=model.label+' ↗'
+      $('instrument').replaceChildren(a)
+    }
+    $('detail').textContent=done?'Inspect the synthetic curves and QC decisions in Results.':e.detail
+    for(const [i,b] of [...$('steps').children].entries()){
+      const q=plate.events[i]
+      b.classList.toggle('done',q.end<=now)
+      b.firstChild.textContent=q.end<=now?'✓':String(i+1)
+      if(q===e){
+        b.setAttribute('aria-current','step')
+        const panel=$('body')
+        if(tab==='schedule' && (b.offsetTop<panel.scrollTop+38 || b.offsetTop+b.offsetHeight>panel.scrollTop+panel.clientHeight))
+          panel.scrollTop=Math.max(0,b.offsetTop-panel.clientHeight/2)
+      } else b.removeAttribute('aria-current')
+    }
+  }
+  if (e.from){
+    const replies=jobs[e.job].lines.filter(l=>l.t1<=s.frame).sort((a,b)=>a.t1-b.t1)
+    const last=replies.at(-1)
+    $('detail').textContent=last?'Agent · '+last.ask+' → '+names[last.to]+' · '+last.say+'  ('+replies.length+'/'+jobs[e.job].lines.length+')':e.detail
+  }
+  for(const [i,l] of [...$('lanes').children].entries()){
+    const p=run.plates[i],other=state(p,now)
+    l.firstChild.setAttribute('aria-pressed',p===plate)
+    l.lastChild.textContent=p.repeat&&now===run.ready&&!plate.repeat?'Queued':other.location
+    l.querySelector('i').style.left=100*scale.pos(now)/scale.total+'%'
+  }
+  const seen=log.findLastIndex(r=>r.time<=now)
+  if(seen!==logged){
+    logged=seen
+    $('logCount').textContent=(seen+1)+' replies'
+    $('log').replaceChildren(...log.slice(0,seen+1).reverse().map(r=>{
+      const line=document.createElement('li')
+      line.textContent=clock(r.time)+' · '+r.plate+' · '+names[r.device]+' · '+r.action+' → '+r.reply
+      return line
+    }))
+  }
+  const key=plate.id+e.key+Math.floor(s.progress*11)+':'+run.plates.filter(p=>p.end<=now).length
+  if(tab==='map' && key!==stamp) plateMap(run,plate,s)
+  if(tab==='results' && stamp!==key.split(':')[1]) showResults(run,now,resultAction)
+  stamp=tab==='results'?key.split(':')[1]:key
+  sync()
+}
+
+$('download').onclick=()=>{
+  const {format,count,scenario,plates,end,ready}=run
+  const trace={simulation:true,units:'elapsed seconds',scene:sceneData.version,format,count,scenario,ready,end,
+    at:now,scope:'Complete synthetic projection, including conditional repeats',replies:log,
+    ...decisions(run,end),plates:plates.map(p=>({
+      id:p.id,events:p.events,repeat:p.repeat,
+      layout:p.data.map(c=>({code:c.code,wells:Array.from({length:12},(_,i)=>
+        Array.from({length:format==='quad'?4:1},(_,r)=>mapping(format,c.lane,i,r)))}))
+    }))}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(trace,null,2)],{type:'application/json'}))
+  const link=document.createElement('a')
+  link.href=url
+  link.download='openrsi-ip-one-'+format+'-'+scenario+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),10000)
+}
+for(const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>openTab(b.dataset.tab)
+for(const [i,item] of [...$('legend').children].entries()) item.style.setProperty('--color',color(i))
+for(const id of ['format','scenario','count']) $(id).onchange=configure
+$('lane').onchange=()=>plateMap(run,plate,state(plate,now))
+$('play').onclick=play
+$('speed').onclick=()=>{
+  speed=speed===1?2:speed===2?4:speed===4?0.5:1
+  $('speed').textContent=speed+'×'
+}
+$('scrub').oninput=()=>{
+  const t=scale.time(Number($('scrub').value))
+  const p=t>=plate.start&&t<plate.end?plate:run.plates.findLast(q=>q.start<=t)
+  go(p,t)
+}
+$('finish').onclick=()=>now<run.ready?complete(run.ready):now<run.end?complete(run.end):go(run.plates[0],0)
+$('next').onclick=()=>{
+  const next=plate.events.find(e=>e.start>now)
+  if(next) go(plate,next.start)
+  else if(plate.end<run.ready) go(run.plates.find(p=>p.end>plate.end),plate.end)
+  else complete(plate.end)
+}
+configure()

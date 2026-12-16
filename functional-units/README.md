@@ -16,6 +16,24 @@ Pick a study and watch its protocol run in 3D. 1 scripted agent runs the whole w
 | [Sequencing](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#seq) | Perturbation genomics | Hamilton STAR, PHERAstar FSX, AVITI, NextSeq 2000 | 8 |
 | [Flow cytometry](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#flow) | Directed differentiation | Hamilton STAR, VSpin, SH800S, CytoFLEX | 8 |
 
+## IP-One workflow
+
+[Open the scheduled workflow](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/). Choose a layout and one to four primary plates, then press **Play**. Click a step or a schedule bar to seek. **Skip to QC** advances to the initial results. **Run repeats** follows the repeat plate. **Run JSON** exports the complete synthetic projection, including future events, source mappings, timed replies, readings and decisions.
+
+| Layout | 96-well sources per full plate | Fictional series | Copies per point |
+| --- | ---: | ---: | ---: |
+| 96 wells | 1 | 8 | 1 |
+| 384 wells | 4 | 32 | 1 |
+| 96 to 384 | 1 | 8 | 4 |
+
+The [scheduler](workflow/model.js) reserves one arm, each device port, and a separate waiting slot for each plate. It moves an entire route to the earliest available start that preserves the holds. Source preparation overlaps the end of the overnight hold. The two fault scenarios delay the first plate and reserve the affected device until it is available. The clock reports simulated elapsed time. The player compresses holds and displays one plate at a time.
+
+The 3D view reuses the first six recorded transfers from Cell assays. The seventh transfer in the original tour moves a different plate. The hall shows a rail arm as a stand-in for a proposed YAM and a 96-well plate for all formats. The selected layout appears on **Plate map**. The wash and buffer steps update the model at the STAR deck without their own motion recordings.
+
+The [Revvity IP-One Gq manual](https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf) describes an inverse signal and a one-hour room-temperature detection hold. The proposed 37 °C detection hold was excluded. Other timing and handling choices are illustrative. This software has no device transport, validated lab method or experimental measurements.
+
+The [curve model](workflow/curves.js) generates 11 synthetic channel pairs per series and averages copies after normalization. A least-squares search compares fixed-endpoint sigmoid curves. The midpoint is an arbitrary level index. The three lowest passing initial midpoints enter a mock stability queue. Flat and poorly fitted signals stay under review. Missing plateaus trigger one repeat with a different simulated window, preserving the original trace. Repeat midpoints stay outside the initial ranking because the scales differ.
+
 ## How a plate changes hands
 
 The instruments never talk to each other. The agent sends each command to 1 device. A robot can set off while an instrument is still opening, but the agent sends Take, Place, Stow and Close only after every earlier answer is in.
@@ -39,6 +57,17 @@ These are proposed layouts in a simulation. They do not establish device compati
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local copy](http://127.0.0.1:8000/functional-units/). The page needs a browser with WebGL 2 and loads 14 MB.
 
-## Source
+## Source and checks
 
-[index.html](index.html) is the page. [hall.bin](hall.bin) holds the lab's geometry, light and motion. [layouts.js](layouts.js) lists the studies and catalog IDs. [stills](stills/) holds the pictures that show while the lab loads. The [film](workcells.mp4) is available as an MP4.
+[Editable page sources](../tools/workcells/) and [workflow modules](workflow/) are included. The [renderer](gl.js) and [recording](hall.bin) are shared. The build regenerates [index.html](index.html) and [scene-data.js](scene-data.js) from the checked-in recording and annotations. It does not retrace the lab or modify the film. [layouts.js](layouts.js) maps stations to catalog records.
+
+From the repository root, use Node 24. No package installation is needed.
+
+```sh
+node tools/workcells/build.mjs
+node tools/workcells/build.mjs --check
+node tools/workcells/check-handoffs.mjs
+node tools/workcells/check-workflow.mjs --benchmark
+```
+
+The checks cover the five recordings, all 36 combinations of layout, plate count and scenario, and an optional 100,000-curve software benchmark. The benchmark measures synthetic generation and classification on the local CPU. It does not predict laboratory throughput.

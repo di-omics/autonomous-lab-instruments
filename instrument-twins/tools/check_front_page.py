@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 REPO = Path(__file__).resolve().parents[2]
 SITE = "https://di-omics.github.io/autonomous-lab-instruments/"
 PAGES = ("README.md", "functional-units/README.md", "index.html", "functional-units/index.html",
-         "twins/index.html", "drivers/index.html")
+         "twins/index.html", "drivers/index.html", "functional-units/workflow/index.html")
 LINK = re.compile(r'\]\(([^)\s]+)\)|\b(?:href|src|poster)="([^"]+)"')
 
 

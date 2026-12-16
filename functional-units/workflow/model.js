@@ -1,0 +1,123 @@
+// Simulated seconds, with one representative plate per 3D view.
+import {curves} from './curves.js'
+export const names = {
+  el406:'EL406', stx220:'LiCONiC', star:'Hamilton STAR', hotel:'Dark hotel',
+  pherastar:'PHERAstar', arm:'Rail arm', qc:'Curve review', out:'Complete'
+}
+export const modes = {normal:'Standard run', delay:'Reader busy', retry:'Nest occupied'}
+const hour = 3600
+
+function route(plate, jobs, scenario) {
+  const events = []
+  let time = 0
+  function add(key,title,seconds,station,detail,reply,clip,locks=[station]) {
+    const e = {plate,key,title,start:time,end:time+seconds,station,detail,reply,clip,locks}
+    events.push(e)
+    time = e.end
+    return e
+  }
+  function move(i) {
+    const job = jobs[i]
+    const from = job.from.split('.')[0], to = job.to.split('.')[0]
+    const a = Math.min(...job.lines.map(l=>l.t0)), b = Math.max(...job.lines.map(l=>l.t1))
+    const event = add('move'+i,names[from]+' → '+names[to],30,'arm',
+      'The agent waits for the receiving nest, picks up the plate and confirms delivery.',
+      'Transfer confirmed',[a,b],['arm',from,to])
+    Object.assign(event,{from,to,job:i,pick:(job.pick-a)/(b-a),set:(job.set-a)/(b-a)})
+  }
+  add('seed','Seed cells',180,'el406','Start a fresh assay plate at the EL406.','Plate ready',[0,2.1])
+  move(0)
+  const slot = 'incubator-'+plate
+  add('overnight','Overnight hold',24*hour,'stx220','24 h at 37 °C. The arm is free to handle other plates.','Hold complete',[10.064,10.064],[slot])
+  time -= 360
+  add('series','11-point series',360,'star','The STAR prepares the virtual peptide series on deep-well sources during the final six minutes of the overnight hold.','Source ready',[10.064,12.2924])
+  if (scenario==='retry') {
+    add('blocked','Nest occupied',120,'stx220','STAR declines the reservation. The plate stays in its incubator slot until the next check.','Reserve declined',[12.2924,12.2924],[slot,'star']).fault = true
+  }
+  move(1)
+  add('wash','Media exchange',180,'star','The model records media removal and one PBS wash on the STAR deck.','Wash recorded',[19.38,19.38])
+  add('buffer','Stimulation buffer',60,'star','The plate map records the buffer change before the peptide transfer.','Buffer recorded',[19.38,19.38])
+  add('dose','Transfer peptides',240,'star','Map the 11 points to the assay plate. The example labels the peptide input as 2× in Stim B.','Transfer recorded',[19.3912,25.6856])
+  move(2)
+  add('stim','Stimulation',hour,'stx220','One simulated hour at 37 °C.','Hold complete',[34.158,34.5578],[slot])
+  move(3)
+  add('detect','Add detection pair',180,'star','The model records IP1-d2 and the anti-IP1 cryptate antibody together.','Detection recorded',[41.657,44.4337])
+  move(4)
+  const hotel = 'hotel-'+plate
+  add('dark','Detection hold',hour,'hotel','One hour at room temperature per the kit manual. The hotel represents a protected waiting position.','Hold complete',[52.64,52.9888],[hotel])
+  if (scenario==='delay') {
+    add('busy','Reader busy',720,'hotel','The reader is reserved. The plate remains in the hotel for 12 more minutes before a new reservation.','Reader unavailable',[52.9888,52.9888],[hotel,'pherastar']).fault = true
+  }
+  move(5)
+  add('read','Read HTRF signal',180,'pherastar','Generate two synthetic channels for each point. The signal ratio falls as simulated IP1 increases.','Read complete',[59.81,62.75])
+  add('qc','Review curves',30,'qc','Rank only bracketed fits. Route out-of-range curves to a separate simulation and flat traces to review.','Decisions ready',[62.75,62.75],[])
+  return events
+}
+
+export function schedule({format='384',count=1,scenario='normal'}={}, jobs) {
+  if (!['96','384','quad'].includes(format) || ![1,2,3,4].includes(count) || !Object.hasOwn(modes,scenario))
+    throw RangeError('Unsupported run settings')
+  const bookings = new Map(), plates = []
+  // Earliest conflict-free offset preserving both hold durations and plate custody.
+  // Separate waiting slots let holds overlap. Each access port and the arm stay exclusive.
+  function book(id, fault, earliest, parents) {
+    const events = route(id,jobs,fault)
+    let offset = earliest
+    for (;;) {
+      let next = offset
+      for (const e of events) for (const resource of e.locks) {
+        for (const b of bookings.get(resource) || []) {
+          if (e.start+offset < b.end && e.end+offset > b.start)
+            next = Math.max(next,b.end-e.start)
+        }
+      }
+      if (next===offset) break
+      offset = next
+    }
+    for (const e of events) {
+      e.start += offset
+      e.end += offset
+      for (const key of e.locks) {
+        if (!bookings.has(key)) bookings.set(key,[])
+        bookings.get(key).push(e)
+      }
+    }
+    const data = curves(id,format,parents)
+    plates.push({id,events,data,start:offset,end:events.at(-1).end,repeat:!!parents})
+  }
+  for (let i=0;i<count;i++) book('P0'+(i+1),i===0?scenario:'normal',0)
+  const ready = Math.max(...plates.map(p=>p.end))
+  const repeats = plates.flatMap(p=>p.data.filter(c=>c.qc==='Repeat'))
+  if (repeats.length) book('R01','normal',ready,repeats)
+  const end = Math.max(...plates.map(p=>p.end))
+  return {format,count,scenario,plates,ready,end,bookings}
+}
+
+export function state(plate,now) {
+  const event = plate.events.findLast(e=>e.start<=now)
+  if (!event) return {location:'Queued',progress:0}
+  const progress = Math.max(0,Math.min(1,(now-event.start)/(event.end-event.start)))
+  const {from,to,pick,set,station,clip} = event
+  const at = progress===1?'out':!from?station:progress<pick?from:progress<set?'arm':to
+  const location = event.key==='series'?names.stx220:at==='qc'?names.pherastar:names[at]
+  return {event,progress,location,frame:clip[0]+(clip[1]-clip[0])*progress}
+}
+
+// Project the recorded reply clocks into the resource bookings. The projected
+// times are shared between the on-screen log and the downloadable record.
+export function ledger(run,jobs) {
+  const rows=[]
+  for (const p of run.plates) for (const e of p.events) {
+    const tag={plate:p.id,step:e.key}
+    if (e.from) {
+      for (const l of jobs[e.job].lines) {
+        const u=(l.t1-e.clip[0])/(e.clip[1]-e.clip[0])
+        rows.push({...tag,time:e.start+(e.end-e.start)*u,device:l.to,action:l.ask,reply:l.say})
+      }
+    } else {
+      const device=e.key==='busy'?'pherastar':e.key==='blocked'?'star':e.station
+      rows.push({...tag,time:e.fault?e.start:e.end,device,action:e.title,reply:e.reply})
+    }
+  }
+  return rows.sort((a,b)=>a.time-b.time)
+}

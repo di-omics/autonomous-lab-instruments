@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simulated workcells | OpenRSI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5 simulated workcells | OpenRSI">
+<meta property="og:description" content="Follow a scripted agent through 38 simulated plate handoffs in five 3D workcells, or explore the IP-One workflow in OpenRSI.">
+<meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/preview.jpg">
+<meta property="og:image:alt" content="A simulated lab with instruments arranged around a shared workbench.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Follow a scripted agent through 38 simulated plate handoffs in five 3D workcells, or explore the IP-One workflow in OpenRSI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cstyle%3Epath{fill:none;stroke:%23171717;stroke-width:1.7;stroke-linejoin:round}@media(prefers-color-scheme:dark){path{stroke:%23fff}}%3C/style%3E%3Cpath d='m12 1.5 9.5 5.2L12 12 2.5 6.7Zm-9.5 5.2v10.6l9.5 5.2 9.5-5.2V6.7M12 12v10.5'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body class="site">
+<div id="side"></div>
+<nav id="units" aria-label="Workcells"><h1>5 simulated workcells</h1></nav>
+<main id="stage"><canvas id="view" tabindex="0" aria-label="3D hall of lab instruments. Drag or use the arrow keys to look around. Scroll, pinch, or press plus and minus to zoom. Press space to pause."></canvas><div id="still" aria-hidden="true"></div><div id="labels"></div><p id="list"></p></main>
+<section id="card" aria-live="off" hidden>
+  <div class="top"><div class="txt"><p id="cUnit"></p><h2 id="cStep"></h2><p id="cWay"></p><canvas id="deck" role="img" aria-label="Hamilton deck seen from above"></canvas><ul id="cList"></ul></div><canvas id="plate" role="img" aria-label="Plate map"></canvas><div id="agent"><p>Agent</p><ol id="talk"></ol></div></div>
+  <div class="bar"><button id="play" aria-label="Pause"></button><div id="line" role="group" aria-label="Steps"></div><button id="speed" aria-label="Speed 1×">1×</button></div>
+</section>
+<div id="mode" hidden><button id="mHall">Whole hall</button><button id="mFollow">Close up</button></div>
+<footer id="more">
+  <a id="workflow" href="workflow/index.html">IP-One workflow <span aria-hidden="true">→</span></a>
+  <nav aria-label="OpenRSI">
+    <a href="../#hall">Instrument hall</a>
+    <a href="workcells.mp4">Film</a>
+    <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+<div id="load" role="status"><i></i></div>
+<noscript><p class="none">This page needs JavaScript.</p></noscript>
+<script src="layouts.js"></script>
+<script src="scene-data.js"></script>
+<script src="gl.js"></script>
+<script>
+(() => {
+'use strict';
+const SIZE = /*SIZE*/;
+const PRE = { units: /*UNITS*/, stations: /*STATIONS*/, views: /*VIEWS*/,
+  still: (k, i) => `stills/${k}-${i}.webp`,
+  data: 'hall.bin?v=/*VERSION*/',
+  links: window.workcells && Object.fromEntries(Object.entries(window.workcells.models).map(
+    ([k, m]) => [k, '../?inst=' + encodeURIComponent(m.catalogId) + '#hall']
+  )),
+  boxes: sceneData.boxes,
+  see: { cell: sceneData.see, .../*VANTAGES*/ }
+};
+/*MAPS*/
+/*TALK*/
+/*APP*/
+})();
+</script>
+</body>
+</html>
