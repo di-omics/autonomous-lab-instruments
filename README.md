@@ -12,7 +12,7 @@
 </td>
 <td width="50%" valign="top">
 <a href="https://di-omics.github.io/autonomous-lab-instruments/functional-units/"><img src="functional-units/preview.jpg" alt="1 simulated lab with a shared central workbench and 2 side benches"></a>
-<p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/functional-units/">5 simulated workcells</a></b><br>1 lab, 5 studies. Select a study to light up its instruments.</p>
+<p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/functional-units/">5 simulated workcells</a></b><br>1 lab, 5 studies in live 3D. An agent hands each plate from instrument to instrument.</p>
 </td>
 </tr>
 <tr>
@@ -31,7 +31,7 @@
 
 ## 5 simulated workcells
 
-1 lab, 5 studies that share its instruments. [Explore the layouts](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
+1 lab, 5 studies that share its instruments. An agent runs each protocol: it tells an instrument what to do, waits for the answer, then moves the plate on. [Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
 
 | Study | Research focus | Instruments in the layout |
 | --- | --- | --- |
@@ -41,7 +41,7 @@
 | [Sequencing](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#seq) | Perturbation genomics | Hamilton STAR, PHERAstar FSX, AVITI, NextSeq 2000 |
 | [Flow cytometry](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#flow) | Directed differentiation | Hamilton STAR, VSpin, SH800S, CytoFLEX |
 
-These are proposed layouts. They show which studies share equipment, not device compatibility, plate transfers or experimental results.
+These are proposed layouts in a simulation. They do not establish device compatibility, real plate transfers or experimental results.
 
 ## What has been checked
 
@@ -209,7 +209,7 @@ A second reader reviewed all 706 original rows, recording 360 confirmed, 320 cor
 
 | File | Contents |
 | --- | --- |
-| [functional-units/](functional-units/) | The 5 simulated workcells: page, layouts, stills and film. |
+| [functional-units/](functional-units/) | The 5 simulated workcells: live 3D page, its data, stills and film. |
 | [data/inventory.json](data/inventory.json) | Entries, evidence rows, public citations, catalog metadata, and the original closer-read dossiers and benchmark draft. |
 | [data/twins.json](data/twins.json) and [js/twins.js](js/twins.js) | The original drawing specifications and 3D drawing library. Each addition selects an illustrative instrument class at runtime. |
 | [data/worlds/](data/worlds/) and [js/worlds.js](js/worlds.js) | 3 illustrated workflows. |
