@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 134, "serial_readback": 19, "tcp_readback": 8,
+                         {"sdk_readback": 137, "serial_readback": 21, "tcp_readback": 8,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -42,11 +42,30 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                     expected = ("model_match_required" if key in ("ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
+                    # The MPA100 manual was found after the frozen interface census.
+                    if key == "stanford-research-systems-mpa100-optimelt":
+                        expected = "contract_unpublished"
                     self.assertEqual(data[key]["interface_status"], gen5_access.get(key, expected))
                 self.assertTrue(callable(binding.operation))
                 description = binding.describe()
                 self.assertTrue((ROOT / description["notes"]).is_file())
                 self.assertTrue(json.dumps(description))
+
+    def test_metadata_routes_keep_their_own_evidence(self):
+        from drivers.readbacks import component_firmware, device_metadata
+        from fleet.backends import BackendRegistry
+        registry = BackendRegistry()
+        for module in (component_firmware, device_metadata):
+            for key, route in module.ROUTES.items():
+                with self.subTest(key=key):
+                    binding = registry.readback(key)
+                    desc = registry.describe(key)
+                    self.assertEqual(desc["coverage"], "device_facing")
+                    self.assertIs(binding.source_function, route.operation)
+                    self.assertEqual(desc["interface_source"], route.source)
+                    self.assertEqual(desc["next_evidence"], route.next_evidence)
+                    self.assertTrue(route.source.startswith("https://"))
+                    self.assertIn(route.source, (ROOT / binding.describe()["notes"]).read_text())
 
     def test_inventory_selection_is_explicit(self):
         from fleet.backends import BackendRegistry

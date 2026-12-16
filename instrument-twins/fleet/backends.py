@@ -122,6 +122,9 @@ class BackendRegistry:
             "next_evidence": entry["plan"]["prerequisite"],
             "proposed_reference_artifact": entry["plan"]["reference_artifact"],
         }
+        # Preserve the historical interface census while linking the implemented query.
+        if binding and binding.source:
+            result.update(interface_source=binding.source, next_evidence=binding.next_evidence)
         if adapter.isidentifier() and (ROOT / "notes" / (adapter + ".md")).is_file():
             result["adapter_notes"] = f"notes/{adapter}.md"
         if entry["interface_status"] != "no_native_interface":
