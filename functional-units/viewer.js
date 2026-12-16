@@ -94,7 +94,7 @@ function inspect(key) {
   $('#record').href = catalog + '?inst=' + encodeURIComponent(model.catalogId) + '#hall';
   const uses = units.filter(study => study.keys.includes(key));
   $('#uses').textContent = uses.length === units.length
-    ? 'Shared by all five studies' : uses.map(study => study.name).join(' · ');
+    ? 'Shared by all 5 studies' : uses.map(study => study.name).join(' · ');
 }
 
 function select(index, save = true) {

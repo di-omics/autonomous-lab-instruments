@@ -47,3 +47,7 @@ class PortableReleaseTests(unittest.TestCase):
                         dict(episodes_jsonl_sha256="bad"), dict(by_instrument={})):
             with self.assertRaises(ValueError):
                 compare_replay(card, dict(card, **changes))
+        # Another math library may change the raw log's last digits, never an outcome.
+        compare_replay(card, dict(card, episodes_jsonl_sha256="other digits"), same_math=False)
+        with self.assertRaises(ValueError):
+            compare_replay(card, dict(card, inspections=0), same_math=False)
