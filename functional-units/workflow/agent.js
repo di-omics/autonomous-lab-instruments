@@ -1,3 +1,4 @@
+import {rankedInitial} from './curves.js'
 // Local rule-based agent. Its only proposal is a smaller software replay.
 // It cannot select device actions or change any physical settings.
 export function propose(workflow,plates,scenario) {
@@ -12,7 +13,10 @@ export function propose(workflow,plates,scenario) {
   })
   const exception=plates[0].events.find(e=>e.fault)
   const rule=workflow==='ipone'?'Alternate synthetic window':'Replace duplicate frames'
-  return {policy:'software-review.v1',rule,scenario,observed:cases.length,hold,replay,pass,changes,
+  const shortlist=workflow==='ipone'?rankedInitial(cases).slice(0,3).map(c=>({
+    code:c.code,midpoint:c.mid+1
+  })):[]
+  return {shortlist,policy:'software-review.v1',rule,scenario,observed:cases.length,hold,replay,pass,changes,
     reservation:exception?{step:exception.key,reply:exception.reply,seconds:exception.end-exception.start}:null}
 }
 

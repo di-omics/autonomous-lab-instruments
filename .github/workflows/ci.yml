@@ -17,18 +17,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Verify the published page, recorded handoffs and synthetic workflow
+      - name: Check the published page, recorded handoffs and 3D plate layouts
         run: |
           node tools/workcells/build.mjs --check
           node tools/workcells/check-handoffs.mjs
+          node tools/workcells/check-geometry.mjs
+          node tools/workcells/check-plates.mjs
           node tools/workcells/check-workflow.mjs
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Compare PyLabRobot virtual plate ownership with the player
+      - name: Compare dispatch, virtual custody and review across all four assays
         run: |
           python -m pip install pylabrobot==0.2.2
           node tools/workcells/check-protocol.mjs
+          node tools/workcells/check-suite.mjs
 
   offline-checks:
     runs-on: ubuntu-24.04  # the last image with Python 3.9

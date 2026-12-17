@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {H} from './recorded.mjs'
 import {schedule,ledger,modes,state,names} from '../../functional-units/workflow/model.js'
+import {decisions} from '../../functional-units/workflow/curves.js'
 import {protocol,calls,bundle} from '../../functional-units/workflow/protocol.js'
 
 const cwd=new URL('../../functional-units/workflow/',import.meta.url)
@@ -110,7 +111,22 @@ function expected(run,plan) {
   return history.sort((a,b)=>a.at-b.at || priority(a)-priority(b))
 }
 
-const plans=[], histories=[]
+// The initial decision precedes the replay. No alternate-scale fit belongs in the ranking.
+function review(run,plan) {
+  const {results,stability,repeat,review:hold}=decisions(run,run.ready)
+  assert(results.every(r=>r.window==='Initial'))
+  const summary=results.map(r=>({code:r.code,qc:r.qc,
+    midpoint:r.qc==='Pass'?r.mid+1:null,reason:r.reason??null}))
+  assert.deepEqual(plan.summary,summary)
+  const shortlist=stability.map(code=>({code,midpoint:results.find(r=>r.code===code).mid+1}))
+  assert.deepEqual(plan.proposal.shortlist,shortlist)
+  assert(!hold.some(code=>repeat.includes(code)))
+  assert(shortlist.every(r=>!hold.includes(r.code)&&!repeat.includes(r.code)))
+  const changes=repeat.map(code=>({code,change:'alternate-window'}))
+  return {shortlist,replay:repeat,hold,changes,status:run.revision}
+}
+
+const plans=[], histories=[], reviews=[]
 for(const format of ['96','384','quad']) for(const scenario of Object.keys(modes)) for(const count of [1,2,3,4]) {
   const run=schedule({format,count,scenario},jobs)
   const plan=protocol(run,jobs)
@@ -118,6 +134,7 @@ for(const format of ['96','384','quad']) for(const scenario of Object.keys(modes
   assert.equal(run.plates.length,count+1)
   plans.push(plan)
   histories.push(expected(run,plan))
+  reviews.push(review(run,plan))
 }
 assert.equal(plans.length,36)
 assert.equal(actions.size,13)
@@ -145,6 +162,56 @@ reject('Premature join',p=>p.steps.find(s=>s.key==='move1').after=['P01.series']
 reject('Missing primary review',p=>p.steps.find(s=>s.plate==='R01').after=['P01.qc'],plans[1])
 reject('Wrong reply',p=>p.steps[0].reply='Unexpected reply')
 reject('Repeat label mismatch',p=>p.samples.R01[0].code=p.samples.P01[0].code)
+reject('Missing primary summary',p=>delete p.summary)
+reject('Lost initial record',p=>p.summary.pop())
+reject('Added alternate-scale record',p=>p.summary.push({code:p.samples.R01[0].code,
+  qc:'Pass',midpoint:p.proposal.shortlist[0].midpoint,reason:null}))
+reject('Reordered records',p=>p.summary.reverse())
+reject('Repeat marked held',p=>p.summary.find(r=>r.qc==='Repeat').qc='Review')
+reject('Held record missing reason',p=>p.summary.find(r=>r.qc==='Review').reason=null)
+reject('Held record given a fit',p=>p.summary.find(r=>r.qc==='Review').midpoint=p.summary[0].midpoint)
+reject('Boolean fit',p=>p.summary[0].midpoint=true)
+reject('Missing fit',p=>p.summary[0].midpoint=null)
+reject('Incorrect shortlist score',p=>p.proposal.shortlist[0].midpoint=p.proposal.shortlist[1].midpoint)
+reject('Shortlist order',p=>p.proposal.shortlist.reverse())
+const tied=plans.find(p=>p.proposal.shortlist[0].midpoint===p.proposal.shortlist[1].midpoint)
+assert(tied,'Exercise the stable code tie-break')
+reject('Tied fit order',p=>{
+  const [first,second]=p.proposal.shortlist
+  p.proposal.shortlist.splice(0,2,second,first)
+},tied)
+reject('Repeat added to shortlist',p=>p.proposal.shortlist[0].code=p.proposal.replay[0])
+reject('Held record added to shortlist',p=>p.proposal.shortlist[0].code=p.proposal.hold[0])
+reject('Held records also marked for replay',p=>p.proposal.replay.push(...p.proposal.hold))
+reject('Lost hold',p=>p.proposal.hold.pop())
+reject('Held record assigned to pass',p=>p.proposal.pass.push(...p.proposal.hold))
+reject('Missing plate map',p=>delete p.layouts.R01)
+reject('Extra plate map',p=>p.layouts.P02=p.layouts.P01)
+reject('Incomplete map',p=>p.layouts.P01.wells.pop())
+reject('Duplicate grid destination',p=>p.layouts.P01.wells[1]=p.layouts.P01.wells[0])
+reject('Index outside grid',p=>p.layouts.P01.wells.at(-1).index=96)
+reject('Wrong destination name',p=>p.layouts.P01.wells[0].well='B1')
+reject('Wrong point',p=>p.layouts.P01.wells[0].point=2)
+reject('Wrong source ID',p=>p.layouts.P01.wells[0].source='S2 · A1')
+reject('Missing reservation',p=>p.layouts.P01.wells[11].point=12)
+reject('Reserved entry has a mock volume',p=>p.layouts.P01.wells[11].volume_uL=10)
+reject('Boolean copy ID',p=>p.layouts.P01.wells[0].copy=true)
+reject('Wrong replay well ID',p=>p.layouts.R01.wells[0].code=p.samples.P01[0].code)
+reject('Trace ID mismatch',p=>p.traces.P01[0].code=p.samples.P01[1].code)
+reject('Renamed primary ID across all records',p=>{
+  p.samples.P01[0].code=p.traces.P01[0].code='P02-01'
+  for(const w of p.layouts.P01.wells) if(w.code==='P01-01') w.code='P02-01'
+})
+reject('Incorrect interleaved lane',p=>p.layouts.P01.wells[1].code='P01-01',plans.find(p=>p.format==='384'))
+reject('Incorrect interleaved copy',p=>p.layouts.P01.wells[1].copy=3,plans.find(p=>p.format==='quad'))
+for(const field of ['occupied','reserved','volume_uL','total_uL'])
+  reject('Incorrect '+field,p=>p.layouts.R01[field]++)
+reject('Changed mock fixture with matching totals',p=>{
+  const map=p.layouts.P01
+  map.volume_uL++
+  for(const w of map.wells) if(w.point!==null) w.volume_uL=map.volume_uL
+  map.total_uL=map.volume_uL*map.occupied
+})
 // Shift the second plate and its repeat together so the clocks stay valid.
 // The third pair has disjoint ports, so only the arm conflicts.
 for(const [reason,firstKey,secondKey] of [
@@ -160,9 +227,9 @@ for(const [reason,firstKey,secondKey] of [
 }
 
 // Import PyLabRobot once for the matrix, with no per-run files.
-const results=python(['-c',`
+const simulations=python(['-c',`
 import json, sys
-from protocol import replay
+from protocol import replay, simulate
 cases = json.load(sys.stdin)
 for case in cases["invalid"]:
     try:
@@ -171,8 +238,10 @@ for case in cases["invalid"]:
         pass
     else:
         raise AssertionError("Accepted invalid replay: " + case["reason"])
-json.dump([replay(plan) for plan in cases["plans"]], sys.stdout)
+json.dump([simulate(plan) for plan in cases["plans"]], sys.stdout)
 `],JSON.stringify({plans,invalid}))
+assert.deepEqual(simulations.map(([,decision])=>decision),reviews)
+const results=simulations.map(([history])=>history)
 assert.equal(results.length,plans.length)
 for(const [i,result] of results.entries()) {
   assert.equal(result.length,histories[i].length)
@@ -183,14 +252,26 @@ for(const [i,result] of results.entries()) {
 // to catch accidentally ignoring the JSON override in a bundled script.
 const script=bundle(source,plans.at(-1))
 assert.deepEqual(python(['-','--json'],script),results.at(-1))
+assert.deepEqual(python(['-','--decision'],script),reviews.at(-1))
+for(const revision of ['pending','declined','approved']) {
+  const run=schedule({format:plans[0].format,count:plans[0].count,scenario:plans[0].scenario,revision},jobs)
+  const download=bundle(source,protocol(run,jobs))
+  assert.deepEqual(python(['-','--decision'],download),{...reviews[0],status:revision})
+}
 const dir=mkdtempSync(join(tmpdir(),'openrsi-replay-'))
 const path=join(dir,'run.json')
 try {
   writeFileSync(path,JSON.stringify({simulation:true,protocol:plans[0]}))
   assert.deepEqual(python(['protocol.py',path,'--json']),results[0])
   assert.deepEqual(python(['-',path,'--json'],script),results[0])
+  assert.deepEqual(python(['-',path,'--decision'],script),reviews[0])
+  const maps=python(['-',path,'--maps'],script)
+  assert.equal(maps.format,'96')
+  assert.deepEqual(maps.layouts,plans[0].layouts)
+  assert.deepEqual(maps.reconciliation.R01,{rows:8,columns:12,capacity:96,copies:1,
+    occupied:11,reserved:1,unused:84,volume_uL:10,total_uL:110})
 } finally {
   unlinkSync(path)
   rmdirSync(dir)
 }
-console.log(plans.length+' simulations matched browser dispatch, custody, replies and synthetic results. Both downloads passed and '+invalid.length+' invalid plans were rejected.')
+console.log(plans.length+' simulations matched browser dispatch, custody, replies, synthetic results and shortlists. Both downloads passed and '+invalid.length+' invalid plans were rejected.')

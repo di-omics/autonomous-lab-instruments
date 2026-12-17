@@ -1,3 +1,6 @@
+import {stations} from './stations.js'
+import {plateLayouts} from './layouts.js'
+
 // The inspector, Run JSON and the downloadable Python use the same bookings.
 const handlers={
   seed:'register_plate', overnight:'overnight_hold', series:'prepare_series',
@@ -12,10 +15,12 @@ const handlers={
 
 export const ref=s=>s.plate+'.'+s.key
 export function protocol(run,jobs) {
-  const points=new Set(), samples={}, frameIds={}
+  const points=new Set(), samples={}, traces={}, frameIds={}
   const reviews=run.plates.filter(p=>!p.repeat).map(p=>p.id+'.qc')
   const steps=run.plates.flatMap(p=>{
-    // Compact, fictional inputs for the simulated reader and review.
+    // Each frame retains the original [reference, signal] pairs in copy order.
+    traces[p.id]=p.data.map(c=>({code:c.code,
+      frames:c.readings.map(row=>row.map(r=>[r.donor,r.acceptor]))}))
     samples[p.id]=p.data.map(c=>{
       if(run.workflow!=='ipone' && !p.repeat) {
         // Each packet is identified by the index of its first appearance.
@@ -46,8 +51,12 @@ export function protocol(run,jobs) {
         verify:elapsed((clear-e.clip[0])/(e.clip[1]-e.clip[0]))}
     })
   })
-  return {schema:'openrsi.sim.v3',simulation:true,workflow:run.workflow,revision:run.revision,format:run.format,count:run.count,scenario:run.scenario,
-    proposal:run.proposal,frame_ids:frameIds,teach_points:Object.fromEntries([...points].map(name=>[name,null])),steps,samples}
+  const summary=run.workflow==='ipone'?run.plates.filter(p=>!p.repeat).flatMap(p=>p.data.map(c=>({
+    code:c.code,qc:c.qc,midpoint:Number.isFinite(c.mid)?c.mid+1:null,reason:c.reason??null
+  }))):[]
+  return {summary,schema:'openrsi.sim.v3',simulation:true,workflow:run.workflow,revision:run.revision,format:run.format,count:run.count,scenario:run.scenario,
+    instruments:stations(run.workflow),transport:'arm',proposal:run.proposal,frame_ids:frameIds,
+    teach_points:Object.fromEntries([...points].map(name=>[name,null])),steps,samples,traces,layouts:plateLayouts(run)}
 }
 
 export const recipient=e=>['msblocked','msbusy'].includes(e.key)?'lcms':e.key==='busy'?'pherastar':e.key==='blocked'?'star':e.station
@@ -62,6 +71,17 @@ export function calls(step){
 export function bundle(source,plan) {
   const marker='EMBEDDED = ""'
   if (!source.includes(marker)) throw Error('Missing simulation template')
-  const data=JSON.stringify(plan,null,2)
+  // Keep the step blocks navigable. One line per well or trace bounds the
+  // number of DOM rows in the full-file viewer on larger runs.
+  function render(value,pad='') {
+    if(value===plan.steps) return JSON.stringify(value,null,2).replaceAll('\n','\n'+pad)
+    if(!value||typeof value!=='object'||!Object.keys(value).length) return JSON.stringify(value)
+    const next=pad+'  ', list=Array.isArray(value)
+    if(list&&typeof value[0]!=='object') return JSON.stringify(value)
+    const lines=list?value.map(item=>JSON.stringify(item)):
+      Object.entries(value).map(([k,v])=>JSON.stringify(k)+': '+render(v,next))
+    return (list?'[':'{')+'\n'+next+lines.join(',\n'+next)+'\n'+pad+(list?']':'}')
+  }
+  const data=render(plan)
   return source.replace(marker,()=>"EMBEDDED = r'''"+data.replaceAll("'",'\\u0027')+"'''")
 }

@@ -2,11 +2,12 @@
 # requires-python = ">=3.10"
 # dependencies = ["pylabrobot==0.2.2"]
 # ///
-"""OpenRSI v3 workcell simulation. Run with uv run openrsi.py [run.json] [--json].
+"""OpenRSI v3 simulation. Run with uv run openrsi.py [run.json] [--signals | --maps].
 
-PyLabRobot owns the virtual plate tree. The station classes below are OpenRSI
-simulators. They process fictional records on a virtual clock. They do not
-connect to devices, issue liquid-handling commands or control physical motion.
+PyLabRobot tracks custody using empty plate objects with placeholder dimensions.
+The maps and mock volumes are separate in-memory records. All stations process
+fictional data on a virtual clock. There are no device connections, liquid
+handling commands or physical motion.
 """
 
 import argparse
@@ -71,9 +72,100 @@ def transfer(plate, origin, destination):
     require(owns(destination, plate), "Lost custody")
 
 
+def reconcile_maps(plan):
+    """Check the browser's display grids independently by decoding each row-major index."""
+    layouts = plan.get("layouts")
+    require(isinstance(layouts, dict) and layouts.keys() == plan["samples"].keys(),
+            "Missing or unexpected plate map")
+    fmt = plan["format"]
+    rows, columns = (8, 12) if fmt == "96" else (16, 24)
+    capacity = rows * columns
+    copies = 4 if fmt == "quad" else 1
+    lanes = capacity // (12 * copies)
+    mock = 10  # Fixed display fixture from layouts.js.
+    reconciliation = {}
+    for plate, layout in layouts.items():
+        codes = [s["code"] for s in plan["samples"][plate]]
+        expected = (plan["proposal"]["replay"] if plate == "R01" else
+                    [f"{plate}-{i+1:02d}" for i in range(lanes)])
+        require(codes == expected and 0 < len(codes) <= lanes and len(set(codes)) == len(codes),
+                f"{plate} unexpected sample IDs")
+        require([t["code"] for t in plan["traces"][plate]] == codes, f"{plate} trace ID mismatch")
+        wells = layout.get("wells")
+        require(isinstance(wells, list) and len(wells) == len(codes) * 12 * copies,
+                f"{plate} wrong map size")
+        previous = -1
+        occupied = total = 0
+        for entry in wells:
+            index = entry.get("index")
+            require(type(index) is int and previous < index < capacity,
+                    f"{plate} duplicate, unordered or invalid destination")
+            previous = index
+            row, column = divmod(index, columns)
+            well = chr(65 + row) + str(column + 1)
+            lane, point, copy = row, column, 1
+            if fmt != "96":
+                lane, row_bit = divmod(row, 2)
+                point, column_bit = divmod(column, 2)
+                quadrant = row_bit * 2 + column_bit
+                if fmt == "quad":
+                    copy += quadrant
+                else:
+                    lane += 8 * quadrant
+            require(lane < len(codes), f"{plate} {well} belongs to an unused lane")
+            reserved = point == 11
+            source = None
+            if plan["workflow"] == "ipone" and not reserved:
+                source = f"S{lane // 8 + 1} · {chr(65 + lane % 8)}{point + 1}"
+            expected = dict(well=well, index=index, code=codes[lane], copy=copy, source=source,
+                            point=None if reserved else point + 1, volume_uL=0 if reserved else mock)
+            # JSON booleans must not substitute for integer copy numbers or zero volumes.
+            require(entry == expected and all(type(entry[k]) is type(v) for k, v in expected.items()),
+                    f"{plate} {well} inconsistent destination record")
+            occupied += int(not reserved)
+            total += entry["volume_uL"]
+        counts = dict(occupied=occupied, reserved=len(wells) - occupied,
+                      volume_uL=mock, total_uL=total)
+        require(all(type(layout.get(k)) is int and layout[k] == v for k, v in counts.items()),
+                f"{plate} inconsistent map counts or mock totals")
+        reconciliation[plate] = dict(rows=rows, columns=columns, capacity=capacity, copies=copies,
+                                     unused=capacity - len(wells), **counts)
+    return reconciliation
+
+
+def read_trace(trace, sample, copies, ipone):
+    """Recreate the plotted values from each frame's fictional channel pairs."""
+    frames = trace["frames"]
+    require(trace["code"] == sample["code"], "Trace ID mismatch")
+    require(len(frames) == 11, "Incomplete trace")
+    values = []
+    reference_total = signal_total = 0
+    for frame in frames:
+        require(len(frame) == copies, "Unexpected copy count")
+        value = 0
+        for pair in frame:
+            require(isinstance(pair, list) and len(pair) == 2 and
+                    all(type(n) is int and n > 0 for n in pair), "Invalid channel pair")
+            reference, signal = pair
+            reference_total += reference
+            signal_total += signal
+            ratio = signal / reference
+            # Match the browser's synthetic IP-One display scale in curves.js.
+            value += (ratio - 0.25) / 0.45 if ipone else ratio
+        values.append(value / copies)
+    require((reference_total, signal_total) == (sample["donor"], sample["acceptor"]),
+            "Channel totals disagree with frames")
+    return {"code": sample["code"], "frames": frames, "values": values, "qc": sample["qc"]}
+
+
 class Cell:
-    def __init__(self, samples):
-        self.samples = samples
+    def __init__(self, plan):
+        self.workflow = plan["workflow"]
+        self.reconciliation = reconcile_maps(plan)
+        self.copies = 4 if plan["format"] == "quad" else 1
+        self.samples = plan["samples"]
+        self.traces = plan["traces"]
+        self.signals = {}
         self.slots = {}
         self.plates = {}
         self.results = {}
@@ -90,6 +182,17 @@ class Cell:
         source = self.slot(step.source, step.plate)
         require(owns(source, plate), "Unexpected custody")
         return plate
+
+    def capture(self, step, labels):
+        rows = self.samples[step.plate]
+        require([r["code"] for r in rows] == labels, "Label mismatch")
+        ipone = self.workflow == "ipone"
+        pairs = zip(self.traces[step.plate], rows, strict=True)
+        traces = [read_trace(trace, row, self.copies, ipone) for trace, row in pairs]
+        channels = ["donor", "acceptor"] if ipone else ["reference", "signal"]
+        data = {"channels": channels, "traces": traces}
+        self.signals[step.plate] = dict(data, device=step.device, step=step.key, at=step.end)
+        return data
 
 
 class Station:
@@ -228,29 +331,25 @@ class SimPHERAstar(Station):
         return Reply("Reader unavailable", wait, declined=True)
 
     def read_signals(self, step):
-        # Sum fictional channel totals from the browser.
+        # Keep the original IP-One dispatch summary. --signals includes all frames.
         record = self.result(step, "dark")
+        self.cell.capture(step, record["labels"])
         rows = self.cell.samples[step.plate]
-        codes = [row["code"] for row in rows]
-        require(codes == record["labels"], "Label mismatch")
         totals = {k: sum(r[k] for r in rows)
                   for k in record["channels"]}
         return Reply("Read complete", totals)
 
-
     def read_light(self, step):
         record = self.result(step, "park")
         require(record["signal"] == "light", "Expected light")
-        rows = self.cell.samples[step.plate]
-        values = [row["acceptor"] for row in rows]
-        return Reply("Signal complete", {"light": values})
+        data = self.cell.capture(step, record["labels"])
+        return Reply("Signal complete", data)
 
     def read_ratio(self, step):
         record = self.result(step, "park")
         require(record["signal"] == "ratio", "Expected pair")
-        rows = self.cell.samples[step.plate]
-        ratios = [r["acceptor"] / r["donor"] for r in rows]
-        return Reply("Signal complete", {"ratios": ratios})
+        data = self.cell.capture(step, record["labels"])
+        return Reply("Signal complete", data)
 
 
 class SimLCMS(Station):
@@ -266,9 +365,7 @@ class SimLCMS(Station):
 
     def read_traces(self, step):
         labels = self.result(step, "frames")["labels"]
-        rows = self.cell.samples[step.plate]
-        data = {r["code"]: r["acceptor"] for r in rows}
-        require(list(data) == labels, "Trace ID mismatch")
+        data = self.cell.capture(step, labels)
         return Reply("Trace complete", data)
 
 
@@ -327,26 +424,57 @@ class ReviewAgent:
     def __init__(self, plan):
         self.plan = plan
         self.decision = None
+        self.originals = {}
 
     def propose(self, records):
+        ipone = self.plan["workflow"] == "ipone"
+        if ipone:
+            records = self.initial_summary(records)
         replay = [r["code"] for r in records if r["qc"] == "Repeat"]
         hold = [r["code"] for r in records if r["qc"] == "Review"]
-        return {"replay": replay, "hold": hold}
+        proposal = {"replay": replay, "hold": hold, "shortlist": []}
+        if ipone:
+            fitted = [dict(code=r["code"], midpoint=r["midpoint"])
+                      for r in records if r["qc"] == "Pass"]
+            fitted.sort(key=lambda r: (r["midpoint"], r["code"]))
+            proposal["shortlist"] = fitted[:3]
+        return proposal
+
+    def initial_summary(self, records):
+        """Use the browser's unitless fits on the initial scale. R01 has a different scale."""
+        summary = self.plan.get("summary")
+        require(isinstance(summary, list) and len(summary) == len(records), "Incomplete initial summary")
+        for row, trace in zip(summary, records):
+            require(isinstance(row, dict) and set(row) == {"code", "midpoint", "qc", "reason"},
+                    "Invalid summary entry")
+            require(row["code"] == trace["code"] and row["qc"] == trace["qc"],
+                    "Initial summary disagrees with the primary records")
+            mid, reason = row["midpoint"], row["reason"]
+            if row["qc"] == "Pass":
+                require(type(mid) in (int, float) and isfinite(mid) and reason is None,
+                        "Expected a fitted midpoint")
+            else:
+                require(mid is None and isinstance(reason, str) and reason.strip(),
+                        "Expected a reason for a repeat or held record")
+        return summary
 
     def assess(self, cell):
         names = [f"P0{i+1}" for i in range(self.plan["count"])]
         if not all(p + ".qc" in cell.results for p in names):
             return
-        records = [r for p in names for r in cell.samples[p]]
+        records = [r for p in names for r in cell.signals[p]["traces"]]
         proposal = self.propose(records)
         packet = self.plan["proposal"]
-        for key, codes in proposal.items():
-            require(codes == packet[key], "Review disagrees with primary data")
+        for key, expected in proposal.items():
+            require(expected == packet.get(key), f"Unexpected {key} in the review packet")
         changes = packet["changes"]
         require([c["code"] for c in changes] == proposal["replay"], "Unexpected revision")
         if self.plan["workflow"] == "ipone":
+            passed = [r["code"] for r in records if r["qc"] == "Pass"]
+            require(packet.get("pass") == passed, "Unexpected fitted records")
             require(all(c["change"] == "alternate-window" for c in changes), "Wrong review rule")
         else:
+            require(self.plan.get("summary", []) == [], "Unexpected fitted records")
             self.check_frames(records, changes)
         self.decision = {**proposal, "changes": changes, "status": self.plan["revision"]}
 
@@ -354,14 +482,27 @@ class ReviewAgent:
         expected = []
         for row in records:
             code = row["code"]
-            ids = self.plan["frame_ids"][code]
-            require(len(ids) == 11, "Incomplete trace")
+            frames = row["frames"]
+            ids = [frames.index(frame) + 1 for frame in frames]
+            require(ids == self.plan["frame_ids"].get(code), "Frame IDs disagree with signals")
             repeats = [i for i, k in enumerate(ids, 1) if k != i]
             label = "Review" if len(set(ids)) == 1 else "Repeat" if repeats else "Pass"
             require(row["qc"] == label, "Frame evidence contradicts QC")
             if label == "Repeat":
+                self.originals[code] = frames
                 expected.append(dict(code=code, change="rebuild-frame", frames=repeats))
         require(expected == changes, "Unexpected repair plan")
+
+    def check_replay(self, traces):
+        if self.plan["workflow"] == "ipone":
+            return
+        for row, change in zip(traces, self.decision["changes"], strict=True):
+            original = self.originals[row["code"]]
+            frames = row["frames"]
+            changed = [i + 1 for i, frame in enumerate(frames) if frame != original[i]]
+            require(changed == change["frames"], "Unexpected replay changes")
+            require(row["qc"] == "Pass" and all(frames.index(f) == i for i, f in enumerate(frames)),
+                    "Unresolved replay")
 
     def authorize(self, rows):
         require(self.decision is not None, "Reviews pending")
@@ -375,7 +516,7 @@ class Dispatcher:
     """Run the booked calls, then publish their results at completion."""
 
     def __init__(self, plan):
-        self.cell = Cell(plan["samples"])
+        self.cell = Cell(plan)
         self.agent = ReviewAgent(plan)
         self.arm = VirtualPF400(self.cell)
         self.routes = self.bind_routes()
@@ -384,14 +525,24 @@ class Dispatcher:
         self.history = []
 
     def bind_routes(self):
+        star = SimSTAR(self.cell)
+        qc = SimReview(self.cell)
+        if self.cell.workflow == "plasma":
+            lcms = SimLCMS(self.cell)
+            return {
+                "accession": star.register_trace_plate,
+                "frames": star.index_frames,
+                "msblocked": lcms.decline_slot,
+                "msbusy": lcms.decline_queue,
+                "move6": self.arm.dispatch,
+                "mass": lcms.read_traces,
+                "qc": qc.review,
+            }
         el406 = SimEL406(self.cell)
         incubator = SimLiCONiC(self.cell)
-        star = SimSTAR(self.cell)
         hotel = SimHotel(self.cell)
         reader = SimPHERAstar(self.cell)
-        lcms = SimLCMS(self.cell)
-        qc = SimReview(self.cell)
-        return {
+        routes = {
             "seed": el406.register_plate,
             "overnight": incubator.overnight_hold,
             "series": star.prepare_series,
@@ -411,14 +562,11 @@ class Dispatcher:
             "park": hotel.queue_reader,
             "light": reader.read_light,
             "ratio": reader.read_ratio,
-            "accession": star.register_trace_plate,
-            "frames": star.index_frames,
-            "msblocked": lcms.decline_slot,
-            "msbusy": lcms.decline_queue,
-            "mass": lcms.read_traces,
             "qc": qc.review,
-            **{f"move{i}": self.arm.dispatch for i in range(7)}
+            **{f"move{i}": self.arm.dispatch for i in range(6)}
         }
+        keys, _ = PROFILES[self.cell.workflow]
+        return {k: routes[k] for k in keys + ["blocked", "busy"]}
 
     def start(self, step):
         self.check_ready(step)
@@ -450,8 +598,11 @@ class Dispatcher:
         for key in step.locks:
             del self.locks[key]
         self.cell.results[step.ref] = reply
-        if step.key == "qc" and step.plate != "R01":
-            self.agent.assess(self.cell)
+        if step.key == "qc":
+            if step.plate == "R01":
+                self.agent.check_replay(self.cell.signals[step.plate]["traces"])
+            else:
+                self.agent.assess(self.cell)
         return reply
 
     def run(self, events):
@@ -513,6 +664,10 @@ def bookings(plan):
     require(plan["schema"] == "openrsi.sim.v3" and plan["simulation"] is True,
             "Download a current synthetic Run JSON from the workflow page")
     require(plan["workflow"] in PROFILES, "Unknown workflow")
+    instruments = (["star", "lcms"] if plan["workflow"] == "plasma" else
+                   ["el406", "stx220", "star", "hotel", "pherastar"])
+    require(plan.get("instruments") == instruments, "Unexpected station list")
+    require(plan.get("transport") == "arm", "Expected virtual transport")
     allowed = ("pending", "approved", "declined")
     if plan["workflow"] == "ipone":
         allowed += ("projected",)
@@ -526,6 +681,7 @@ def bookings(plan):
     if plan["revision"] in ("approved", "projected"):
         plates["R01"] = []
     require(plan["samples"].keys() == plates.keys(), "Unexpected sample set")
+    require(plan["traces"].keys() == plates.keys(), "Unexpected trace set")
     for rows in plan["samples"].values():
         require(0 < len(rows) <= 32, "Invalid sample count")
         for row in rows:
@@ -604,11 +760,15 @@ def timeline(plan):
     return sorted(events, key=priority)
 
 
-def simulate(plan):
+def simulate(plan, *, signals=False, maps=False):
     events = timeline(plan)
     dispatcher = Dispatcher(plan)
     history = dispatcher.run(events)
-    return history, dispatcher.agent.decision
+    if maps:
+        return dict(simulation=True, workflow=plan["workflow"], format=plan["format"],
+                    reconciliation=dispatcher.cell.reconciliation,
+                    layouts=plan["layouts"]), dispatcher.agent.decision
+    return (dispatcher.cell.signals if signals else history), dispatcher.agent.decision
 
 
 def replay(plan):
@@ -621,17 +781,19 @@ def main():
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--decision", action="store_true", help="Emit the review packet")
     output.add_argument("--json", action="store_true", help="Emit the dispatch log with outputs")
+    output.add_argument("--signals", action="store_true", help="Emit raw pairs and plotted values by plate")
+    output.add_argument("--maps", action="store_true", help="Emit checked display maps and mock totals by plate")
     args = parser.parse_args()
     if not args.run and not EMBEDDED:
         parser.error("Supply Run JSON or download the bundled Python file from Code.")
     try:
         data = json.loads(args.run.read_text(encoding="utf-8") if args.run else EMBEDDED)
         require(data["simulation"] is True, "Only synthetic runs are supported")
-        history, decision = simulate(data.get("protocol", data))
+        history, decision = simulate(data.get("protocol", data), signals=args.signals, maps=args.maps)
     except (OSError, ZeroDivisionError, ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
         parser.error(str(exc))
-    if args.json or args.decision:
-        print(json.dumps(decision if args.decision else history))
+    if args.json or args.decision or args.signals or args.maps:
+        print(json.dumps(decision if args.decision else history, indent=2 if args.maps else None))
         return
     print("SIMULATION ONLY    elapsed seconds, station calls and virtual ownership")
     for row in history:

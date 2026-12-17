@@ -78,14 +78,14 @@ function route(plate, jobs, scenario,workflow) {
     move(3)
     add('detect','Add detection pair',180,'star','The model records IP1-d2 and the anti-IP1 cryptate antibody together.','Detection recorded',[41.657,44.4337])
   } else {
-    add('attach','Match plate and labels',120,'star','Join the plate identity and simulated trace labels.','Labels matched',[19.38,19.38])
+    add('attach','Match plate and labels',120,'star','Join the plate identity and simulated trace labels.','Labels matched',[19.38,25.6856])
     if(light){
       move(2)
       add('window','Queue reporter records',300,'stx220','Track a second virtual wait for the reporter records.','Window complete',[34.158,34.5578],[slot])
       move(3)
-      add('reporter','Bind reporter channel',100,'star','Link the light trace to its synthetic reference.','Reporter linked',[41.657,41.657])
+      add('reporter','Bind reporter channel',100,'star','Link the light trace to its synthetic reference.','Reporter linked',[41.657,44.4337])
     } else {
-      add('pair','Pair cAMP channels',90,'star','Match two signal records by their shared mock frame index.','Channels paired',[19.38,19.38])
+      add('pair','Pair cAMP channels',90,'star','Match two signal records by their shared mock frame index.','Channels paired',[25.6856,25.6856])
     }
   }
   move(4)

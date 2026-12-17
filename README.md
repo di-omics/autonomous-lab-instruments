@@ -29,11 +29,19 @@
 
 **Simulation only.** Hardware validation is pending, and every result below says what it does not show. The same pages are also on [Hugging Face](https://huggingface.co/spaces/di-omics/autonomous-lab-instruments).
 
+## Four assay simulations
+
+[**IP-One**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=ipone) · [**β-arrestin**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=arrestin) · [**cAMP**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=camp) · [**Plasma stability**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=plasma)
+
+Schedule up to four primary plates. Follow a 96- or 384-well plate in 3D and watch what happens when a reader is busy. The first three simulations share five instruments. Plasma stability uses only a Hamilton STAR and an LC-MS station. A virtual PF400 handles transfers in both layouts.
+
+Open [**Code**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=ipone&view=code) to follow a scheduled step from the queue through the Python dispatcher to its instrument handler. PyLabRobot tracks virtual plate ownership. Choose **Inspect at QC** to see which synthetic traces a local rule flags for replay. You decide whether to add a follow-up plate. No physical equipment runs.
+
+[Watch the four assays](https://di-omics.github.io/autonomous-lab-instruments/functional-units/assay-tour.mp4) · [Walkthrough, downloads and tests](functional-units/README.md) · [Simulation source](functional-units/workflow/)
+
 ## 5 simulated workcells
 
-[**Run the IP-One simulation**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/) to schedule up to four plates, follow the arm in 3D and inspect synthetic dose curves. Try a busy reader or occupied nest and compare the time and custody log. [Model and checks](functional-units/README.md)
-
-1 lab, 5 studies that share its instruments. A scripted agent runs each protocol, with fixed rules and no AI model: it tells an instrument what to do, waits for the answer, then moves the plate on. [Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
+The original hall tour shows five studies sharing one lab. A scripted agent asks each simulated instrument for a reply before moving the plate. [Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the hall tour](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
 
 | Study | Research focus | Instruments in the layout |
 | --- | --- | --- |
@@ -213,7 +221,9 @@ The readers were AI agents working under the author's rules. A second agent revi
 
 | File | Contents |
 | --- | --- |
-| [functional-units/](functional-units/) | The 5 simulated workcells: live 3D page, its data, stills and film. |
+| [functional-units/](functional-units/) | Five simulated workcells, their 3D scene, stills and films. |
+| [functional-units/workflow/](functional-units/workflow/) | Four assay simulations with a scheduler, Python dispatcher, signal review and printable reports. |
+| [tools/workcells/](tools/workcells/) | Editable tour sources, offline builder, video renderer and simulation tests. |
 | [data/inventory.json](data/inventory.json) | Entries, evidence rows, public citations, catalog metadata, and the original closer-read dossiers and benchmark draft. |
 | [data/twins.json](data/twins.json) and [js/twins.js](js/twins.js) | The original drawing specifications and 3D drawing library. Each addition selects an illustrative instrument class at runtime. |
 | [data/worlds/](data/worlds/) and [js/worlds.js](js/worlds.js) | 3 illustrated workflows. |

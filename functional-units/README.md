@@ -1,12 +1,107 @@
 # OpenRSI simulated workcells
 
-**5 workcells in 1 simulated lab, part of the [OpenRSI Instrument Hall](https://github.com/di-omics/autonomous-lab-instruments).**
+[Watch the four assays](assay-tour.mp4) · [Explore the 3D hall](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) · [Browse the instrument catalog](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
-[Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the 24-second film](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Browse the instrument catalog](https://di-omics.github.io/autonomous-lab-instruments/#hall)
+## Pick an assay
 
-[![9 plate handoffs: at the Hamilton STAR, VSpin, dark hotel, exchange, mobile robot, ImageXpress, NextSeq 2000 and CytoFLEX](handoffs.jpg)](https://di-omics.github.io/autonomous-lab-instruments/functional-units/)
+Each simulation has a 3D workcell, a shared schedule, a plate map, synthetic results and a downloadable Python program. The counts below describe one primary plate in **Standard run**. Steps include instrument calls, transfers and the final software review.
 
-Pick a study and watch its protocol run in 3D. 1 scripted agent runs the whole workcell: it tells each instrument and robot what to do, waits for the answer, and moves the plate on. Drag to look around. Press Whole hall to see the instruments' names, and select a name to open its catalog record.
+| Open a simulation | What to inspect | Steps | Handoffs |
+| --- | --- | ---: | ---: |
+| [IP-One](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=ipone) | Watch two bookings overlap, then open **Results** and select a shortlisted curve to inspect its fit. | 17 | 6 |
+| [β-arrestin](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=arrestin) | Find the extra reporter wait in **Schedule**. Compare the relative light frames before and after an approved replay. | 15 | 6 |
+| [cAMP](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=camp) | Follow the shorter route through the same five instruments. Inspect both numbers behind a signal ratio in **Results**. | 12 | 4 |
+| [Plasma stability](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=plasma) | Select **LC-MS busy**. Watch the plate wait at the STAR, then inspect the declining synthetic trace. | 5 | 1 |
+
+IP-One, β-arrestin and cAMP share the EL406, LiCONiC STX220, Hamilton STAR, dark hotel and PHERAstar FSX. Plasma stability uses only the **Hamilton STAR and LC-MS** stations. The LC-MS view links to the Agilent 6470B catalog entry. Both layouts use a virtual PF400 for transport and a software review step.
+
+**Simulation only.** The clock, instrument replies, signals and volumes are fictional. The examples test scheduling, software dispatch and review. They provide no physical assay method, hardware qualification, measured potency or stability prediction.
+
+## Follow a run
+
+1. Choose **Assay plate**, **Plates** and **Scenario**, then press **Play**. Select a plate or schedule bar to seek. The 3D view follows one plate while the timeline and **Instrument log** cover all plates.
+2. Choose **Plate map**. Select an occupied well, then **See simulated result** to connect the well, trace, point and copy to the underlying signal pair.
+3. Open **Code**. Select **Queue** for the order of calls across plates, **Dispatcher** for the checks that start each call and **Handler** for the selected instrument method.
+4. Choose **Inspect at QC** to jump to the end of the primary reviews. Open **Decision record** to see the rule, replay IDs, held IDs and any declined reservation.
+5. **Decline** keeps the primary results. **Approve & simulate** adds one virtual plate, `R01`, containing only the proposed traces. Choose **See replay** or let playback finish. In **Results**, compare the original records with the replay under their original trace IDs. Changing the assay, layout, plate count or scenario resets the decision.
+
+### What the review agent checks
+
+The [review agent](workflow/agent.js) applies local rules once all primary plates report. It can propose one software replay. A person decides whether to schedule it. The agent makes no model calls or physical changes.
+
+- **IP-One** uses 11 synthetic levels. The [browser fit](workflow/curves.js) normalizes each pair of channels, averages copies and compares fixed-endpoint sigmoid curves by least squares. The **Agent shortlist** contains up to three passing fits from the same initial scale, ordered by lowest midpoint and then trace ID. Midpoints are level indices. A missed plateau can trigger a proposal to try another synthetic window. Those replay fits stay outside the initial ranking. Flat or poorly fitted traces remain under review. The shortlist does not launch plasma stability.
+- **β-arrestin, cAMP and plasma stability** use [illustrative traces](workflow/examples.js) with 11 unitless frames. A repeated frame, including all copies, makes the trace a replay candidate. A frozen trace with identical frames stays on hold. Approval rebuilds only the flagged frames. Passing this check establishes that the frames are distinct.
+
+### How the schedule and 3D plate agree
+
+The [scheduler](workflow/model.js) books one to four primary plates, a shared arm, one port per station and separate virtual waiting slots. It shifts each route to the earliest available start that preserves the waits. A **Reader busy**, **LC-MS busy** or **Nest occupied** scenario adds a wait to the first plate. The clock shows elapsed simulation time. Playback and the schedule bars compress long waits.
+
+| Assay plate | Moving plate | Traces per full plate | Copies per point | Occupied | Reserved |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 96 wells | 8 × 12 | 8 | 1 | 88 | 8 |
+| 384 wells | 16 × 24 | 32 | 1 | 352 | 32 |
+| 384 · 4 copies | 16 × 24 | 8 | 4 | 352 | 32 |
+
+The [moving plate](workflow/plate-geometry.js) and [well map](workflow/layouts.js) use the selected geometry. Four copies interleave on a single 384-well plate. Each trace has 11 occupied positions and one reserved position per copy. A smaller replay can leave unused wells. The same illustrative volume applies to every occupied well across all four assays. It is only a check on the totals. IP-One includes synthetic source labels. The other maps index trace frames.
+
+All formats follow the same recorded path for each transfer. The first three simulations use parts of the first six **Cell assays** transfers. Plasma stability uses the seventh transfer, which follows a separate plate. Background deck props keep their original shapes. For station calls without a motion recording, the camera shows a recorded pose. The [IP-One reference](https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf) provides context for the inverse signal. The timings and signal scales in this model are illustrative.
+
+## Follow the Python dispatcher
+
+[Inspect parallel bookings](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=ipone&view=code&step=series). The STAR handler creates virtual labels while LiCONiC retains the plate. [The next transfer](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=ipone&view=code&step=move1) waits for both replies. Select **Reserve**, **Pick**, **Place** and **Verify** to seek to each callback. In **Full file**, **Routes** shows the method bindings, **Step data** the booking and **PyLabRobot** the ownership change.
+
+| [Python class](workflow/protocol.py) | Work performed in memory |
+| --- | --- |
+| `Dispatcher` | Bind registered methods and check dependencies, station identity, resource reservations and plate ownership. Publish completed replies before simultaneous starts. |
+| `SimEL406`, `SimLiCONiC` | Register a virtual plate and track waits in separate slots. |
+| `SimSTAR`, `SimHotel` | Carry labels, frame indices and plate metadata through the booked steps. |
+| `VirtualPF400` | Reserve the arm and transfer the PyLabRobot plate between virtual holders. Verify delivery. |
+| `SimPHERAstar`, `SimLCMS` | Read synthetic signal pairs and reconstruct the plotted values for each trace. |
+| `SimReview`, `ReviewAgent` | Tally the browser's quality labels, check the review packet against the records and verify which IDs can enter the replay. |
+
+A declined reservation appears at the beginning of the wait. Its resource stays booked until the retry time. **Code → Agent** shows the proposal, evidence checks and authorization logic. The Python replay runs on a virtual clock without sleeping. The browser generates the synthetic inputs and fits. Python checks the IP-One fit summary against the primary trace IDs and quality labels, then rebuilds the shortlist from those midpoints.
+
+**PF400 teach points** lists the scene endpoints for the selected route. Every physical pose is `null`. The recorded rail arm illustrates transfers. Its motion has no calibrated PF400 kinematics. PyLabRobot tracks empty plate and holder objects. The maps and mock volumes are separate records. There are no hardware drivers or liquid-handling commands in the replay.
+
+## Download and replay a simulation
+
+| Control | Contents |
+| --- | --- |
+| **Protocol** | A printable standalone HTML report for all scheduled plates, with elapsed times, handlers, handoffs, dependencies, well maps, volume totals and mock results. |
+| **Plate map → Download map CSV** | The selected plate's well, trace, copy and mock volume records. |
+| **Run JSON** | The full schedule for the current decision, including future events, replies, signals and the `openrsi.sim.v3` plan under `protocol`. |
+| **Code → Download .py** | `openrsi.py` with the current plan embedded. Download again after approving a replay to include `R01`. |
+
+Use [uv](https://docs.astral.sh/uv/) in the download folder. The first run may download Python and [PyLabRobot 0.2.2](https://pypi.org/project/PyLabRobot/0.2.2/). Run without a flag to read the dispatch and custody log. Choose one output flag per invocation.
+
+```sh
+uv run openrsi.py
+uv run openrsi.py --json
+uv run openrsi.py --signals
+uv run openrsi.py --maps
+uv run openrsi.py --decision
+```
+
+| Flag | JSON output |
+| --- | --- |
+| `--json` | Timed calls, virtual holders, replies and step outputs |
+| `--signals` | Raw signal pairs by copy and reconstructed plotted values by plate |
+| `--maps` | Checked layouts, occupied and unused positions, reserved counts and mock volume reconciliation |
+| `--decision` | Review status, IP-One shortlist, replay and hold IDs, and proposed changes |
+
+Both the downloaded program and [repository source](workflow/protocol.py) accept a **Run JSON** file as a positional argument. The repository copy needs that file. For a standard 384-well IP-One download, run this from the repository root with the JSON path adjusted to match your download.
+
+```sh
+uv run functional-units/workflow/protocol.py openrsi-ipone-384-normal.json --decision
+```
+
+## Five recorded workcells
+
+[Open the lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) · [Watch the original hall tour](workcells.mp4)
+
+[![Nine plate handoffs across the five simulated workcells](handoffs.jpg)](https://di-omics.github.io/autonomous-lab-instruments/functional-units/)
+
+The original tour plays five recorded studies. Drag to look around. Choose **Whole hall** to see the instrument names and select one to open its catalog record.
 
 | Study | Research focus | Instruments in the lab | Handoffs |
 | --- | --- | --- | ---: |
@@ -16,79 +111,7 @@ Pick a study and watch its protocol run in 3D. 1 scripted agent runs the whole w
 | [Sequencing](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#seq) | Perturbation genomics | Hamilton STAR, PHERAstar FSX, AVITI, NextSeq 2000 | 8 |
 | [Flow cytometry](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#flow) | Directed differentiation | Hamilton STAR, VSpin, SH800S, CytoFLEX | 8 |
 
-## Local workcell preview
-
-This branch is for review only. It has no deployment target. Keep it separate from the public IP-One site. The three new workflows are candidates for a later OpenRSI v3 port.
-
-| Study | Recorded equipment represented | Synthetic records |
-| --- | --- | --- |
-| β-arrestin | EL406, STX220, Hamilton STAR, hotel and PHERAstar FSX | Relative light frames with a separate reporter wait |
-| cAMP | The same instruments with a shorter recorded path | Paired reference and signal frames |
-| Plasma stability | Hamilton STAR F4 and the LC-MS view linked to the Agilent 6470B catalog entry | Declining fictional signal across frame indices |
-
-These are demonstrations of scheduling and data review. The timings are arbitrary. No instrument is qualified here, and none of the examples supplies a physical assay method.
-
-Build a private, self-contained HTML file with Node 24. It embeds the Python source, compressed hall, artwork and modules. It makes no network requests on load. The optional catalog links are online. The Python download needs its dependency the first time it runs.
-
-```sh
-node tools/workcells/build-preview.mjs /path/to/OpenRSI-v3.html
-uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-suite.mjs
-```
-
-Open the file in a modern browser. Choose a study and **Inspect at QC**. The [review agent](workflow/agent.js) groups the completed records and proposes replaying only the flagged series. In the new examples it identifies duplicate frame IDs and excludes frozen traces. The IP-One example uses the existing synthetic fit classification. **Decline** preserves the primary run without adding a plate. **Approve & simulate** books R01 after every primary review and keeps its original trace IDs. **Results** compares the originals and the replay. The agent is a local rule, with no model call or hardware access. Switching profiles or changing settings resets the decision.
-
-**Code → Agent** opens the Python review policy. The preview uses schema `openrsi.sim.v3`. Download the script for the selected decision state and use `uv run openrsi.py --decision` to inspect its review packet. The browser generates the signals. Python checks the plan against the simulated evidence. The separate public demo described below uses v2 and includes a projected repeat.
-
-## Public IP-One workflow
-
-[Open the scheduled workflow](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/). Choose a layout and one to four primary plates, then press **Play**. Click a step or a schedule bar to seek. **Skip to QC** advances to the initial results. **Run repeats** follows the repeat plate. **Run JSON** exports the complete synthetic projection, including future events, source mappings, timed replies, readings and decisions.
-
-| Layout | 96-well sources per full plate | Fictional series | Copies per point |
-| --- | ---: | ---: | ---: |
-| 96 wells | 1 | 8 | 1 |
-| 384 wells | 4 | 32 | 1 |
-| 96 to 384 | 1 | 8 | 4 |
-
-The [scheduler](workflow/model.js) reserves one arm, each device port, and a separate waiting slot for each plate. It moves an entire route to the earliest available start that preserves the holds. Source preparation overlaps the end of the overnight hold. The two fault scenarios delay the first plate and reserve the affected device until it is available. The clock reports simulated elapsed time. The player compresses holds and displays one plate at a time.
-
-The 3D view reuses the first six recorded transfers from Cell assays. The seventh transfer in the original tour moves a different plate. A generic rail arm illustrates the simulated PF400 handoffs. The recording shows a 96-well plate for all formats. The selected layout appears on **Plate map**. The wash and buffer steps update the model at the STAR deck without their own motion recordings.
-
-The [Revvity IP-One Gq manual](https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf) describes an inverse signal and a one-hour room-temperature detection hold. The proposed 37 °C detection hold was excluded. Other timing and handling choices are illustrative. This software has no device transport, validated lab method or experimental measurements.
-
-The [curve model](workflow/curves.js) generates 11 synthetic channel pairs per series and averages copies after normalization. A least-squares search compares fixed-endpoint sigmoid curves. The midpoint is an arbitrary level index. The three lowest passing initial midpoints enter a mock stability queue. Flat and poorly fitted signals stay under review. Missing plateaus trigger one repeat with a different simulated window, preserving the original trace. Repeat midpoints stay outside the initial ranking because the scales differ.
-
-## Follow the Python dispatcher
-
-[Open Code during parallel work](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?view=code). **Handler** shows the selected station method from the downloadable script. **Dispatcher** shows how it checks dependencies, reserves resources and publishes replies. **Queue** lists all plate calls in dispatch order. Select a row to seek to its handler.
-
-The STAR creates virtual labels while the plate remains with LiCONiC. [The next transfer](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?view=code&step=move1) waits for both replies. **Reserve**, **Pick**, **Place** and **Verify** seek to the four arm callbacks. In **Full file**, choose **Routes** for the binding table, **Step data** for the selected booking or **PyLabRobot** for the ownership change.
-
-Choose **Download .py** and run the following in your download directory with [uv](https://docs.astral.sh/uv/) installed. The first run may download Python and [PyLabRobot 0.2.2](https://pypi.org/project/PyLabRobot/0.2.2/).
-
-```sh
-uv run openrsi.py
-uv run openrsi.py --json
-```
-
-On the public site the [browser projection](workflow/protocol.js) includes every plate and the projected repeat, regardless of the playhead. The [Python replay](workflow/protocol.py) reads the embedded schedule or the `protocol` field in a **Run JSON** download. To use the repository copy, pass the exported file as an argument, for example `uv run functional-units/workflow/protocol.py openrsi-ip-one-384-normal.json`.
-
-The OpenRSI station classes simulate the instruments. PyLabRobot manages the plate and holder objects. Use a fresh export for the `openrsi.sim.v2` schema. The earlier custody-only format lacks the instrument inputs.
-
-| Python class | Work performed in memory |
-| --- | --- |
-| `Dispatcher` | Bind methods from a fixed registry. Check device identity, dependency replies, port and slot availability, and plate ownership. Publish results before simultaneous starts. |
-| `SimEL406`, `SimLiCONiC` | Register the virtual plate and track timed holds in separate waiting slots. |
-| `SimSTAR`, `SimHotel` | Pass labels and plate metadata through each synthetic step and report availability. |
-| `VirtualPF400` | Reserve one arm, move PyLabRobot plates between virtual holders and verify delivery. |
-| `SimPHERAstar`, `SimReview` | Check labels, total synthetic signals and count browser QC outcomes. The browser generates the curves and fits. |
-
-A declined reservation appears at the start of its wait. The affected resource stays reserved until the retry boundary. Each completed step exports an `output` record in the Python JSON log. All primary reviews must complete before the repeat starts.
-
-The five names under **PF400 teach points** identify scene locations. All five physical values are `null`. The incubator and hotel have a separate virtual slot for each plate. The replay rejects unknown endpoints, conflicting arm reservations and occupied destinations. It runs on elapsed simulation time without sleeping. It has no PF400 driver, commissioned poses, liquid-handling commands or device connection.
-
-## How a plate changes hands
-
-The instruments never talk to each other. The agent sends each command to 1 device. A robot can set off while an instrument is still opening, but the agent sends Take, Place, Stow and Close only after every earlier answer is in.
+### How a plate changes hands in the hall tour
 
 | Command | Goes to | Answer |
 | --- | --- | --- |
@@ -101,31 +124,53 @@ The instruments never talk to each other. The agent sends each command to 1 devi
 | Place, Stow | the arm or robot | Clear, On board |
 | Close | the next instrument | Plate in |
 
-Every answer was measured in the simulation at that moment: how far a door is open, how far the fingers are closed, where the plate is. The agent follows fixed rules, with no AI model, and the page plays back its 5 recorded runs.
+The scripted agent sends each command to one simulated device. The scene records an answer from the state of the door, gripper or plate. These handoffs illustrate proposed layouts. Check [software coverage](https://di-omics.github.io/autonomous-lab-instruments/drivers/) separately.
 
-These are proposed layouts in a simulation. They do not establish device compatibility, real plate transfers or experimental results. Check [software coverage](https://di-omics.github.io/autonomous-lab-instruments/drivers/) separately.
+## Source and local builds
 
-## Open locally
+Run commands from the repository root with Node 24. [Tour sources](../tools/workcells/) generate [index.html](index.html) and [scene-data.js](scene-data.js) from the recorded hall and annotations. The [renderer](gl.js), [recording](hall.bin) and [catalog links](layouts.js) are shared with the assay player.
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local copy](http://127.0.0.1:8000/functional-units/). The page needs a browser with WebGL 2 and loads 14 MB.
+| [Workflow source](workflow/) | Purpose |
+| --- | --- |
+| [index.html](workflow/index.html), [style.css](workflow/style.css), [app.js](workflow/app.js) | Player controls, timeline and downloads |
+| [model.js](workflow/model.js), [stations.js](workflow/stations.js), [protocol.js](workflow/protocol.js) | Routes, station lists, scheduling and the serialized simulation plan |
+| [world.js](workflow/world.js), [geometry.js](workflow/geometry.js), [plate-geometry.js](workflow/plate-geometry.js) | Recorded camera views, bench visibility and moving plate geometry |
+| [layouts.js](workflow/layouts.js), [curves.js](workflow/curves.js), [examples.js](workflow/examples.js) | Well records, synthetic signals and fitting |
+| [agent.js](workflow/agent.js), [review.js](workflow/review.js), [panels.js](workflow/panels.js) | Replay proposals, decisions and result panels |
+| [protocol.py](workflow/protocol.py), [inspector.js](workflow/inspector.js), [report.js](workflow/report.js) | Python replay, code navigation and printable HTML |
 
-## Source and checks
-
-[Editable page sources](../tools/workcells/) and [workflow modules](workflow/) are included. The [renderer](gl.js) and [recording](hall.bin) are shared. The build regenerates [index.html](index.html) and [scene-data.js](scene-data.js) from the checked-in recording and annotations. It does not retrace the lab or modify the film. [layouts.js](layouts.js) maps stations to catalog records.
-
-From the repository root, use Node 24. No package installation is needed.
+### Run locally or make an offline copy
 
 ```sh
 node tools/workcells/build.mjs
-node tools/workcells/build.mjs --check
-node tools/workcells/check-handoffs.mjs
-node tools/workcells/check-workflow.mjs --benchmark
+node tools/workcells/build-preview.mjs ./OpenRSI-assays.html
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-The checks cover the five recordings, all 36 combinations of layout, plate count and scenario, and an optional 100,000-curve software benchmark. The benchmark measures synthetic generation and classification on the local CPU. It does not predict laboratory throughput.
+Open the [local assay player](http://127.0.0.1:8000/functional-units/workflow/) or the [five-workcell tour](http://127.0.0.1:8000/functional-units/) in a WebGL 2 browser. Alternatively, open `OpenRSI-assays.html` directly. The offline file includes the workflow, Python source, 3D scene and artwork. It makes no network requests on load. The catalog, film and external links need a connection.
 
-The additional Python check compares all 36 schedules against the browser callback times, dependencies, replies, per-step outputs and virtual plate owners. It exercises both download formats and rejects invalid plans.
+### Render the assay tour
+
+The [video renderer](../tools/workcells/assay-tour.mjs) requires the Playwright package available to Node, Google Chrome, `uv` and FFmpeg with libx264. Put `ffmpeg` on the executable path or set `FFMPEG` to its path. The renderer checks that the input HTML exactly matches the current offline build. It traces Python calls and captures the corresponding player views. Choose a new MP4 path because FFmpeg will preserve an existing file.
 
 ```sh
-uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-protocol.mjs
+node tools/workcells/build-preview.mjs ./OpenRSI-assays.html
+node tools/workcells/assay-tour.mjs ./OpenRSI-assays.html ./assay-tour.mp4
 ```
+
+### Verify the build
+
+```sh
+node tools/workcells/build.mjs --check
+node tools/workcells/check-handoffs.mjs
+node tools/workcells/check-geometry.mjs
+node tools/workcells/check-plates.mjs
+node tools/workcells/check-workflow.mjs
+uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-protocol.mjs
+uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-suite.mjs
+(cd instrument-twins && python3 -BI tools/check_front_page.py)
+```
+
+The checks cover the five recordings, station visibility and lights, both moving plate sizes and well fills. The IP-One tests compare 36 combinations of layout, plate count and scenario. The additional suite compares 324 schedules across the other three assays and checks downloads for all four. Tests compare simulated replies, dependencies, custody, review choices, signals and maps.
+
+For an optional CPU benchmark, run `node tools/workcells/check-workflow.mjs --benchmark`. It generates and classifies 100,000 synthetic curves. It measures software performance only.

@@ -268,3 +268,58 @@ body:has(dialog[open]){overflow:hidden}
 
 #equipment{color:var(--muted);font-size:13px;margin-top:4px}
 @media(max-width:400px){#views button{font-size:11px}}
+
+/* Profile-specific workcell and map. */
+.exports,.wellNav,#volumes,#stations,#still{display:flex;align-items:center}
+.exports{gap:8px}
+#protocol{color:var(--blue)}
+#still{background:linear-gradient(160deg,#f6f9ff,#e6effd);justify-content:center;gap:7px;flex-wrap:wrap;align-content:center;padding:36px 8px}
+#still span{background:#fff;color:#375076;border:1px solid #cbd8f2;border-radius:7px;padding:7px 11px;font-size:13px}
+#stations{justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);gap:4px;padding:7px 6px}
+#stations button{border:0;padding:6px 9px;letter-spacing:-.15px;font-size:12px;color:var(--muted);border-radius:6px}
+#stations button:before{content:"";background:#c4cfe3;width:6px;height:6px;border-radius:50%}
+#stations button.active{background:#eaf1ff;color:var(--blue);font-weight:600}
+#stations button.active:before{background:var(--blue)}
+#volumes{justify-content:space-between;font-size:12px;color:var(--muted);background:var(--wash);border-radius:9px;margin-bottom:12px;padding:10px}
+#volumes strong{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wellNav{gap:15px;font-size:14px}
+#map .wellNav label{display:flex;align-items:center;gap:8px;margin:0}
+#map .wellNav select{margin:0}
+#wells circle[data-index]{cursor:pointer}
+#wells circle[data-index]:hover{stroke:#ed7519;stroke-width:2}
+#wellsCSV{color:var(--blue);font-size:13px}
+@media(max-width:780px){
+  .exports{gap:5px}
+  #protocol,#download{font-size:12px;padding:7px}
+  #stations{gap:3px;padding:6px}
+  #stations button{font-size:11px;gap:4px;padding:5px}
+  #stations button:before{width:4px;height:4px}
+  #still span{font-size:11px;padding:4px}
+}
+@media(max-width:495px){
+  nav span,nav a:not(.brand),#download svg{display:none}
+  #protocol,#download{white-space:nowrap}
+}
+@media(max-width:350px){
+  #protocol,#download{padding:6px;font-size:11px}
+  .brand{font-size:16px}
+  #volumes strong{font-size:12px}
+  #volumes{font-size:11px}
+}
+
+#plateSize{position:absolute;bottom:12px;left:14px;background:#172947de;color:white;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:550}
+.track button.series{height:48%;bottom:0;top:auto}
+.track button.overnight{height:48%;top:0}
+@media(max-width:780px){#plateSize{left:10px;bottom:9px;font-size:11px}}
+
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;color:#64789d;margin-top:4px}
+.flow button{background:#f0f4fc;color:#2f5095;font-size:12px;padding:4px 7px;border:0;border-radius:5px}
+.flow button:hover{background:#dce8ff}
+#goHandler{font:12px ui-monospace,monospace}
+@media(max-width:455px){.flow{gap:3px}.flow button,#goHandler{font-size:11px;padding:4px}}
+
+#ranking button{display:flex;width:100%;justify-content:space-between;background:none;border:0;color:#07655c;padding:4px 6px;font:13px ui-monospace,monospace}
+#ranking button:hover{background:#d9efe9}
+#ranking small{font-size:12px}
+.reviewChoices{display:flex;gap:6px;margin:9px 0}
+.reviewChoices button{font-size:12px;padding:6px 8px;color:var(--blue)}

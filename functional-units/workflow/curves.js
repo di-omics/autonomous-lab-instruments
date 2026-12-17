@@ -48,12 +48,17 @@ export function curves(id,format,parents) {
   })
 }
 
+export function rankedInitial(records) {
+  return records.filter(r=>r.qc==='Pass' && r.window==='Initial' && Number.isFinite(r.mid))
+    .sort((a,b)=>a.mid-b.mid || a.code.localeCompare(b.code))
+}
+
 export function decisions(run,now) {
   const finished = run.plates.filter(p=>p.end<=now)
   const results = finished.flatMap(p=>p.data.map(c=>({...c,plate:p.id})))
   const latest = [...new Map(results.map(r=>[r.code,r])).values()]
   // The new window has a different scale. Never rank its midpoint against the initial one.
-  const ranked = latest.filter(r=>r.qc==='Pass' && r.window==='Initial' && Number.isFinite(r.mid)).sort((a,b)=>a.mid-b.mid || a.code.localeCompare(b.code))
+  const ranked = rankedInitial(latest)
   const stability = now>=run.ready ? ranked.slice(0,3).map(c=>c.code) : []
   return {results,stability,repeat:latest.filter(c=>c.qc==='Repeat').map(c=>c.code),
     review:latest.filter(c=>c.qc==='Review').map(c=>c.code)}

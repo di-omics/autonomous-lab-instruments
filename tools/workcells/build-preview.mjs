@@ -13,7 +13,7 @@ const marker = '<!-- OpenRSI standalone workflow preview -->'
 // Preserve in-file navigation and the user's query string. Only links to the
 // parent pages (including catalog cards created by app.js) require a browser online.
 function navigation(source) {
-  return source.replace(/(["'])((?:\.\.\/){1,2}index\.html)/g,
+  return source.replace('"../assay-tour.mp4"','"'+new URL('../assay-tour.mp4',online).href+'"').replace(/(["'])((?:\.\.\/){1,2}index\.html)/g,
     (_, quote, path) => quote + new URL(path, online).href)
 }
 
@@ -72,9 +72,9 @@ export function buildPreview() {
     '\n<meta name="referrer" content="no-referrer">\n<meta http-equiv="Content-Security-Policy" content="' + policy + '">')
   page = replaceOnce(page, '<link rel="stylesheet" href="style.css">',
     '<style>\n' + text('style.css').replace(/<\/style/gi, '<\\/style') + '\n</style>')
-  for (const file of ['../../favicon.svg', '../../brand-mark.svg', '../stills/wide-1.webp']) {
+  for (const file of ['../../favicon.svg', '../../brand-mark.svg']) {
     page = replaceOnce(page, '"' + file + '"',
-      '"' + uri(file.endsWith('.svg') ? 'image/svg+xml' : 'image/webp', bytes(file)) + '"')
+      '"' + uri('image/svg+xml', bytes(file)) + '"')
   }
   for (const file of ['../layouts.js', '../scene-data.js', '../gl.js']) {
     page = replaceOnce(page, '<script src="' + file + '"></script>',

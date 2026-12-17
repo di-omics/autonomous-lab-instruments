@@ -1,21 +1,30 @@
 // uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-suite.mjs
-// Exercise only the synthetic examples. The original IP-One checks are separate.
+// The original IP-One dispatch checks are in check-protocol.mjs.
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
+import {readFileSync} from 'node:fs'
 import {H} from './recorded.mjs'
 import {schedule,ledger} from '../../functional-units/workflow/model.js'
 import {decisions} from '../../functional-units/workflow/curves.js'
-import {protocol} from '../../functional-units/workflow/protocol.js'
+import {protocol,bundle} from '../../functional-units/workflow/protocol.js'
 import {report} from '../../functional-units/workflow/agent.js'
 
 const jobs=H.shows.cell.jobs
 assert.equal(jobs.length,7)
 const routes={arrestin:[0,1,2,3,4,5],camp:[0,1,4,5],plasma:[6]}
+const reader={ipone:'read',arrestin:'light',camp:'ratio',plasma:'mass'}
+const instruments=workflow=>workflow==='plasma'?['star','lcms']:['el406','stx220','star','hotel','pherastar']
 const codes=rows=>rows.map(r=>r.code)
 const key=s=>s.plate+'.'+s.key
 
 // Classify the original packets independently of the browser's QC labels.
 function packets(plate,plan) {
+  const traces=plan.traces[plate.id]
+  assert.deepEqual(codes(traces),codes(plate.data))
+  for(const [i,t] of traces.entries()) {
+    const raw=t.frames.map(frame=>frame.map(([donor,acceptor])=>({donor,acceptor})))
+    assert.deepEqual(raw,plate.data[i].readings)
+  }
   const samples=plate.data.map(c=>{
     const distinct=new Set(c.readings.map(row=>JSON.stringify(row))).size
     assert.equal(c.readings.length,11)
@@ -80,6 +89,10 @@ function checkPlan(settings) {
   const plan=protocol(run,jobs)
   for(const [field,value] of Object.entries(settings)) assert.equal(plan[field],value)
   assert.equal(plan.simulation,true)
+  assert.deepEqual(plan.summary,[])
+  assert.deepEqual(plan.proposal.shortlist,[])
+  assert.equal(plan.transport,'arm')
+  assert.deepEqual(plan.instruments,instruments(settings.workflow))
   assert(Object.values(plan.teach_points).every(v=>v===null))
   approval(run,plan)
   const events=run.plates.flatMap(p=>p.events)
@@ -125,24 +138,37 @@ function checkPlan(settings) {
     bookings.sort((a,b)=>a.start-b.start)
     for(let i=1;i<bookings.length;i++) assert(bookings[i-1].end<=bookings[i].start,'Conflict on '+resource)
   }
-  return plan
+  const plotted=Object.fromEntries(run.plates.map(p=>[p.id,p.data.map(c=>c.values)]))
+  return {plan,plotted}
 }
 
-const plans=[]
+const cases=[]
 for(const workflow of ['arrestin','camp','plasma']) for(const format of ['96','384','quad'])
   for(const count of [1,2,3,4]) for(const scenario of ['normal','delay','retry'])
     for(const revision of ['pending','approved','declined'])
-      plans.push(checkPlan({workflow,format,count,scenario,revision}))
-assert.equal(plans.length,324)
+      cases.push(JSON.stringify(checkPlan({workflow,format,count,scenario,revision})))
+assert.equal(cases.length,324)
 
 // Stream the plans on stdin. Compare the Python dispatch records in memory
 // so no run data or device connection is needed for this test.
 const cwd=new URL('../../functional-units/workflow/',import.meta.url)
 const summary=execFileSync('python3',['-B','-c',`
 import copy, json, sys
-from protocol import replay
+from protocol import Dispatcher, replay
 
-def check(plan):
+def check(plan, plotted):
+    dispatcher = Dispatcher(plan)
+    devices = {handler.__self__.device for handler in dispatcher.routes.values()}
+    assert devices == set(plan["instruments"]) | {"arm", "qc"}
+    for plate, counts in dispatcher.cell.reconciliation.items():
+        copies = 4 if plan["format"] == "quad" else 1
+        capacity = 96 if plan["format"] == "96" else 384
+        n = len(plan["samples"][plate]) * copies
+        assert counts["capacity"] == counts["rows"] * counts["columns"] == capacity
+        assert counts["copies"] == copies
+        assert counts["occupied"] == n * 11 and counts["reserved"] == n
+        assert counts["unused"] == capacity - 12 * n
+        assert counts["total_uL"] == counts["occupied"] * counts["volume_uL"] == 110 * n
     steps = {(s["plate"], s["key"]): s for s in plan["steps"]}
     done, active = set(), set()
     last = -1
@@ -162,6 +188,13 @@ def check(plan):
             assert row["at"] == step["end"]
             active.remove(pair)
             done.add(pair)
+            if step["key"] in ("light", "ratio", "mass"):
+                plate = row["plate"]
+                traces = row["output"]["traces"]
+                assert row["output"]["channels"] == ["reference", "signal"]
+                assert [t["values"] for t in traces] == plotted[plate]
+                assert [t["qc"] for t in traces] == [r["qc"] for r in plan["samples"][plate]]
+                assert [dict(code=t["code"], frames=t["frames"]) for t in traces] == plan["traces"][plate]
             if step["key"] == "qc":
                 samples = plan["samples"][row["plate"]]
                 counts = {k: sum(s["qc"] == k for s in samples) for k in ("Pass", "Repeat", "Review")}
@@ -181,23 +214,88 @@ def reject(plan):
         return
     raise AssertionError("Invalid simulation accepted")
 
-plans = json.load(sys.stdin)
-for plan in plans:
-    check(plan)
-for workflow in ("arrestin", "camp", "plasma"):
-    p = next(s for s in plans if s["workflow"] == workflow and s["revision"] == "approved")
+approved = {}
+for count, line in enumerate(sys.stdin, 1):
+    case = json.loads(line)
+    plan = case["plan"]
+    check(plan, case["plotted"])
+    if plan["revision"] == "approved":
+        approved.setdefault(plan["workflow"], plan)
+assert len(approved) == 3
+for p in approved.values():
+    reject(dict(p, summary=[p["samples"]["P01"][0]]))
+    reject(dict(p, proposal=dict(p["proposal"], shortlist=[p["proposal"]["pass"][0]])))
     altered = copy.deepcopy(p)
     altered["proposal"]["changes"][0]["frames"] = [1]
     reject(altered)
     altered = copy.deepcopy(p)
     altered["frame_ids"][p["proposal"]["replay"][0]] = list(range(1, 12))
     reject(altered)
+    altered = copy.deepcopy(p)
+    altered["traces"]["P01"][0]["frames"][0][0][1] += 1
+    reject(altered)
+    altered = copy.deepcopy(p)
+    altered["traces"]["P01"][0]["frames"].pop()
+    reject(altered)
+    altered = copy.deepcopy(p)
+    altered["traces"]["P01"][0]["frames"][0].append([1, 1])
+    reject(altered)
+    altered = copy.deepcopy(p)
+    altered["layouts"]["P01"]["wells"][0]["source"] = "Unexpected"
+    reject(altered)
+    altered = copy.deepcopy(p)
+    altered["layouts"]["R01"]["wells"][-1].update(index=95, well="H12")
+    reject(altered)
+    # Swapping frames preserves channel totals and uniqueness, but the agent
+    # only approved rebuilding the duplicated frame.
+    altered = copy.deepcopy(p)
+    frames = altered["traces"]["R01"][0]["frames"]
+    frames[0], frames[1] = frames[1], frames[0]
+    reject(altered)
+    reject(dict(p, instruments=p["instruments"][:-1]))
+    reject(dict(p, instruments=p["instruments"] + ["unknown"]))
+    reject(dict(p, transport="unknown"))
     reject(dict(p, simulation=False))
     reject(dict(p, revision="pending"))
     reject(dict(p, revision="declined"))
     points = p["teach_points"].copy()
     points[next(iter(points))] = "unknown"
     reject(dict(p, teach_points=points))
-print(len(plans), "synthetic schedules matched Python dispatch, approvals, QC, identity and replies.")
-`],{cwd,encoding:'utf8',input:JSON.stringify(plans)})
+print(count, "synthetic schedules matched Python stations, dispatch, frames, approvals, QC, identity and replies.")
+`],{cwd,encoding:'utf8',input:cases.join('\n')})
 console.log(summary.trim())
+
+// Exercise the downloaded script, including IP-One, with all four copies.
+const source=readFileSync(new URL('protocol.py',cwd),'utf8')
+for(const [workflow,step] of Object.entries(reader)) {
+  const run=schedule({workflow,format:'quad',count:4,scenario:'delay',revision:'approved'},jobs)
+  const plan=protocol(run,jobs)
+  const script=bundle(source,plan)
+  const lines=script.split('\n').map(l=>l.trim())
+  for(const s of plan.steps) {
+    const block=JSON.stringify(s,null,2).split('\n').map(l=>l.trim())
+    const start=lines.findIndex((l,i)=>l===block[1]&&lines[i+1]===block[2])-1
+    assert(start>0,'Inspector must find '+key(s))
+    assert.deepEqual(lines.slice(start,start+block.length-1),block.slice(0,-1))
+  }
+  const input=JSON.parse(script.split("EMBEDDED = r'''")[1].split("'''")[0])
+  assert.deepEqual(input,plan)
+  for(const plate of run.plates) for(const row of plan.samples[plate.id])
+    assert(lines.some(l=>l.startsWith(JSON.stringify(row))))
+  const signals=JSON.parse(execFileSync('python3',['-B','-','--signals'],{cwd,encoding:'utf8',input:script}))
+  const maps=JSON.parse(execFileSync('python3',['-B','-','--maps'],{cwd,encoding:'utf8',input:script}))
+  assert.deepEqual([maps.simulation,maps.workflow,maps.format],[true,workflow,'quad'])
+  assert.deepEqual(maps.layouts,plan.layouts)
+  assert.deepEqual(Object.keys(signals).sort(),run.plates.map(p=>p.id).sort())
+  for(const plate of run.plates) {
+    const n=plate.data.length*4
+    assert.deepEqual(maps.reconciliation[plate.id],{rows:16,columns:24,capacity:384,copies:4,
+      occupied:n*11,reserved:n,unused:384-n*12,volume_uL:10,total_uL:n*110})
+    const event=plate.events.find(e=>e.key===step)
+    const channels=workflow==='ipone'?['donor','acceptor']:['reference','signal']
+    const traces=plate.data.map(c=>({code:c.code,values:c.values,qc:c.qc,
+      frames:c.readings.map(row=>row.map(r=>[r.donor,r.acceptor]))}))
+    assert.deepEqual(signals[plate.id],{device:event.station,at:event.end,step,channels,traces})
+  }
+}
+console.log('All four downloaded scripts reproduced browser values, per-copy signals and reconciled maps.')

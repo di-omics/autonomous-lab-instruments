@@ -50,6 +50,7 @@ export function reviewPanel(clock,observe,decide){
     dl.replaceChildren()
     for(const [term,value] of [
       ['Policy',rule],['Primary',pass.length+' pass · '+replay.length+' repeat · '+hold.length+' review'],
+      ...(run.proposal.shortlist.length?[['Initial shortlist',run.proposal.shortlist.map(c=>c.code+' · '+c.midpoint.toFixed(2)).join(' / ')]]:[]),
       ['Replay IDs',replay.join(' · ')],['Hold IDs',hold.join(' · ')],
       ['Schedule',reservation?reservation.reply+' · '+reservation.seconds+' s wait':'No declined reservation'],
       ['Decision',status.events.map(e=>clock(e.at)+' '+e.event).join(' → ')],
