@@ -143,7 +143,9 @@ function play(){
 function tick(t) {
   if (!playing) return
   const until=plate.repeat?run.end:run.ready
-  now=Math.min(until,scale.time(scale.pos(now)+Math.min(.15,(t-lastTime)/1000)*speed))
+  // The first animation timestamp can predate the click that began playback.
+  const delta=Math.max(0,Math.min(.15,(t-lastTime)/1000))
+  now=Math.max(now,Math.min(until,scale.time(scale.pos(now)+delta*speed)))
   lastTime=t
   if (now>=until-.0001) return complete(until)
   if (now>=plate.end) selectPlate(run.plates.find(p=>p.end>now))
