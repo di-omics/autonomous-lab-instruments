@@ -22,9 +22,12 @@ for (const { id } of units) {
 }
 
 // The workflow follows the assay plate to the reader. The seventh transfer is a separate plate.
-const jobs = shows.cell.jobs.slice(0, 6);
-if (jobs.length !== 6 || jobs.some(job => job.plate !== jobs[0].plate) || jobs[5].to !== 'pherastar.plate') {
+const jobs = shows.cell.jobs;
+if (jobs.length !== 7 || jobs.slice(0,6).some(job => job.plate !== jobs[0].plate) || jobs[5].to !== 'pherastar.plate') {
   throw new Error('Expected six recorded handoffs of the same plate to the reader');
+}
+if (jobs[6].plate === jobs[0].plate || jobs[6].from !== 'star.F4' || jobs[6].to !== 'lcms.plate') {
+  throw new Error('Expected a separate LC-MS recording for the plasma preview');
 }
 const scene = { version, boxes, see: cell, jobs };
 const fields = {

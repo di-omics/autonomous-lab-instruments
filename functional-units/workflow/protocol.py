@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pylabrobot==0.2.2"]
 # ///
-"""OpenRSI instrument simulation. Run with uv run openrsi.py [run.json] [--json].
+"""OpenRSI v3 workcell simulation. Run with uv run openrsi.py [run.json] [--json].
 
 PyLabRobot owns the virtual plate tree. The station classes below are OpenRSI
 simulators. They process fictional records on a virtual clock. They do not
@@ -128,6 +128,13 @@ class SimLiCONiC(Station):
         })
 
 
+    def reporter_window(self, step):
+        labels = self.result(step, "attach")["labels"]
+        return Reply("Window complete", {
+            "labels": labels, "until": step.end
+        })
+
+
 class SimSTAR(Station):
     device = "star"
 
@@ -167,6 +174,36 @@ class SimSTAR(Station):
         })
 
 
+    def join_labels(self, step):
+        labels = self.result(step, "series")["labels"]
+        return Reply("Labels matched", {"labels": labels})
+
+    def bind_reporter(self, step):
+        labels = self.result(step, "window")["labels"]
+        return Reply("Reporter linked", {
+            "labels": labels, "signal": "light"
+        })
+
+    def pair_channels(self, step):
+        labels = self.result(step, "attach")["labels"]
+        return Reply("Channels paired", {
+            "labels": labels, "signal": "ratio"
+        })
+
+    def register_trace_plate(self, step):
+        plate = Plate(step.plate, 1, 1, 1, ordered_items={})
+        slot = self.cell.slot(step.source, step.plate)
+        require(slot.resource is None, "Start occupied")
+        slot.resource = plate
+        self.cell.plates[step.plate] = plate
+        return Reply("Plate ready", {"id": plate.name})
+
+    def index_frames(self, step):
+        rows = self.cell.samples[step.plate]
+        labels = [r["code"] for r in rows]
+        return Reply("Frames indexed", {"labels": labels})
+
+
 class SimHotel(Station):
     device = "hotel"
 
@@ -175,6 +212,12 @@ class SimHotel(Station):
         return Reply("Hold complete", {
             **record, "available_at": step.end
         })
+
+
+    def queue_reader(self, step):
+        previous = "reporter" if step.plate + ".reporter" in self.cell.results else "pair"
+        record = self.result(step, previous)
+        return Reply("Reader queue ready", record)
 
 
 class SimPHERAstar(Station):
@@ -193,6 +236,40 @@ class SimPHERAstar(Station):
         totals = {k: sum(r[k] for r in rows)
                   for k in record["channels"]}
         return Reply("Read complete", totals)
+
+
+    def read_light(self, step):
+        record = self.result(step, "park")
+        require(record["signal"] == "light", "Expected light")
+        rows = self.cell.samples[step.plate]
+        values = [row["acceptor"] for row in rows]
+        return Reply("Signal complete", {"light": values})
+
+    def read_ratio(self, step):
+        record = self.result(step, "park")
+        require(record["signal"] == "ratio", "Expected pair")
+        rows = self.cell.samples[step.plate]
+        ratios = [r["acceptor"] / r["donor"] for r in rows]
+        return Reply("Signal complete", {"ratios": ratios})
+
+
+class SimLCMS(Station):
+    device = "lcms"
+
+    def decline_queue(self, step):
+        wait = {"retry_at": step.end, "reason": "busy"}
+        return Reply("LC-MS unavailable", wait, declined=True)
+
+    def decline_slot(self, step):
+        wait = {"retry_at": step.end, "reason": "occupied"}
+        return Reply("LC-MS unavailable", wait, declined=True)
+
+    def read_traces(self, step):
+        labels = self.result(step, "frames")["labels"]
+        rows = self.cell.samples[step.plate]
+        data = {r["code"]: r["acceptor"] for r in rows}
+        require(list(data) == labels, "Trace ID mismatch")
+        return Reply("Trace complete", data)
 
 
 class SimReview(Station):
@@ -244,11 +321,62 @@ class VirtualPF400(Station):
         self.pending = None
 
 
+class ReviewAgent:
+    """A bounded rule for synthetic records, with one optional follow-up plate."""
+
+    def __init__(self, plan):
+        self.plan = plan
+        self.decision = None
+
+    def propose(self, records):
+        replay = [r["code"] for r in records if r["qc"] == "Repeat"]
+        hold = [r["code"] for r in records if r["qc"] == "Review"]
+        return {"replay": replay, "hold": hold}
+
+    def assess(self, cell):
+        names = [f"P0{i+1}" for i in range(self.plan["count"])]
+        if not all(p + ".qc" in cell.results for p in names):
+            return
+        records = [r for p in names for r in cell.samples[p]]
+        proposal = self.propose(records)
+        packet = self.plan["proposal"]
+        for key, codes in proposal.items():
+            require(codes == packet[key], "Review disagrees with primary data")
+        changes = packet["changes"]
+        require([c["code"] for c in changes] == proposal["replay"], "Unexpected revision")
+        if self.plan["workflow"] == "ipone":
+            require(all(c["change"] == "alternate-window" for c in changes), "Wrong review rule")
+        else:
+            self.check_frames(records, changes)
+        self.decision = {**proposal, "changes": changes, "status": self.plan["revision"]}
+
+    def check_frames(self, records, changes):
+        expected = []
+        for row in records:
+            code = row["code"]
+            ids = self.plan["frame_ids"][code]
+            require(len(ids) == 11, "Incomplete trace")
+            repeats = [i for i, k in enumerate(ids, 1) if k != i]
+            label = "Review" if len(set(ids)) == 1 else "Repeat" if repeats else "Pass"
+            require(row["qc"] == label, "Frame evidence contradicts QC")
+            if label == "Repeat":
+                expected.append(dict(code=code, change="rebuild-frame", frames=repeats))
+        require(expected == changes, "Unexpected repair plan")
+
+    def authorize(self, rows):
+        require(self.decision is not None, "Reviews pending")
+        status = self.decision["status"]
+        require(status in ("approved", "projected"), "Replay deferred")
+        actual = [row["code"] for row in rows]
+        require(actual == self.decision["replay"], "Unexpected replay IDs")
+
+
 class Dispatcher:
     """Run the booked calls, then publish their results at completion."""
 
-    def __init__(self, samples):
-        self.cell = Cell(samples)
+    def __init__(self, plan):
+        self.cell = Cell(plan["samples"])
+        self.agent = ReviewAgent(plan)
         self.arm = VirtualPF400(self.cell)
         self.routes = self.bind_routes()
         self.pending = {}
@@ -261,6 +389,7 @@ class Dispatcher:
         star = SimSTAR(self.cell)
         hotel = SimHotel(self.cell)
         reader = SimPHERAstar(self.cell)
+        lcms = SimLCMS(self.cell)
         qc = SimReview(self.cell)
         return {
             "seed": el406.register_plate,
@@ -275,8 +404,20 @@ class Dispatcher:
             "dark": hotel.protected_hold,
             "busy": reader.reader_busy,
             "read": reader.read_signals,
+            "window": incubator.reporter_window,
+            "attach": star.join_labels,
+            "reporter": star.bind_reporter,
+            "pair": star.pair_channels,
+            "park": hotel.queue_reader,
+            "light": reader.read_light,
+            "ratio": reader.read_ratio,
+            "accession": star.register_trace_plate,
+            "frames": star.index_frames,
+            "msblocked": lcms.decline_slot,
+            "msbusy": lcms.decline_queue,
+            "mass": lcms.read_traces,
             "qc": qc.review,
-            **{f"move{i}": self.arm.dispatch for i in range(6)}
+            **{f"move{i}": self.arm.dispatch for i in range(7)}
         }
 
     def start(self, step):
@@ -297,18 +438,10 @@ class Dispatcher:
             require(ref in self.cell.results, "Waiting for " + ref)
         for key in step.locks:
             require(key not in self.locks, "Busy resource " + key)
-        if step.key != "seed":
+        if step.key not in ("seed", "accession"):
             self.cell.current(step)
         elif step.plate == "R01":
-            self.check_repeat(step)
-
-    def check_repeat(self, step):
-        expected = sum(self.cell.results[ref].data["Repeat"] for ref in step.after)
-        samples = self.cell.samples
-        codes = [r["code"] for name in sorted(samples) if name != "R01"
-                 for r in samples[name] if r["qc"] == "Repeat"]
-        require(len(codes) == expected and codes == [r["code"] for r in samples["R01"]],
-                "Repeat labels disagree with primary reviews")
+            self.agent.authorize(self.cell.samples["R01"])
 
     def finish(self, step):
         reply = self.pending.pop(step.ref)
@@ -317,6 +450,8 @@ class Dispatcher:
         for key in step.locks:
             del self.locks[key]
         self.cell.results[step.ref] = reply
+        if step.key == "qc" and step.plate != "R01":
+            self.agent.assess(self.cell)
         return reply
 
     def run(self, events):
@@ -352,32 +487,50 @@ KEYS = ("seed move0 overnight series move1 wash buffer dose move2 stim "
         "move3 detect move4 dark move5 read qc").split()
 
 
+PROFILES = {
+    "ipone": (KEYS, ROUTE),
+    "arrestin": ("seed move0 overnight series move1 attach move2 window "
+                 "move3 reporter move4 park move5 light qc".split(), ROUTE),
+    "camp": ("seed move0 overnight series move1 attach pair move4 park move5 ratio qc".split(),
+             ROUTE[:3] + ROUTE[-2:]),
+    "plasma": ("accession frames move6 mass qc".split(), ("star.F4", "lcms.plate")),
+}
+
+
 def resources(step):
     if step.target:
         return ["arm", step.source.split(".")[0], step.target.split(".")[0]]
     incubator = "incubator-" + step.plate
     hotel = "hotel-" + step.plate
-    return {"overnight": [incubator], "stim": [incubator], "dark": [hotel],
+    if step.key in ("msbusy", "msblocked"):
+        return ["star", "lcms"]
+    return {"window": [incubator], "park": [hotel], "overnight": [incubator], "stim": [incubator], "dark": [hotel],
             "blocked": [incubator, "star"], "busy": [hotel, "pherastar"],
             "qc": []}.get(step.key, [step.device])
 
 
 def bookings(plan):
-    require(plan["schema"] == "openrsi.sim.v2" and plan["simulation"] is True,
+    require(plan["schema"] == "openrsi.sim.v3" and plan["simulation"] is True,
             "Download a current synthetic Run JSON from the workflow page")
-    require(plan["teach_points"] == dict.fromkeys(ROUTE),
-            "Expected the five virtual locations with null teach points")
+    require(plan["workflow"] in PROFILES, "Unknown workflow")
+    allowed = ("pending", "approved", "declined")
+    if plan["workflow"] == "ipone":
+        allowed += ("projected",)
+    require(plan["revision"] in allowed, "Invalid review state")
+    require(plan["teach_points"] == dict.fromkeys(PROFILES[plan["workflow"]][1]),
+            "Expected only the virtual locations with null teach points")
     require(plan["scenario"] in ("normal", "retry", "delay"), "Unknown scenario")
     require(plan["format"] in ("96", "384", "quad"), "Invalid plate format")
     require(type(plan["count"]) is int and plan["count"] in range(1, 5), "Invalid plate count")
     plates = {f"P0{i+1}": [] for i in range(plan["count"])}
-    plates["R01"] = []
+    if plan["revision"] in ("approved", "projected"):
+        plates["R01"] = []
     require(plan["samples"].keys() == plates.keys(), "Unexpected sample set")
     for rows in plan["samples"].values():
         require(0 < len(rows) <= 32, "Invalid sample count")
         for row in rows:
             require(row["qc"] in ("Pass", "Repeat", "Review"), "Unknown QC label")
-            require(all(type(row[k]) is int and row[k] >= 0 for k in ("donor", "acceptor")),
+            require(all(type(row[k]) is int and row[k] > 0 for k in ("donor", "acceptor")),
                     "Invalid synthetic signal")
     for row in plan["steps"]:
         step = Step(**row)
@@ -386,16 +539,17 @@ def bookings(plan):
             clocks.extend((step.take, step.place, step.verify))
         require(all(type(t) in (int, float) and isfinite(t) for t in clocks),
                 "Expected numeric times")
+        require(step.plate in plates, "Unexpected plate or missing review")
         plates[step.plate].append(step)
     return plates
 
 
-def validate_plate(steps, keys, reviews):
+def validate_plate(steps, keys, reviews, route):
     require([s.key for s in steps] == keys, "Unexpected protocol order")
     index = 0
     for i, step in enumerate(steps):
         require(0 <= step.start < step.end, "Invalid clock")
-        require(step.source == ROUTE[index], "Unexpected virtual source")
+        require(step.source == route[index], "Unexpected virtual source")
         if not i:
             require(step.start >= max((s.end for s in reviews), default=0), "Early repeat")
             before = reviews
@@ -410,7 +564,7 @@ def validate_plate(steps, keys, reviews):
         require(step.after == [s.ref for s in before], "Missing or unexpected dependency")
         if step.key.startswith("move"):
             index += 1
-            require(step.target == ROUTE[index], "Unexpected destination")
+            require(step.target == route[index], "Unexpected destination")
             require(step.start < step.take < step.place < step.verify < step.end,
                     "Invalid transfer clock")
         else:
@@ -423,14 +577,18 @@ def timeline(plan):
     plates = bookings(plan)
     events = []
     for plate_id, steps in plates.items():
-        keys = KEYS.copy()
-        if plate_id == "P01":
+        profile, route = PROFILES[plan["workflow"]]
+        keys = profile.copy()
+        if plate_id == "P01" and plan["workflow"] == "plasma":
+            if plan["scenario"] != "normal":
+                keys.insert(keys.index("move6"), "msbusy" if plan["scenario"] == "delay" else "msblocked")
+        elif plate_id == "P01":
             if plan["scenario"] == "retry":
                 keys.insert(keys.index("move1"), "blocked")
             if plan["scenario"] == "delay":
                 keys.insert(keys.index("move5"), "busy")
         reviews = [p[-1] for name, p in plates.items() if name != "R01"] if plate_id == "R01" else []
-        validate_plate(steps, keys, reviews)
+        validate_plate(steps, keys, reviews, route)
         for step in steps:
             events.append((step.start, "start", step))
             if step.target:
@@ -446,26 +604,34 @@ def timeline(plan):
     return sorted(events, key=priority)
 
 
-def replay(plan):
+def simulate(plan):
     events = timeline(plan)
-    return Dispatcher(plan["samples"]).run(events)
+    dispatcher = Dispatcher(plan)
+    history = dispatcher.run(events)
+    return history, dispatcher.agent.decision
+
+
+def replay(plan):
+    return simulate(plan)[0]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="?", type=Path, help="Optional Run JSON export")
-    parser.add_argument("--json", action="store_true", help="Emit the dispatch log with outputs")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--decision", action="store_true", help="Emit the review packet")
+    output.add_argument("--json", action="store_true", help="Emit the dispatch log with outputs")
     args = parser.parse_args()
     if not args.run and not EMBEDDED:
         parser.error("Supply Run JSON or download the bundled Python file from Code.")
     try:
         data = json.loads(args.run.read_text(encoding="utf-8") if args.run else EMBEDDED)
         require(data["simulation"] is True, "Only synthetic runs are supported")
-        history = replay(data.get("protocol", data))
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
+        history, decision = simulate(data.get("protocol", data))
+    except (OSError, ZeroDivisionError, ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
         parser.error(str(exc))
-    if args.json:
-        print(json.dumps(history))
+    if args.json or args.decision:
+        print(json.dumps(decision if args.decision else history))
         return
     print("SIMULATION ONLY    elapsed seconds, station calls and virtual ownership")
     for row in history:
@@ -473,6 +639,7 @@ def main():
               row["reply"] or "")
     moves = sum(row["action"] == "verify" for row in history)
     print(f"{moves} virtual deliveries verified. No device connections.")
+    print("Review", decision["status"], "· replay", len(decision["replay"]), "· hold", len(decision["hold"]))
 
 
 # The website fills this field with the selected schedule and synthetic inputs.

@@ -240,3 +240,31 @@ body:has(dialog[open]){overflow:hidden}
 #queue button[aria-current]{color:var(--blue);background:#edf3ff}
 .jumpbar{flex-wrap:wrap}
 @media(max-width:400px){#dispatchInfo{gap:5px 8px}}
+
+/* Local workflow review */
+#profiles{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:19px}
+#profiles button{border-color:transparent;background:none;color:var(--muted);font-weight:550}
+#profiles button:hover{background:#f0f4fb}
+#profiles button[aria-pressed=true]{background:#e6eeff;color:#1449cf}
+.setup{padding:20px 0}
+#agent{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 25px;background:#f1f6ff;border:1px solid #d5e2ff;border-radius:16px;padding:17px 23px;margin-top:18px}
+#agent h2{font-size:19px;margin:4px 0}
+#agentInfo{font-size:13px;color:#425474}
+#agentActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#agentActions button{margin:0;min-height:38px}
+#evidence{grid-column:1/-1}
+#evidenceData{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-bottom:0}
+#evidenceData dt{font-weight:600}
+#evidenceData dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:780px){
+  #profiles{display:grid;grid-template-columns:repeat(4,auto);gap:2px;padding-top:15px}
+  #profiles button{font-size:12px;line-height:1.15;padding:8px 3px}
+  #agent{grid-template-columns:1fr;padding:15px;margin-top:12px;gap:10px}
+  #agentActions button{font-size:13px}
+  #agentActions:empty{display:none}
+  #evidenceData{gap:6px 10px;font-size:12px}
+}
+@media(max-width:350px){#profiles button{font-size:11px}}
+
+#equipment{color:var(--muted);font-size:13px;margin-top:4px}
+@media(max-width:400px){#views button{font-size:11px}}

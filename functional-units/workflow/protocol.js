@@ -3,21 +3,30 @@ const handlers={
   seed:'register_plate', overnight:'overnight_hold', series:'prepare_series',
   blocked:'decline_nest', wash:'exchange_media', buffer:'record_buffer',
   dose:'map_series', stim:'stimulation_hold', detect:'mark_detection',
+  window:'reporter_window', attach:'join_labels', reporter:'bind_reporter',
+  pair:'pair_channels', park:'queue_reader', light:'read_light', ratio:'read_ratio',
+  accession:'register_trace_plate', frames:'index_frames', mass:'read_traces',
+  msbusy:'decline_queue', msblocked:'decline_slot',
   dark:'protected_hold', busy:'reader_busy', read:'read_signals', qc:'review'
 }
 
 export const ref=s=>s.plate+'.'+s.key
 export function protocol(run,jobs) {
-  const points=new Set(), samples={}
+  const points=new Set(), samples={}, frameIds={}
   const reviews=run.plates.filter(p=>!p.repeat).map(p=>p.id+'.qc')
   const steps=run.plates.flatMap(p=>{
     // Compact, fictional inputs for the simulated reader and review.
     samples[p.id]=p.data.map(c=>{
+      if(run.workflow!=='ipone' && !p.repeat) {
+        // Each packet is identified by the index of its first appearance.
+        const packets=c.readings.map(row=>JSON.stringify(row))
+        frameIds[c.code]=packets.map(item=>packets.indexOf(item)+1)
+      }
       const readings=c.readings.flat()
       const sum=channel=>readings.reduce((n,r)=>n+r[channel],0)
       return {code:c.code,donor:sum('donor'),acceptor:sum('acceptor'),qc:c.qc}
     })
-    let holder=jobs[0].from
+    let holder=jobs[p.events.find(e=>e.from).job].from
     return p.events.map((e,i)=>{
       // The parallel series and hold both depend on the first delivery.
       // Their shared end time is a join, including before a declined reservation.
@@ -37,12 +46,12 @@ export function protocol(run,jobs) {
         verify:elapsed((clear-e.clip[0])/(e.clip[1]-e.clip[0]))}
     })
   })
-  return {schema:'openrsi.sim.v2',simulation:true,format:run.format,count:run.count,scenario:run.scenario,
-    teach_points:Object.fromEntries([...points].map(name=>[name,null])),steps,samples}
+  return {schema:'openrsi.sim.v3',simulation:true,workflow:run.workflow,revision:run.revision,format:run.format,count:run.count,scenario:run.scenario,
+    proposal:run.proposal,frame_ids:frameIds,teach_points:Object.fromEntries([...points].map(name=>[name,null])),steps,samples}
 }
 
-export const recipient=e=>e.key==='busy'?'pherastar':e.key==='blocked'?'star':e.station
-export const declined=s=>s.key==='blocked'||s.key==='busy'
+export const recipient=e=>['msblocked','msbusy'].includes(e.key)?'lcms':e.key==='busy'?'pherastar':e.key==='blocked'?'star':e.station
+export const declined=s=>['blocked','busy','msblocked','msbusy'].includes(s.key)
 
 export function calls(step){
   const first={at:step.start,method:step.action}

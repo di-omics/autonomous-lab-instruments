@@ -4,6 +4,7 @@ const views = {
   seed:[-1.02,1.42,-0.12,-1.66,0.92,-1.25,37],
   stx220:[-2.52,1.92,0.45,-2.4,1.03,-1.22,48],
   hotel:[0.55,1.58,0.06,1.1,1.1,-1.28,39],
+  lcms:[1.47,1.87,-.72,1.95,1.18,-1.23,41],
   pherastar:[0.4,1.55,0.14,1.44,1.01,-1.38,40],
   series:[-0.9,1.5,-0.95,-0.49,0.93,-1.46,41],
   star:[0.06,1.39,-0.885,-0.31,0.93,-1.37,54],
@@ -27,7 +28,7 @@ export function world(canvas,toggle,note) {
     protocol.pose(frame,poses)
     protocol.fill(frame)
     writeNodes(hall,poses)
-    let view = views[e.key] || views[e.station] || views.pherastar
+    let view = views[e.key] || views[e.station] || views[e.camera] || views.pherastar
     if (e.from) {
       const {pick,set}=sceneData.see[e.job]
       const job=sceneData.jobs[e.job]

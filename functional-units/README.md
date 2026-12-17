@@ -16,7 +16,30 @@ Pick a study and watch its protocol run in 3D. 1 scripted agent runs the whole w
 | [Sequencing](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#seq) | Perturbation genomics | Hamilton STAR, PHERAstar FSX, AVITI, NextSeq 2000 | 8 |
 | [Flow cytometry](https://di-omics.github.io/autonomous-lab-instruments/functional-units/#flow) | Directed differentiation | Hamilton STAR, VSpin, SH800S, CytoFLEX | 8 |
 
-## IP-One workflow
+## Local workcell preview
+
+This branch is for review only. It has no deployment target. Keep it separate from the public IP-One site. The three new workflows are candidates for a later OpenRSI v3 port.
+
+| Study | Recorded equipment represented | Synthetic records |
+| --- | --- | --- |
+| β-arrestin | EL406, STX220, Hamilton STAR, hotel and PHERAstar FSX | Relative light frames with a separate reporter wait |
+| cAMP | The same instruments with a shorter recorded path | Paired reference and signal frames |
+| Plasma stability | Hamilton STAR F4 and the LC-MS view linked to the Agilent 6470B catalog entry | Declining fictional signal across frame indices |
+
+These are demonstrations of scheduling and data review. The timings are arbitrary. No instrument is qualified here, and none of the examples supplies a physical assay method.
+
+Build a private, self-contained HTML file with Node 24. It embeds the Python source, compressed hall, artwork and modules. It makes no network requests on load. The optional catalog links are online. The Python download needs its dependency the first time it runs.
+
+```sh
+node tools/workcells/build-preview.mjs /path/to/OpenRSI-v3.html
+uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-suite.mjs
+```
+
+Open the file in a modern browser. Choose a study and **Inspect at QC**. The [review agent](workflow/agent.js) groups the completed records and proposes replaying only the flagged series. In the new examples it identifies duplicate frame IDs and excludes frozen traces. The IP-One example uses the existing synthetic fit classification. **Decline** preserves the primary run without adding a plate. **Approve & simulate** books R01 after every primary review and keeps its original trace IDs. **Results** compares the originals and the replay. The agent is a local rule, with no model call or hardware access. Switching profiles or changing settings resets the decision.
+
+**Code → Agent** opens the Python review policy. The preview uses schema `openrsi.sim.v3`. Download the script for the selected decision state and use `uv run openrsi.py --decision` to inspect its review packet. The browser generates the signals. Python checks the plan against the simulated evidence. The separate public demo described below uses v2 and includes a projected repeat.
+
+## Public IP-One workflow
 
 [Open the scheduled workflow](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/). Choose a layout and one to four primary plates, then press **Play**. Click a step or a schedule bar to seek. **Skip to QC** advances to the initial results. **Run repeats** follows the repeat plate. **Run JSON** exports the complete synthetic projection, including future events, source mappings, timed replies, readings and decisions.
 
@@ -47,7 +70,7 @@ uv run openrsi.py
 uv run openrsi.py --json
 ```
 
-The [browser projection](workflow/protocol.js) includes every plate and the projected repeat, regardless of the playhead. The [Python replay](workflow/protocol.py) reads the embedded schedule or the `protocol` field in a **Run JSON** download. To use the repository copy, pass the exported file as an argument, for example `uv run functional-units/workflow/protocol.py openrsi-ip-one-384-normal.json`.
+On the public site the [browser projection](workflow/protocol.js) includes every plate and the projected repeat, regardless of the playhead. The [Python replay](workflow/protocol.py) reads the embedded schedule or the `protocol` field in a **Run JSON** download. To use the repository copy, pass the exported file as an argument, for example `uv run functional-units/workflow/protocol.py openrsi-ip-one-384-normal.json`.
 
 The OpenRSI station classes simulate the instruments. PyLabRobot manages the plate and holder objects. Use a fresh export for the `openrsi.sim.v2` schema. The earlier custody-only format lacks the instrument inputs.
 

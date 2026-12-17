@@ -1,4 +1,6 @@
-import {schedule,state,names,ledger} from './model.js'
+import {schedule,state,names,ledger,workflows} from './model.js'
+import {report} from './agent.js'
+import {reviewPanel} from './review.js'
 import {mapping,decisions} from './curves.js'
 import {plateMap,showResults} from './panels.js'
 import {world} from './world.js'
@@ -17,6 +19,8 @@ const code=inspector((t,id)=>go(id?run.plates.find(p=>p.id===id):plate,t),pause,
 let plan
 const params=new URLSearchParams(location.search)
 let showCode=params.get('view')==='code'
+let workflow=Object.hasOwn(workflows,params.get('workflow'))?params.get('workflow'):(location.protocol==='file:'?'arrestin':'ipone')
+const agent=reviewPanel(clock,()=>complete(run.ready),decide)
 let run,plate,now,playing=false,speed=1,tab='schedule',shown,lastTime,request,stamp,scale,log,logged
 
 // Compress long holds. All tracks use the same piecewise linear axis.
@@ -48,21 +52,34 @@ function axis(plates) {
   }
 }
 
-function configure() {
+function configure(revision='pending') {
   pause()
-  run=schedule({format:$('format').value,count:Number($('count').value),scenario:$('scenario').value},jobs)
+  const profile=workflows[workflow]
+  $('profileName').textContent=profile.readout
+  $('title').textContent=profile.title
+  document.title=profile.name+' | OpenRSI preview'
+  for(const button of $('profiles').children) button.setAttribute('aria-pressed',button.dataset.workflow===workflow)
+  for(const item of document.querySelectorAll('.ipOnly')) item.hidden=workflow!=='ipone'
+  $('equipment').textContent=workflow==='plasma'?
+    'The plasma preview uses the separate recorded plate between Hamilton STAR and the LC-MS station. The catalog example is an Agilent 6470B triple quadrupole.':
+    'This preview uses the EL406, LiCONiC STX220, Hamilton STAR, dark hotel and BMG PHERAstar FSX workcell.'
+  $('map').querySelector('label').firstChild.textContent=workflow==='ipone'?'Source to assay plate':'Trace on plate'
+  $('scenario').options[1].textContent=workflow==='plasma'?'LC-MS busy':'Reader busy'
+  run=schedule({workflow,revision,format:$('format').value,count:Number($('count').value),scenario:$('scenario').value},jobs)
   plate=run.plates[0]
   plan=protocol(run,jobs)
   code.configure(plan)
-  const selected=plate.events.find(e=>e.key===params.get('step'))??plate.events.find(e=>e.key==='series')
+  const selected=plate.events.find(e=>e.key===params.get('step'))??plate.events.find(e=>e.key==='series'||e.key==='frames')
   now=showCode?selected.start:0
   scale=axis(run.plates)
   log=ledger(run,jobs)
   logged=-1
   $('scrub').max=scale.total
-  $('duration').textContent=clock(run.ready)+' primary · '+clock(run.end)+' total'
+  $('duration').textContent=run.ready===run.end?clock(run.ready)+' primary':clock(run.ready)+' primary · '+clock(run.end)+' total'
   const n=run.plates.filter(p=>!p.repeat).reduce((a,p)=>a+p.data.length,0)
-  $('summary').textContent=n+' initial curves · '+(run.count*6)+' primary handoffs · One shared arm. Long holds are compressed. R01 is the projected repeat plate.'
+  const transfers=plate.events.filter(e=>e.from).length*run.count
+  $('summary').textContent=n+' initial traces · '+transfers+' primary handoffs · One shared arm. Display time is compressed.'+
+    (revision==='approved'?' R01 contains only the approved traces.':'')
   $('lanes').replaceChildren(...run.plates.map(p=>{
     const lane=document.createElement('div')
     lane.className='lane'
@@ -84,6 +101,16 @@ function configure() {
   selectPlate(plate)
   openTab(showCode || tab==='code'?'code':'schedule')
   showCode=false
+}
+
+function decide(revision){
+  if(now<run.ready) return
+  configure(revision)
+  if(revision==='approved'){
+    go(run.plates.at(-1),run.ready)
+    openTab('schedule')
+    play()
+  } else complete(run.ready)
 }
 
 function selectPlate(p) {
@@ -171,7 +198,8 @@ function paint(){
   $('scrub').value=scale.pos(now)
   $('scrub').setAttribute('aria-valuetext',clock(now)+' · '+e.title)
   $('custody').textContent=plate.id+' · '+s.location
-  $('finish').textContent=now<run.ready?'Skip to QC':now<run.end?'See refits':'Restart'
+  $('finish').textContent=now<run.ready?'Skip to QC':now<run.end?'See replay':'Restart'
+  agent(run,now)
   if(shown!==e || done){
     shown=e
     $('action').textContent=done?(plate.repeat?'Repeat complete':'Plate complete'):e.title
@@ -230,17 +258,28 @@ function paint(){
 $('download').onclick=()=>{
   const {format,count,scenario,plates,end,ready}=run
   const trace={simulation:true,units:'elapsed seconds',scene:sceneData.version,format,count,scenario,ready,end,
-    at:now,scope:'Complete synthetic projection, including conditional repeats',replies:log,protocol:plan,
+    at:now,workflow,scope:'Complete synthetic projection for the current review decision',agent:report(run,now),replies:log,protocol:plan,
     ...decisions(run,end),plates:plates.map(p=>({
       id:p.id,events:p.events,repeat:p.repeat,
       layout:p.data.map(c=>({code:c.code,wells:Array.from({length:12},(_,i)=>
         Array.from({length:format==='quad'?4:1},(_,r)=>mapping(format,c.lane,i,r)))}))
     }))}
-  download('openrsi-ip-one-'+format+'-'+scenario+'.json',JSON.stringify(trace,null,2),'application/json')
+  download('openrsi-'+workflow+'-'+format+'-'+scenario+'.json',JSON.stringify(trace,null,2),'application/json')
 }
 for(const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>openTab(b.dataset.tab)
 for(const [i,item] of [...$('legend').children].entries()) item.style.setProperty('--color',color(i))
-for(const id of ['format','scenario','count']) $(id).onchange=configure
+for(const id of ['format','scenario','count']) $(id).onchange=()=>configure()
+for(const b of $('profiles').children) b.onclick=()=>{
+  if(workflow===b.dataset.workflow) return
+  workflow=b.dataset.workflow
+  if(location.protocol!=='file:'){
+    const target=new URL(location.href)
+    target.searchParams.set('workflow',workflow)
+    target.searchParams.delete('step')
+    history.replaceState(null,'',target)
+  }
+  configure()
+}
 $('lane').onchange=()=>plateMap(run,plate,state(plate,now))
 $('play').onclick=play
 $('speed').onclick=()=>{

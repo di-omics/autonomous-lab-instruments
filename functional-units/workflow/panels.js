@@ -1,11 +1,13 @@
 import {mapping,decisions} from './curves.js'
+import {showExampleResults} from './examples.js'
 const $=id=>document.getElementById(id)
 export function plateMap(run,plate,s) {
+  const ip=run.workflow==='ipone'
   const format=run.format, cols=format==='96'?12:24, step=336/cols
   const reps=format==='quad'?4:1
   const select=$('lane')
-  if (select.dataset.plate!==plate.id || select.options.length!==plate.data.length) {
-    select.dataset.plate=plate.id
+  if (select.dataset.plate!==plate.id+run.workflow || select.options.length!==plate.data.length) {
+    select.dataset.plate=plate.id+run.workflow
     select.replaceChildren(...plate.data.map(c=>new Option(c.code,c.lane)))
   }
   const lane=Number(select.value)
@@ -15,12 +17,16 @@ export function plateMap(run,plate,s) {
   $('mapTitle').textContent=plate.id+' · '+cols*cols*2/3+' wells'
   $('mapInfo').textContent=(format==='quad'?'One source, four interleaved copies. ':format==='384'?'Four interleaved 96-well sources. ':'One 96-well source. ')+plate.data.length+' series of 11 points.'
   $('wellInfo').textContent=first.source+'–'+last.source.split(' · ')[1]+' → '+dest.join(', ')+'.'
+  if(!ip){
+    $('mapInfo').textContent=plate.data.length+' synthetic records · 11 frames each · '+reps+' '+(reps===1?'copy':'copies')+'.'
+    $('wellInfo').textContent=plate.data[lane].code+' → '+dest.join(', ')+'. Positions index the data display only.'
+  }
   const cells=Array(cols*cols*2/3).fill(null)
   for (const c of plate.data) for(let x=0;x<12;x++) for(let r=0;r<reps;r++) {
     const pos=mapping(format,c.lane,x,r)
     cells[pos.index]={...pos,x,c}
   }
-  const dose=plate.events.find(e=>e.key==='dose')
+  const dose=plate.events.find(e=>['dose','frames','attach'].includes(e.key))
   const filled=clamp((s.event.start+s.progress*(s.event.end-s.event.start)-dose.start)/(dose.end-dose.start))
   const dots=cells.map((p,i)=>{
     const col=i%cols, row=Math.floor(i/cols)
@@ -57,6 +63,7 @@ function chart(all,c) {
 }
 
 export function showResults(run,now,jump) {
+  if(run.workflow!=='ipone') return showExampleResults(run,now,jump)
   const box=$('results')
   const {results,stability,review,repeat}=decisions(run,now)
   const finished=now>=run.end, ready=now>=run.ready

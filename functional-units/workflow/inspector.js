@@ -35,7 +35,7 @@ function snippet(lines,first,last,compact=false) {
 }
 
 const classes={el406:'SimEL406',stx220:'SimLiCONiC',star:'SimSTAR',arm:'VirtualPF400',
-  hotel:'SimHotel',pherastar:'SimPHERAstar',qc:'SimReview'}
+  lcms:'SimLCMS',hotel:'SimHotel',pherastar:'SimPHERAstar',qc:'SimReview'}
 
 // The file contains several classes. Bound searches by class and indentation,
 // so changing the order of handlers or adding a blank line is harmless.
@@ -56,8 +56,8 @@ export function block(lines,cls,method) {
 export function inspector(seek,pause,clock) {
   let plan,source,lines,steps,active,method,phases,loading=false,sorted,byId,lastChanges
   const file=$('file')
-  let view='handler',fn='start'
-  const selection=()=>view==='handler'?[classes[active.device],method]:['Dispatcher',fn]
+  let view='handler',fn='start',rule='propose'
+  const selection=()=>view==='agent'?['ReviewAgent',rule]:view==='handler'?[classes[active.device],method]:['Dispatcher',fn]
   function render(){
     if(!method) return
     const [cls,name]=selection()
@@ -126,6 +126,8 @@ export function inspector(seek,pause,clock) {
     view=next
     for(const b of $('views').children) b.setAttribute('aria-pressed',b.dataset.view===view)
     for(const b of $('functions').children) b.setAttribute('aria-pressed',b.dataset.fn===fn)
+    for(const b of $('policy').children) b.setAttribute('aria-pressed',b.dataset.rule===rule)
+    $('policy').hidden=view!=='agent'
     $('functions').hidden=view!=='dispatcher'
     $('phases').hidden=view!=='handler'||!active?.target
     $('sourceView').hidden=view==='queue'
@@ -134,6 +136,7 @@ export function inspector(seek,pause,clock) {
     render()
   }
   for(const b of $('views').children) b.onclick=()=>switchView(b.dataset.view)
+  for(const b of $('policy').children) b.onclick=()=>{rule=b.dataset.rule;switchView('agent')}
   for(const b of $('functions').children) b.onclick=()=>{fn=b.dataset.fn;switchView('dispatcher')}
 
   function focusQueue(){

@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IP-One workflow | OpenRSI</title>
-<meta name="description" content="Schedule a simulated peptide potency screen, follow the plate in 3D and explore synthetic IP-One curves in OpenRSI.">
+<title>Workcell preview | OpenRSI</title>
+<meta name="description" content="Review four synthetic workflows, instrument queues and Python simulations in OpenRSI.">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <nav><a class="brand" href="../../index.html#hall"><img src="../../brand-mark.svg" width="28" height="28" alt="">OpenRSI</a>
-  <span>/</span><a href="../index.html#cell">Workcells</a><span class="crumb">/</span><strong class="crumb">IP-One</strong></nav>
+  <span>/</span><a href="../index.html#cell">Workcells</a><span class="crumb">/</span><strong class="crumb">Local preview</strong></nav>
   <button id="download" title="Download the complete projected run"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Run JSON</button>
 </header>
 <main>
+  <div id="profiles" aria-label="Workflow">
+    <button data-workflow="ipone">IP-One</button>
+    <button data-workflow="arrestin">β-arrestin</button>
+    <button data-workflow="camp">cAMP</button>
+    <button data-workflow="plasma">Plasma stability</button>
+  </div>
   <div class="setup">
-    <div><p class="kicker"><i></i> IP-One Gq · Simulation</p><h1>Peptide potency</h1></div>
+    <div><p class="kicker"><i></i> <span id="profileName"></span> · Simulation</p><h1 id="title"></h1></div>
     <div class="options">
       <label>Plate layout<select id="format"><option value="96">96 wells</option><option value="384" selected>384 wells</option><option value="quad">96 → 384 · 4×</option></select></label>
       <label>Plates<select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -69,10 +75,14 @@
             <button data-view="handler" aria-pressed="true">Handler</button>
             <button data-view="dispatcher" aria-pressed="false">Dispatcher</button>
             <button data-view="queue" aria-pressed="false">Queue</button>
+            <button data-view="agent" aria-pressed="false">Agent</button>
           </div>
           <div id="route" class="mono"></div>
           <div id="queue" hidden></div>
           <div id="sourceView">
+          <div id="policy" class="modes" hidden>
+            <button data-rule="propose">Propose</button><button data-rule="assess">Check evidence</button><button data-rule="authorize">Authorize</button>
+          </div>
           <div id="functions" class="modes" hidden>
             <button data-fn="run">Loop</button><button data-fn="check_ready">Check</button><button data-fn="start">Start</button><button data-fn="finish">Finish</button>
           </div>
@@ -95,11 +105,24 @@
       </div>
     </section>
   </section>
+  <section id="agent" aria-labelledby="agentTitle">
+    <div class="agentBody">
+      <p class="kicker">Review agent · Local rules</p>
+      <h2 id="agentTitle"></h2>
+      <p id="agentInfo"></p>
+    </div>
+    <div id="agentActions"></div>
+    <details id="evidence" hidden>
+      <summary>Decision record</summary>
+      <dl id="evidenceData"></dl>
+    </details>
+  </section>
   <section class="timeline">
     <div class="linehead"><h2>Plate schedule</h2><span id="duration"></span></div>
     <div id="lanes"></div>
     <div id="legend"><span>Plate work</span><span>Hold</span><span>Transfer</span><span>Delay</span><span>Read &amp; QC</span></div>
     <p id="summary"></p>
+    <p id="equipment"></p>
   </section>
   <details>
     <summary>Instrument log · <span id="logCount">0 replies</span></summary>
@@ -109,10 +132,11 @@
   <details>
     <summary>Model assumptions and sources</summary>
     <p>This is a synthetic run. No device connections, calibrated timing or measured potency. The schedule models a shared rail arm, one port per station and separate waiting slots. Each row tracks one plate. Long holds are compressed for playback and the schedule bars. The clock shows elapsed simulated time.</p>
-    <p>The 3D view follows one plate using the hall’s recorded 96-well motions. The rail arm illustrates the virtual PF400 dispatcher. Its movements do not represent calibrated PF400 kinematics. The map shows the selected well format. Media exchange and buffer changes are state updates at the STAR deck. They have no separate motion recording.</p>
-    <p>The 24-hour overnight hold, PBS wash and one-hour stimulation are example assumptions. The <a href="https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf" target="_blank" rel="noopener">Revvity IP-One Gq manual</a> describes an inverse signal and a one-hour detection hold at room temperature. The example’s proposed 37 °C detection hold is excluded.</p>
-    <p>Each series has 11 synthetic levels and a reserved position. The normalized 665/620 ratios use arbitrary endpoints. Lower fitted midpoints within the same window rank first. Three initial hits enter a mock stability queue. Out-of-range curves get a new simulated run on a shifted scale, while flat traces stay under review. No stability experiment is performed.</p>
-    <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units" target="_blank" rel="noopener">Source and checks ↗</a>
+    <p>The three additional workflows use fictional signals and arbitrary clock intervals. The 3D recordings illustrate scheduling and plate identity. The preview makes no claim of hardware readiness or pharmaceutical qualification.</p>
+    <p>The 3D view follows one plate using the hall’s recorded 96-well motions. The rail arm illustrates the virtual PF400 dispatcher. Its movements do not represent calibrated PF400 kinematics. The map shows the selected well format. Station steps without separate motion recordings use fixed views.</p>
+    <p class="ipOnly">The 24-hour overnight hold, PBS wash and one-hour stimulation are example assumptions. The <a href="https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf" target="_blank" rel="noopener">Revvity IP-One Gq manual</a> describes an inverse signal and a one-hour detection hold at room temperature. The example’s proposed 37 °C detection hold is excluded.</p>
+    <p class="ipOnly">Each series has 11 synthetic levels and a reserved position. The normalized 665/620 ratios use arbitrary endpoints. Lower fitted midpoints within the same window rank first. Three initial hits enter a mock stability queue. Out-of-range curves get a new simulated run on a shifted scale, while flat traces stay under review. No stability experiment is performed.</p>
+    <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units" target="_blank" rel="noopener">Public IP-One source ↗</a>
   </details>
 </main>
 <dialog id="file" aria-labelledby="fileName">
