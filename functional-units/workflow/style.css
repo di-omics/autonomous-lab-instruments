@@ -160,7 +160,7 @@ details+details{margin-top:12px}
 /* Follow the selected protocol step in the downloadable Python source. */
 .tabs{gap:6px;padding:0 15px}
 .tabs button{font-size:13px}
-.codehead,.editor>div,#phases,.jumpbar{display:flex;align-items:center;gap:8px}
+.codehead,.editor>div,.modes,.jumpbar{display:flex;align-items:center;gap:8px}
 .codehead small,#code p{color:var(--muted);font-size:12px}
 .codehead small{display:block;margin-top:2px}
 .codehead h3{font-size:19px}
@@ -169,10 +169,10 @@ details+details{margin-top:12px}
 button:disabled{cursor:wait;opacity:.55}
 #codeStep{margin-top:13px;font-size:13px}
 #route{color:var(--muted);margin:11px 0;font-size:12px;overflow-wrap:anywhere}
-#phases{padding:3px;border-radius:8px;background:var(--wash);gap:2px;margin-bottom:12px}
-#phases button{flex:1;padding:6px 0;font-size:12px;border:0;background:transparent;color:var(--muted)}
-#phases button[aria-pressed=true]{color:var(--blue);background:white;border-radius:6px;font-weight:600;box-shadow:0 1px 4px #19295324}
-#phases button:hover{color:var(--blue)}
+.modes{padding:3px;border-radius:8px;background:var(--wash);gap:2px;margin-bottom:12px}
+.modes button{flex:1;padding:6px 0;font-size:12px;border:0;background:transparent;color:var(--muted)}
+.modes button[aria-pressed=true]{color:var(--blue);background:white;border-radius:6px;font-weight:600;box-shadow:0 1px 4px #19295324}
+.modes button:hover{color:var(--blue)}
 .editor,#file pre{background:#13213a;color:#e6ecff}
 .editor{overflow:hidden;border-radius:10px}
 .editor>div{padding:6px 13px;justify-content:space-between;background:#1f3050}
@@ -224,3 +224,19 @@ body:has(dialog[open]){overflow:hidden}
   #file .codehead h3{font-size:16px}
   .pyline,#fullCode .pyline{font-size:11px;padding-left:40px}
 }
+#views{margin:10px 0 8px}
+#views button{font-size:13px}
+#route{margin:8px 0 10px;color:#344966}
+#dispatchInfo{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px;margin:12px 0 0}
+#dispatchInfo dt{color:var(--muted)}
+#dispatchInfo dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#dispatchInfo button{font-size:12px;color:var(--blue);border:0;padding:0 7px 0 0}
+#queue{position:relative;max-height:310px;overflow:auto;scrollbar-width:thin}
+#queue button{display:grid;width:100%;grid-template-columns:74px 1fr;gap:1px 5px;text-align:left;font-size:13px;border:none;border-radius:7px;padding:7px 9px}
+#queue time{font:12px ui-monospace,monospace;color:var(--muted)}
+#queue small{grid-column:2;font:12px ui-monospace,monospace;color:var(--muted)}
+#queue .past{color:var(--muted)}
+#queue .running{background:#eaf8f5;color:#0b7465}
+#queue button[aria-current]{color:var(--blue);background:#edf3ff}
+.jumpbar{flex-wrap:wrap}
+@media(max-width:400px){#dispatchInfo{gap:5px 8px}}

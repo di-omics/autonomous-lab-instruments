@@ -1,17 +1,31 @@
-// Share one plan between the code inspector, JSON export and PyLabRobot replay.
-const handlers = {
-  seed:'start_plate', overnight:'hold', series:'parallel_work', blocked:'wait',
-  wash:'checkpoint', buffer:'checkpoint', dose:'checkpoint', stim:'hold',
-  detect:'checkpoint', dark:'hold', busy:'wait', read:'checkpoint', qc:'review'
+// The inspector, Run JSON and the downloadable Python use the same bookings.
+const handlers={
+  seed:'register_plate', overnight:'overnight_hold', series:'prepare_series',
+  blocked:'decline_nest', wash:'exchange_media', buffer:'record_buffer',
+  dose:'map_series', stim:'stimulation_hold', detect:'mark_detection',
+  dark:'protected_hold', busy:'reader_busy', read:'read_signals', qc:'review'
 }
 
+export const ref=s=>s.plate+'.'+s.key
 export function protocol(run,jobs) {
-  const points=new Set()
+  const points=new Set(), samples={}
+  const reviews=run.plates.filter(p=>!p.repeat).map(p=>p.id+'.qc')
   const steps=run.plates.flatMap(p=>{
+    // Compact, fictional inputs for the simulated reader and review.
+    samples[p.id]=p.data.map(c=>{
+      const readings=c.readings.flat()
+      const sum=channel=>readings.reduce((n,r)=>n+r[channel],0)
+      return {code:c.code,donor:sum('donor'),acceptor:sum('acceptor'),qc:c.qc}
+    })
     let holder=jobs[0].from
-    return p.events.map(e=>{
-      const step={plate:p.id,key:e.key,start:e.start,end:e.end,source:holder}
-      if (!e.from) return {...step,action:handlers[e.key]}
+    return p.events.map((e,i)=>{
+      // The parallel series and hold both depend on the first delivery.
+      // Their shared end time is a join, including before a declined reservation.
+      const predecessors=p.events.slice(0,i).filter(s=>s.end===e.start)
+      const after=i===0?(p.repeat?reviews:[]):e.key==='series'?[p.id+'.move0']:predecessors.map(ref)
+      const step={plate:p.id,key:e.key,start:e.start,end:e.end,source:holder,
+        device:recipient(e),action:e.from?'dispatch':handlers[e.key],after,locks:e.locks,reply:e.reply}
+      if (!e.from) return step
       const job=jobs[e.job]
       if (job.from!==holder) throw Error('Discontinuous scene route')
       points.add(job.from)
@@ -19,13 +33,16 @@ export function protocol(run,jobs) {
       holder=job.to
       const clear=job.lines.find(l=>l.ask==='Place').t1
       const elapsed=u=>e.start+(e.end-e.start)*u
-      return {...step,action:'dispatch',target:holder,take:elapsed(e.pick),place:elapsed(e.set),
+      return {...step,target:holder,take:elapsed(e.pick),place:elapsed(e.set),
         verify:elapsed((clear-e.clip[0])/(e.clip[1]-e.clip[0]))}
     })
   })
-  return {schema:'openrsi.replay.v1',simulation:true,format:run.format,count:run.count,scenario:run.scenario,
-    teach_points:Object.fromEntries([...points].map(name=>[name,null])),steps}
+  return {schema:'openrsi.sim.v2',simulation:true,format:run.format,count:run.count,scenario:run.scenario,
+    teach_points:Object.fromEntries([...points].map(name=>[name,null])),steps,samples}
 }
+
+export const recipient=e=>e.key==='busy'?'pherastar':e.key==='blocked'?'star':e.station
+export const declined=s=>s.key==='blocked'||s.key==='busy'
 
 export function calls(step){
   const first={at:step.start,method:step.action}
@@ -35,7 +52,7 @@ export function calls(step){
 // The plan stays JSON data. Never splice labels into Python statements.
 export function bundle(source,plan) {
   const marker='EMBEDDED = ""'
-  if (!source.includes(marker)) throw Error('Missing replay template')
+  if (!source.includes(marker)) throw Error('Missing simulation template')
   const data=JSON.stringify(plan,null,2)
   return source.replace(marker,()=>"EMBEDDED = r'''"+data.replaceAll("'",'\\u0027')+"'''")
 }

@@ -1,5 +1,6 @@
 // Simulated seconds, with one representative plate per 3D view.
 import {curves} from './curves.js'
+import {recipient} from './protocol.js'
 export const names = {
   el406:'EL406', stx220:'LiCONiC', star:'Hamilton STAR', hotel:'Dark hotel',
   pherastar:'PHERAstar', arm:'PF400 sim', qc:'Curve review', out:'Complete'
@@ -118,7 +119,7 @@ export function ledger(run,jobs) {
         rows.push({...tag,time:e.start+(e.end-e.start)*u,device:l.to,action:l.ask,reply:l.say})
       }
     } else {
-      const device=e.key==='busy'?'pherastar':e.key==='blocked'?'star':e.station
+      const device=recipient(e)
       rows.push({...tag,time:e.fault?e.start:e.end,device,action:e.title,reply:e.reply})
     }
   }

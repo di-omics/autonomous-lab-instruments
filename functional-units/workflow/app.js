@@ -2,7 +2,7 @@ import {schedule,state,names,ledger} from './model.js'
 import {mapping,decisions} from './curves.js'
 import {plateMap,showResults} from './panels.js'
 import {world} from './world.js'
-import {protocol} from './protocol.js'
+import {protocol,recipient} from './protocol.js'
 import {inspector,download} from './inspector.js'
 
 const $=id=>document.getElementById(id)
@@ -13,9 +13,10 @@ const palette=['blue','hold','move','fault','read']
 const kind=e=>e.fault?3:e.from?2:['qc','read'].includes(e.key)?4:e.end-e.start>=3600?1:0
 const color=i=>'var(--'+palette[i]+')'
 const jobs=sceneData.jobs
-const code=inspector(t=>go(plate,t),pause)
+const code=inspector((t,id)=>go(id?run.plates.find(p=>p.id===id):plate,t),pause,clock)
 let plan
-let showCode=new URLSearchParams(location.search).get('view')==='code'
+const params=new URLSearchParams(location.search)
+let showCode=params.get('view')==='code'
 let run,plate,now,playing=false,speed=1,tab='schedule',shown,lastTime,request,stamp,scale,log,logged
 
 // Compress long holds. All tracks use the same piecewise linear axis.
@@ -53,7 +54,8 @@ function configure() {
   plate=run.plates[0]
   plan=protocol(run,jobs)
   code.configure(plan)
-  now=showCode?plate.events.find(e=>e.key==='move0').start:0
+  const selected=plate.events.find(e=>e.key===params.get('step'))??plate.events.find(e=>e.key==='series')
+  now=showCode?selected.start:0
   scale=axis(run.plates)
   log=ledger(run,jobs)
   logged=-1
@@ -93,7 +95,7 @@ function selectPlate(p) {
   $('steps').replaceChildren(...p.events.map((e,i)=>{
     const b=document.createElement('button')
     b.className='row'+(e.fault?' fault':'')
-    b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+e.title+'<small>'+names[e.station]+' · '+duration(e.end-e.start)+'</small></span><span class="time">'+clock(e.start)+'</span>'
+    b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+e.title+'<small>'+names[recipient(e)]+' · '+duration(e.end-e.start)+'</small></span><span class="time">'+clock(e.start)+'</span>'
     b.onclick=()=>go(p,e.start)
     return b
   }))
@@ -171,8 +173,8 @@ function paint(){
   if(shown!==e || done){
     shown=e
     $('action').textContent=done?(plate.repeat?'Repeat complete':'Plate complete'):e.title
-    const model=window.workcells.models[e.station]
-    $('instrument').textContent=names[e.station]
+    const model=window.workcells.models[recipient(e)]
+    $('instrument').textContent=names[recipient(e)]
     if(model){
       const a=document.createElement('a')
       a.href='../../index.html?inst='+encodeURIComponent(model.catalogId)+'#hall'
@@ -195,9 +197,9 @@ function paint(){
     }
   }
   if (e.from){
-    const replies=jobs[e.job].lines.filter(l=>l.t1<=s.frame).sort((a,b)=>a.t1-b.t1)
+    const replies=log.filter(r=>r.plate===plate.id && r.step===e.key && r.time<=now)
     const last=replies.at(-1)
-    $('detail').textContent=last?'Agent · '+last.ask+' → '+names[last.to]+' · '+last.say+'  ('+replies.length+'/'+jobs[e.job].lines.length+')':e.detail
+    $('detail').textContent=last?'Agent · '+last.action+' → '+names[last.device]+' · '+last.reply+'  ('+replies.length+'/'+jobs[e.job].lines.length+')':e.detail
   }
   for(const [i,l] of [...$('lanes').children].entries()){
     const p=run.plates[i],other=state(p,now)

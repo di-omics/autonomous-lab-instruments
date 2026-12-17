@@ -61,15 +61,27 @@
         <section id="results" hidden></section>
         <section id="code" hidden>
           <div class="codehead">
-            <div><h3>PyLabRobot</h3><small>Simulation only</small></div>
+            <div><h3>Workcell code</h3><small>PyLabRobot · Simulation only</small></div>
             <button class="python" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .py</button>
           </div>
           <select id="codeStep" aria-label="Jump to protocol step"></select>
+          <div class="modes" id="views" aria-label="Python views">
+            <button data-view="handler" aria-pressed="true">Handler</button>
+            <button data-view="dispatcher" aria-pressed="false">Dispatcher</button>
+            <button data-view="queue" aria-pressed="false">Queue</button>
+          </div>
           <div id="route" class="mono"></div>
-          <div id="phases" aria-label="Virtual PF400 handoff"></div>
+          <div id="queue" hidden></div>
+          <div id="sourceView">
+          <div id="functions" class="modes" hidden>
+            <button data-fn="run">Loop</button><button data-fn="check_ready">Check</button><button data-fn="start">Start</button><button data-fn="finish">Finish</button>
+          </div>
+          <div class="modes" id="phases" aria-label="Virtual PF400 handoff"></div>
           <div class="editor">
             <div><span id="lineRef"></span><button id="expand" disabled>Full file ↗</button></div>
             <pre tabindex="0" aria-label="Selected Python method" id="snippet">Loading Python…</pre>
+          </div>
+          <dl id="dispatchInfo"></dl>
           </div>
           <details id="points">
             <summary>PF400 teach points <span id="coverage"></span></summary>
@@ -77,7 +89,7 @@
             <ul id="anchors"></ul>
             <p>The incubator and hotel use a separate virtual slot per plate. The recording shows one representative slot.</p>
           </details>
-          <p id="instructions">With <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> installed, run <code>uv run openrsi.py</code> in the download folder. The file replays virtual plate transfers for the full schedule, including the repeat.</p>
+          <p id="instructions">With <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> installed, run <code>uv run openrsi.py</code> in the download folder. OpenRSI simulates station calls and replies. PyLabRobot tracks virtual plates. No hardware is connected.</p>
           <p id="sourceError" hidden role="alert">Python source unavailable. <button id="retrySource">Try again</button></p>
         </section>
       </div>
@@ -109,7 +121,7 @@
     <button class="python" disabled>Download .py</button>
     <button id="closeFile" aria-label="Close file">✕</button>
   </div>
-  <div class="jumpbar"><button id="jumpMethod">Method</button><button id="jumpStep">Step data</button><button id="jumpRun">Replay loop</button><button id="jumpTransfer">PyLabRobot</button></div>
+  <div class="jumpbar"><button id="jumpMethod">Method</button><button id="jumpStep">Step data</button><button id="jumpRun">Dispatcher</button><button id="jumpRoutes">Routes</button><button id="jumpTransfer">PyLabRobot</button></div>
   <pre id="fullCode" tabindex="0" aria-label="Complete Python file"></pre>
 </dialog>
 <noscript>Enable JavaScript to run this synthetic workflow.</noscript>

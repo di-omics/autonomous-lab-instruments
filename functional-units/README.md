@@ -34,9 +34,11 @@ The [Revvity IP-One Gq manual](https://resources.revvity.com/pdfs/rvty_ls_manual
 
 The [curve model](workflow/curves.js) generates 11 synthetic channel pairs per series and averages copies after normalization. A least-squares search compares fixed-endpoint sigmoid curves. The midpoint is an arbitrary level index. The three lowest passing initial midpoints enter a mock stability queue. Flat and poorly fitted signals stay under review. Missing plateaus trigger one repeat with a different simulated window, preserving the original trace. Repeat midpoints stay outside the initial ranking because the scales differ.
 
-## Replay the virtual plates with PyLabRobot
+## Follow the Python dispatcher
 
-[Open Code at the first transfer](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?view=code) and press **Play**. Pick any step, or use **Reserve**, **Pick**, **Place** and **Verify** to seek to a particular callback. **Full file** shows the exact Python download. Use **Step data** to see the selected booking, **Replay loop** for dispatch order and **PyLabRobot** for the custody change.
+[Open Code during parallel work](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?view=code). **Handler** shows the selected station method from the downloadable script. **Dispatcher** shows how it checks dependencies, reserves resources and publishes replies. **Queue** lists all plate calls in dispatch order. Select a row to seek to its handler.
+
+The STAR creates virtual labels while the plate remains with LiCONiC. [The next transfer](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?view=code&step=move1) waits for both replies. **Reserve**, **Pick**, **Place** and **Verify** seek to the four arm callbacks. In **Full file**, choose **Routes** for the binding table, **Step data** for the selected booking or **PyLabRobot** for the ownership change.
 
 Choose **Download .py** and run the following in your download directory with [uv](https://docs.astral.sh/uv/) installed. The first run may download Python and [PyLabRobot 0.2.2](https://pypi.org/project/PyLabRobot/0.2.2/).
 
@@ -47,11 +49,17 @@ uv run openrsi.py --json
 
 The [browser projection](workflow/protocol.js) includes every plate and the projected repeat, regardless of the playhead. The [Python replay](workflow/protocol.py) reads the embedded schedule or the `protocol` field in a **Run JSON** download. To use the repository copy, pass the exported file as an argument, for example `uv run functional-units/workflow/protocol.py openrsi-ip-one-384-normal.json`.
 
-| Code | What the replay checks |
+The OpenRSI station classes simulate the instruments. PyLabRobot manages the plate and holder objects. Use a fresh export for the `openrsi.sim.v2` schema. The earlier custody-only format lacks the instrument inputs.
+
+| Python class | Work performed in memory |
 | --- | --- |
-| `start_plate`, `checkpoint`, `hold`, `parallel_work`, `wait` | Register the plate or verify that it remains with its expected owner. Device work, holds and blocked reservations are scheduled events. |
-| `dispatch`, `take`, `place`, `verify` | Reserve the virtual PF400, reassign the PyLabRobot plate between holders and verify delivery. The arm stays booked through the end of the transfer. |
-| `review` | Release the virtual reader and record completion. The browser computes the synthetic curves, QC decisions and repeat schedule. |
+| `Dispatcher` | Bind methods from a fixed registry. Check device identity, dependency replies, port and slot availability, and plate ownership. Publish results before simultaneous starts. |
+| `SimEL406`, `SimLiCONiC` | Register the virtual plate and track timed holds in separate waiting slots. |
+| `SimSTAR`, `SimHotel` | Pass labels and plate metadata through each synthetic step and report availability. |
+| `VirtualPF400` | Reserve one arm, move PyLabRobot plates between virtual holders and verify delivery. |
+| `SimPHERAstar`, `SimReview` | Check labels, total synthetic signals and count browser QC outcomes. The browser generates the curves and fits. |
+
+A declined reservation appears at the start of its wait. The affected resource stays reserved until the retry boundary. Each completed step exports an `output` record in the Python JSON log. All primary reviews must complete before the repeat starts.
 
 The five names under **PF400 teach points** identify scene locations. All five physical values are `null`. The incubator and hotel have a separate virtual slot for each plate. The replay rejects unknown endpoints, conflicting arm reservations and occupied destinations. It runs on elapsed simulation time without sleeping. It has no PF400 driver, commissioned poses, liquid-handling commands or device connection.
 
@@ -93,7 +101,7 @@ node tools/workcells/check-workflow.mjs --benchmark
 
 The checks cover the five recordings, all 36 combinations of layout, plate count and scenario, and an optional 100,000-curve software benchmark. The benchmark measures synthetic generation and classification on the local CPU. It does not predict laboratory throughput.
 
-The additional Python check compares all 36 schedules against the browser callback times and virtual plate owners. It exercises both download formats and rejects invalid plans.
+The additional Python check compares all 36 schedules against the browser callback times, dependencies, replies, per-step outputs and virtual plate owners. It exercises both download formats and rejects invalid plans.
 
 ```sh
 uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-protocol.mjs
