@@ -702,7 +702,7 @@ thermo-fisher-scientific-cytkick-max-autosampler		observation_only	none	0	held_n
 thermo-fisher-scientific-cytomat-10-c-series		device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-cytomat-2-c425		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-cytomat-2-c450-shake		device_facing	supplemental	5	repeat_confirmed	0	0
-thermo-fisher-scientific-cytomat-24-c-series		observation_only	none	0	held_no_reader	0	1
+thermo-fisher-scientific-cytomat-24-c-series		device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-cytomat-5c		device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-cytomat-6000		device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-cytomat-6002		device_facing	supplemental	5	repeat_confirmed	0	0

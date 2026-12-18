@@ -95,7 +95,7 @@ thermo-fisher-scientific-attune-cytpix	data_only	Thermo.Attune	https://www.highr
 thermo-fisher-scientific-attune-nxt-flow-cytometer	data_only	Thermo.Attune	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-cellinsight-cx7-lzr-pro	observation_only	Thermo.CellInsight	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-cytomat-10-c-series	device_facing	Thermo.Cytomat.Serial	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-thermo-fisher-scientific-cytomat-24-c-series	observation_only	Thermo.Cytomat.Serial	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+thermo-fisher-scientific-cytomat-24-c-series	device_facing	Thermo.Cytomat.Serial	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-cytomat-5c	device_facing	Thermo.Cytomat.Serial	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-kingfisher-apex	observation_only	Thermo.KingfisherApex	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-kingfisher-flex	device_facing	Thermo.KingFisherFlex	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
