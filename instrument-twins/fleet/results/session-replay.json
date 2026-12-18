@@ -1,9 +1,15 @@
 {
-  "cases": 36,
+  "cases": 48,
   "evidence": "synthetic_sdk_replies",
   "hardware_runs": 0,
   "models": {
     "cole-parmer-hg-600-geno-grinder-2010": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "hamilton-co-re-dual-chamber-wash-station-star": [
       "match",
       "reject",
       "timeout",
@@ -39,6 +45,12 @@
       "timeout",
       "match"
     ],
+    "hamilton-microlab-vantage-2-0": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
     "tecan-freedom-evo": [
       "match",
       "reject",
@@ -55,6 +67,12 @@
       "match",
       "reject",
       "timeout",
+      "match"
+    ],
+    "thermo-fisher-scientific-simpliamp-thermal-cycler": [
+      "match",
+      "reject",
+      "reject",
       "match"
     ]
   },

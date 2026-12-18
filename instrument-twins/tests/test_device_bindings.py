@@ -9,7 +9,35 @@ from core import ProtocolError
 from drivers.readbacks import DEVICE_KINDS, gen5_identity, inventory_for, supported_ids
 from fleet.backends import BackendRegistry
 
+from tests import test_controller_identity, test_empower_status, test_host_monitor, test_sdk_inventory, test_station_identity
 from tests import test_component_firmware, test_device_metadata
+from tests import test_masterflex_status
+from tests import test_biometra_identity
+from tests import test_biostack_status
+from tests import test_opc_status
+from tests import test_masterflex_contacts
+from tests import test_knauer_status
+from tests import test_sila_service
+from tests import test_cds_session
+from tests import test_bmg_remote
+from tests import test_sila_identity
+from tests import test_cfx_status
+from tests import test_trobot_monitor
+from tests import test_selekt_monitor
+from tests import test_lpx_monitor
+from tests import test_centrifuge_version
+from tests import test_vicell_identity
+from tests import test_qiacuity_status
+from tests import test_zen_focus
+from tests import test_octet_version
+from tests import test_cytomat_diagnostics
+from tests import test_serial_panels
+from tests import test_quantos_panel
+from tests import test_rd235_monitor
+from tests import test_meter_descriptor
+from tests import test_bravo_monitor
+from tests import test_simpliamp_metadata
+from tests import test_freezone_monitor
 from tests import test_reader_session, test_session_identity, test_tempo_identity
 from tests import test_buchi_status, test_harvard_identity, test_luxendo_status, test_session_status
 from tests import test_robot_status as robots, test_optics_status as optics
@@ -27,7 +55,35 @@ from tests import test_bench_sessions as bench, test_sbi_weight as balances, tes
 def fixtures(executor, fault):
     """Supply a fresh handle per ID. Only the simulated reply changes in the fault case."""
     yield hig.HALL_ID, *hig.fixture(hig.HALL_ID, fault=fault)
-    for module in (test_reader_session, test_session_identity, test_tempo_identity,
+    for module in (test_controller_identity, test_empower_status, test_host_monitor, test_sdk_inventory, test_station_identity,
+                   test_masterflex_status,
+                   test_biometra_identity,
+                   test_biostack_status,
+                   test_opc_status,
+                   test_masterflex_contacts,
+                   test_knauer_status,
+                   test_sila_service,
+                   test_cds_session,
+                   test_bmg_remote,
+                   test_sila_identity,
+                   test_cfx_status,
+                   test_trobot_monitor,
+                   test_selekt_monitor,
+                   test_lpx_monitor,
+                   test_centrifuge_version,
+                   test_vicell_identity,
+                   test_qiacuity_status,
+                   test_zen_focus,
+                   test_octet_version,
+                   test_cytomat_diagnostics,
+                   test_serial_panels,
+                   test_quantos_panel,
+                   test_rd235_monitor,
+                   test_meter_descriptor,
+                   test_bravo_monitor,
+                   test_simpliamp_metadata,
+                   test_freezone_monitor,
+                   test_reader_session, test_session_identity, test_tempo_identity,
                    test_component_firmware, test_device_metadata, robots, optics, rail, modules,
                    ziath, bench, balances, shakers,
                    test_buchi_status, test_luxendo_status, test_harvard_identity, test_session_status):
@@ -123,7 +179,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 155)
+        self.assertEqual(len(expected), 265)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()

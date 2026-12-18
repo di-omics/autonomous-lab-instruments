@@ -1,6 +1,6 @@
 """Exercise data-only routes on synthetic exports and mocked responses.
 
-There are 87 catalog IDs and 91 routes. Four NovoCyte entries expose both
+There are 100 data-only catalog IDs and 104 routes. Four NovoCyte entries expose both
 a CSV column reader and an independent FCS identity check. The CSV and
 Insight parsers cannot identify an instrument. Captured file labels and
 host-supplied identity remain conditional. These checks cannot establish
@@ -18,6 +18,8 @@ from drivers.readbacks import cary_export, element_inventory, imager_export, met
 from tests import test_cary_export, test_element_inventory, test_imager_export, test_metrology_export, test_optical_export
 from drivers.readbacks import spectroscopy_export, imagexpress_export, octet_export
 from tests import test_spectroscopy_export, test_imagexpress_export, test_octet_export
+from drivers.readbacks import archive_identity, autosuite_files, metadata_records, xl20_export
+from tests import test_archive_identity, test_autosuite_files, test_metadata_records, test_xl20_export
 from expansion import cytometry
 from expansion.biophysics import insight
 from expansion.imaging import luxendo
@@ -41,6 +43,8 @@ METADATA_PAIRS = {
 RECORD_PAIRS = {
     key: fixtures.pair
     for reader, fixtures in ((imagexpress_export, test_imagexpress_export),
+                             (archive_identity, test_archive_identity), (autosuite_files, test_autosuite_files),
+                             (metadata_records, test_metadata_records), (xl20_export, test_xl20_export),
                              (octet_export, test_octet_export))
     for key in reader.MODELS
 }
@@ -137,9 +141,15 @@ def synthetic_ids(registry):
     ids = {key for key in registry.entries if registry.describe(key)["coverage"] == "data_only"}
     exports = (set(fcs.MODELS) | set(spectrum.TERMS) | set(trios.MODELS) | set(MICROSCOPES) | {meter.HALL_ID}
                | set(tables.MODELS) | set(ALL_PAIRS))
-    check.assertEqual(len(exports), 80)
+    # An explicit export can coexist with a device reader. Test both, count only
+    # the primary category under adapter_checks and never fall back to a file.
+    for key in sorted(exports - ids):
+        check.assertEqual(registry.describe(key)["coverage"], "device_facing")
+        _export_pair(check, key, registry.entry(key)["model"], registry.export(key).operation)
+    exports &= ids
+    check.assertEqual(len(exports), 94)
     check.assertTrue(CSV_IDS <= set(fcs.MODELS))
-    check.assertEqual(ids, exports | INSIGHT_IDS | {MUVI})
+    check.assertEqual(ids, exports | INSIGHT_IDS)
     completed = set()
     for key in sorted(ids):
         read = registry.adapter(key)
@@ -154,17 +164,6 @@ def synthetic_ids(registry):
             _export_pair(check, key, registry.entry(key)["model"], read)
         elif key in INSIGHT_IDS:
             _insight_pair(check, key, read)
-        elif key == MUVI:
-            check.assertIs(read, luxendo.decode_capabilities)
-            msg = json.dumps({"type": "operation", "data": {
-                "device": "system", "command": "devicestatus", "scopetype": "MuVi-SPIM",
-                "capabilities": ["fixture"]}})
-            topic = "CAFE/embedded/system"
-            report = read(topic, msg, expected_serial="CAFE")
-            check.assertEqual(report, {"serial": "CAFE", "scopetype": "MuVi-SPIM",
-                                       "capabilities": ["fixture"]})
-            with check.assertRaises(ValueError):
-                read(topic, msg, expected_serial="FACE")
         else:
             raise AssertionError(f"unexpected route for {key}")
         completed.add(key)
@@ -174,4 +173,20 @@ def synthetic_ids(registry):
 
 class ResultRoutes(unittest.TestCase):
     def test_data_only_routes(self):
-        self.assertEqual(len(synthetic_ids(BackendRegistry())), 87)
+        self.assertEqual(len(synthetic_ids(BackendRegistry())), 100)
+
+    def test_muvi_legacy_export(self):
+        registry = BackendRegistry()
+        self.assertEqual(registry.describe(MUVI)["coverage"], "device_facing")
+        read = registry.adapter(MUVI)
+        check = self
+        check.assertIs(read, luxendo.decode_capabilities)
+        msg = json.dumps({"type": "operation", "data": {
+            "device": "system", "command": "devicestatus", "scopetype": "MuVi-SPIM",
+            "capabilities": ["fixture"]}})
+        topic = "CAFE/embedded/system"
+        report = read(topic, msg, expected_serial="CAFE")
+        check.assertEqual(report, {"serial": "CAFE", "scopetype": "MuVi-SPIM",
+                                   "capabilities": ["fixture"]})
+        with check.assertRaises(ValueError):
+            read(topic, msg, expected_serial="FACE")

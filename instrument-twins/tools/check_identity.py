@@ -123,7 +123,7 @@ def _binding(registry, key):
     from drivers import readbacks
 
     reader = getattr(readbacks, ROUTES[key].reader)
-    binding = registry.readback(key)
+    binding = registry.export(key)
     if binding.kind != "export_identity" or binding.source_function is not reader.read_identity:
         raise ValueError
     return reader, binding.operation

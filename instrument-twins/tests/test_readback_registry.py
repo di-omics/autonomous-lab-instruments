@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from drivers.readbacks import binding_for, supported_ids, gen5_connector
+from drivers.readbacks import binding_for, supported_ids, gen5_connector, empower_status, cds_session
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,8 +16,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 145, "serial_readback": 21, "tcp_readback": 8,
-                          "export_identity": 79, "captured_result": 1})
+                         {"sdk_readback": 230, "serial_readback": 43, "tcp_readback": 11,
+                          "export_identity": 90, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
         gen5_access = {
@@ -39,12 +39,43 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(key, data)
                 if binding.kind in ("sdk_readback", "serial_readback", "tcp_readback"):
                     # The host must confirm the scanner variant and the balance model separately.
-                    expected = ("model_match_required" if key in ("ziath-datapaq-express-dp5-express",
+                    expected = ("model_match_required" if key in ("inheco-teleshake-95", "micronic-rd235",
+                                                                  "agilent-biostack-4",
+                                                                  "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
+                    if key in ("mettler-toledo-quantos", "promega-glomax-discover", "liconic-licotel-lpx", "zeiss-lattice-lightsheet-7",
+                                "bio-rad-s1000"):
+                        expected = "interface_unverified"
+                    if key in ("agilent-bravo-vacuum-filtration-station", "analytik-jena-cybio-felix", "hamilton-clean-air-protection-cap-fan-hood",
+                               "bio-rad-cfx-opus-384", "bio-rad-cfx384-touch"):
+                        expected = "vendor_software_only"
+                    if key in cds_session.ROUTES:
+                        expected = ("interface_unverified" if key in (
+                            "agilent-1260-infinity-ii-preparative-lc-msd-system",
+                            "agilent-8890-gc-with-5977c-msd") else "vendor_software_only")
+                    if key in empower_status.MODELS:
+                        if key in ("agilent-7100-ce", "shimadzu-lc-2070", "shimadzu-lc-2070c-3d"):
+                            expected = "interface_unverified"
+                        elif key not in ("agilent-1260-infinity-ii-lc", "thermo-fisher-scientific-vanquish-horizon-uhplc"):
+                            expected = "vendor_software_only"
+                    if key in ("thermo-fisher-scientific-cytomat-10-c-series", "knauer-azura-as-6-1l"):
+                        expected = "interface_unverified"
+                    if key in ("thermo-fisher-scientific-cytomat-24-c-series", "agilent-microplate-centrifuge", "biotage-selekt", "hamilton-microlab-vantage-2-0", "cytiva-akta-avant", "cytiva-akta-go",
+                               "cytiva-akta-pure", "sartorius-ambr-15-cell-culture"):
+                        expected = "vendor_software_only"
                     # The MPA100 manual was found after the frozen interface census.
-                    if key == "stanford-research-systems-mpa100-optimelt":
+                    if key in ("stanford-research-systems-mpa100-optimelt", "sigma-laborzentrifugen-4-5krl",
+                               "kuhner-mps-z-automated"):
                         expected = "contract_unpublished"
+                    if key == "beckman-coulter-vi-cell-blu":
+                        expected = "licensed_integration"
+                    if key in ("heidolph-hei-vap-ultimate-control", "labconco-freezone-benchtop-freeze-dryer"):
+                        expected = "vendor_software_only"
+                    if key == "mettler-toledo-sevenexcellence-s470":
+                        expected = "device_readback"
+                    if key == "qiagen-qiacuity":
+                        expected = "result_file_only"
                     self.assertEqual(data[key]["interface_status"], gen5_access.get(key, expected))
                 self.assertTrue(callable(binding.operation))
                 description = binding.describe()
@@ -53,14 +84,74 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
 
     def test_metadata_routes_keep_their_own_evidence(self):
         from drivers.readbacks import component_firmware, device_metadata, reader_session, session_identity, tempo_identity
+        from drivers.readbacks import controller_identity, empower_status, host_monitor, sdk_inventory, station_identity
+        from drivers.readbacks import masterflex_status
+        from drivers.readbacks import biometra_identity
+        from drivers.readbacks import biostack_status
+        from drivers.readbacks import opc_status
+        from drivers.readbacks import masterflex_contacts
+        from drivers.readbacks import knauer_status
+        from drivers.readbacks import sila_service
+        from drivers.readbacks import cds_session
+        from drivers.readbacks import bmg_remote
+        from drivers.readbacks import sila_identity
+        from drivers.readbacks import cfx_status
+        from drivers.readbacks import trobot_monitor
+        from drivers.readbacks import selekt_monitor
+        from drivers.readbacks import lpx_monitor, archive_identity, autosuite_files, metadata_records, xl20_export
+        from drivers.readbacks import centrifuge_version
+        from drivers.readbacks import vicell_identity
+        from drivers.readbacks import qiacuity_status
+        from drivers.readbacks import zen_focus
+        from drivers.readbacks import octet_version
+        from drivers.readbacks import cytomat_diagnostics
+        from drivers.readbacks import serial_panels
+        from drivers.readbacks import quantos_panel
+        from drivers.readbacks import rd235_monitor
+        from drivers.readbacks import meter_descriptor
+        from drivers.readbacks import bravo_monitor
+        from drivers.readbacks import simpliamp_metadata
+        from drivers.readbacks import freezone_monitor
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
-        for module in (component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
+        for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
+                       masterflex_status,
+                       biometra_identity,
+                       biostack_status,
+                       opc_status,
+                       masterflex_contacts,
+                       knauer_status,
+                       sila_service,
+                       cds_session,
+                       bmg_remote,
+                       sila_identity,
+                       cfx_status,
+                       trobot_monitor,
+                       selekt_monitor,
+                       lpx_monitor, archive_identity, autosuite_files, metadata_records, xl20_export,
+                       centrifuge_version,
+                       vicell_identity,
+                       qiacuity_status,
+                       zen_focus,
+                       octet_version,
+                       cytomat_diagnostics,
+                       serial_panels,
+                       quantos_panel,
+                       rd235_monitor,
+                       meter_descriptor,
+                       bravo_monitor,
+                       simpliamp_metadata,
+                       freezone_monitor,
+                       component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):
                     binding = registry.readback(key)
                     desc = registry.describe(key)
-                    self.assertEqual(desc["coverage"], "device_facing")
+                    archive = module in (archive_identity, autosuite_files, metadata_records, xl20_export)
+                    self.assertEqual(desc["coverage"], "data_only" if archive else "device_facing")
+                    if archive:
+                        self.assertEqual(binding.kind, "captured_result" if module in (autosuite_files, xl20_export)
+                                         else "export_identity")
                     self.assertIs(binding.source_function, route.operation)
                     self.assertEqual(desc["interface_source"], route.source)
                     self.assertEqual(desc["next_evidence"], route.next_evidence)

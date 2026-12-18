@@ -14,6 +14,35 @@ from . import highres_identity, inheco_status, serial_identity, softmax_status
 from . import ufactory_identity, vantastar_status
 from . import bmg_status, palmsens_identity, preciseflex_identity
 from . import component_firmware, device_metadata, ot2_modules, ziath_identity
+from . import controller_identity, empower_status, host_monitor, sdk_inventory, station_identity
+from . import masterflex_status
+from . import biometra_identity
+from . import biostack_status
+from . import opc_status
+from . import masterflex_contacts
+from . import knauer_status
+from . import sila_service
+from . import cds_session
+from . import bmg_remote
+from . import sila_identity
+from . import cfx_status
+from . import trobot_monitor
+from . import selekt_monitor
+from . import lpx_monitor
+from . import archive_identity, autosuite_files, metadata_records, xl20_export
+from . import centrifuge_version
+from . import vicell_identity
+from . import qiacuity_status
+from . import zen_focus
+from . import octet_version
+from . import cytomat_diagnostics
+from . import serial_panels
+from . import quantos_panel
+from . import rd235_monitor
+from . import meter_descriptor
+from . import bravo_monitor
+from . import simpliamp_metadata
+from . import freezone_monitor
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -39,10 +68,13 @@ class Binding:
 
 _BINDINGS = {}
 _INVENTORY = {}
+_EXPORTS = {}
 
 
 def _register(key, kind, fn, scope, bind=True, *, inventory=False, source="", next_evidence=""):
     table = _INVENTORY if inventory else _BINDINGS
+    if kind in ("export_identity", "captured_result"):
+        table = _EXPORTS
     if key in table:
         raise ValueError(f"duplicate readback for {key}")
     if not bind:
@@ -64,7 +96,19 @@ for _key in potentiostat_identity.MODELS:
               "PyPalmSens serial and device-family check on an existing host-confirmed unit or channel.",
               inventory=True)
 for _key, _q in session_status.MODELS.items():
-    _register(_key, "sdk_readback", session_status.read_status, _q.scope)
+    if _key == session_status.STAR_WASH:
+        _register(_key, "sdk_readback", session_status.read_status, _q.scope,
+                  source="https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/"
+                         "pylabrobot/legacy/liquid_handling/backends/hamilton/STAR_backend.py#L5065-L5085",
+                  next_evidence="Confirm station 1, physical variant and controller revision independently. "
+                                "Compare the installed flag with the host's own configuration record.")
+    elif _key == session_status.VANTAGE_20:
+        _register(_key, "sdk_readback", session_status.read_status, _q.scope,
+                  source="https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/"
+                         "pylabrobot/legacy/liquid_handling/backends/hamilton/vantage_backend.py#L1513-L1526",
+                  next_evidence="Check arm status support against the installed 2.0 controller and a same-unit report.")
+    else:
+        _register(_key, "sdk_readback", session_status.read_status, _q.scope)
 for _key, _scope in buchi_status.MODELS.items():
     _register(_key, "sdk_readback", buchi_status.read_status, _scope)
 for _key, _scope in harvard_identity.MODELS.items():
@@ -136,7 +180,36 @@ for _models, _fn, _scope in (
     for _key in _models:
         _register(_key, "export_identity", _fn,
                   f"Conditional {_scope} check. Requires a matching host export. No device access.")
-for _module in (device_metadata, component_firmware, reader_session, session_identity, tempo_identity):
+for _module in (device_metadata, component_firmware, reader_session, session_identity, tempo_identity,
+                masterflex_status,
+                biometra_identity,
+                biostack_status,
+                opc_status,
+                masterflex_contacts,
+                knauer_status,
+                sila_service,
+                cds_session,
+                bmg_remote,
+                sila_identity,
+                cfx_status,
+                trobot_monitor,
+                selekt_monitor,
+                lpx_monitor,
+                archive_identity, autosuite_files, metadata_records, xl20_export,
+                centrifuge_version,
+                vicell_identity,
+                qiacuity_status,
+                zen_focus,
+                octet_version,
+                cytomat_diagnostics,
+                serial_panels,
+                quantos_panel,
+                rd235_monitor,
+                meter_descriptor,
+                bravo_monitor,
+                simpliamp_metadata,
+                freezone_monitor,
+                controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,
                   source=_route.source, next_evidence=_route.next_evidence)
@@ -184,7 +257,12 @@ _register(optics_status.L96, "sdk_readback", optics_status.read_l96_status,
 
 def binding_for(hall_id: str) -> Optional[Binding]:
     """Return only an explicitly supported additional binding, or None."""
-    return _BINDINGS.get(hall_id) or _INVENTORY.get(hall_id)
+    return _BINDINGS.get(hall_id) or _INVENTORY.get(hall_id) or _EXPORTS.get(hall_id)
+
+
+def export_for(hall_id: str) -> Optional[Binding]:
+    """Select a registered data route explicitly, including alongside a device route."""
+    return _EXPORTS.get(hall_id)
 
 
 def inventory_for(hall_id: str) -> Optional[Binding]:
@@ -193,4 +271,4 @@ def inventory_for(hall_id: str) -> Optional[Binding]:
 
 
 def supported_ids():
-    return tuple(sorted(_BINDINGS.keys() | _INVENTORY.keys()))
+    return tuple(sorted(_BINDINGS.keys() | _INVENTORY.keys() | _EXPORTS.keys()))

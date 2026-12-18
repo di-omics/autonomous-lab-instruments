@@ -103,10 +103,10 @@ class BackendTests(unittest.TestCase):
 
     def test_distinct_coverage_and_overlapping_export_routes(self):
         stats = self.registry.check()
-        self.assertEqual(stats["coverage"], {"device_facing": 213, "data_only": 87, "observation_only": 475})
+        self.assertEqual(stats["coverage"], {"device_facing": 323, "data_only": 100, "observation_only": 352})
         self.assertEqual(sum(stats["coverage"].values()), 775)
         self.assertEqual(stats["specific_adapter_entries"] + stats["coverage"]["observation_only"], 775)
-        self.assertEqual(stats["overlapping_adapter_ids"], 4)
+        self.assertEqual(stats["overlapping_adapter_ids"], 5)
         self.assertEqual(self.registry.describe("opentrons-flex")["coverage"], "device_facing")
         self.assertIs(self.registry.adapter("opentrons-flex"), self.registry.readback("opentrons-flex").operation)
         self.assertEqual(self.registry.describe(BLOCK)["coverage"], "observation_only")

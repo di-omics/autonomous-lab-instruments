@@ -22,7 +22,7 @@ def metadata():
     if (len(rows) != len(hall["instruments"]) or len(positions) != 775
             or positions.keys() != {r["hall_id"] for r in rows}):
         raise ValueError("The Hall and driver models differ")
-    if Counter(r["coverage"] for r in rows) != {"device_facing":213,"data_only":87,"observation_only":475}:
+    if Counter(r["coverage"] for r in rows) != {"device_facing":323,"data_only":100,"observation_only":352}:
         raise ValueError("Update the three figures in index.html and regenerate the social image")
     for r in rows:
         for key in ("readback_notes", "inventory_notes"):

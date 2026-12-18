@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone
 
 from core import ProtocolError
-from drivers.readbacks import binding_for
+from drivers.readbacks import binding_for, export_for
 from drivers.readbacks.sevenexcellence import HALL_ID, read_result
 
 
@@ -29,7 +29,14 @@ def read(payload=_XML, **kwargs):
 
 class SevenExcellenceTests(unittest.TestCase):
     def test_registry_binds_the_model_but_requires_host_confirmation(self):
-        binding = binding_for(HALL_ID)
+        device = binding_for(HALL_ID)
+        self.assertEqual(device.kind, "sdk_readback")
+        binding = export_for(HALL_ID)
+        self.assertIsNot(binding, device)
+        self.assertIs(binding.source_function, read_result)
+        with self.assertRaises(TypeError):
+            device.operation(_XML, host_confirmed_hall_id=HALL_ID,
+                             expected_local_time=_CLOCK, expected_group="MeasType1:A")
         self.assertEqual(binding.kind, "captured_result")
         args = dict(expected_local_time=_CLOCK, expected_group="MeasType1:A")
         self.assertEqual(binding.operation(_XML, host_confirmed_hall_id=HALL_ID, **args), read())

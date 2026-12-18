@@ -7,7 +7,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from drivers.readbacks import DEVICE_KINDS, binding_for, inventory_for, supported_ids
+from drivers.readbacks import DEVICE_KINDS, binding_for, export_for, inventory_for, supported_ids
 
 from .env import FleetEnv, REGISTRY, ROOT
 from .observations import ObservationBackend, template
@@ -72,6 +72,31 @@ class BackendRegistry:
         if binding is None:
             raise LookupError(f"no additional readback for {key}")
         return binding
+
+    def export(self, key):
+        """A separate registered file or result reader. No device call and no automatic fallback."""
+        binding = export_for(self.entry(key)["id"])
+        if binding is None:
+            raise LookupError(f"no registered data binding for {key}")
+        return binding
+
+    def scheduler(self, key, *, platform="cellario"):
+        """Select one scheduler explicitly. Never fall back to another report or a device."""
+        if platform == "cellario":
+            from drivers.readbacks.cellario import MODELS
+        elif platform == "momentum":
+            from drivers.readbacks.momentum import MODELS
+        else:
+            raise ValueError("unknown scheduler")
+        mapping = MODELS.get(self.entry(key)["id"])
+        if mapping is None:
+            raise LookupError(f"no scheduler mapping for {key}")
+        return mapping
+
+    def session(self, key, *, seed=0, case="nominal"):
+        """Create a held, simulation-only backend. Call refresh() before use."""
+        from .session import TwinSession
+        return TwinSession(self.entry(key), seed=seed, case=case)
 
     def reference(self, key):
         """Return a separate offline reference environment with its own modeled task."""

@@ -1,0 +1,206 @@
+hall_id	platform	coverage	file_pair	initial	bad_reply	scheduler_drift	rebound	absent	stale	adapter_drift	restored	device_reads
+agilent-biotek-cytation-7	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-biotek-epoch	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-bravo-automated-liquid-handling-platform	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+agilent-cytation-5	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-cytation-c10	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-el405	cellario	observation_only		no_device_reader								0
+agilent-el406	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-multiflo	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-multiflo-fx	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-novocyte-advanteon	cellario	data_only	checked	file_only								0
+agilent-novocyte-penteon	cellario	data_only	checked	file_only								0
+agilent-novocyte-quanteon	cellario	data_only	checked	file_only								0
+agilent-plateloc-thermal-microplate-sealer	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-vspin	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-vspin-access2-loader	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+analytik-jena-biometra-trobot-ii	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+analytik-jena-cybio-felix	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+analytik-jena-cybio-well-vario	cellario	observation_only		no_device_reader								0
+azenta-life-sciences-fluidx-xdc-96-pro	cellario	observation_only		no_device_reader								0
+azenta-life-sciences-tube-auditor	cellario	observation_only		no_device_reader								0
+azenta-life-sciences-xpeel-automated-plate-seal-remover	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-biomek-fxp	cellario	observation_only		no_device_reader								0
+beckman-coulter-biomek-i5	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-biomek-i7	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-biomek-nxp	cellario	observation_only		no_device_reader								0
+beckman-coulter-life-sciences-echo-525	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-life-sciences-echo-550	cellario	data_only	checked	file_only								0
+beckman-coulter-life-sciences-echo-555	cellario	data_only	checked	file_only								0
+beckman-coulter-life-sciences-echo-655	cellario	data_only	checked	file_only								0
+bio-rad-cfx-opus-384	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+bio-rad-cfx384-touch	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+bio-rad-ze5-cell-analyzer	cellario	data_only	checked	file_only								0
+bluecatbio-bluewasher	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+brooks-automation-preciseflex-400	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+brooks-automation-preciseflex-dd4	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+covaris-r230	cellario	observation_only		no_device_reader								0
+dispendix-i-dot	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+formulatrix-tempest	cellario	observation_only		no_device_reader								0
+hamilton-microlab-nimbus	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+hamilton-microlab-star	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+hamilton-microlab-starlet	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+hamilton-microlab-starplus	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+hamilton-microlab-vantage-1-3	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+hamilton-microlab-vantage-2-0	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+hamilton-storage-labelite-decapper	cellario	observation_only		no_device_reader								0
+hettich-rotanta-460-robotic	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-ambistore	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-lidvalet	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-microserve	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-microspin	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-steristore	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-tundrastore	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+inheco-odtc-384	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-odtc-96	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-single-plate-incubator-dwp	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-single-plate-incubator-mp	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+keyence-bl-1300	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+keyence-sr-1000	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+kuhner-mps-z-automated	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+liconic-licotel-lpx	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+molecular-devices-flipr-penta	cellario	observation_only		no_device_reader								0
+molecular-devices-imagexpress-micro-confocal	cellario	data_only	checked	file_only								0
+molecular-devices-spectramax-paradigm	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+opentrons-temperature-module	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+promega-glomax-discover	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+qiagen-qiacuity	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+qinstruments-bioshake-3000-elm	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+qinstruments-bioshake-3000-t-elm	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+qinstruments-bioshake-5000-elm	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+qinstruments-bioshake-d30-t-elm	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+revvity-cellaca-mx	cellario	data_only	checked	file_only								0
+revvity-ensight	cellario	data_only	checked	file_only								0
+revvity-envision-nexus	cellario	observation_only		no_device_reader								0
+revvity-labchip-gxii-touch	cellario	observation_only		no_device_reader								0
+revvity-opera-phenix-plus	cellario	observation_only		no_device_reader								0
+revvity-operetta-cls	cellario	observation_only		no_device_reader								0
+sartorius-ique-3	cellario	data_only	checked	file_only								0
+sartorius-octet-rh96	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+sciex-triple-quad-6500	cellario	data_only	checked	file_only								0
+scinomix-sci-print-vx2	cellario	observation_only		no_device_reader								0
+spt-labtech-biomicrolab-xl20	cellario	data_only	checked	file_only								0
+spt-labtech-dragonfly-discovery	cellario	observation_only		no_device_reader								0
+spt-labtech-firefly	cellario	observation_only		no_device_reader								0
+spt-labtech-mosquito	cellario	observation_only		no_device_reader								0
+tecan-fluent	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+tecan-freedom-evo	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+tecan-hydrospeed	cellario	observation_only		no_device_reader								0
+tecan-infinite-m1000-pro	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+tecan-resolvex-a200	cellario	observation_only		no_device_reader								0
+tecan-spark-cyto	cellario	observation_only		no_device_reader								0
+thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	cellario	data_only	checked	file_only								0
+thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	cellario	data_only	checked	file_only								0
+thermo-fisher-scientific-attune-cytpix	cellario	data_only	checked	file_only								0
+thermo-fisher-scientific-attune-nxt-flow-cytometer	cellario	data_only	checked	file_only								0
+thermo-fisher-scientific-cellinsight-cx7-lzr-pro	cellario	observation_only		no_device_reader								0
+thermo-fisher-scientific-cytomat-10-c-series	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-cytomat-24-c-series	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-cytomat-5c	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-kingfisher-apex	cellario	observation_only		no_device_reader								0
+thermo-fisher-scientific-kingfisher-flex	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+thermo-fisher-scientific-kingfisher-presto	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-quantstudio-6-flex	cellario	data_only	checked	file_only								0
+thermo-fisher-scientific-varioskan-lux	cellario	data_only	checked	file_only								0
+unchained-labs-big-tuna	cellario	observation_only		no_device_reader								0
+ziath-datapaq-express-dp5-express	cellario	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-405-ts	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-biotek-cytation-1-cell-imaging-multi-mode-reader	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-biotek-cytation-7	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-biotek-epoch	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-biotek-epoch-2	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-biotek-synergy-htx	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-biotek-synergy-neo2	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-bravo-automated-liquid-handling-platform	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+agilent-cytation-5	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-cytation-c10	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-el406	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-microplate-centrifuge	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+agilent-microplate-labeler	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+agilent-multiflo	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-multiflo-fx	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-plateloc-thermal-microplate-sealer	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-synergy-h1	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+agilent-vspin	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+analytik-jena-biometra-trobot-ii	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+analytik-jena-cybio-felix	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+analytik-jena-cybio-well-vario	momentum	observation_only		no_device_reader								0
+azenta-life-sciences-a4s-automated-roll-heat-sealer	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+azenta-life-sciences-fluidx-intellixcap-96	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+azenta-life-sciences-xpeel-automated-plate-seal-remover	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-biomek-i5	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-biomek-i7	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-life-sciences-echo-550	momentum	data_only	checked	file_only								0
+beckman-coulter-life-sciences-echo-555	momentum	data_only	checked	file_only								0
+beckman-coulter-life-sciences-echo-650	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+beckman-coulter-life-sciences-echo-655	momentum	data_only	checked	file_only								0
+beckman-coulter-vi-cell-blu	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+bigbear-orbital-shaker	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+bionex-solutions-hig4	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+bluecatbio-bluewasher	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+bmg-labtech-clariostar	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+bruker-rapiflex-maldi-pharmapulse	momentum	data_only	checked	file_only								0
+covaris-le220-plus	momentum	observation_only		no_device_reader								0
+curiox-biosystems-laminar-wash-ht2000	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+cytiva-in-cell-analyzer-6500hs	momentum	observation_only		no_device_reader								0
+dynamic-devices-lynx	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+formulatrix-tempest	momentum	observation_only		no_device_reader								0
+fritz-gyger-certus-flex	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+hamilton-microlab-nimbus	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+hamilton-microlab-star	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+hamilton-microlab-starlet	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+hamilton-microlab-starplus	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+hamilton-storage-labelite-decapper	momentum	observation_only		no_device_reader								0
+hettich-rotanta-460-robotic	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+hettich-sbs-300-r-robotic	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+highres-biosolutions-ambistore	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-microserve	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+highres-biosolutions-tundrastore	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+inheco-odtc-384	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-odtc-96	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-single-plate-incubator-dwp	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-single-plate-incubator-mp	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-single-plate-incubator-mp-dwp	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-teleshake-95	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-thermoshake	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+inheco-thermoshake-ac	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+kbiosystems-ultraseal-xt-pro	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+luminex-flexmap-3d	momentum	data_only	checked	file_only								0
+molecular-devices-flipr-penta	momentum	observation_only		no_device_reader								0
+molecular-devices-imagexpress-pico	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+qinstruments-bioshake-3000	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+qinstruments-bioshake-3000-elm	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+qinstruments-bioshake-3000-t-elm	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+revvity-celigo	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	version_changed	consistent_reports	11
+revvity-envision-nexus	momentum	observation_only		no_device_reader								0
+revvity-operetta-cls	momentum	observation_only		no_device_reader								0
+sartorius-ique-3	momentum	data_only	checked	file_only								0
+sartorius-octet-rh96	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+sciex-echo-ms-system	momentum	observation_only		no_device_reader								0
+spt-labtech-arktic	momentum	observation_only		no_device_reader								0
+spt-labtech-biomicrolab-xl20	momentum	data_only	checked	file_only								0
+spt-labtech-dragonfly-discovery	momentum	observation_only		no_device_reader								0
+tecan-d300e-digital-dispenser	momentum	observation_only		no_device_reader								0
+tecan-fluent	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+tecan-freedom-evo	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+tecan-hydrospeed	momentum	observation_only		no_device_reader								0
+tecan-resolvex-a200	momentum	observation_only		no_device_reader								0
+thermo-fisher-scientific-alps-3000	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-alps-5000	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	momentum	data_only	checked	file_only								0
+thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	momentum	data_only	checked	file_only								0
+thermo-fisher-scientific-attune-nxt-flow-cytometer	momentum	data_only	checked	file_only								0
+thermo-fisher-scientific-automated-thermal-cycler-atc	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-cytomat-10-c-series	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-cytomat-24-c-series	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-cytomat-5c	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-cytomat-6000	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-evos-m7000	momentum	observation_only		no_device_reader								0
+thermo-fisher-scientific-kingfisher-apex	momentum	observation_only		no_device_reader								0
+thermo-fisher-scientific-kingfisher-flex	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window	reader_rejected	consistent_reports	11
+thermo-fisher-scientific-kingfisher-presto	momentum	device_facing		consistent_reports	device_rejected	scheduler_rejected	binding_changed	missing_device_reply	old_window		consistent_reports	10
+thermo-fisher-scientific-multidrop-pico-8	momentum	observation_only		no_device_reader								0
+thermo-fisher-scientific-quantstudio-absolute-q	momentum	data_only	checked	file_only								0
+thermo-fisher-scientific-varioskan-lux	momentum	data_only	checked	file_only								0
+yokogawa-cellvoyager-cv8000	momentum	observation_only		no_device_reader								0
+yokogawa-cq1	momentum	observation_only		no_device_reader								0

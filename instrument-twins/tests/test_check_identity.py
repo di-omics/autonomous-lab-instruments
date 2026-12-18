@@ -160,7 +160,7 @@ class CheckIdentity(unittest.TestCase):
 
     def test_wrong_binding_blocked_and_error_redacted(self):
         registry = Mock()
-        registry.readback.return_value = self.registry.readback(ELEMENT)
+        registry.export.return_value = self.registry.export(ELEMENT)
         with patch("fleet.backends.BackendRegistry", return_value=registry), patch.object(cli, "_read_file") as read:
             self.assertEqual(invoke(*options(CARY, "PRIVATE"))[0], 1)
             read.assert_not_called()

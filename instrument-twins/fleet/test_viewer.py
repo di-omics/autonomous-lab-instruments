@@ -73,7 +73,9 @@ class ViewerTests(unittest.TestCase):
         self.assertIn("no longer public", route["access"])
 
     def test_search_filters_and_details_in_chrome(self):
-        chrome = (shutil.which("chromium") or shutil.which("google-chrome")
+        # Prefer the installed Chrome binary over Ubuntu's Chromium launcher.
+        # Allow for cold start on shared CI runners. Always require the DOM proof below.
+        chrome = (shutil.which("google-chrome") or shutil.which("chromium")
                   or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
         if not Path(chrome).is_file():
             self.skipTest("Headless Chrome is unavailable")
@@ -112,7 +114,7 @@ class ViewerTests(unittest.TestCase):
                                  "--no-first-run", "--disable-background-networking",
                                  "--user-data-dir=" + str(self.base / "profile"),
                                  "--dump-dom", self.html.as_uri() + "#fixture-13"],
-                                capture_output=True, timeout=25, text=True, check=True)
+                                capture_output=True, timeout=60, text=True, check=True)
         body = next((line for line in result.stdout.splitlines() if "<body" in line), "")
         self.assertIn('<body data-test-status="ok">', body[:500])
 

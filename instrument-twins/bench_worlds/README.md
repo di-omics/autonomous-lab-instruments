@@ -29,9 +29,9 @@ The browser filter and the downloadable table use the same registry. Each simula
 | Software role | Entries | Meaning |
 | --- | ---: | --- |
 | `adapter` | 16 | Device methods beyond a status or identity check. Scope varies by model. |
-| `readback` | 197 | A limited query or SDK cache check, such as a serial number, version or status. |
-| `data` | 87 | File, result or metadata access only. |
-| `gap` | 475 | Only the shared observation importer is available. |
+| `readback` | 307 | A limited query or SDK cache check, such as a serial number, version or status. |
+| `data` | 100 | File, result or metadata access only. |
+| `gap` | 352 | Only the shared observation importer is available. |
 
 [Inspect each implementation and its tests](../fleet/results/adapter_coverage.tsv). The report resolves all 775 registry entries without constructing a device. It checks that each code claim has a callable and offline evidence. The 7 Gen5 models share [one conditional identity adapter](../notes/gen5_connector.md).
 

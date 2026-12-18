@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from core import DriverError
-from drivers.readbacks import binding_for
+from drivers.readbacks import binding_for, export_for
 from drivers.readbacks.result_tables import MODELS as EXPORTS
 from drivers.readbacks.sbi_weight import MODELS as BALANCES, Session as BalanceSession
 from drivers.readbacks.shaker_serial import INNOVA, MODELS as SHAKERS, Session as ShakerSession
@@ -85,7 +85,7 @@ async def qpcr(args):
 
 async def export(args):
     window = {"earliest": args.start, "latest": args.end} if args.start or args.end else {}
-    return binding_for(args.model).operation(Path(args.file).read_bytes(), host_confirmed_hall_id=args.model,
+    return export_for(args.model).operation(Path(args.file).read_bytes(), host_confirmed_hall_id=args.model,
                                              expected_instrument=args.instrument, **window)
 
 

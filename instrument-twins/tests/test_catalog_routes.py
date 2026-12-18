@@ -85,10 +85,20 @@ def _expected_adapter(name):
     return getattr(importlib.import_module(module), attr)
 
 
-def _probe(test, adapter, name, fault):
+def _probe(test, adapter, name, fault, *, version=None):
+    """Assert the expected interpretation and return the actual result for recovery checks."""
     bus = Mock()
     if name in SAMPLES:
         method, good, expected, bad = SAMPLES[name]
+        if version is not None:
+            packet = {
+                "keyence_sr_1000": ("OK,KEYENCE,SR-1000," + version + "\r", version),
+                "kx2_barcode_version": (version + "\r", version),
+                "vacuubrand_cvc3000": ("CVC 3000 V " + version + "\r\n",
+                                     {"name": "CVC 3000", "version": version}),
+            }
+            raw, expected = packet[name]
+            good = raw.encode("ascii")
         value = bad if fault else good
         if name == "huber_petite_fleur":
             bus.read.return_value = value
@@ -101,15 +111,18 @@ def _probe(test, adapter, name, fault):
         test.assertEqual(actual, expected)
     elif name == "agilent_minihub":
         bus.call.return_value = (0, None) if fault else (0, 90)
-        test.assertEqual(adapter(bus).position_degrees(), 90.0)
+        actual = adapter(bus).position_degrees()
+        test.assertEqual(actual, 90.0)
     elif name == "bmg_clariostar":
         status = {"busy": False, "plate_detected": True, "drawer_open": False, "motors_enabled": True,
                   "temperature_bottom": None, "temperature_top": None}
         bus.call.return_value = {"busy": False} if fault else status.copy()
-        test.assertEqual(adapter(bus).request_status(), status)
+        actual = adapter(bus).request_status()
+        test.assertEqual(actual, status)
     elif name == HERACELL:
         port = ScriptedPort(RESPONSE.replace(b"e9", b"00") if fault else RESPONSE)
-        test.assertEqual(adapter(port).temperatures()["actual_c"], 24.99)
+        actual = adapter(port).temperatures()["actual_c"]
+        test.assertEqual(actual, 24.99)
     elif name == "yolink_ys8003":
         twin = TWIN()
         twin.reset({}, 0)
@@ -117,24 +130,36 @@ def _probe(test, adapter, name, fault):
         if fault:
             packet["data"]["state"]["humidity"] = -1
         bus.call.return_value = packet
-        result = adapter(bus, device_id=SENSOR_ID, now=lambda: CLOCK_EPOCH).read()
-        test.assertEqual(result["relative_humidity_pct"], 43.0)
+        actual = adapter(bus, device_id=SENSOR_ID, now=lambda: CLOCK_EPOCH).read()
+        test.assertEqual(actual["relative_humidity_pct"], 43.0)
     else:
         raise AssertionError("missing telemetry check for " + name)
+    return actual
 
 
-def _serial_guard(test, adapter):
-    # The success case must reach the next boundary. Stop there without acquiring data.
+def check_serial_only(adapter, matches):
+    """Stop the SDK double at the boundary after the serial check."""
     class EndOfIdentityCheck(Exception):
         pass
-    for matches in (True, False):
-        device = Mock(spec_set=["get_serial_number", "get_formatted_spectrum"])
-        device.get_serial_number.return_value = "demo" if matches else "wrong"
-        device.get_formatted_spectrum.side_effect = EndOfIdentityCheck
-        with test.assertRaises(EndOfIdentityCheck if matches else ValueError):
-            adapter(device, expected_serial="demo", expected_pixels=1)
+
+    device = Mock(spec_set=["get_serial_number", "get_formatted_spectrum"])
+    device.get_serial_number.return_value = "demo" if matches else "wrong"
+    device.get_formatted_spectrum.side_effect = EndOfIdentityCheck
+    try:
+        adapter(device, expected_serial="demo", expected_pixels=1)
+    except EndOfIdentityCheck:
+        if not matches:
+            raise AssertionError("serial guard bypassed")
+        return True
+    except ValueError as exc:
+        if matches or str(exc) != "Device serial number does not match the requested instrument":
+            raise
+        return False
+    finally:
         device.get_serial_number.assert_called_once_with()
-        test.assertEqual(device.get_formatted_spectrum.call_count, int(matches))
+        if device.get_formatted_spectrum.call_count != int(matches):
+            raise AssertionError("unexpected boundary after serial comparison")
+    raise AssertionError("acquisition should be unreachable")
 
 
 def synthetic_ids(registry):
@@ -151,7 +176,8 @@ def synthetic_ids(registry):
             adapter = registry.adapter(key)
             test.assertIs(adapter, expected, key)
             if name == OCEAN:
-                _serial_guard(test, adapter)
+                for match in (True, False):
+                    test.assertIs(check_serial_only(adapter, match), match)
             else:
                 _probe(test, adapter, name, False)
                 with test.assertRaises(ProtocolError, msg=key):
@@ -163,7 +189,7 @@ def synthetic_ids(registry):
 class CatalogRoutes(unittest.TestCase):
     def test_shared_read_only_paths(self):
         registry = BackendRegistry()
-        expected = {key for key in registry.entries if registry.entry(key)["local_adapter"]
-                    and registry.describe(key)["coverage"] == "device_facing"}
+        expected = {key for key in registry.entries if registry.describe(key)["local_role"]
+                    in ("local_readback", "local_device_adapter")}
         self.assertEqual(synthetic_ids(registry), expected)
         self.assertEqual((len(expected), len(FAMILIES)), (39, 21))
