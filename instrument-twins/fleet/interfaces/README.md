@@ -65,15 +65,15 @@ python3 -B -I tools/check_driver_sim.py
 python3 -B -m unittest fleet.test_backends tests.test_qualification_queue
 ```
 
-`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 390 have additional local code for a device, service or data format.
+`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 403 have additional local code for a device, service or data format.
 
 | Coverage | IDs | What a successful check establishes |
 | --- | ---: | --- |
 | `device_facing` | 304 | A device adapter or readback exists for the stated operation. Many only inspect status or identity. A host still needs to confirm the installed variant, access and behavior. |
-| `data_only` | 86 | Code can read a compatible export, captured result or results service. For example, the [SevenExcellence XML reader](../../notes/sevenexcellence.md) requires a host-confirmed compatible S470 and an independent timestamp. |
-| `observation_only` | 385 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. 4 passive entries require an external observer for physical records. |
+| `data_only` | 99 | Code can read a compatible export, captured result or results service. For example, the [SevenExcellence XML reader](../../notes/sevenexcellence.md) requires a host-confirmed compatible S470 and an independent timestamp. |
+| `observation_only` | 372 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. 4 passive entries require an external observer for physical records. |
 
-The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 345. 4 NovoCyte models and the MuVi-SPIM appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
+The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 358. 4 NovoCyte models and the MuVi-SPIM appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
 
 The [metadata queries](../../notes/device_metadata.md) cover one OptiMelt identity and two firmware reads on Reglo ICC and the YS6801-UC. Two [component queries](../../notes/component_firmware.md) check KX2 and Celigo firmware through host-selected SDK handles. The original interface census stays fixed. The coverage table links directly to the newer sources and lists the independent evidence still needed.
 
@@ -123,11 +123,13 @@ The [coverage table](../results/adapter_coverage.tsv) joins both code paths by e
 
 The suites overlap on 49 IDs. Together they exercise 819 cases on **265 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. 7 OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
 
-A [data reader suite](../../tests/test_result_routes.py) covers 86 entries and 90 routes with 180 checks. 4 NovoCyte entries each have 2 routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services. [Replay 13 metadata checks offline](../../README.md#offline-metadata-checks).
+A [data reader suite](../../tests/test_result_routes.py) covers 99 entries and 103 routes with 206 checks. 4 NovoCyte entries each have 2 routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services. [Replay 13 metadata checks offline](../../README.md#offline-metadata-checks).
 
 [MetaXpress HTD](../../notes/imagexpress_export.md) checks 4 microscope profiles against an independent plate record. [Octet FRD](../../notes/octet_export.md) checks 6 conditional file profiles against a run UUID, instrument type and serial. Host confirmation is required for the installed format. The model-specific tokens for Octet FRD and Luxendo remain unverified.
 
-The coverage table records these 1077 cases across 390 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 385 entries awaiting their own adapter have 0 in this column. The shared observation checks and scripted reference trials have separate counts.
+[AutoSuite captures](../../notes/autosuite_files.md) compare saved status and response pairs for three host-selected profiles. The [other metadata comparisons](../../notes/archive_identity.md) check three Echo, three QuantStudio and four Illumina entries. The laboratory must supply independent references and verify its own export edition. None establishes a live instrument session.
+
+The coverage table records these 1103 cases across 403 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 372 entries awaiting their own adapter have 0 in this column. The shared observation checks and scripted reference trials have separate counts.
 
 The table below counts the default supplemental readback for each of the 265 IDs. The [fleet benchmark](../README.md#what-the-benchmark-measures) scores a separate task.
 
@@ -139,7 +141,7 @@ The table below counts the default supplemental readback for each of the 265 IDs
 
 Use `registry = fleet.backends.BackendRegistry()` to select an exact contract. The default is `registry.readback(id)`. To select the SDK inventory method explicitly, use `registry.readback(id, inventory=True)`. Inspect `.describe()` and the source note for that method before supplying a handle. On 49 entries the inventory and default contracts differ. On 19 entries the inventory method is the default. The selector never retries a failed read through a different route.
 
-For the next candidates, filter the table for `coverage=observation_only` and `interface_status=device_route_listed`. There are 26 such IDs. Confirm the exact variant and command, record the source and add success and fault fixtures to [the registry test](../../tests/test_device_bindings.py). For changes to the inventory suite, refresh its hashes with `python3 -B -I tools/verify_inventory.py --write` after reviewing the tests. Use `python3 -B -I tools/check_driver_sim.py --out candidate.tsv` to write a new table for review. The separate interface register retains its original classification. For example, DataPaq Express still needs an independent model check.
+For the next candidates, filter the table for `coverage=observation_only` and `interface_status=device_route_listed`. There are 23 such IDs. Confirm the exact variant and command, record the source and add success and fault fixtures to [the registry test](../../tests/test_device_bindings.py). For changes to the inventory suite, refresh its hashes with `python3 -B -I tools/verify_inventory.py --write` after reviewing the tests. Use `python3 -B -I tools/check_driver_sim.py --out candidate.tsv` to write a new table for review. The separate interface register retains its original classification. For example, DataPaq Express still needs an independent model check.
 
 In Python, `fleet.backends.BackendRegistry().adapter(id)` looks up a class or function. The lookup does not authenticate a unit. On the 4 NovoCyte IDs it returns a CSV reader that cannot identify a device. Use `registry.readback(id).operation` for the separate FCS header identity check and follow the linked notes for the required host evidence. The method `registry.reference(id)` selects the synthetic reference environment. Its modeled operation can differ from the available readback.
 

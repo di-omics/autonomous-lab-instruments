@@ -20,7 +20,7 @@ agrowtek-pump-array-agrowdose-adi-digital-peristaltic-dosing-pumps	18	device_fac
 azure-biosystems-cielo-6	19	device_facing	supplemental	5	repeat_confirmed	0	0
 bluecatbio-bluewasher	20	device_facing	supplemental	5	repeat_confirmed	0	1
 btx-ht-200	21	observation_only	none	0	held_no_reader	0	0
-chemspeed-technologies-formax	22	observation_only	none	0	held_no_reader	0	0
+chemspeed-technologies-formax	22	data_only	none	0	held_file_only	0	0
 cole-parmer-masterflex-l-s-07522-20	23	device_facing	supplemental	5	repeat_confirmed	0	0
 curiox-biosystems-laminar-wash-ht2000	24	device_facing	supplemental	5	repeat_confirmed	0	0
 hamilton-co-re-dual-chamber-wash-station-star	25	observation_only	none	0	held_no_reader	0	0
@@ -59,8 +59,8 @@ bruker-invenio-with-hts-xt	57	observation_only	none	0	held_no_reader	0	0
 bruker-muvi-spim	58	device_facing	supplemental	5	repeat_confirmed	0	0
 bruker-samplejet	59	observation_only	none	0	held_no_reader	0	0
 chemspeed-technologies-crystal-powderdose	60	observation_only	none	0	held_no_reader	0	0
-chemspeed-technologies-flex-isynth	61	observation_only	none	0	held_no_reader	0	0
-chemspeed-technologies-swing	62	observation_only	none	0	held_no_reader	0	0
+chemspeed-technologies-flex-isynth	61	data_only	none	0	held_file_only	0	0
+chemspeed-technologies-swing	62	data_only	none	0	held_file_only	0	0
 covaris-le220-plus	63	observation_only	none	0	held_no_reader	0	0
 covaris-r230	64	observation_only	none	0	held_no_reader	0	1
 ctc-analytics-pal-rtc	65	observation_only	none	0	held_no_reader	0	0
@@ -85,12 +85,12 @@ thermo-fisher-scientific-vanquish-horizon-uhplc	83	device_facing	supplemental	5	
 unchained-labs-big-kahuna	84	device_facing	supplemental	5	repeat_confirmed	0	0
 waters-acquity-uplc-i-class-plus	85	device_facing	supplemental	5	repeat_confirmed	0	0
 beckman-coulter-au480	86	observation_only	none	0	held_no_reader	0	0
-beckman-coulter-life-sciences-echo-655	87	observation_only	none	0	held_no_reader	0	1
+beckman-coulter-life-sciences-echo-655	87	data_only	none	0	held_file_only	0	1
 buchi-pure-c-850-flashprep	88	observation_only	none	0	held_no_reader	0	0
 inheco-teleshake-95	89	device_facing	supplemental	5	repeat_confirmed	0	0
 mettler-toledo-sevenexcellence-s470	90	data_only	none	0	held_file_only	0	0
 micronic-rd235	91	observation_only	none	0	held_no_reader	0	0
-thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	92	observation_only	none	0	held_no_reader	0	1
+thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	92	data_only	none	0	held_file_only	0	1
 10x-genomics-chromium-x		observation_only	none	0	held_no_reader	0	0
 10x-genomics-visium-cytassist		observation_only	none	0	held_no_reader	0	0
 10x-genomics-xenium-analyzer		observation_only	none	0	held_no_reader	0	0
@@ -212,8 +212,8 @@ beckman-coulter-cytoflex-plate-loader		observation_only	none	0	held_no_reader	0	
 beckman-coulter-cytoflex-s		data_only	none	0	held_file_only	0	0
 beckman-coulter-life-sciences-access-dual-robot-system		observation_only	none	0	held_no_reader	0	0
 beckman-coulter-life-sciences-access-laboratory-workstation		observation_only	none	0	held_no_reader	0	0
-beckman-coulter-life-sciences-echo-550		observation_only	none	0	held_no_reader	0	1
-beckman-coulter-life-sciences-echo-555		observation_only	none	0	held_no_reader	0	1
+beckman-coulter-life-sciences-echo-550		data_only	none	0	held_file_only	0	1
+beckman-coulter-life-sciences-echo-555		data_only	none	0	held_file_only	0	1
 beckman-coulter-multisizer-4e		observation_only	none	0	held_no_reader	0	0
 beckman-coulter-optima-xpn-100		observation_only	none	0	held_no_reader	0	0
 beckman-coulter-vi-cell-blu		observation_only	none	0	held_no_reader	0	0
@@ -387,10 +387,10 @@ idexx-procyte-dx		observation_only	none	0	held_no_reader	0	0
 ika-microstar-7-5-control		device_facing	catalog	5	repeat_confirmed	0	0
 ika-rct-digital		device_facing	catalog	5	repeat_confirmed	0	0
 ika-rv-10		device_facing	catalog	5	repeat_confirmed	0	0
-illumina-miseq-i100		observation_only	none	0	held_no_reader	0	0
-illumina-nextseq-2000		observation_only	none	0	held_no_reader	0	0
-illumina-novaseq-6000		observation_only	none	0	held_no_reader	0	0
-illumina-novaseq-x-plus		observation_only	none	0	held_no_reader	0	0
+illumina-miseq-i100		data_only	none	0	held_file_only	0	0
+illumina-nextseq-2000		data_only	none	0	held_file_only	0	0
+illumina-novaseq-6000		data_only	none	0	held_file_only	0	0
+illumina-novaseq-x-plus		data_only	none	0	held_file_only	0	0
 inheco-cpac-microplate		device_facing	supplemental	5	repeat_confirmed	0	0
 inheco-cpac-ultraflat		device_facing	supplemental	5	repeat_confirmed	0	0
 inheco-mtc-stc-control-box		device_facing	supplemental	5	repeat_confirmed	0	0
@@ -691,7 +691,7 @@ thalesnano-phoenix-flow-reactor		observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-alps-300		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-alps-3000		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-alps-5000		device_facing	supplemental	5	repeat_confirmed	0	0
-thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex		observation_only	none	0	held_no_reader	0	1
+thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex		data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-attune-cytpix		data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-attune-nxt-flow-cytometer		data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-capit-all-flex		observation_only	none	0	held_no_reader	0	0
@@ -729,7 +729,7 @@ thermo-fisher-scientific-neon-transfection-system		observation_only	none	0	held_
 thermo-fisher-scientific-powerease-touch-power-supply		observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-proflex-pcr-system		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-quantstudio-5-real-time-pcr-system		device_facing	supplemental	5	repeat_confirmed	0	0
-thermo-fisher-scientific-quantstudio-6-flex		observation_only	none	0	held_no_reader	0	1
+thermo-fisher-scientific-quantstudio-6-flex		data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-quantstudio-absolute-q		data_only	none	0	held_file_only	0	0
 thermo-fisher-scientific-qubit-4-fluorometer		data_only	none	0	held_file_only	0	0
 thermo-fisher-scientific-savant-speedvac-spd2030		observation_only	none	0	held_no_reader	0	0

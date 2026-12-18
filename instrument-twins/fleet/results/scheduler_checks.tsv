@@ -25,9 +25,9 @@ beckman-coulter-biomek-i5	device_facing	Biomek.i7	https://www.highres.com/hubfs/
 beckman-coulter-biomek-i7	device_facing	Biomek.i7	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=3	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 beckman-coulter-biomek-nxp	observation_only	BioMek.NXFX	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=3	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 beckman-coulter-life-sciences-echo-525	device_facing	BeckmanCoulter.Echo	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-beckman-coulter-life-sciences-echo-550	observation_only	BeckmanCoulter.Echo	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-beckman-coulter-life-sciences-echo-555	observation_only	BeckmanCoulter.Echo	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-beckman-coulter-life-sciences-echo-655	observation_only	BeckmanCoulter.Echo	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+beckman-coulter-life-sciences-echo-550	data_only	BeckmanCoulter.Echo	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+beckman-coulter-life-sciences-echo-555	data_only	BeckmanCoulter.Echo	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+beckman-coulter-life-sciences-echo-655	data_only	BeckmanCoulter.Echo	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 bio-rad-cfx-opus-384	device_facing	BioRad.Maestro	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=3	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 bio-rad-cfx384-touch	device_facing	BioRad.Maestro	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=3	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 bio-rad-ze5-cell-analyzer	data_only	BioRad.ZE5	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=3	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
@@ -89,8 +89,8 @@ tecan-hydrospeed	observation_only	Tecan.Hydrospeed	https://www.highres.com/hubfs
 tecan-infinite-m1000-pro	device_facing	Tecan.M1000	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 tecan-resolvex-a200	observation_only	Tecan.Resolvex	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 tecan-spark-cyto	observation_only	Tecan.SparkControl	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	observation_only	LifeTechnologies.ViiA7.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	observation_only	Thermo.QuantStudio7Pro	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	data_only	LifeTechnologies.ViiA7.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	data_only	Thermo.QuantStudio7Pro	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-attune-cytpix	data_only	Thermo.Attune	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-attune-nxt-flow-cytometer	data_only	Thermo.Attune	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-cellinsight-cx7-lzr-pro	observation_only	Thermo.CellInsight	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=16	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
@@ -100,7 +100,7 @@ thermo-fisher-scientific-cytomat-5c	device_facing	Thermo.Cytomat.Serial	https://
 thermo-fisher-scientific-kingfisher-apex	observation_only	Thermo.KingfisherApex	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-kingfisher-flex	device_facing	Thermo.KingFisherFlex	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-kingfisher-presto	device_facing	Thermo.KingfisherPresto	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-thermo-fisher-scientific-quantstudio-6-flex	observation_only	LifeTechnologies.ViiA7.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+thermo-fisher-scientific-quantstudio-6-flex	data_only	LifeTechnologies.ViiA7.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-varioskan-lux	observation_only	Thermo.VarioSkan.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 unchained-labs-big-tuna	observation_only	unchainedlabs.bigtuna	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 ziath-datapaq-express-dp5-express	device_facing	Ziath.DataPaq5	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=18	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold

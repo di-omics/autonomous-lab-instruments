@@ -1,6 +1,6 @@
 """Exercise data-only routes on synthetic exports and mocked responses.
 
-There are 86 data-only catalog IDs and 90 routes. Four NovoCyte entries expose both
+There are 99 data-only catalog IDs and 103 routes. Four NovoCyte entries expose both
 a CSV column reader and an independent FCS identity check. The CSV and
 Insight parsers cannot identify an instrument. Captured file labels and
 host-supplied identity remain conditional. These checks cannot establish
@@ -18,6 +18,8 @@ from drivers.readbacks import cary_export, element_inventory, imager_export, met
 from tests import test_cary_export, test_element_inventory, test_imager_export, test_metrology_export, test_optical_export
 from drivers.readbacks import spectroscopy_export, imagexpress_export, octet_export
 from tests import test_spectroscopy_export, test_imagexpress_export, test_octet_export
+from drivers.readbacks import archive_identity, autosuite_files
+from tests import test_archive_identity, test_autosuite_files
 from expansion import cytometry
 from expansion.biophysics import insight
 from expansion.imaging import luxendo
@@ -41,6 +43,7 @@ METADATA_PAIRS = {
 RECORD_PAIRS = {
     key: fixtures.pair
     for reader, fixtures in ((imagexpress_export, test_imagexpress_export),
+                             (archive_identity, test_archive_identity), (autosuite_files, test_autosuite_files),
                              (octet_export, test_octet_export))
     for key in reader.MODELS
 }
@@ -137,7 +140,7 @@ def synthetic_ids(registry):
     ids = {key for key in registry.entries if registry.describe(key)["coverage"] == "data_only"}
     exports = (set(fcs.MODELS) | set(spectrum.TERMS) | set(trios.MODELS) | set(MICROSCOPES) | {meter.HALL_ID}
                | set(tables.MODELS) | set(ALL_PAIRS))
-    check.assertEqual(len(exports), 80)
+    check.assertEqual(len(exports), 93)
     check.assertTrue(CSV_IDS <= set(fcs.MODELS))
     check.assertEqual(ids, exports | INSIGHT_IDS)
     completed = set()
@@ -163,7 +166,7 @@ def synthetic_ids(registry):
 
 class ResultRoutes(unittest.TestCase):
     def test_data_only_routes(self):
-        self.assertEqual(len(synthetic_ids(BackendRegistry())), 86)
+        self.assertEqual(len(synthetic_ids(BackendRegistry())), 99)
 
     def test_muvi_legacy_export(self):
         registry = BackendRegistry()

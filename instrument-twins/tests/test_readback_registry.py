@@ -17,7 +17,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
                          {"sdk_readback": 221, "serial_readback": 35, "tcp_readback": 9,
-                          "export_identity": 79, "captured_result": 1})
+                          "export_identity": 89, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
         gen5_access = {
@@ -88,7 +88,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import cfx_status
         from drivers.readbacks import trobot_monitor
         from drivers.readbacks import selekt_monitor
-        from drivers.readbacks import lpx_monitor
+        from drivers.readbacks import lpx_monitor, archive_identity, autosuite_files
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -105,13 +105,17 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        cfx_status,
                        trobot_monitor,
                        selekt_monitor,
-                       lpx_monitor,
+                       lpx_monitor, archive_identity, autosuite_files,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):
                     binding = registry.readback(key)
                     desc = registry.describe(key)
-                    self.assertEqual(desc["coverage"], "device_facing")
+                    archive = module in (archive_identity, autosuite_files)
+                    self.assertEqual(desc["coverage"], "data_only" if archive else "device_facing")
+                    if archive:
+                        self.assertEqual(binding.kind, "captured_result" if module is autosuite_files
+                                         else "export_identity")
                     self.assertIs(binding.source_function, route.operation)
                     self.assertEqual(desc["interface_source"], route.source)
                     self.assertEqual(desc["next_evidence"], route.next_evidence)
