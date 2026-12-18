@@ -46,8 +46,8 @@
     }
   },
   "software": {
-    "gap": 416,
-    "readback": 257,
+    "gap": 409,
+    "readback": 264,
     "data": 86,
     "adapter": 16
   },

@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 193, "serial_readback": 32, "tcp_readback": 9,
+                         {"sdk_readback": 199, "serial_readback": 33, "tcp_readback": 9,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -40,6 +40,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                 if binding.kind in ("sdk_readback", "serial_readback", "tcp_readback"):
                     # The host must confirm the scanner variant and the balance model separately.
                     expected = ("model_match_required" if key in ("inheco-teleshake-95",
+                                                                  "agilent-biostack-4",
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
@@ -48,7 +49,10 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                             expected = "interface_unverified"
                         elif key not in ("agilent-1260-infinity-ii-lc", "thermo-fisher-scientific-vanquish-horizon-uhplc"):
                             expected = "vendor_software_only"
-                    if key == "hamilton-microlab-vantage-2-0":
+                    if key == "thermo-fisher-scientific-cytomat-10-c-series":
+                        expected = "interface_unverified"
+                    if key in ("hamilton-microlab-vantage-2-0", "cytiva-akta-avant", "cytiva-akta-go",
+                               "cytiva-akta-pure", "sartorius-ambr-15-cell-culture"):
                         expected = "vendor_software_only"
                     # The MPA100 manual was found after the frozen interface census.
                     if key == "stanford-research-systems-mpa100-optimelt":
@@ -64,11 +68,15 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import controller_identity, empower_status, host_monitor, sdk_inventory, station_identity
         from drivers.readbacks import masterflex_status
         from drivers.readbacks import biometra_identity
+        from drivers.readbacks import biostack_status
+        from drivers.readbacks import opc_status
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
                        masterflex_status,
                        biometra_identity,
+                       biostack_status,
+                       opc_status,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

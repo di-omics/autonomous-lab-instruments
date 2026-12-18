@@ -21,6 +21,7 @@ BLUE = "bluecatbio-bluewasher"
 HIP = "hiperistaltic-hiperistaltic"
 CRANE = "hudson-robotics-platecrane-ex"
 F200 = "tecan-infinite-f200-pro"
+C10 = "thermo-fisher-scientific-cytomat-10-c-series"
 CYT = "thermo-fisher-scientific-cytomat-2-c-lin"
 TOWER = "thermo-fisher-scientific-cytomat-tower-shaker"
 FLEX = "thermo-fisher-scientific-kingfisher-flex"
@@ -270,17 +271,31 @@ def read_tower(port, *, hall_id, host_confirmed_hall_id, expected_port, pss_id, 
     return _success(TOWER, identity_source="host", tower=tower, parameter_match=True)
 
 
-def read_cytomat(port, *, hall_id, host_confirmed_hall_id, expected_port):
-    """One status byte without the upstream convenience wrapper's automatic retry."""
-    _confirm(hall_id, host_confirmed_hall_id, CYT)
+def _overview(port, key, expected_port):
     reply = _exchange(port, expected_port, 9600, b"ch:bs\r", lambda: port.read_until(b"\r", 8))
-    if not re.fullmatch(rb"bs [A-F0-9]{2}\r", reply):
+    if not re.fullmatch(rb"bs [A-Fa-f0-9]{2}\r", reply):
         raise ProtocolError("invalid Cytomat overview")
     value = int(reply[3:5], 16)
     if value & 0x0C:
         raise ProtocolError("Cytomat warning or error")
-    return _success(CYT, identity_source="host", command_in_process=bool(value & 1),
-                    device_busy=bool(value & 2))
+    # The two flags are independent. Bit 1 is not a second busy flag.
+    return _success(key, identity_source="host", command_in_process=bool(value & 1),
+                    device_busy=bool(value & 1), ready_bit_set=bool(value & 2),
+                    transfer_station_occupied=bool(value & 0x80))
+
+
+def read_cytomat(port, *, hall_id, host_confirmed_hall_id, expected_port):
+    """Read one PSS overview. There is no retry or readiness inference."""
+    _confirm(hall_id, host_confirmed_hall_id, CYT)
+    return _overview(port, CYT, expected_port)
+
+
+def read_c10(port, *, hall_id, host_confirmed_hall_id, expected_port, pss_document):
+    """Only the host-confirmed Cytomat 10 PSS dialect in manual 50132654 rev. E."""
+    _confirm(hall_id, host_confirmed_hall_id, C10)
+    if type(pss_document) is not str or pss_document != "50132654-E":
+        raise ValueError("require a Cytomat 10 PSS controller matching manual 50132654 rev. E")
+    return _overview(port, C10, expected_port)
 
 
 def read_sf10(port, *, hall_id, host_confirmed_hall_id, expected_port, expected_firmware,
@@ -458,8 +473,12 @@ ROUTES = {
                  "Cytomat Tower Shaker on host-confirmed PSS 50122578. One parameter comparison, no motion sensing.",
                  "https://github.com/smartlab-network/open-cytomat/blob/7b67fc4b6bb7f779a13a578c40ba4ada3b18512f/src/cytomat/shaker_controller.py#L11-L25",
                  "Check the installed PSS ID, tower number, reply framing and displayed parameter independently."),
+    C10: Route("serial_readback", read_c10,
+               "Cytomat 10 only with confirmed PSS 50132654 rev. E. One overview byte, no readiness decision.",
+               "https://github.com/PyLabRobot/pylabrobot/blob/24d8901c4f880613667ff86ad947837ad90a4ccf/pylabrobot/legacy/storage/cytomat/cytomat.py#L81-L138",
+               "Compare the installed PSS revision, host panel flags and controller reply on the exact unit."),
     CYT: Route("serial_readback", read_cytomat,
-               "Cytomat 2 C-LiN PSS overview busy bits only with confirmed command set.",
+               "Cytomat 2 C-LiN PSS overview flags only with confirmed command set.",
                "https://github.com/smartlab-network/open-cytomat/blob/50c4a4e38ce5e79b222f1261ea48c822dc64726d/src/cytomat/serial_port.py#L185-L211",
                "Compare the overview byte to the PSS firmware and host panel."),
     FLEX: Route("sdk_readback", read_flex,

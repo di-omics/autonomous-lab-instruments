@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock, Mock
 
 from core import ProtocolError, TransportTimeout
 from drivers.readbacks.controller_identity import (
-    BLUE, C1000, CRANE, CYT, TOWER, PSD4, F200, FLEX, HIP, OT, LC, SF10, XLP, TELE, ROUTES,
+    BLUE, C1000, CRANE, CYT, C10, TOWER, PSD4, F200, FLEX, HIP, OT, LC, SF10, XLP, TELE, ROUTES,
 )
 
 MODELS = tuple(ROUTES)
@@ -100,6 +100,9 @@ def fixture(key, fault=False):
         elif key == TOWER:
             args.update(pss_id="50122578", tower=1, expected_display=123)
             handle.read_until = Mock(return_value=b"pb 0124\r" if fault else b"pb 0123\r")
+        elif key == C10:
+            args.update(pss_document="50132654-E")
+            handle.read_until = Mock(return_value=b"bs 86\r" if fault else b"bs 82\r")
         elif key == CYT:
             handle.read_until = Mock(return_value=b"bs 08\r" if fault else b"bs 00\r")
         elif key == SF10:
@@ -155,7 +158,7 @@ class ControllerChecks(unittest.IsolatedAsyncioTestCase):
                     handle.backend.io.read.assert_awaited_once_with(timeout=5, size=128)
                 else:
                     expected = {PSD4: bytes.fromhex("02 31 31 26 03 27"), BLUE: b"$rackgetoutsensor\r\n", CRANE: b"GETPOS\r\n",
-                                CYT: b"ch:bs\r", TOWER: b"ch:pb 20\r", HIP: bytes.fromhex("44 00 00 00 00 44"), SF10: b"GV\r",
+                                CYT: b"ch:bs\r", C10: b"ch:bs\r", TOWER: b"ch:pb 20\r", HIP: bytes.fromhex("44 00 00 00 00 44"), SF10: b"GV\r",
                                 OT: b"config-get sd alpha_max_travel\r\n", XLP: b"/1Q\r",
                                 TELE: bytes.fromhex("60 23 00 00 00 83")}
                     handle.write.assert_called_once_with(expected[key])
@@ -238,7 +241,7 @@ class ControllerChecks(unittest.IsolatedAsyncioTestCase):
                 handle.write.assert_not_called()
 
     async def test_serial_guard(self):
-        for key in (OT, XLP, TELE, BLUE, HIP, CYT, TOWER, PSD4, CRANE, SF10):
+        for key in (OT, XLP, TELE, BLUE, HIP, CYT, C10, TOWER, PSD4, CRANE, SF10):
             for attr, value in (("port", "OTHER"), ("in_waiting", 1), ("out_waiting", 1),
                                 ("timeout", 0), ("write_timeout", None), ("baudrate", 0)):
                 handle, args = fixture(key)
@@ -300,6 +303,34 @@ class ControllerChecks(unittest.IsolatedAsyncioTestCase):
             method(h, key).assert_not_called()
             if hasattr(h, "write"):
                 h.write.assert_not_called()
+
+    async def test_overview_all_bytes(self):
+        for key in (CYT, C10):
+            port, args = fixture(key)
+            for value in range(256):
+                port.read_until.return_value = ("bs %02x\r" % value).encode()
+                if value & 12:
+                    with self.assertRaises(ProtocolError):
+                        await read(key, port, args)
+                else:
+                    receipt = await read(key, port, args)
+                    self.assertIs(receipt["device_busy"], value % 2 == 1)
+                    self.assertIs(receipt["ready_bit_set"], value % 4 >= 2)
+                    self.assertIs(receipt["transfer_station_occupied"], value >= 128)
+                    self.assertNotIn("ready", receipt)
+            self.assertEqual(port.write.call_count, 256)
+            self.assertEqual(port.read_until.call_count, 256)
+
+    async def test_c10_requires_explicit_dialect(self):
+        port, args = fixture(C10)
+        for name in (None, 50132654, "50132654", "50132654-D", "50113635-A"):
+            with self.assertRaises(ValueError):
+                await read(C10, port, dict(args, pss_document=name))
+        port.write.assert_not_called()
+        for frame in (b"bs 2\r", b"ok 02\r", b"bs 02", b"bs 002\r", b"bs 02\r\n"):
+            port.read_until.return_value = frame
+            with self.assertRaises(ProtocolError):
+                await read(C10, port, args)
 
     async def test_busy_readbacks_remain_busy(self):
         h, args = fixture(CYT)
