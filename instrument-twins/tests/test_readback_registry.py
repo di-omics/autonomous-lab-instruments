@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 192, "serial_readback": 31, "tcp_readback": 9,
+                         {"sdk_readback": 193, "serial_readback": 32, "tcp_readback": 9,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -63,10 +63,12 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import component_firmware, device_metadata, reader_session, session_identity, tempo_identity
         from drivers.readbacks import controller_identity, empower_status, host_monitor, sdk_inventory, station_identity
         from drivers.readbacks import masterflex_status
+        from drivers.readbacks import biometra_identity
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
                        masterflex_status,
+                       biometra_identity,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

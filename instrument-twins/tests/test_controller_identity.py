@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock, Mock
 
 from core import ProtocolError, TransportTimeout
 from drivers.readbacks.controller_identity import (
-    BLUE, C1000, CRANE, CYT, TOWER, F200, FLEX, HIP, OT, LC, SF10, XLP, TELE, ROUTES,
+    BLUE, C1000, CRANE, CYT, TOWER, PSD4, F200, FLEX, HIP, OT, LC, SF10, XLP, TELE, ROUTES,
 )
 
 MODELS = tuple(ROUTES)
@@ -21,6 +21,15 @@ def _fake(path, **fields):
     obj = type(name, (), {"__module__": module})()
     vars(obj).update(fields)
     return obj
+
+
+def psd_frame(port, version, *, address=0x30, status=0x60, corrupt=False):
+    frame = bytes([2, address, status]) + version.encode("ascii") + b"\x03"
+    check = 1 if corrupt else 0
+    for char in frame:
+        check ^= char
+    port.read_until = Mock(return_value=frame)
+    port.read = Mock(return_value=bytes([check]))
 
 
 def fixture(key, fault=False):
@@ -85,6 +94,9 @@ def fixture(key, fault=False):
         elif key == HIP:
             args.update(controller="ATMega_Arduino")
             handle.read = Mock(return_value=bytes.fromhex("44 01 00 00 00 43" if fault else "44 01 00 00 00 45"))
+        elif key == PSD4:
+            args.update(expected_firmware="SIM1.2", dedicated_standard_address_zero=True, sequence=1)
+            psd_frame(handle, args["expected_firmware"], corrupt=fault)
         elif key == TOWER:
             args.update(pss_id="50122578", tower=1, expected_display=123)
             handle.read_until = Mock(return_value=b"pb 0124\r" if fault else b"pb 0123\r")
@@ -142,12 +154,40 @@ class ControllerChecks(unittest.IsolatedAsyncioTestCase):
                         b"\x02#EXCITATION WAVELENGTH\x03\0\0\x16\x05\r", timeout=2)
                     handle.backend.io.read.assert_awaited_once_with(timeout=5, size=128)
                 else:
-                    expected = {BLUE: b"$rackgetoutsensor\r\n", CRANE: b"GETPOS\r\n",
+                    expected = {PSD4: bytes.fromhex("02 31 31 26 03 27"), BLUE: b"$rackgetoutsensor\r\n", CRANE: b"GETPOS\r\n",
                                 CYT: b"ch:bs\r", TOWER: b"ch:pb 20\r", HIP: bytes.fromhex("44 00 00 00 00 44"), SF10: b"GV\r",
                                 OT: b"config-get sd alpha_max_travel\r\n", XLP: b"/1Q\r",
                                 TELE: bytes.fromhex("60 23 00 00 00 83")}
                     handle.write.assert_called_once_with(expected[key])
                     self.assertNotIn(args["expected_port"], repr(receipt))
+
+    async def test_psd4_firmware_guard(self):
+        port, args = fixture(PSD4)
+        for update in (dict(dedicated_standard_address_zero=1), dict(sequence=True), dict(sequence=8),
+                       dict(sequence=-1), dict(expected_firmware="unknown")):
+            with self.assertRaises(ValueError):
+                await read(PSD4, port, dict(args, **update))
+        port.write.assert_not_called()
+        for change in (dict(status=0x40), dict(address=0x31), dict(status=0x61), dict(status=0x70),
+                       dict(corrupt=True)):
+            port, args = fixture(PSD4)
+            psd_frame(port, args["expected_firmware"], **change)
+            with self.assertRaises(ProtocolError):
+                await read(PSD4, port, args)
+            port.write.assert_called_once()
+            port.read.assert_called_once_with(1)
+        port, args = fixture(PSD4)
+        # read_until must stop at ETX even if the two fields together would parse.
+        port.read_until.return_value += port.read.return_value
+        with self.assertRaises(ProtocolError):
+            await read(PSD4, port, args)
+        port.read.assert_not_called()
+        for checksum in (b"", b"12", None):
+            port, args = fixture(PSD4)
+            port.read.return_value = checksum
+            with self.assertRaises(ProtocolError):
+                await read(PSD4, port, args)
+            port.write.assert_called_once()
 
     async def test_tower_model_gate_and_single_query(self):
         port, args = fixture(TOWER)
@@ -198,7 +238,7 @@ class ControllerChecks(unittest.IsolatedAsyncioTestCase):
                 handle.write.assert_not_called()
 
     async def test_serial_guard(self):
-        for key in (OT, XLP, TELE, BLUE, HIP, CYT, CRANE, SF10):
+        for key in (OT, XLP, TELE, BLUE, HIP, CYT, TOWER, PSD4, CRANE, SF10):
             for attr, value in (("port", "OTHER"), ("in_waiting", 1), ("out_waiting", 1),
                                 ("timeout", 0), ("write_timeout", None), ("baudrate", 0)):
                 handle, args = fixture(key)

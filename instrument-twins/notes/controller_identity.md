@@ -62,3 +62,20 @@ accepts a wider range of replies and can retry. Here only one tightly framed
 integer matching an independent display value qualifies. The prefix does not
 echo the tower. A parameter match does not measure rotation or identify the
 attached hardware. No fault reset, start, stop or configuration change occurs.
+
+## Hamilton PSD/4
+
+One firmware check for a dedicated, already synchronized standard-protocol
+session at switch position zero. The host owns the sequence and must supply
+an independent revision. The [firmware inquiry](https://github.com/fuzikt/psd_mvp_control/blob/ff6af95ebaaea6fe250eaa23eb97f156fdf78731/hw_classes/psd_pump.py#L437-L438)
+and [reference framing](https://github.com/fuzikt/psd_mvp_control/blob/ff6af95ebaaea6fe250eaa23eb97f156fdf78731/hw_classes/serial_com.py#L37-L84)
+use the standard format. Only the single-device variant without a sync prefix
+is in scope. The response carries the controller address, so a shared channel
+would not establish which unit replied.
+
+The manufacturer's [MICROLAB PSD/4 manual, 8892-01b](https://groups.google.com/g/honolulu-makerspace/c/HNdJCgVvfgo)
+describes the status byte in chapter 6 and addressing, framing and checksum
+in chapter 7. The comparison rejects faults, a busy reply, truncation, an
+unexpected address or checksum, and changed firmware. It does not retry,
+reset anything or install a version. Fixtures use fictional revision strings.
+Confirm the exact dialect, frame and label on an authorized host.

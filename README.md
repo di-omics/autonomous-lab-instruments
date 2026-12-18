@@ -21,8 +21,8 @@
 <p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/twins/">Digital twins</a></b><br>Run a simulation for any entry in the browser.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://di-omics.github.io/autonomous-lab-instruments/drivers/"><img src="drivers/coverage.png" alt="775 catalog entries grouped by aisle: 271 have device-facing code, 86 have a data reader only and 418 await dedicated adapters"></a>
-<p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/drivers/">Drivers</a></b><br>357 entries have dedicated code, checked offline.</p>
+<a href="https://di-omics.github.io/autonomous-lab-instruments/drivers/"><img src="drivers/coverage.png" alt="775 catalog entries grouped by aisle: 273 have device-facing code, 86 have a data reader only and 416 await dedicated adapters"></a>
+<p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/drivers/">Drivers</a></b><br>359 entries have dedicated code, checked offline.</p>
 </td>
 </tr>
 </table>
@@ -59,7 +59,7 @@ These are proposed layouts in a simulation. They do not establish device compati
 | --- | --- | --- |
 | **Interfaces** | 286 entries have a documented device route and 4 a limited readback. 481 are unresolved and 4 have no native interface. | A documented route is evidence in a cited source, not a tested connection. |
 | **Digital twins** | 52 simulation classes cover all 775 entries. A script that checks every reply solved 18,600 of 18,600 trials; a single pass without retries solved 3,100. | Twins use generic operations, synthetic readings and simulated time. No class twin has been compared with hardware. |
-| **Drivers** | 357 entries have dedicated code: 271 device-facing and 86 data readers. All 1011 adapter checks passed offline. | 255 of the 271 cover a readback such as a status or serial number; 16 have broader code. The other 418 entries still need a dedicated adapter. |
+| **Drivers** | 359 entries have dedicated code: 273 device-facing and 86 data readers. All 1015 adapter checks passed offline. | 257 of the 273 cover a readback such as a status or serial number; 16 have broader code. The other 416 entries still need a dedicated adapter. |
 | **Reference tasks** | A scripted policy passed all 37,200 trials across 775 entries. 2 simpler policies each passed 24,800. | Simulated fixtures, 0 hardware runs, and no AI agent tested. |
 | **Late feedback** | In a separate 49,600-case challenge, 2 scripts that tied on the reference tasks stopped too early on all 12,400 delayed cases. Both scripts with a second wait passed every case. | The delay is artificial. [Timing results](instrument-twins/fleet/results/timing.json) |
 
@@ -128,7 +128,7 @@ These are class twins, drawn from 52 kinds of instrument. 21 entries also have a
 
 All 775 entries have a [versioned offline session](instrument-twins/fleet/interfaces/README.md#versioned-offline-sessions). The [route review](instrument-twins/fleet/interfaces/route_review.tsv) records the source and remaining evidence for each investigated model.
 
-Several entries share 1 implementation. The [Gen5 identity check](instrument-twins/notes/gen5_connector.md) covers 7 models. Data readers parse files or results. The 418 entries without dedicated code accept standardized observations.
+Several entries share 1 implementation. The [Gen5 identity check](instrument-twins/notes/gen5_connector.md) covers 7 models. Data readers parse files or results. The 416 entries without dedicated code accept standardized observations.
 
 [New readback checks](instrument-twins/notes/session_status.md) also exercise 9 pinned SDK methods with synthetic inputs. A serial match, status reply or exported record cannot establish physical control.
 

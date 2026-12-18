@@ -3,6 +3,8 @@
 import array
 import asyncio
 import ipaddress
+from functools import reduce
+from operator import xor
 import re
 
 from core import ProtocolError, TransportTimeout
@@ -23,6 +25,7 @@ CYT = "thermo-fisher-scientific-cytomat-2-c-lin"
 TOWER = "thermo-fisher-scientific-cytomat-tower-shaker"
 FLEX = "thermo-fisher-scientific-kingfisher-flex"
 SF10 = "vapourtec-sf-10"
+PSD4 = "hamilton-psd-4"
 
 
 def _class(obj):
@@ -218,6 +221,37 @@ def read_platecrane(port, *, hall_id, host_confirmed_hall_id, expected_port, exp
     if tuple(int(x) for x in reply.replace(b",", b"").split()) != expected_position:
         raise ProtocolError("PlateCrane display mismatch")
     return _success(CRANE, identity_source="host", position_match=True)
+
+
+def read_psd4(port, *, hall_id, host_confirmed_hall_id, expected_port, expected_firmware,
+              dedicated_standard_address_zero, sequence):
+    """One firmware report only on a host-confirmed, unshared standard-protocol session."""
+    _confirm(hall_id, host_confirmed_hall_id, PSD4)
+    if (dedicated_standard_address_zero is not True or type(sequence) is not int or not 1 <= sequence <= 7
+            or type(expected_firmware) is not str or not identified(expected_firmware)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._/-]{1,47}", expected_firmware)
+            or not re.search(r"[0-9]", expected_firmware) or not expected_firmware.strip("0.")):
+        raise ValueError("confirm a dedicated PSD/4, host sequence and independent firmware label")
+
+    # Fixed firmware inquiry only. The repeat bit is always clear. The host owns sequencing.
+    request = b"\x021" + bytes([0x30 + sequence]) + b"&\x03"
+    request += bytes([reduce(xor, request)])
+
+    def one_reply():
+        block = port.read_until(b"\x03", 52)
+        if type(block) is not bytes or len(block) > 52 or not block.endswith(b"\x03"):
+            return b"" if type(block) is bytes and not block else None
+        checksum = port.read(1)
+        if type(checksum) is not bytes or len(checksum) != 1:
+            return None
+        return block + checksum
+
+    raw = _exchange(port, expected_port, 9600, request, one_reply)
+    # A response addresses the controller, not the satellite. No multidrop attribution.
+    if (len(raw) < 7 or raw[:3] != b"\x020\x60" or raw[-2] != 3 or reduce(xor, raw) != 0
+            or raw[3:-2] != expected_firmware.encode("ascii")):
+        raise ProtocolError("unverified PSD/4 firmware report")
+    return _success(PSD4, identity_source="host", firmware=expected_firmware)
 
 
 def read_tower(port, *, hall_id, host_confirmed_hall_id, expected_port, pss_id, tower,
@@ -416,6 +450,10 @@ ROUTES = {
                 "Infinite F200 PRO four populated excitation slots compared to the host inventory.",
                 "https://github.com/kaisei0316/tecan-infinite-connector/blob/30ab72f27503a47809c2f1e8c38f0131d54c7d8c/src/tecan_infinite_connector/driver.py#L251-L265",
                 "Confirm filter-based F200 PRO and match the four codes with the installed slide."),
+    PSD4: Route("serial_readback", read_psd4,
+                "Dedicated PSD/4 standard session only. Compare the firmware text and verify the reply checksum.",
+                "https://github.com/fuzikt/psd_mvp_control/blob/ff6af95ebaaea6fe250eaa23eb97f156fdf78731/hw_classes/psd_pump.py#L437-L438",
+                "Confirm point-to-point address, firmware string and frame against a PSD/4 controller capture."),
     TOWER: Route("serial_readback", read_tower,
                  "Cytomat Tower Shaker on host-confirmed PSS 50122578. One parameter comparison, no motion sensing.",
                  "https://github.com/smartlab-network/open-cytomat/blob/7b67fc4b6bb7f779a13a578c40ba4ada3b18512f/src/cytomat/shaker_controller.py#L11-L25",

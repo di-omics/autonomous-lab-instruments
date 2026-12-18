@@ -13,6 +13,7 @@ PAIRS = {
     c.LC: ("1.2.3.4", "1.2.3.5"),
     c.FLEX: ("1.01.0", "1.01.1"),
     c.SF10: ("1.8", "1.9"),
+    c.PSD4: ("SIM1.2", "SIM1.3"),
     sdk.DUO: ("1.2.3", "1.2.4"),
     h.SQUID: ("1.5", "1.6"),
 }
@@ -27,6 +28,8 @@ def scenario(key, reported, expected):
     elif key == c.FLEX:
         handle.version = expected
         handle._connection.command.return_value = ("VER KingFisherFlex " + reported + " SIM-402",)
+    elif key == c.PSD4:
+        ctrl.psd_frame(handle, reported)
     elif key == c.SF10:
         handle.read_until.return_value = ("SF10 v" + reported + "\r").encode("ascii")
     elif key == sdk.DUO:
