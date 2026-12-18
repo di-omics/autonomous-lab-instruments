@@ -115,7 +115,7 @@ function description(row){
  if(row.change){
    const c=row.change;
    const type={session_cache:'cached version',api:'API',sdk:'SDK',server:'server',
-               device_and_api:'device and API',software:'software',firmware:'firmware',
+               software_and_hardware:'hardware revision',device_and_api:'device and API',software:'software',firmware:'firmware',
                component:'component',controller:'controller'}[c.version_scope];
    const check=c.change_observed==='reader_rejected' ?
      'The driver rejected the change.' : 'The response parsed, but the version differed from the expected value.';

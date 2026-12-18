@@ -10,12 +10,12 @@ import re
 
 
 _FIELDS = frozenset({
-    "firmware", "firmware_version", "firmware_build", "version_report", "master_firmware", "device_version",
+    "firmware", "hardware_version", "firmware_version", "firmware_build", "version_report", "master_firmware", "device_version",
     "automation_api", "api_version", "versions", "tcs_version", "software_version",
     "topspin_version", "type_library_version", "sdk_version", "server_build", "server_version",
 })
 _PAIRS = frozenset({"device_version+automation_api", "software_version+type_library_version", "firmware+api_version",
-                    "software_version+firmware", "software_version+api_version"})
+                    "software_version+hardware_version", "software_version+firmware", "software_version+api_version"})
 _BUNDLES = {"versions": ("unit", "touchscreen", "light_curtain"),
             "firmware_build": ("version", "reported_date")}
 

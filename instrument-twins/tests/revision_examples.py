@@ -14,7 +14,7 @@ from tests import test_session_identity as host, test_station_identity as statio
 from tests import test_cds_session as system
 from tests import test_bmg_remote as bmg
 from tests import test_sila_identity as soap
-from tests import test_cfx_status as cfx
+from tests import test_cfx_status as cfx, test_centrifuge_version as centrifuge
 from tests import test_trobot_monitor as tr
 from tests import test_sila_service as sila
 from tests import test_tempo_identity as tempo, test_version_drift as drift
@@ -34,6 +34,8 @@ def cases():
     out = {k: Change("firmware", "firmware", old, new) for k, (old, new) in drift.PAIRS.items()}
     for key in (drift.c.LC, drift.h.SQUID):
         out[key] = Change("session_cache", "firmware", *drift.PAIRS[key])
+    out[centrifuge.KEY] = Change("software_and_hardware", "software_version+hardware_version",
+                                 centrifuge.ORIGINAL, centrifuge.OTHER)
     out[host.BRAVO] = Change("controller", "master_firmware", "1.2.3", "1.2.4")
     out[host.COMBI] = Change("session_cache", "firmware", "2.00.29", "2.00.30")
     out[part.KX2] = Change("component", "firmware", "v1.02.3", "v1.02.4")
@@ -104,6 +106,8 @@ def cases():
 
 
 def _bridge(key, version, expected, fault):
+    if key == centrifuge.KEY:
+        return centrifuge.fixture(key, fault=fault, observed=version, pinned=expected)
     if key in cds.MODELS:
         h, args = cds.fixture(key)
         h.headers["api-version"] = args["api_version"] = expected

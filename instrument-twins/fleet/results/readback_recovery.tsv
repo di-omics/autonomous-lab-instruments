@@ -138,7 +138,7 @@ agilent-infinitylab-lc-purification-system		device_facing	supplemental	5	repeat_
 agilent-labware-minihub		device_facing	catalog	5	repeat_confirmed	0	0
 agilent-lionheart-fx		device_facing	supplemental	5	repeat_confirmed	0	0
 agilent-microflo-select		observation_only	none	0	held_no_reader	0	0
-agilent-microplate-centrifuge		observation_only	none	0	held_no_reader	0	1
+agilent-microplate-centrifuge		device_facing	supplemental	5	repeat_confirmed	1	1
 agilent-multiflo		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-multiflo-fx		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-novocyte-advanteon		data_only	none	0	held_file_only	0	1

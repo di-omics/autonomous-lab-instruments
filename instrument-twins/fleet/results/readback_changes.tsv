@@ -7,6 +7,7 @@ agilent-biostack-4	sdk	type_library_version	reader_rejected	held	4
 agilent-bravo-automated-liquid-handling-platform	controller	master_firmware	reader_rejected	virtual_profile_updated	7
 agilent-infinitylab-lc-msd-iq	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 agilent-infinitylab-lc-purification-system	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
+agilent-microplate-centrifuge	software_and_hardware	software_version+hardware_version	reader_rejected	virtual_profile_updated	7
 agilent-microplate-labeler	server	server_version	reader_rejected	virtual_profile_updated	7
 agilent-vspin-access2-loader	firmware	firmware	version_changed	virtual_profile_updated	7
 analytik-jena-biometra-trobot	software	software_version+api_version	reader_rejected	virtual_profile_updated	7
