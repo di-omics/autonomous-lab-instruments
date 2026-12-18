@@ -1,9 +1,15 @@
 {
-  "cases": 40,
+  "cases": 44,
   "evidence": "synthetic_sdk_replies",
   "hardware_runs": 0,
   "models": {
     "cole-parmer-hg-600-geno-grinder-2010": [
+      "match",
+      "reject",
+      "timeout",
+      "match"
+    ],
+    "hamilton-co-re-dual-chamber-wash-station-star": [
       "match",
       "reject",
       "timeout",

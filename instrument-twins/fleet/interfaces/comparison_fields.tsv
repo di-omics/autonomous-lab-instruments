@@ -101,6 +101,7 @@ franka-robotics-franka-research-3	state_time_match	category	match	state_time_mat
 fritz-gyger-certus-flex	serial_match	category	match	serial_match	host_reference
 generic-rs-232-or-usb-virtual-com-barcode-scanners	label_match	category	match	label_match	host_reference
 hamilton-clean-air-protection-cap-fan-hood	firmware+api_version	category	revisions	firmware+api_version	device_and_api
+hamilton-co-re-dual-chamber-wash-station-star	station_1_configured	category	flag	station_1_configured	reported
 hamilton-hamilton-heater-cooler-hhc	middle_c	C	number	middle_c	reported
 hamilton-hamilton-heater-shaker	middle_c	C	number	middle_c	reported
 hamilton-hepa-fan-old-hepa-cap-for-star-starlet	bridge_serial_match	category	match	bridge_serial_match	host_reference

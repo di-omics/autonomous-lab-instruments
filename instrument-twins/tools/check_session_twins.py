@@ -56,6 +56,7 @@ def scenario(key):
     if key == ss.VANTAGE_20:
         kw["arm_status_confirmed"] = True
     field, value, normal, fault = {
+        ss.STAR_WASH: ("station_1_configured", True, {"kb": 0x10, "kp": 8}, {"kb": 0x20, "kp": 8}),
         ss.STAR: ("sdk_initialized", True, {"qw": 1}, None),
         ss.VANTAGE: ("arm_initialized", True, {"qw": 1}, None),
         ss.VANTAGE_20: ("arm_initialized", True, {"qw": 1}, {"qw": 0}),
@@ -74,7 +75,7 @@ def scenario(key):
     stream = ReplyStream(replies)
     if key == ss.PRESTO:
         kw["expected_serial"] = "S123"
-    if key in (ss.HHS, ss.HHC):
+    if key in (ss.HHS, ss.HHC, ss.STAR_WASH):
         kw["module_index"] = 1
     if key == ss.HHS:
         device.index = 1

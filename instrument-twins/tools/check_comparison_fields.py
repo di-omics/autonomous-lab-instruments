@@ -21,7 +21,7 @@ from tests.test_device_bindings import fixtures, invoke
 
 # Select one diagnostic per entry. A matched flag is explicitly conditional on
 # an independent reference. Never publish the values used by the comparison.
-_FLAGS = ("device_busy", "busy", "connected", "controller_busy", "rackout_sensor",
+_FLAGS = ("station_1_configured", "device_busy", "busy", "connected", "controller_busy", "rackout_sensor",
           "simulation_mode", "remote", "running_pattern_observed", "controller_bit",
           "reported_online", "sdk_initialized", "arm_initialized", "sdk_lock_flag",
           "transfer_sensor_positive", "cycle_flag", "motor_on", "simulation")

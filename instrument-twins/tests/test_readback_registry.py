@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 226, "serial_readback": 40, "tcp_readback": 11,
+                         {"sdk_readback": 227, "serial_readback": 40, "tcp_readback": 11,
                           "export_identity": 90, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.

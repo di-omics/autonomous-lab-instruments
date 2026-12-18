@@ -13,6 +13,7 @@ class Query(NamedTuple):
 
 
 STAR = "hamilton-microlab-ngs-star"
+STAR_WASH = "hamilton-co-re-dual-chamber-wash-station-star"
 VANTAGE = "hamilton-microlab-vantage-1-3"
 VANTAGE_20 = "hamilton-microlab-vantage-2-0"
 NIMBUS = "hamilton-microlab-nimbus"
@@ -25,6 +26,9 @@ HERAEUS = "thermo-fisher-scientific-heraeus-cytomat-legacy-unit"
 _HAM = "legacy.liquid_handling.backends.hamilton."
 _EVO = "legacy.liquid_handling.backends.tecan.EVO_backend."
 MODELS = {
+    STAR_WASH: Query(_HAM + "STAR_backend.STARBackend", "request_machine_configuration",
+                     "Parent STAR reports station 1 configured. Host confirms the exact CO-RE accessory. "
+                     "No chamber identity, readiness or function check."),
     STAR: Query(_HAM + "STAR_backend.STARBackend", "request_instrument_initialization_status",
                 "Host-confirmed NGS STAR. Report only a positive SDK initialization flag. No identity match."),
     VANTAGE: Query(_HAM + "vantage_backend.VantageBackend", "arm_request_instrument_initialization_status",
@@ -66,6 +70,12 @@ def _sensor(value):
 
 
 def _decode(key, value, tips):
+    if key == STAR_WASH:
+        if (_class_name(value) != "pylabrobot." + _HAM + "STAR_backend.MachineConfiguration"
+                or getattr(value, "wash_station_1_installed", None) is not True
+                or type(getattr(value, "wash_station_2_installed", None)) is not bool):
+            raise ProtocolError("inconclusive STAR station configuration")
+        return {"station_1_configured": True, "identity_source": "host", "component_verified": False}
     if key == STAR and value is True:
         return {"sdk_initialized": True}
     if key == PRESTO:
@@ -113,9 +123,11 @@ async def read_status(handle, *, hall_id, host_confirmed_hall_id, expected_seria
             raise ValueError("wrong connection model or serial")
     elif expected_serial is not None:
         raise ValueError("this read does not check identity")
-    if hall_id in (HHC, HHS):
+    if hall_id in (HHC, HHS, STAR_WASH):
         if type(module_index) is not int or module_index < 0:
             raise ValueError("host must confirm a module index")
+        if hall_id == STAR_WASH and module_index != 1:
+            raise ValueError("only a host-confirmed STAR wash station at index 1 is supported")
         if hall_id == HHC and module_index not in (1, 2):
             raise ValueError("only the two reviewed TCC addresses are supported")
         if hall_id == HHS and (type(getattr(handle, "index", None)) is not int or handle.index != module_index):

@@ -23,7 +23,7 @@ btx-ht-200	21	observation_only	none	0	held_no_reader	0	0
 chemspeed-technologies-formax	22	data_only	none	0	held_file_only	0	0
 cole-parmer-masterflex-l-s-07522-20	23	device_facing	supplemental	5	repeat_confirmed	0	0
 curiox-biosystems-laminar-wash-ht2000	24	device_facing	supplemental	5	repeat_confirmed	0	1
-hamilton-co-re-dual-chamber-wash-station-star	25	observation_only	none	0	held_no_reader	0	0
+hamilton-co-re-dual-chamber-wash-station-star	25	device_facing	supplemental	5	repeat_confirmed	0	0
 hamilton-psd-4	26	device_facing	supplemental	5	repeat_confirmed	1	0
 hiperistaltic-hiperistaltic	27	device_facing	supplemental	5	repeat_confirmed	0	0
 hse-ag-evifluor-duo	28	device_facing	supplemental	5	repeat_confirmed	1	0

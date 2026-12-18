@@ -92,7 +92,13 @@ for _key in potentiostat_identity.MODELS:
               "PyPalmSens serial and device-family check on an existing host-confirmed unit or channel.",
               inventory=True)
 for _key, _q in session_status.MODELS.items():
-    if _key == session_status.VANTAGE_20:
+    if _key == session_status.STAR_WASH:
+        _register(_key, "sdk_readback", session_status.read_status, _q.scope,
+                  source="https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/"
+                         "pylabrobot/legacy/liquid_handling/backends/hamilton/STAR_backend.py#L5065-L5085",
+                  next_evidence="Confirm station 1, physical variant and controller revision independently. "
+                                "Compare the installed flag with the host's own configuration record.")
+    elif _key == session_status.VANTAGE_20:
         _register(_key, "sdk_readback", session_status.read_status, _q.scope,
                   source="https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/"
                          "pylabrobot/legacy/liquid_handling/backends/hamilton/vantage_backend.py#L1513-L1526",
