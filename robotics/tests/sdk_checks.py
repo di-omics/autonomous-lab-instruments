@@ -1,0 +1,272 @@
+"""Optional SDK integration checks. Run one named suite per isolated process.
+
+The fixtures construct only local simulation objects. No address, credentials,
+configuration file from the user, or handle can be passed on the command line.
+"""
+
+import asyncio
+import sys
+import unittest
+from dataclasses import replace
+from importlib.metadata import version
+from types import SimpleNamespace as Obj
+from unittest.mock import Mock, patch
+
+from robotics.core import Hold, Pose, Step
+from robotics.ports import Franka, GoFa, PreciseFlex, XArm, Yam
+from robotics.twins import Monitor, fixture
+
+from .helpers import exercise
+
+
+class I2RT(unittest.TestCase):
+    def test_yam(self):
+        from i2rt.robots.get_robot import get_yam_robot
+        from i2rt.robots.sim_robot import SimRobot
+
+        robot = get_yam_robot(sim=True)
+        self.assertIs(type(robot), SimRobot)
+        self.addCleanup(robot.close)
+        port = Yam(fixture("yam")[0], robot)
+        before = port.read().pose
+        with patch.object(robot, "command_joint_pos", wraps=robot.command_joint_pos) as command:
+            joints = replace(before, q=(0.02, *before.q[1:]))
+            self.assertEqual(exercise(port, joints), joints)
+            self.assertEqual(command.call_count, 50)
+            grasp = replace(joints, gap=0.012)
+            self.assertAlmostEqual(exercise(port, grasp).gap, 0.012)
+            self.assertEqual(command.call_count, 100)
+            for call in command.call_args_list[50:]:
+                self.assertEqual(tuple(call.args[0][:6]), joints.q)
+            with patch.object(robot, "get_observations", side_effect=TimeoutError):
+                with self.assertRaisesRegex(Hold, "sdk-failure"):
+                    Monitor(port.profile).drive(port).poll()
+            self.assertEqual(command.call_count, 100)
+        with patch.object(robot, "command_joint_pos", return_value=None):
+            with self.assertRaisesRegex(Hold, "tracking|endpoint"):
+                exercise(port, replace(grasp, q=(0.08, *before.q[1:])))
+
+
+class PLR(unittest.TestCase):
+    def test_pf400(self):
+        from pylabrobot.brooks.precise_flex import PreciseFlex400, PreciseFlexAxis
+        from pylabrobot.brooks.precise_flex.driver.simulator import (
+            PreciseFlexSimulationDriver,
+        )
+
+        robot = PreciseFlex400(name="offline", simulation=True)
+        self.assertIs(type(robot.driver), PreciseFlexSimulationDriver)
+        loop = asyncio.new_event_loop()
+        self.addCleanup(loop.close)
+        run = loop.run_until_complete
+        run(robot.setup())
+        port = PreciseFlex(fixture("pf400")[0], robot.driver, PreciseFlexAxis, run)
+        q = port.read().pose
+        goal = Pose((q.q[0] - 0.01, 0.02, *q.q[2:]), q.gap)
+        self.assertTrue(port.profile.close(exercise(port, goal), goal))
+        actual = port.read().pose
+        self.assertAlmostEqual(exercise(port, replace(actual, gap=0.130)).gap, 0.130)
+        with patch.object(robot.driver.arm, "request_joint_state", side_effect=TimeoutError):
+            with self.assertRaisesRegex(Hold, "sdk-failure"):
+                Monitor(port.profile).drive(port).poll()
+
+
+class _Controller:
+    """In-memory command layer below xArm's Python wrapper and x3 joint logic."""
+
+    state_is_ready = True
+
+    def __init__(self):
+        self.joints = [0.0] * 7
+        self.error = self.status = self.writes = 0
+
+    def get_state(self):
+        return [0, 2]
+
+    def get_err_code(self):
+        return [0, self.error, 0]
+
+    def get_joint_states(self, num):
+        if num != 1:
+            raise ValueError()
+        return [self.status, *self.joints]
+
+    def move_joint(self, joints, speed, acc, mvt, only_check_type, feedback_key=None):
+        self.writes += 1
+        self.joints = list(joints)
+        return [0]
+
+
+class UFactory(unittest.TestCase):
+    def test_sdk(self):
+        from xarm.wrapper import XArmAPI
+
+        from .test_ports import XBus
+
+        for n in (5, 6, 7):
+            with self.subTest(n=n):
+                api = XArmAPI(do_not_open=True, baud_checkset=False)
+                self.assertFalse(api.connected)
+                x = api.arm
+                x._stream = Obj(connected=True)
+                x._version = "v2.6.107"
+                x._is_sync = True
+                x._arm_axis = x._arm_type = n
+                x._major_version_number, x._minor_version_number, x._revision_version_number = (
+                    2,
+                    6,
+                    107,
+                )
+                x.arm_cmd = _Controller()
+                x.wait_move = Mock(return_value=0)
+                x._sync = Mock()
+                x._bio_gripper_version, x._bio_gripper_mode = 2, 1
+                # Peripheral calls go through XArmAPI, with doubles below the wrapper.
+                tools = XBus(n)
+                x.get_bio_gripper_g2_position = tools.get_bio_gripper_g2_position
+                x.set_bio_gripper_g2_position = tools.set_bio_gripper_g2_position
+                x.get_linear_motor_registers = tools.get_linear_motor_registers
+                x.set_linear_motor_pos = tools.set_linear_motor_pos
+                p, start = fixture(f"xarm{n}", with_track=True)
+                p = replace(
+                    p,
+                    identity=replace(
+                        p.identity, sdk="xarm-python-sdk@" + version("xarm-python-sdk")
+                    ),
+                )
+                port = XArm(p, api)
+                goal = replace(start, q=(0.02, *start.q[1:]))
+                self.assertEqual(exercise(port, goal), goal)
+                self.assertEqual(x.arm_cmd.writes, 1)
+                self.assertTrue(x.wait_move.called)
+                self.assertEqual(exercise(port, replace(goal, gap=0.13)).gap, 0.13)
+                self.assertEqual(exercise(port, replace(goal, gap=0.13, rail=0.12)).rail, 0.12)
+                self.assertIs(tools.calls[-1]["auto_enable"], False)
+                x.arm_cmd.error = 7
+                with self.assertRaises(Hold):
+                    port.read()
+                x.arm_cmd.error = 0
+                x.arm_cmd.status = -1
+                with self.assertRaises(Hold):
+                    port.read()
+                x.arm_cmd.status = 0
+                x._stream.connected = False
+                with self.assertRaises(Hold):
+                    port.read()
+                self.assertEqual(x.arm_cmd.writes, 1)
+
+
+class ABB(unittest.TestCase):
+    def test_codec(self):
+        import abb_robot_client.egm as lib
+
+        # Never construct EGM(), which binds a UDP socket.
+        session = object.__new__(lib.EGM)
+        session.send_sequence_number = 0
+        session.egm_addr = None
+        session.socket = Mock()
+        message = lib.egm_pb2.EgmRobot()
+        message.header.seqno = 0
+        message.motorState.state = message.motorState.MOTORS_ON
+        message.rapidExecState.state = message.rapidExecState.RAPID_RUNNING
+        message.feedBack.joints.joints.extend([0.0] * 6)
+
+        def pull(_size):
+            message.header.seqno += 1
+            return message.SerializeToString(), "fixture"
+
+        def push(buf, addr):
+            self.assertEqual(addr, "fixture")
+            update = lib.egm_pb2.EgmSensor.FromString(buf)
+            message.feedBack.joints.joints[:] = update.planned.joints.joints
+            return len(buf)
+
+        session.socket.recvfrom.side_effect = pull
+        session.socket.sendto.side_effect = push
+        port = GoFa(fixture("gofa")[0], session, "fixture")
+        with patch.object(lib, "select", Obj(select=lambda *args: ([session.socket], [], []))):
+            target = Pose((0.02, 0, 0, 0, 0, 0))
+            self.assertTrue(port.profile.close(exercise(port, target, seconds=0.5), target))
+            self.assertEqual(session.socket.sendto.call_count, 125)
+            message.motorState.state = message.motorState.MOTORS_OFF
+            with self.assertRaisesRegex(Hold, "egm-state"):
+                port.read()
+
+
+class UR(unittest.TestCase):
+    def test_installed_surface_only(self):
+        import rtde_control
+        import rtde_receive
+
+        for t, names in (
+            (
+                rtde_control.RTDEControlInterface,
+                "isConnected isProgramRunning isJointsWithinSafetyLimits moveJ",
+            ),
+            (
+                rtde_receive.RTDEReceiveInterface,
+                "getActualQ getActualQd getTimestamp getSafetyMode getRobotMode isConnected",
+            ),
+        ):
+            for name in names.split():
+                self.assertTrue(callable(getattr(t, name)))
+        self.assertIn("asynchronous", rtde_control.RTDEControlInterface.moveJ.__doc__)
+
+
+class FR3(unittest.TestCase):
+    def test_local_sim(self):
+        import ipaddress
+        import time
+
+        import franky
+        from franky_sim import SimulationServer
+        from franky_sim.mujoco_simulator import MujocoSimulator
+
+        with MujocoSimulator(enable_visualization=False) as sim:
+            model = sim.add_robot()
+            with SimulationServer(sim) as server:
+                server.run_async()
+                self.assertTrue(ipaddress.ip_address(model.hostname).is_loopback)
+                robot = franky.Robot(model.hostname, realtime_config=franky.RealtimeConfig.Ignore)
+                q = tuple(map(float, robot.state.q))
+                p, _ = fixture("fr3")
+                p = replace(
+                    p,
+                    axes=tuple((x - 0.1, x + 0.1) for x in q),
+                    gap=None,
+                    identity=replace(p.identity, tool="none"),
+                )
+                port = Franka(p, robot, franky)
+                host = Monitor(p)
+                arm = host.drive(port)
+                # Controller state has a native clock. Let the simulator advance it.
+                arm._sleep = time.sleep
+                arm.poll()
+                time.sleep(0.025)
+                start = arm.poll()
+                goal = Pose((start.q[0] + 0.012, *start.q[1:]))
+                host.ticket = Step("sim", start, goal, 15)
+                time.sleep(0.025)
+                self.assertTrue(p.close(arm.execute(host.ticket), goal))
+
+
+if __name__ == "__main__":
+    suites = {
+        "yam": (I2RT, None),
+        "pf400": (PLR, None),
+        "xarm": (UFactory, "xarm-python-sdk"),
+        "abb": (ABB, "abb-robot-client"),
+        "ur": (UR, "ur-rtde"),
+        "fr3": (FR3, "franky-control"),
+    }
+    if len(sys.argv) != 2 or sys.argv[1] not in suites:
+        sys.exit("select one of " + ", ".join(suites))
+    suite, pkg = suites[sys.argv[1]]
+    if pkg:
+        print(pkg, version(pkg))
+    else:
+        print("source checkout selected by the test environment")
+    result = unittest.TextTestRunner(verbosity=2).run(
+        unittest.defaultTestLoader.loadTestsFromTestCase(suite)
+    )
+    sys.exit(not result.wasSuccessful())

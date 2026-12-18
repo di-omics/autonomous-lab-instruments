@@ -1,0 +1,70 @@
+name: Robotics simulation
+
+on:
+  pull_request:
+    paths:
+      - 'robotics/**'
+      - '.github/workflows/robotics.yml'
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -B -m unittest discover -s robotics/tests -t .
+      - name: Exercise public YAM and PreciseFlex simulators
+        env:
+          I2RT: efd1e43186abfc5a9659d8d50823dbc900198447
+          PLR: 757081535b9897dc0de94cd946c90e6ee9ab6d18
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 mujoco==3.4.0 scipy==1.18.1 \
+            typing_extensions websockets pyserial pyyaml pydantic crcmod-plus==2.3.6 python-can==4.5.0 \
+            pyudev tyro threadpoolctl dm-env==1.6 'click<8.2' mcap-ros2-support==0.7.0
+          for source in "i2rt-robotics/i2rt@$I2RT" "PyLabRobot/pylabrobot@$PLR"; do
+            repo=${source%@*}
+            pin=${source#*@}
+            directory="$RUNNER_TEMP/${repo#*/}"
+            git init -q "$directory"
+            git -C "$directory" fetch --depth=1 "https://github.com/$repo.git" "$pin"
+            git -C "$directory" checkout -q FETCH_HEAD -- "${repo#*/}"
+            test "$(git -C "$directory" rev-parse FETCH_HEAD)" = "$pin"
+          done
+          PYTHONPATH="$RUNNER_TEMP/i2rt" python -B -m robotics.tests.sdk_checks yam
+          PYTHONPATH="$RUNNER_TEMP/pylabrobot" python -B -m robotics.tests.sdk_checks pf400
+      - name: ABB in-memory EGM messages, UR API surface and xArm simulated controller
+        run: |
+          python -m pip install --only-binary=:all: abb-robot-client==0.4.0 ur-rtde==1.6.6 'setuptools<81'
+          python -B -m robotics.tests.sdk_checks abb
+          python -B -m robotics.tests.sdk_checks ur
+          for v in 1.18.4 1.18.12 1.18.16; do
+            python -m pip install --only-binary=:all: "xarm-python-sdk==$v"
+            timeout 45s python -B -m robotics.tests.sdk_checks xarm
+          done
+  franka:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: FR3 with a local MuJoCo server
+        run: |
+          python -m pip install --only-binary=:all: franky-control==2.1.0 franky-sim==1.0.4
+          timeout 90s python -B -m robotics.tests.sdk_checks fr3
