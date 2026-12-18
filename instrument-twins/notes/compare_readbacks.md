@@ -1,8 +1,56 @@
 # Compare one prediction with an independent record
 
-[Offline CLI](../tools/compare_readbacks.py) · [Tests](../tests/test_compare_readbacks.py)
+[Default field by model](../fleet/interfaces/comparison_fields.tsv) · [Offline CLI](../tools/compare_readbacks.py) · [Full comparison tests](../tests/test_comparison_fields.py)
 
-Use the [observation templates](../fleet/interfaces/README.md#import-a-single-observation). Set `value_type=text`, `unit=category` and one `operation` from the table. Make two identical plans except for `source`, first `synthetic`, then `external_observer`. Include the exact variant in `configuration` and keep unit, run, step and timing fixed.
+Ask one narrow question about the same unit before and after a visit. For example,
+did the reported application and API revisions agree with the prediction? Select
+the exact model and the field first. An export-only entry, a shared class and a
+scheduler status cannot stand in for a missing device readback.
+
+From `instrument-twins`, inspect the public field definition without opening a device.
+
+~~~sh
+python3 -B -I tools/compare_readbacks.py field hamilton-microlab-star
+python3 -B -I tools/compare_readbacks.py field sartorius-octet-rh96
+python3 -B -I tools/check_comparison_fields.py
+~~~
+
+Use the [observation templates](../fleet/interfaces/README.md#import-a-single-observation)
+with `value_type=text` and the exact `unit` and `operation` from the selected row.
+Prepare identical plans except for `source`, first `synthetic`, then `external_observer`.
+Keep configuration, actual unit, run, step and time window fixed. Select the
+appropriate configuration even when different units share a software service.
+Do not use the same source as both predictor and observer.
+
+| Encoding | Text in the capture's `value` field |
+|---|---|
+| `revision` or `revision_integer` | Exact token or canonical integer. Text versions preserve leading zeros. |
+| `revisions` | A JSON object encoded as text. Include every named component. Key order has no effect. |
+| `match` | Predict `true`. Record `true` or `false` from an independent comparison. Never record a serial number here. |
+| `flag` | `true` or `false`, including offline or fault states. |
+| `label` or `integer` | Exact text or an integer code. Agreement does not interpret a code as success. |
+| `number` | Finite decimal in the stated unit. No rounding, unit conversion or tolerance. |
+| `six_numbers`, `codes` or `wavelengths` | One ordered JSON array encoded as text, preserving all entries. |
+
+For example, a synthetic STAR build uses
+`{"version":"7.6S","reported_date":"2021-11-05"}`.
+A three-part `versions` report requires `unit`, `touchscreen` and `light_curtain`.
+For a field with a plus sign use the two exact field names on either side,
+as in `{"software_version":"13.0.0.1","api_version":"1.0"}`.
+These illustrative values do not describe supported installations.
+The `projection` column locates the selected value within a normalized test receipt.
+For `serial_match` it may identify a private field that must be compared locally first.
+Only the boolean leaves that comparison.
+
+An exact match answers only the named question. It does not validate an entire
+report, identity, timing, freshness, measurement quality or a physical outcome.
+A fault may itself match a prediction. Preserve mismatches and inconclusive cases.
+Store **no confidential records** in this repository.
+
+## Original single-field plans
+
+These eight comparisons retain their pin format. The Tempo additionally supports
+a combined version and API comparison using the default field in the index.
 
 | Entry | Operation | Expected text |
 |---|---|---|

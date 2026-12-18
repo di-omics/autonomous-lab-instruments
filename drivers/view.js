@@ -123,6 +123,12 @@ function description(row){
      'The new version stayed blocked.' : 'Only the simulator switched profiles after retesting.';
    if(type)line('Simulated '+type+' change',check+' '+outcome);
  }
+ if(row.pair){
+   const c=row.pair;
+   const name=c.operation.replaceAll('_',' ').replaceAll('+',' + ');
+   line('Independent comparison',name+(c.unit==='category'?'':' ('+c.unit+')')+
+     '. Pin a prediction first, then compare a separate observation of the same unit. Only simulated records tested.');
+ }
  line('Still needed',row.review?.remaining_evidence || row.next_evidence);
  const links=template('div','',p,'buttons');
  link(links,'Run simulation ↗','../twins/?i='+encodeURIComponent(row.hall_id));
@@ -142,6 +148,7 @@ function description(row){
    link(links,'Momentum check ↗',base+'notes/momentum.md');
    link(links,'Momentum guide ↗',row.momentum.reference);
  }
+ if(row.pair)link(links,'Compare records ↗',base+'notes/compare_readbacks.md');
  if(row.recovery)link(links,'Repeatability ↗',base+'fleet/results/readback_recovery.tsv');
  if(row.change)link(links,'Version test ↗',base+'tools/check_readback_changes.py');
  if(row.readback_notes)link(links,'Scope notes ↗',base+row.readback_notes);
@@ -223,7 +230,7 @@ async function load(){
   }
   return byId;
  };
- const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources,momentum,docs,recovery]=await Promise.all([
+ const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources,momentum,docs,recovery,pairs]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
   get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
@@ -235,7 +242,8 @@ async function load(){
   optionalTable('../instrument-twins/fleet/interfaces/cellario.tsv'),
   optionalTable(results+'momentum_checks.tsv'),
   optionalTable('../instrument-twins/fleet/interfaces/momentum.tsv'),
-  optionalTable(results+'readback_recovery.tsv')
+  optionalTable(results+'readback_recovery.tsv'),
+  optionalTable('../instrument-twins/fleet/interfaces/comparison_fields.tsv')
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
  const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
@@ -255,6 +263,8 @@ async function load(){
   if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
   r.sim=fixtures.get(r.hall_id);
   r.version=versions.get(r.hall_id);
+  const pair=pairs.get(r.hall_id);
+  if(r.coverage==='device_facing' && pair?.operation && pair.unit && pair.encoding)r.pair=pair;
   const check=scheduler.get(r.hall_id),source=sources.get(r.hall_id);
   if(check && source && check.primary_coverage===r.coverage && check.driver===source.driver_name &&
      /^[1-9]$|^1[0-8]$/.test(source.list_page) &&

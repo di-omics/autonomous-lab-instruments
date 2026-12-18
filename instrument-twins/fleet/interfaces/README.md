@@ -129,6 +129,10 @@ does not create a second device or a fallback after a failed request.
 
 [Replay eight readbacks](../../notes/readback_lab.md) to see how the adapter handles inconsistent replies, timeouts and a fresh session. The [session checks](../../notes/session_identity.md), [two readers](../../notes/reader_session.md) and [PTC Tempo 384](../../notes/tempo_identity.md) cover seven device queries and one cached comparison. The traces use synthetic responses and contribute no extra cases to the totals below.
 
+[Compare a predeclared prediction with an observation](../../notes/compare_readbacks.md).
+The [comparison fields](comparison_fields.tsv) identify one narrow question per device-facing
+entry. The tests use two fictional records, so they cannot measure the physical gap.
+
 ### Reproduce the driver checks
 
 The [coverage table](../results/adapter_coverage.tsv) joins both code paths by exact catalog ID. `tools/check_driver_sim.py` tests matching and wrong-ID observations for all 775 entries. It also runs the device and data reader checks and compares the table byte for byte.
