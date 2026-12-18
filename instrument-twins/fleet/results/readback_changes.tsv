@@ -9,10 +9,13 @@ agilent-infinitylab-lc-msd-iq	sdk	sdk_version	reader_rejected	virtual_profile_up
 agilent-infinitylab-lc-purification-system	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 agilent-microplate-labeler	server	server_version	reader_rejected	virtual_profile_updated	7
 agilent-vspin-access2-loader	firmware	firmware	version_changed	virtual_profile_updated	7
+analytik-jena-biometra-trobot	software	software_version+api_version	reader_rejected	virtual_profile_updated	7
 analytik-jena-biometra-trobot-ii	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 analytik-jena-cybio-felix	device_and_api	firmware+api_version	reader_rejected	virtual_profile_updated	7
 azenta-life-sciences-fluidx-intellixcap-96	component	versions	version_changed	virtual_profile_updated	7
 basler-ace-2	firmware	firmware	version_changed	virtual_profile_updated	7
+bio-rad-cfx-opus-384	component	software_version+firmware	reader_rejected	virtual_profile_updated	7
+bio-rad-cfx384-touch	component	software_version+firmware	reader_rejected	virtual_profile_updated	7
 bio-rad-ptc-tempo	device_and_api	device_version+automation_api	version_changed	virtual_profile_updated	7
 bmg-labtech-fluostar-omega	software	software_version+type_library_version	reader_rejected	virtual_profile_updated	7
 bmg-labtech-nephelostar-plus	software	software_version+type_library_version	reader_rejected	virtual_profile_updated	7

@@ -32,8 +32,8 @@ class PortableReleaseTests(unittest.TestCase):
         self.assertEqual([r["hall_id"] for r in rows], sorted(reg.entries))
         self.assertEqual({r["hall_id"] for r in rows if r["batch_synthetic_matches"]}, set(checks))
         self.assertTrue(all(not r["adapter_scope"] for r in rows if r["coverage"] == "observation_only"))
-        self.assertEqual(sum(int(r["adapter_checks"]) for r in rows), 1067)
-        self.assertEqual(sum(int(r["adapter_checks"]) > 0 for r in rows), 385)
+        self.assertEqual(sum(int(r["adapter_checks"]) for r in rows), 1073)
+        self.assertEqual(sum(int(r["adapter_checks"]) > 0 for r in rows), 388)
         self.assertTrue(all((int(r["adapter_checks"]) == 0) == (r["coverage"] == "observation_only") for r in rows))
         key = next(iter(checks))
         with self.assertRaises(ValueError):

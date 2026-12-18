@@ -13,6 +13,8 @@ from tests import test_session_identity as host, test_station_identity as statio
 from tests import test_cds_session as system
 from tests import test_bmg_remote as bmg
 from tests import test_sila_identity as soap
+from tests import test_cfx_status as cfx
+from tests import test_trobot_monitor as tr
 from tests import test_sila_service as sila
 from tests import test_tempo_identity as tempo, test_version_drift as drift
 
@@ -53,6 +55,10 @@ def cases():
         out[k] = Change("sdk", "sdk_version", "3.0.201.1", "3.0.201.2")
     for k in bmg.MODELS:
         out[k] = Change("software", "software_version+type_library_version", ("1.07", "1.0"), ("1.08", "1.0"))
+    out[tr.tr.MODEL] = Change("software", "software_version+api_version", tr.OLD, tr.NEW)
+    for k in cfx.MODELS:
+        out[k] = Change("component", "software_version+firmware", (cfx.SOFTWARE, "1.01|2.02|3.03|4.04"),
+                        (cfx.SOFTWARE, "1.01|2.02|3.03|4.05"))
     for k in soap.MODELS:
         out[k] = Change("device_and_api", "firmware+api_version", ("1.2.03", "1.2"), ("1.2.04", "1.2"))
     for k in sila.MODELS:
@@ -94,6 +100,13 @@ def _bridge(key, version, expected, fault):
         h, args = bmg.fixture(key, fault=fault)
         h.handle.GetVersion.return_value = version[0]
         args["remote_version"] = expected[0]
+    elif key == tr.tr.MODEL:
+        h, args = tr.fixture(key, fault=fault, version=version, pinned=expected)
+    elif key in cfx.MODELS:
+        h, args = cfx.fixture(key, fault=fault)
+        raw = h.SendServiceRequest.return_value
+        h.SendServiceRequest.return_value = raw.replace("4.04", version[1].split("|")[-1])
+        args["expected_firmware"] = tuple(expected[1].split("|"))
     elif key in soap.MODELS:
         h, args = soap.fixture(key, fault=fault)
         desc = h.request.return_value.deviceDescription
