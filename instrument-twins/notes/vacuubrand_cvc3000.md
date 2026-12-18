@@ -10,17 +10,10 @@ unit obeys it.
 The env stands for the inventory entry vacuubrand-cvc-3000 (hall_ids since judge version 2): the
 controller now has its own entry in the inventory. This is a new backend.
 
-NOT CONFIRMED: the link to a filtration station that may use this controller. The hall instrument
-agilent-bravo-vacuum-filtration-station (an on-deck vacuum filtration manifold, vendor software
-only) uses a pump the maker calls "ME4C VARIO"; whether the controller of that pump is a CVC 3000,
-the newer VACUU SELECT, or something else is not known. No source read so far says which, so this
-slice does not claim to drive that station. What would confirm it:
-- the Bravo Vacuum Filtration Station user guide or parts list naming the controller model;
-- the label on the controller of a real station;
-- the reply to IN_VER on the pump's COM port (a CVC 3000 answers in the pattern "CVC 3000 VX.XX",
-  manual p.67), sent only after the station's owner agrees;
-- the device type shown on the pump page of Bravo Diagnostics.
-If it is a VACUU SELECT, this driver does not apply: its interface was not read in this pass.
+A [separate passive comparison](bravo_monitor.md#vacuum-filtration-confirmed-pump-kit-only)
+covers one Bravo pump configuration. Agilent lists a CVC 3000 in that package.
+The installed controller still requires independent confirmation. The comparison
+does not provide control of the Bravo station.
 
 ## Sources
 
@@ -134,8 +127,7 @@ None.
 
 ## Unknown
 
-- Controller of the Bravo station's ME4C VARIO pump (CVC 3000 or VACUU SELECT): settled by the
-  station's user guide or parts list, the controller label, or IN_VER on its COM port.
+- The controller installed on any particular Bravo station still needs a host record.
 - START with or without a parameter: [M] p.68 prints no parameter, [D] line 160 sends "START 1".
   Settled by the maker PDF's START row or a recorded session on a real unit.
 - "CVC 3" (manual p.68, p.69) versus "CVC 3000" ([D] line 135): settled the same way.

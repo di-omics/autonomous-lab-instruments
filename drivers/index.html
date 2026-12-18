@@ -6,13 +6,13 @@
 <title>Instrument drivers | OpenRSI</title>
 <meta name="description" content="Explore the code behind 775 instrument entries. See the exact scope of each driver, the synthetic checks and the gaps that still need hardware evidence.">
 <meta property="og:title" content="Instrument drivers | OpenRSI">
-<meta property="og:description" content="318 entries with device-facing code, 99 with data readers and 358 with a shared importer only. Simulation only.">
-<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/drivers/coverage.png?v=dec18-318">
+<meta property="og:description" content="320 entries with device-facing code, 99 with data readers and 356 with a shared importer only. Simulation only.">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/drivers/coverage.png?v=dec18-320">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/drivers/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="style.css?v=dec18">
-<script src="view.js?v=dec18-318" defer></script>
+<script src="view.js?v=dec18-320" defer></script>
 </head>
 <body>
 <a class="skip" href="#directory">Skip to instruments</a>
@@ -27,14 +27,14 @@
   <p class="lead">775 entries across 17 aisles. 1 square per entry.</p>
   <div id="map" aria-label="Filter by instrument category"></div>
   <div class="key" aria-label="Filter by code availability">
-   <button data-kind="device_facing"><b>318</b><span><i></i>Device-facing code</span></button>
+   <button data-kind="device_facing"><b>320</b><span><i></i>Device-facing code</span></button>
    <button data-kind="data_only"><b>99</b><span><i></i>Data readers only</span></button>
-   <button data-kind="observation_only"><b>358</b><span><i></i>Shared importer only</span></button>
+   <button data-kind="observation_only"><b>356</b><span><i></i>Shared importer only</span></button>
   </div>
-  <div class="footnote"><span>1131 adapter checks</span><span>37,200 scripted reference trials</span><span>Hardware validation pending</span></div>
+  <div class="footnote"><span>1135 adapter checks</span><span>37,200 scripted reference trials</span><span>Hardware validation pending</span></div>
  </section>
  <p id="hint" role="status">Choose an aisle or a coverage group to filter the directory.</p>
- <p class="summary">302 entries cover readbacks such as serial number, version or status, including cached values. The other 16 device-facing entries have broader adapter code. Select an entry to compare what its code does with what the simulation tests. <a href="?scope=sessions#directory">Replay a driver check</a> · <a href="#timing">See what happened when feedback arrived late ↓</a></p>
+ <p class="summary">304 entries cover readbacks such as serial number, version or status, including cached values. The other 16 device-facing entries have broader adapter code. Select an entry to compare what its code does with what the simulation tests. <a href="?scope=sessions#directory">Replay a driver check</a> · <a href="#timing">See what happened when feedback arrived late ↓</a></p>
  <section id="directory">
   <div class="dirhead"><h2>Directory <span id="count"></span></h2><a href="../instrument-twins/fleet/results/adapter_coverage.tsv" download>Download TSV ↓</a></div>
   <div class="filters">
@@ -70,7 +70,7 @@
    <h3>Checks across all entries</h3><p>Each entry passed 30 shared import checks in JSON, CSV and TSV. These include a simulated report, a correct stop and 8 invalid records in each format. <a href="../twins/#coverage">Compare all 775 entries</a> · <a href="../instrument-twins/bench_worlds/results/world_records.tsv">Import results</a></p>
    <h3>Version changes</h3><p>Every entry has a simulated session. Each tested two software profiles, including missing replies and unexpected versions. Four entries use host profiles only. No firmware was installed. <a href="../instrument-twins/fleet/results/session_checks.tsv">Session results</a> · <a href="../instrument-twins/fleet/results/readback_changes.tsv">Driver version checks</a> · <a href="../instrument-twins/fleet/interfaces/route_review.tsv">Route review</a></p>
    <h3>Observation checks</h3><p>All 775 entries accepted a matching synthetic record and rejected a record with a different ID. All entries can use this shared importer, including those without a dedicated adapter.</p>
-   <h3>Adapter checks</h3><p>1131 checks covered the 417 entries with dedicated code. The 925 device checks include valid replies, mismatches and errors. Another 206 checks exercised data readers. Some checks cover only a shared family method or a serial number.</p>
+   <h3>Adapter checks</h3><p>1135 checks covered the 419 entries with dedicated code. The 929 device checks include valid replies, mismatches and errors. Another 206 checks exercised data readers. Some checks cover only a shared family method or a serial number.</p>
    <h3>Reference trials</h3><p>A scripted policy passed 37,200 synthetic trials across 110 fixture families. Each entry has 16 seeds for each of 3 conditions, covering normal behavior, a transient discrepancy and a persistent discrepancy. The simulated task can differ from the available driver method. Each directory entry lists the task and its assumptions.</p>
    <h3>What remains open</h3><p>Device compatibility, physical accuracy and agent performance on real equipment need independent evidence. These scores measure software behavior. They do not establish hardware reliability.</p>
    <div class="buttons"><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins#continue-the-driver-inventory">Run the checks ↗</a><a href="../instrument-twins/fleet/results/scorecard.json">Scorecard ↗</a></div>

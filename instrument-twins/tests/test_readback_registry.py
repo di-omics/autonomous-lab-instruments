@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 228, "serial_readback": 40, "tcp_readback": 11,
+                         {"sdk_readback": 228, "serial_readback": 42, "tcp_readback": 11,
                           "export_identity": 90, "captured_result": 3})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -47,7 +47,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                     if key in ("mettler-toledo-quantos", "promega-glomax-discover", "liconic-licotel-lpx", "zeiss-lattice-lightsheet-7",
                                 "bio-rad-s1000"):
                         expected = "interface_unverified"
-                    if key in ("analytik-jena-cybio-felix", "hamilton-clean-air-protection-cap-fan-hood",
+                    if key in ("agilent-bravo-vacuum-filtration-station", "analytik-jena-cybio-felix", "hamilton-clean-air-protection-cap-fan-hood",
                                "bio-rad-cfx-opus-384", "bio-rad-cfx384-touch"):
                         expected = "vendor_software_only"
                     if key in cds_session.ROUTES:
@@ -108,6 +108,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import quantos_panel
         from drivers.readbacks import rd235_monitor
         from drivers.readbacks import meter_descriptor
+        from drivers.readbacks import bravo_monitor
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -135,6 +136,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        quantos_panel,
                        rd235_monitor,
                        meter_descriptor,
+                       bravo_monitor,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

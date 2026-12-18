@@ -15,7 +15,7 @@ tecan-cavro-xlp-6000	13	device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-automated-thermal-cycler-atc	14	device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-cytomat-tower-shaker	15	device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-scientific-teleshake-1536	16	device_facing	supplemental	5	repeat_confirmed	0	0
-agilent-bravo-orbital-shaking-station	17	observation_only	none	0	held_no_reader	0	0
+agilent-bravo-orbital-shaking-station	17	device_facing	supplemental	5	repeat_confirmed	0	0
 agrowtek-pump-array-agrowdose-adi-digital-peristaltic-dosing-pumps	18	device_facing	supplemental	5	repeat_confirmed	0	0
 azure-biosystems-cielo-6	19	device_facing	supplemental	5	repeat_confirmed	0	0
 bluecatbio-bluewasher	20	device_facing	supplemental	5	repeat_confirmed	0	1
@@ -126,7 +126,7 @@ agilent-biotek-synergy-htx		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-biotek-synergy-lx		device_facing	supplemental	5	repeat_confirmed	0	0
 agilent-biotek-synergy-neo2		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-bravo-automated-liquid-handling-platform		device_facing	supplemental	5	repeat_confirmed	1	1
-agilent-bravo-vacuum-filtration-station		observation_only	none	0	held_no_reader	0	0
+agilent-bravo-vacuum-filtration-station		device_facing	supplemental	5	repeat_confirmed	1	0
 agilent-cary-60		data_only	none	0	held_file_only	0	0
 agilent-cary-8454		observation_only	none	0	held_no_reader	0	0
 agilent-cytation-5		device_facing	supplemental	5	repeat_confirmed	0	1

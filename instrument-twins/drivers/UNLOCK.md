@@ -356,7 +356,7 @@ Known:
 - Sibling read commands: IN_VER, IN_CFG, IN_STAT, IN_ERR, IN_PV_1 (pressure), IN_SP_1 (set point) (vacuubrand_cvc_3000.py L124-L150).
 
 Not known:
-- Which controller the station's pump carries. 1 web search in this pass found no source tying the ME 4C NT VARIO to the CVC 3000.
+- Which controller the installed station carries. The [Bravo catalog](../notes/bravo_monitor.md#vacuum-filtration-confirmed-pump-kit-only) names a CVC 3000 on one pump option. Its passive comparison requires confirmation of that exact kit.
 - Whether IN_ reads answer before the controller is switched to remote and CVC 3000 command mode, which the sibling does at start (vacuubrand_cvc_3000.py L251-L276).
 - Which command mode Bravo Diagnostics expects.
 
