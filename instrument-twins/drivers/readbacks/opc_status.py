@@ -127,6 +127,7 @@ def read_unicorn(item, *, hall_id, host_confirmed_hall_id, read_only_session, ex
     sample = _check((item,), (_CONNECTION,), progid=_UNICORN, host=expected_node, group=expected_group,
                     version=server_version, max_age_s=max_age_s)
     return dict(hall_id=hall_id, identity_source="host", hardware_verified=False,
+                server_build=".".join(map(str, server_version)),
                 status_source="UNICORN OPC DA", reported_connected=True, sample_utc=sample)
 
 
@@ -140,6 +141,7 @@ def read_gateway(items, *, hall_id, host_confirmed_hall_id, read_only_session, e
     oldest = _check(items, names, progid=_KEP, host=expected_node, group=expected_group,
                     version=server_version, max_age_s=max_age_s)
     return dict(hall_id=hall_id, identity_source="host", hardware_verified=False,
+                server_build=".".join(map(str, server_version)),
                 status_source="KEPServerEX OPC DA", gateway_error=False, gateway_simulated=False,
                 gateway_enabled=True, oldest_sample_utc=oldest)
 

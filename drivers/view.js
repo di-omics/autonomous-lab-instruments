@@ -89,6 +89,17 @@ function description(row){
    line('Version replay',scope+' · '+v.version_checks+' checks. Across two simulated profiles, '+
      v.expected_reports+' expected reports and '+v.justified_holds+' justified holds.');
  }
+ if(row.change){
+   const c=row.change;
+   const type={session_cache:'cached version',api:'API',sdk:'SDK',server:'server',
+               device_and_api:'device and API',software:'software',firmware:'firmware',
+               component:'component',controller:'controller'}[c.version_scope];
+   const check=c.change_observed==='reader_rejected' ?
+     'The driver rejected the change.' : 'The response parsed, but the version differed from the expected value.';
+   const outcome=c.virtual_outcome==='held' ?
+     'The new version stayed blocked.' : 'Only the simulator switched profiles after retesting.';
+   if(type)line('Simulated '+type+' change',check+' '+outcome);
+ }
  line('Still needed',row.review?.remaining_evidence || row.next_evidence);
  const links=template('div','',p,'buttons');
  link(links,'Run simulation ↗','../twins/?i='+encodeURIComponent(row.hall_id));
@@ -100,6 +111,7 @@ function description(row){
    else path='drivers/'+m+'.py';
    link(links,'Source code ↗',base+path);
  }
+ if(row.change)link(links,'Version test ↗',base+'tools/check_readback_changes.py');
  if(row.readback_notes)link(links,'Scope notes ↗',base+row.readback_notes);
  if(row.readback_notes==='notes/gen5_connector.md')link(links,'Connector API ↗','https://docs.unitelabs.io/devices/biotek-gen5/');
  if(row.inventory_notes && row.inventory_notes!==row.readback_notes)link(links,'Inventory notes ↗',base+row.inventory_notes);
@@ -179,13 +191,14 @@ async function load(){
   }
   return byId;
  };
- const [tsv,meta,sim,lab,worlds,versions,reviews]=await Promise.all([
+ const [tsv,meta,sim,lab,worlds,versions,reviews,changes]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
   get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
   get('../instrument-twins/bench_worlds/results/twins.tsv').then(x=>x.text()).catch(()=>''),
   optionalTable(results+'session_checks.tsv'),
-  optionalTable('../instrument-twins/fleet/interfaces/route_review.tsv')
+  optionalTable('../instrument-twins/fleet/interfaces/route_review.tsv'),
+  optionalTable(results+'readback_changes.tsv')
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
  const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
@@ -205,6 +218,9 @@ async function load(){
   if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
   r.sim=fixtures.get(r.hall_id);
   r.version=versions.get(r.hall_id);
+  const change=changes.get(r.hall_id);
+  if(r.coverage==='device_facing' && ['reader_rejected','version_changed'].includes(change?.change_observed) &&
+     ['virtual_profile_updated','held'].includes(change.virtual_outcome))r.change=change;
   const review=reviews.get(r.hall_id);
   if(review?.coverage===r.coverage)r.review=review;
   const trace=lab?.traces?.[r.hall_id];

@@ -116,6 +116,12 @@ class TwinSession:
         return {"hall_id": self.key, "session": self._session, "seq": self._seq,
                 "firmware": profile.firmware, "api": profile.api, "payload": observation}
 
+    def hold_for_readback_change(self):
+        """Invalidate a pending probe before evaluating a changed readback in simulation."""
+        self._pending = None
+        self.held = True
+        self.events.append(dict(reason="readback_changed", held=True))
+
     def observe(self, reply):
         """Consume a probe once. Only a tested forward change at a clean boundary can switch profiles."""
         seq, self._pending = self._pending, None
