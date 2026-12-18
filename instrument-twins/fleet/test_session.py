@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from .backends import BackendRegistry
-from .session import INITIAL, PATCH, HOST, HOST_PATCH
+from .session import INITIAL, PATCH, HOST, HOST_PATCH, _status
 from tools.check_sessions import RECEIPT, build
 
 
@@ -60,3 +60,25 @@ class SessionTests(unittest.TestCase):
             reply["payload"][field] = value
             self.assertTrue(s.observe(reply)["held"])
         self.assertTrue(s.observe(dict(s.sample(), seq=True))["held"])
+
+    def test_decoder_failure_after_start_cannot_activate_patch(self):
+        twin = self.registry.session(self.key)
+
+        def corrupt(profile, world):
+            return {} if world.run else _status(profile, world)
+
+        with patch("fleet.session._status", side_effect=corrupt):
+            self.assertEqual(twin.refresh(PATCH)["reason"], "regression_failed")
+        self.assertEqual(twin.active, INITIAL)
+        self.assertTrue(twin.held)
+
+    def test_runtime_error_stops_subsequent_steps(self):
+        for fault in (ValueError, TimeoutError):
+            twin = self.registry.session(self.key)
+            twin.refresh()
+            with patch("fleet.session._status", side_effect=fault):
+                with self.assertRaises(fault):
+                    twin.do("status")
+            with self.assertRaises(RuntimeError):
+                twin.do("bring")
+            self.assertTrue(twin.events[-1]["held"])

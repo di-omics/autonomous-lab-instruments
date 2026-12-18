@@ -90,8 +90,8 @@ python3 -B -I tools/check_release.py
 ```
 
 Both commands check matching and wrong-ID observations for all 775 entries and run
-897 synthetic checks across 300 entries with dedicated code. Of these, 715 checks
-exercise device adapters and 182 exercise data readers. Some checks cover only a serial
+975 synthetic checks across 339 entries with dedicated code. Of these, 795 checks
+exercise device adapters and 180 exercise data readers. Some checks cover only a serial
 guard or a shared family implementation. See the [scope by ID](fleet/results/adapter_coverage.tsv).
 The full replay checks 23,250 [shared imports](bench_worlds/README.md#can-the-shared-importer-preserve-a-report-and-a-stop) across all 775 entries. These checks use simulated outputs in JSON, CSV and TSV.
 The full replay also checks the 37,200 scripted [reference trials](fleet/README.md).

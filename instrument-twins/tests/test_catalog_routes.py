@@ -163,7 +163,7 @@ def synthetic_ids(registry):
 class CatalogRoutes(unittest.TestCase):
     def test_shared_read_only_paths(self):
         registry = BackendRegistry()
-        expected = {key for key in registry.entries if registry.entry(key)["local_adapter"]
-                    and registry.describe(key)["coverage"] == "device_facing"}
+        expected = {key for key in registry.entries if registry.describe(key)["local_role"]
+                    in ("local_readback", "local_device_adapter")}
         self.assertEqual(synthetic_ids(registry), expected)
         self.assertEqual((len(expected), len(FAMILIES)), (39, 21))

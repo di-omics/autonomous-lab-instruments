@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 145, "serial_readback": 21, "tcp_readback": 8,
+                         {"sdk_readback": 176, "serial_readback": 29, "tcp_readback": 9,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -39,7 +39,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(key, data)
                 if binding.kind in ("sdk_readback", "serial_readback", "tcp_readback"):
                     # The host must confirm the scanner variant and the balance model separately.
-                    expected = ("model_match_required" if key in ("ziath-datapaq-express-dp5-express",
+                    expected = ("model_match_required" if key in ("inheco-teleshake-95",
+                                                                  "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
                     # The MPA100 manual was found after the frozen interface census.
@@ -53,9 +54,11 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
 
     def test_metadata_routes_keep_their_own_evidence(self):
         from drivers.readbacks import component_firmware, device_metadata, reader_session, session_identity, tempo_identity
+        from drivers.readbacks import controller_identity, host_monitor, sdk_inventory, station_identity
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
-        for module in (component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
+        for module in (controller_identity, host_monitor, sdk_inventory, station_identity,
+                       component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):
                     binding = registry.readback(key)

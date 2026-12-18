@@ -83,7 +83,13 @@ function description(row){
  line('Simulated operation',task(sim));
  line('Fixture assumptions',sim.model_assumptions);
  line('Scripted reference',sim.passed+' of '+sim.seeded_episodes+' trials passed. The simulation uses a shared fixture model and can cover a different operation from the adapter.');
- line('Still needed',row.next_evidence);
+ if(row.version){
+   const v=row.version;
+   const scope=v.simulated_version_scope==='host_only'?'host API only':'virtual firmware and API';
+   line('Version replay',scope+' · '+v.version_checks+' checks. Across two simulated profiles, '+
+     v.expected_reports+' expected reports and '+v.justified_holds+' justified holds.');
+ }
+ line('Still needed',row.review?.remaining_evidence || row.next_evidence);
  const links=template('div','',p,'buttons');
  link(links,'Run simulation ↗','../twins/?i='+encodeURIComponent(row.hall_id));
  link(links,'View in hall ↗','../?inst='+encodeURIComponent(row.hall_id)+'&sheet=open#hall');
@@ -97,6 +103,8 @@ function description(row){
  if(row.readback_notes)link(links,'Scope notes ↗',base+row.readback_notes);
  if(row.readback_notes==='notes/gen5_connector.md')link(links,'Connector API ↗','https://docs.unitelabs.io/devices/biotek-gen5/');
  if(row.inventory_notes && row.inventory_notes!==row.readback_notes)link(links,'Inventory notes ↗',base+row.inventory_notes);
+ if(row.review && row.review.source!==row.interface_source && /^https:\/\//.test(row.review.source))
+   link(links,'Route evidence ↗',row.review.source);
  if(/^https?:\/\//.test(row.interface_source))link(links,'Reference ↗',row.interface_source);
  return p;
 }
@@ -160,11 +168,24 @@ function draw(){
 async function load(){
  const get=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error(url);return r};
  const results='../instrument-twins/fleet/results/';
- const [tsv,meta,sim,lab,worlds]=await Promise.all([
+ const optionalTable=async path=>{
+  const text=await get(path).then(r=>r.text()).catch(()=>'');
+  const [columns,...rows]=text.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
+  const byId=new Map();
+  for(const values of rows){
+   const entry=Object.fromEntries(columns.map((key,i)=>[key,values[i]]));
+   if(!entry.hall_id||byId.has(entry.hall_id)||columns.length!==values.length)return new Map();
+   byId.set(entry.hall_id,entry);
+  }
+  return byId;
+ };
+ const [tsv,meta,sim,lab,worlds,versions,reviews]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
   get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
-  get('../instrument-twins/bench_worlds/results/twins.tsv').then(x=>x.text()).catch(()=>'')
+  get('../instrument-twins/bench_worlds/results/twins.tsv').then(x=>x.text()).catch(()=>''),
+  optionalTable(results+'session_checks.tsv'),
+  optionalTable('../instrument-twins/fleet/interfaces/route_review.tsv')
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
  const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
@@ -183,6 +204,9 @@ async function load(){
   const r=Object.fromEntries(header.map((key,i)=>[key,values[i]]));r.aisle=meta.lookup[r.hall_id];
   if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
   r.sim=fixtures.get(r.hall_id);
+  r.version=versions.get(r.hall_id);
+  const review=reviews.get(r.hall_id);
+  if(review?.coverage===r.coverage)r.review=review;
   const trace=lab?.traces?.[r.hall_id];
   if(lab?.evidence==='synthetic'&&lab.hardware_runs===0&&Array.isArray(trace)&&trace.length&&
      trace.every(t=>!t.receipt||(t.receipt.hall_id===r.hall_id&&t.receipt.hardware_verified===false)))r.trace=trace;

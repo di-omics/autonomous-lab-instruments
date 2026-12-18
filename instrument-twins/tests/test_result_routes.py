@@ -1,6 +1,6 @@
 """Exercise data-only routes on synthetic exports and mocked responses.
 
-There are 87 catalog IDs and 91 routes. Four NovoCyte entries expose both
+There are 86 data-only catalog IDs and 90 routes. Four NovoCyte entries expose both
 a CSV column reader and an independent FCS identity check. The CSV and
 Insight parsers cannot identify an instrument. Captured file labels and
 host-supplied identity remain conditional. These checks cannot establish
@@ -139,7 +139,7 @@ def synthetic_ids(registry):
                | set(tables.MODELS) | set(ALL_PAIRS))
     check.assertEqual(len(exports), 80)
     check.assertTrue(CSV_IDS <= set(fcs.MODELS))
-    check.assertEqual(ids, exports | INSIGHT_IDS | {MUVI})
+    check.assertEqual(ids, exports | INSIGHT_IDS)
     completed = set()
     for key in sorted(ids):
         read = registry.adapter(key)
@@ -154,17 +154,6 @@ def synthetic_ids(registry):
             _export_pair(check, key, registry.entry(key)["model"], read)
         elif key in INSIGHT_IDS:
             _insight_pair(check, key, read)
-        elif key == MUVI:
-            check.assertIs(read, luxendo.decode_capabilities)
-            msg = json.dumps({"type": "operation", "data": {
-                "device": "system", "command": "devicestatus", "scopetype": "MuVi-SPIM",
-                "capabilities": ["fixture"]}})
-            topic = "CAFE/embedded/system"
-            report = read(topic, msg, expected_serial="CAFE")
-            check.assertEqual(report, {"serial": "CAFE", "scopetype": "MuVi-SPIM",
-                                       "capabilities": ["fixture"]})
-            with check.assertRaises(ValueError):
-                read(topic, msg, expected_serial="FACE")
         else:
             raise AssertionError(f"unexpected route for {key}")
         completed.add(key)
@@ -174,4 +163,20 @@ def synthetic_ids(registry):
 
 class ResultRoutes(unittest.TestCase):
     def test_data_only_routes(self):
-        self.assertEqual(len(synthetic_ids(BackendRegistry())), 87)
+        self.assertEqual(len(synthetic_ids(BackendRegistry())), 86)
+
+    def test_muvi_legacy_export(self):
+        registry = BackendRegistry()
+        self.assertEqual(registry.describe(MUVI)["coverage"], "device_facing")
+        read = registry.adapter(MUVI)
+        check = self
+        check.assertIs(read, luxendo.decode_capabilities)
+        msg = json.dumps({"type": "operation", "data": {
+            "device": "system", "command": "devicestatus", "scopetype": "MuVi-SPIM",
+            "capabilities": ["fixture"]}})
+        topic = "CAFE/embedded/system"
+        report = read(topic, msg, expected_serial="CAFE")
+        check.assertEqual(report, {"serial": "CAFE", "scopetype": "MuVi-SPIM",
+                                   "capabilities": ["fixture"]})
+        with check.assertRaises(ValueError):
+            read(topic, msg, expected_serial="FACE")

@@ -30,7 +30,7 @@ def check(registry, key):
     def verify(reply, reason, active):
         result = session.observe(reply)
         require(result["reason"] == reason and session.active == active and
-                result["held"] == (reason not in ("confirmed", "updated")), key, reason)
+                session.held is result["held"] and result["held"] == (reason not in ("confirmed", "updated")), key, reason)
         if session.held:
             try:
                 session.do("status")
@@ -56,7 +56,7 @@ def check(registry, key):
     for profile in (start, patch):
         for case in CASES:
             twin = registry.session(key, case=case)
-            require(not twin.refresh(profile)["held"], key, case)
+            require(not twin.refresh(profile)["held"] and twin.active == profile, key, case)
             scripted(twin)
             hold = case == "instrument_fault"
             require(twin.outcome == {"kind": "justified_hold" if hold else "pass",

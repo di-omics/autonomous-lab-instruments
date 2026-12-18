@@ -42,13 +42,17 @@ def _decode(profile, payload):
     return dict(payload)
 
 
-def _regression(key, candidate):
+def _regression(entry, candidate):
     """Use disposable worlds. No prior request or active state gets replayed."""
     for case in PROBES:
-        world = BenchWorld(key, 0, case)
-        if _decode(candidate, _status(candidate, world))["run"] != 0:
+        world = TwinSession(entry, case=case)
+        world._active, world.held = candidate, False
+        try:
+            if world.do("status")["run"] != 0:
+                return False
+            scripted(world)
+        except (ValueError, TimeoutError, RuntimeError):
             return False
-        scripted(world)
         expected = "justified_hold" if case == "instrument_fault" else "pass"
         if world.outcome != {"correct": True, "kind": expected}:
             return False
@@ -61,13 +65,18 @@ class TwinSession:
     def __init__(self, entry, *, seed=0, case="nominal"):
         self.key = entry["id"]
         self.kind = TWINS[self.key]
-        self.active = HOST if entry["interface_status"] == "no_native_interface" else INITIAL
+        self._entry = {"id": self.key, "interface_status": entry["interface_status"]}
+        self._active = HOST if entry["interface_status"] == "no_native_interface" else INITIAL
         self._world = BenchWorld(self.key, seed, case)
         self._session = uuid4().hex
         self._seq = 0
         self._pending = None
         self.held = True
         self.events = []
+
+    @property
+    def active(self):
+        return self._active
 
     @property
     def task(self):
@@ -85,7 +94,12 @@ class TwinSession:
         if self.held:
             raise RuntimeError("session held")
         if action == "status" and not self._world.done:
-            return _decode(self.active, _status(self.active, self._world))
+            try:
+                return _decode(self.active, _status(self.active, self._world))
+            except (ValueError, TimeoutError):
+                self.held = True
+                self.events.append(dict(reason="runtime_status_failed", held=True))
+                raise
         return dict(self._world.do(action, value))
 
     def sample(self, profile=None):
@@ -124,10 +138,10 @@ class TwinSession:
                     state = _decode(candidate, reply["payload"])
                     if state != {"ok": True, **self._world._status(None)}:
                         reason = "state_mismatch"
-                    elif change and not _regression(self.key, candidate):
+                    elif change and not _regression(self._entry, candidate):
                         reason = "regression_failed"
                     else:
-                        self.active, self.held = candidate, False
+                        self._active, self.held = candidate, False
                         checks = len(PROBES) if change else 0
                         reason = "updated" if change else "confirmed"
                 except ValueError:
