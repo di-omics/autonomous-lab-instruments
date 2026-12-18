@@ -10,6 +10,7 @@ agilent-infinitylab-lc-purification-system	sdk	sdk_version	reader_rejected	virtu
 agilent-microplate-labeler	server	server_version	reader_rejected	virtual_profile_updated	7
 agilent-vspin-access2-loader	firmware	firmware	version_changed	virtual_profile_updated	7
 analytik-jena-biometra-trobot-ii	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
+analytik-jena-cybio-felix	device_and_api	firmware+api_version	reader_rejected	virtual_profile_updated	7
 azenta-life-sciences-fluidx-intellixcap-96	component	versions	version_changed	virtual_profile_updated	7
 basler-ace-2	firmware	firmware	version_changed	virtual_profile_updated	7
 bio-rad-ptc-tempo	device_and_api	device_version+automation_api	version_changed	virtual_profile_updated	7
@@ -28,6 +29,7 @@ cephla-squid	session_cache	firmware	reader_rejected	virtual_profile_updated	7
 cytiva-akta-avant	server	server_build	reader_rejected	virtual_profile_updated	7
 cytiva-akta-go	server	server_build	reader_rejected	virtual_profile_updated	7
 cytiva-akta-pure	server	server_build	reader_rejected	virtual_profile_updated	7
+hamilton-clean-air-protection-cap-fan-hood	device_and_api	firmware+api_version	reader_rejected	virtual_profile_updated	7
 hamilton-psd-4	firmware	firmware	reader_rejected	virtual_profile_updated	7
 harvard-apparatus-phd-ultra	firmware	firmware	version_changed	virtual_profile_updated	7
 harvard-apparatus-pump-11-elite	firmware	firmware	version_changed	virtual_profile_updated	7
@@ -46,6 +48,7 @@ opentrons-flex	software	software_version	version_changed	virtual_profile_updated
 opentrons-ot-2	software	software_version	version_changed	virtual_profile_updated	7
 paa-kx2	component	firmware	version_changed	virtual_profile_updated	7
 perkinelmer-clarus-690-gc	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
+promega-glomax-discover	device_and_api	firmware+api_version	reader_rejected	virtual_profile_updated	7
 revvity-celigo	component	firmware	version_changed	virtual_profile_updated	7
 roche-lightcycler-480-ii	session_cache	firmware	reader_rejected	virtual_profile_updated	7
 sartorius-ambr-15-cell-culture	server	server_build	reader_rejected	virtual_profile_updated	7

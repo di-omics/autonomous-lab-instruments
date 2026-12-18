@@ -13,7 +13,7 @@ _FIELDS = frozenset({
     "automation_api", "api_version", "versions", "tcs_version", "software_version",
     "topspin_version", "type_library_version", "sdk_version", "server_build", "server_version",
 })
-_PAIRS = frozenset({"device_version+automation_api", "software_version+type_library_version"})
+_PAIRS = frozenset({"device_version+automation_api", "software_version+type_library_version", "firmware+api_version"})
 _PARTS = ("unit", "touchscreen", "light_curtain")
 
 

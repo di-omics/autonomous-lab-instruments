@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 215, "serial_readback": 33, "tcp_readback": 9,
+                         {"sdk_readback": 218, "serial_readback": 33, "tcp_readback": 9,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -44,6 +44,10 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
+                    if key == "promega-glomax-discover":
+                        expected = "interface_unverified"
+                    if key in ("analytik-jena-cybio-felix", "hamilton-clean-air-protection-cap-fan-hood"):
+                        expected = "vendor_software_only"
                     if key in cds_session.ROUTES:
                         expected = ("interface_unverified" if key in (
                             "agilent-1260-infinity-ii-preparative-lc-msd-system",
@@ -79,6 +83,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import sila_service
         from drivers.readbacks import cds_session
         from drivers.readbacks import bmg_remote
+        from drivers.readbacks import sila_identity
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -91,6 +96,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        sila_service,
                        cds_session,
                        bmg_remote,
+                       sila_identity,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

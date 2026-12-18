@@ -12,6 +12,7 @@ from tests import test_plr_status as plr, test_preciseflex_identity as arm
 from tests import test_session_identity as host, test_station_identity as station
 from tests import test_cds_session as system
 from tests import test_bmg_remote as bmg
+from tests import test_sila_identity as soap
 from tests import test_sila_service as sila
 from tests import test_tempo_identity as tempo, test_version_drift as drift
 
@@ -52,6 +53,8 @@ def cases():
         out[k] = Change("sdk", "sdk_version", "3.0.201.1", "3.0.201.2")
     for k in bmg.MODELS:
         out[k] = Change("software", "software_version+type_library_version", ("1.07", "1.0"), ("1.08", "1.0"))
+    for k in soap.MODELS:
+        out[k] = Change("device_and_api", "firmware+api_version", ("1.2.03", "1.2"), ("1.2.04", "1.2"))
     for k in sila.MODELS:
         out[k] = Change("server", "server_version", "1.0", "1.1")
     for k in opc.MODELS:
@@ -91,6 +94,11 @@ def _bridge(key, version, expected, fault):
         h, args = bmg.fixture(key, fault=fault)
         h.handle.GetVersion.return_value = version[0]
         args["remote_version"] = expected[0]
+    elif key in soap.MODELS:
+        h, args = soap.fixture(key, fault=fault)
+        desc = h.request.return_value.deviceDescription
+        desc.DeviceFirmwareVersion, desc.SiLAInterfaceVersion = version
+        args["expected_firmware"], args["interface_version"] = expected
     elif key in sila.MODELS:
         h, args = sila.fixture(key)
         args["expected_version"] = expected
