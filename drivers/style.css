@@ -37,3 +37,13 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size
 #timing .buttons{margin-top:20px}
 @media(max-width:660px){#timing table{font-size:.82rem}#timing :is(th,td){padding:10px 0 10px 7px}#timing th:first-child{width:34%}#timing td span:before{display:none}#timing td:nth-child(2){width:auto;color:var(--blue)}#timing thead{font-size:.76rem}#timing .stamp{font-size:.6rem;letter-spacing:.075em}}
 @media(max-width:440px){header{flex-wrap:wrap;gap:11px 16px}nav{width:100%}nav a:first-child{display:inline}.brand,nav a{white-space:nowrap}}
+.session{background:white;border:1px solid var(--rule);padding:16px 18px;margin:16px 0}
+.session .steps{display:flex;gap:4px;margin:11px 0 14px}
+.steps i{background:var(--pending);height:4px;flex:1}
+.steps .seen{background:var(--blue)}
+.steps .seen:is(.blocked,.rejected,.timeout){background:var(--ink)}
+.steps .seen.rebound{background:var(--data)}
+.session strong{font-weight:500}
+.session .buttons{justify-content:space-between}
+.session button{color:var(--blue);font-size:.92rem;min-height:36px}
+.session button:disabled{color:var(--muted);cursor:default}

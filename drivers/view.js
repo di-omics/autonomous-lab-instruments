@@ -21,6 +21,42 @@ const task=sim=>{
 
 const svgNS='http://www.w3.org/2000/svg';
 const state={rows:[],groups:[],filtered:[],shown:0};
+function sessionReplay(parent, trace){
+ const block=template('section','',parent,'session');
+ const caption=template('small','',block);
+ const steps=template('div','',block,'steps');
+ const status=template('p','',block);status.setAttribute('aria-live','polite');
+ const controls=template('div','',block,'buttons');
+ const prev=template('button','Previous',controls), next=template('button','Next',controls);
+ const cache=trace[0].result==='cache';
+ const labels={reply:'SDK reply',cache:'Cached identity',rejected:'Read rejected',blocked:'Read blocked',
+               timeout:'No reply',rebound:'New session'};
+ const message=r=>{
+   if(r.receipt){
+     const v=r.receipt;
+     if(cache)return 'Serial matched the setup cache. Firmware '+v.firmware+'. No new device query.';
+     if(v.master_firmware)return 'Master firmware matched '+v.master_firmware+'. Unit identity still depends on the host.';
+     if(v.status)return 'Reader reported '+v.status+'.';
+     if(v.device_version)return 'Model and serial matched. Device version '+v.device_version+'.';
+     if(v.model)return 'Reported configuration matched '+v.model+'.';
+     return 'Reported serial matched the independent fixture.';
+   }
+   if(r.result==='blocked')return 'Session held. No call reached the adapter.';
+   if(r.result==='rebound')return 'The simulated host supplied a new session. A fresh check is required.';
+   if(r.result==='timeout')return 'The query timed out. The last reply cannot be reused.';
+   return r.challenge||'The setup cache was unavailable.';
+ };
+ let i=0;
+ const marks=trace.map(r=>template('i','',steps,r.result));
+ function show(n){
+   i=n; const r=trace[i];
+   caption.textContent='Synthetic replay · '+(i+1)+' / '+trace.length+' · Session '+r.session;
+   status.replaceChildren();template('strong',labels[r.result]+'. ',status);status.append(message(r));
+   marks.forEach((el,k)=>el.classList.toggle('seen',k<=i));
+   prev.disabled=!i;next.textContent=i===trace.length-1?'Restart':'Next';
+ }
+ prev.onclick=()=>show(i-1);next.onclick=()=>show((i+1)%trace.length);show(0);
+}
 function description(row){
  const p=document.createElement('div');p.className='desc';
  const line=(title,body)=>{template('small',title,p);template('p',body,p)};
@@ -42,6 +78,7 @@ function description(row){
  if(row.coverage==='observation_only')evidence.push('The shared importer accepted the matching record and rejected the wrong instrument ID.');
  if(!evidence.length)evidence.push('This entry is outside the supplemental readback checks. The shared importer passed both ID checks.');
  line('Offline evidence',evidence.join(' '));
+ if(row.trace)sessionReplay(p,row.trace);
  const sim=row.sim;
  line('Simulated operation',task(sim));
  line('Fixture assumptions',sim.model_assumptions);
@@ -87,7 +124,7 @@ function hint(g){
 function render(){
  const s=$('scope').value, a=$('aisle').value, terms=$('query').value.split(/\s+/).map(plain);
  state.filtered=state.rows.filter(r=>{
-  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only');
+  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace);
   const hit=group&&(a===''||r.aisle===Number(a))&&terms.every(t=>r.search.includes(t));
   r.square.classList.toggle('faded',!hit);return hit;
  });
@@ -123,9 +160,10 @@ function draw(){
 async function load(){
  const get=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error(url);return r};
  const results='../instrument-twins/fleet/results/';
- const [tsv,meta,sim,worlds]=await Promise.all([
+ const [tsv,meta,sim,lab,worlds]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
+  get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
   get('../instrument-twins/bench_worlds/results/twins.tsv').then(x=>x.text()).catch(()=>'')
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
@@ -145,6 +183,9 @@ async function load(){
   const r=Object.fromEntries(header.map((key,i)=>[key,values[i]]));r.aisle=meta.lookup[r.hall_id];
   if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
   r.sim=fixtures.get(r.hall_id);
+  const trace=lab?.traces?.[r.hall_id];
+  if(lab?.evidence==='synthetic'&&lab.hardware_runs===0&&Array.isArray(trace)&&trace.length&&
+     trace.every(t=>!t.receipt||(t.receipt.hall_id===r.hall_id&&t.receipt.hardware_verified===false)))r.trace=trace;
   if(!r.sim)throw Error('missing simulation');
   r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],types.get(r.hall_id)||'',task(r.sim)].map(plain).join(' ');return r;
  });

@@ -1,0 +1,715 @@
+{
+  "evidence": "synthetic",
+  "hardware_runs": 0,
+  "scope": "SDK session replay",
+  "traces": {
+    "agilent-bravo-automated-liquid-handling-platform": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-bravo-automated-liquid-handling-platform",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "master_firmware": "1.2.3"
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-bravo-automated-liquid-handling-platform",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "master_firmware": "1.2.3"
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The controller returned 1.2.4. The recorded master firmware was 1.2.3.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-bravo-automated-liquid-handling-platform",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "master_firmware": "1.2.3"
+        },
+        "result": "reply",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "timeout",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-bravo-automated-liquid-handling-platform",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "master_firmware": "1.2.3"
+        },
+        "result": "reply",
+        "session": 3
+      }
+    ],
+    "agilent-multiflo": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The MultiFlo serial differed from the unit label.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "timeout",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 3
+      }
+    ],
+    "agilent-multiflo-fx": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo-fx",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo-fx",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The FX serial differed from the unit label.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo-fx",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "timeout",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-multiflo-fx",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 3
+      }
+    ],
+    "agilent-powerwave-x": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-powerwave-x",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "model": "PowerWaveX"
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-powerwave-x",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "model": "PowerWaveX"
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The reader reported PowerWaveX Select. The session was for the base model.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-powerwave-x",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "model": "PowerWaveX"
+        },
+        "result": "reply",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "timeout",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "agilent-powerwave-x",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "model": "PowerWaveX"
+        },
+        "result": "reply",
+        "session": 3
+      }
+    ],
+    "bio-rad-ptc-tempo": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "automation_api": "1.0.0",
+          "device_version": "1.2.0",
+          "hall_id": "bio-rad-ptc-tempo",
+          "hardware_verified": false,
+          "model": "PTCTempo384",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "automation_api": "1.0.0",
+          "device_version": "1.2.0",
+          "hall_id": "bio-rad-ptc-tempo",
+          "hardware_verified": false,
+          "model": "PTCTempo384",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The model matched but the serial belonged to a different unit.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "automation_api": "1.0.0",
+          "device_version": "1.2.0",
+          "hall_id": "bio-rad-ptc-tempo",
+          "hardware_verified": false,
+          "model": "PTCTempo384",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "timeout",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "automation_api": "1.0.0",
+          "device_version": "1.2.0",
+          "hall_id": "bio-rad-ptc-tempo",
+          "hardware_verified": false,
+          "model": "PTCTempo384",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 3
+      }
+    ],
+    "fritz-gyger-certus-flex": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "fritz-gyger-certus-flex",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "fritz-gyger-certus-flex",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The fresh serial disagreed with both the label and the connection cache.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "fritz-gyger-certus-flex",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "timeout",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "fritz-gyger-certus-flex",
+          "hardware_verified": false,
+          "identity_source": "sdk_reply",
+          "serial_match": true
+        },
+        "result": "reply",
+        "session": 3
+      }
+    ],
+    "tecan-infinite-m1000-pro": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "tecan-infinite-m1000-pro",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "status": "standby"
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "tecan-infinite-m1000-pro",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "status": "standby"
+        },
+        "result": "reply",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The reader returned an unrecognized state instead of standby or busy.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "tecan-infinite-m1000-pro",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "status": "standby"
+        },
+        "result": "reply",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "timeout",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "hall_id": "tecan-infinite-m1000-pro",
+          "hardware_verified": false,
+          "identity_source": "host",
+          "status": "standby"
+        },
+        "result": "reply",
+        "session": 3
+      }
+    ],
+    "thermo-fisher-scientific-multidrop-combi": [
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "firmware": "2.00.29",
+          "hall_id": "thermo-fisher-scientific-multidrop-combi",
+          "hardware_verified": false,
+          "identity_source": "sdk_cache",
+          "serial_match": true
+        },
+        "result": "cache",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "firmware": "2.00.29",
+          "hall_id": "thermo-fisher-scientific-multidrop-combi",
+          "hardware_verified": false,
+          "identity_source": "sdk_cache",
+          "serial_match": true
+        },
+        "result": "cache",
+        "session": 1
+      },
+      {
+        "calls": 1,
+        "challenge": "The setup cache belonged to a different serial.",
+        "event": "conflict",
+        "result": "rejected",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 1
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "firmware": "2.00.29",
+          "hall_id": "thermo-fisher-scientific-multidrop-combi",
+          "hardware_verified": false,
+          "identity_source": "sdk_cache",
+          "serial_match": true
+        },
+        "result": "cache",
+        "session": 2
+      },
+      {
+        "calls": 1,
+        "event": "unavailable",
+        "result": "rejected",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "read",
+        "result": "blocked",
+        "session": 2
+      },
+      {
+        "calls": 0,
+        "event": "rebind",
+        "result": "rebound",
+        "session": 3
+      },
+      {
+        "calls": 1,
+        "event": "read",
+        "receipt": {
+          "firmware": "2.00.29",
+          "hall_id": "thermo-fisher-scientific-multidrop-combi",
+          "hardware_verified": false,
+          "identity_source": "sdk_cache",
+          "serial_match": true
+        },
+        "result": "cache",
+        "session": 3
+      }
+    ]
+  }
+}
