@@ -245,6 +245,16 @@ def _witness(job, phase, sensor, since):
         )
 
 
+@dataclass(frozen=True)
+class Event:
+    phase: str
+    elapsed_us: int
+    pose: Pose
+    retained_before: bool
+    supported_before: bool
+    custody_after: str
+
+
 class Transfer:
     """Single-use phase gate. On a failed check keep the last confirmed custody."""
 
@@ -253,7 +263,8 @@ class Transfer:
         self._steps = job.steps(arm.profile)
         for step in self._steps:
             arm.validate(step)
-        self._after = clock()
+        self._after = self._began = clock()
+        self._events = []
         self._seq = (-1, -1)
         self._frames = set()
         self._lock = Lock()
@@ -261,6 +272,14 @@ class Transfer:
         self._claimed = False
         self.hold = None
         self.custody = "unconfirmed"
+
+    @property
+    def events(self):
+        return tuple(self._events)
+
+    @property
+    def profile(self):
+        return self._arm.profile
 
     @property
     def phase(self):
@@ -362,7 +381,7 @@ class Transfer:
                 start_by=min(frame.captured, sensors.captured) + 0.2,
             )
             try:
-                self._arm.execute(step)
+                final = self._arm.execute(step)
             except BaseException:
                 if self._arm.reason in ("reconcile", "stop-unconfirmed"):
                     self.custody = "unresolved"
@@ -370,6 +389,16 @@ class Transfer:
             if phase in ("grip", "lift", "insert", "release"):
                 self.custody = "unconfirmed"
         self._after = self._clock()
+        self._events.append(
+            Event(
+                phase,
+                round((self._after - self._began) * 1_000_000),
+                final,
+                sensors.retained,
+                sensors.supported,
+                self.custody,
+            )
+        )
         self._index += 1
 
 

@@ -177,3 +177,46 @@ class GateTests(unittest.TestCase):
         self.assertIsNotNone(self.arm.reason)
         self.arm.poll()
         self.assertIsNone(self.arm.reason)
+
+
+class SettlingHandTests(unittest.TestCase):
+    def exercise(self, widths, *, drift=False):
+        twin = Twin("fr3")
+        twin.pose = replace(twin.pose, gap=0.04)
+        host = Monitor(twin.profile)
+        arm = host.drive(twin)
+        before = twin.pose
+        arm.poll()
+        arm.poll()
+        stream = iter(widths)
+        sample = twin.read
+
+        def read():
+            s = sample()
+            if twin.writes:
+                q = (0.012, *before.q[1:]) if drift else before.q
+                return replace(s, pose=Pose(q, next(stream, s.pose.gap)))
+            return s
+
+        twin.read = read
+        host.ticket = Step("hand", before, replace(before, gap=0.05), 10)
+        try:
+            return arm.execute(host.ticket)
+        finally:
+            self.assertEqual(twin.writes, 1)
+
+    def test_ack_precedes_convergence(self):
+        result = self.exercise([0.0484, 0.0489, 0.0491, 0.0494, 0.04953, 0.0496, 0.04966])
+        self.assertAlmostEqual(result.gap, 0.04966)
+
+    def test_no_second_write_or_tolerance_relaxation(self):
+        for fault, widths in (
+            ("hand-stall", [0.0484] * 20),
+            ("hand-reversal", [0.048, 0.043]),
+            ("hand-reversal", [0.051]),
+            ("hand-timeout", [0.041 + i * 0.00001 for i in range(110)]),
+        ):
+            with self.assertRaisesRegex(Hold, fault):
+                self.exercise(widths)
+        with self.assertRaisesRegex(Hold, "hand-arm-drift"):
+            self.exercise([0.0484], drift=True)

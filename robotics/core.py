@@ -2,7 +2,7 @@
 
 import math
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from threading import Lock
 from typing import Optional, Tuple
 
@@ -314,11 +314,39 @@ class Drive:
         self._port.write(channel, step, authorize, self._time, self._sleep)
         require(self._pending, "no-dispatch")
         self._last = None
-        for _ in range(2):
-            self._sleep(0.01)
-            final = self._poll()
-            require(self.profile.close(final, step.end), "endpoint")
-            require(self._time() <= step.expires, "timeout")
+        if channel == "gap" and self.profile.identity.tool == "franka-hand":
+            final = self._settle_hand(step)
+        else:
+            for _ in range(2):
+                self._sleep(0.01)
+                final = self._poll()
+                require(self.profile.close(final, step.end), "endpoint")
+                require(self._time() <= step.expires, "timeout")
         require(self.reason is None, "unstable")
         self._pending = False
         return final
+
+    def _settle_hand(self, step):
+        """A Franka Hand ACK can precede physical settling. Never repeat a command."""
+        deadline = min(step.expires, self._time() + 1.0)
+        goal = step.end.gap
+        direction = 1 if goal > step.start.gap else -1
+        previous = step.start.gap
+        stalled = matched = 0
+        for _ in range(100):
+            self._sleep(0.01)
+            require(self._time() <= deadline, "hand-timeout")
+            here = self._poll()
+            require(self._time() <= deadline, "hand-timeout")
+            require(self.profile.close(here, replace(step.end, gap=here.gap)), "hand-arm-drift")
+            change = direction * (here.gap - previous)
+            require(change >= -0.00005 and direction * (here.gap - goal) <= 0.0001, "hand-reversal")
+            stalled = stalled + 1 if change < 0.000001 else 0
+            require(stalled < 8, "hand-stall")
+            matched = (
+                matched + 1 if self.profile.close(here, step.end) and abs(change) <= 0.0001 else 0
+            )
+            if matched == 2:
+                return here
+            previous = here.gap
+        raise Hold("hand-timeout")
