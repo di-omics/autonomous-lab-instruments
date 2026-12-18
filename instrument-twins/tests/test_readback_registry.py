@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from drivers.readbacks import binding_for, supported_ids, gen5_connector, empower_status
+from drivers.readbacks import binding_for, supported_ids, gen5_connector, empower_status, cds_session
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 203, "serial_readback": 33, "tcp_readback": 9,
+                         {"sdk_readback": 211, "serial_readback": 33, "tcp_readback": 9,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -44,6 +44,10 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
+                    if key in cds_session.ROUTES:
+                        expected = ("interface_unverified" if key in (
+                            "agilent-1260-infinity-ii-preparative-lc-msd-system",
+                            "agilent-8890-gc-with-5977c-msd") else "vendor_software_only")
                     if key in empower_status.MODELS:
                         if key in ("agilent-7100-ce", "shimadzu-lc-2070", "shimadzu-lc-2070c-3d"):
                             expected = "interface_unverified"
@@ -73,6 +77,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import masterflex_contacts
         from drivers.readbacks import knauer_status
         from drivers.readbacks import sila_service
+        from drivers.readbacks import cds_session
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -83,6 +88,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        masterflex_contacts,
                        knauer_status,
                        sila_service,
+                       cds_session,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

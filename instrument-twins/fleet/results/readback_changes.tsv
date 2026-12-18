@@ -1,8 +1,12 @@
 hall_id	version_scope	field	change_observed	virtual_outcome	synthetic_reads
 agilent-1260-infinity-ii-lc	api	api_version	reader_rejected	virtual_profile_updated	7
+agilent-1260-infinity-ii-preparative-lc-msd-system	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 agilent-7100-ce	api	api_version	reader_rejected	virtual_profile_updated	7
+agilent-8890-gc-with-5977c-msd	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 agilent-biostack-4	sdk	type_library_version	reader_rejected	held	4
 agilent-bravo-automated-liquid-handling-platform	controller	master_firmware	reader_rejected	virtual_profile_updated	7
+agilent-infinitylab-lc-msd-iq	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
+agilent-infinitylab-lc-purification-system	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 agilent-vspin-access2-loader	firmware	firmware	version_changed	virtual_profile_updated	7
 analytik-jena-biometra-trobot-ii	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 azenta-life-sciences-fluidx-intellixcap-96	component	versions	version_changed	virtual_profile_updated	7
@@ -33,9 +37,11 @@ intel-realsense-d435i	firmware	firmware	version_changed	virtual_profile_updated	
 ismatec-reglo-icc	firmware	firmware	version_changed	virtual_profile_updated	7
 kbioscience-kube	firmware	firmware	version_changed	virtual_profile_updated	7
 kbiosystems-ultraseal-epro	firmware	firmware	version_changed	virtual_profile_updated	7
+metrohm-930-compact-ic-flex	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 opentrons-flex	software	software_version	version_changed	virtual_profile_updated	7
 opentrons-ot-2	software	software_version	version_changed	virtual_profile_updated	7
 paa-kx2	component	firmware	version_changed	virtual_profile_updated	7
+perkinelmer-clarus-690-gc	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 revvity-celigo	component	firmware	version_changed	virtual_profile_updated	7
 roche-lightcycler-480-ii	session_cache	firmware	reader_rejected	virtual_profile_updated	7
 sartorius-ambr-15-cell-culture	server	server_build	reader_rejected	virtual_profile_updated	7
@@ -46,8 +52,10 @@ shimadzu-lc-2070c-3d	api	api_version	reader_rejected	virtual_profile_updated	7
 shimadzu-nexis-gc-2030	api	api_version	reader_rejected	virtual_profile_updated	7
 stanford-research-systems-mpa100-optimelt	firmware	firmware	version_changed	virtual_profile_updated	7
 thermo-fisher-scientific-cytomat-2-c-50	server	server_version	reader_rejected	virtual_profile_updated	7
+thermo-fisher-scientific-dionex-inuvion-ic-system	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 thermo-fisher-scientific-kingfisher-flex	firmware	firmware	reader_rejected	virtual_profile_updated	7
 thermo-fisher-scientific-multidrop-combi	session_cache	firmware	version_changed	virtual_profile_updated	7
+thermo-fisher-scientific-trace-1610	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
 thermo-fisher-scientific-vanquish-horizon-uhplc	api	api_version	reader_rejected	virtual_profile_updated	7
 vapourtec-sf-10	firmware	firmware	reader_rejected	virtual_profile_updated	7
 waters-acquity-arc-bio-system	api	api_version	reader_rejected	virtual_profile_updated	7
