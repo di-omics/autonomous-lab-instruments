@@ -6,6 +6,14 @@ The register covers 775 instrument identities in the OpenRSI build. It joins 553
 - [Driver development roadmap](driver_roadmap.tsv) gives one plan per instrument. It names a starting reference, model-specific prerequisite, first adapter, reference artifact and bench acceptance check. Filter `standalone_device_api_unresolved` for the 481 models requiring evidence of an independently callable device-level method. Use `interface_status` to select readbacks, stored results, commercial integrations or other work.
 - [Machine-readable catalog](catalog.json) keys each record by the same instrument ID used in the simulation fleet. Each record retains its original source-row IDs and discovery references, including competing leads. The local adapter field points to checkout code. The supporting route describes its implemented scope.
 
+## Scheduler reports
+
+[Cellario](../../notes/cellario.md) adds a separate status check for 105
+host-mapped resources. [Mapped variants](cellario.tsv) and [offline cases](../results/scheduler_checks.tsv)
+overlap the primary categories. These checks do not expand the device-facing count.
+Use `registry.scheduler(key)` to select a supported reader. This path never
+runs on a failed direct read or in place of a file reader.
+
 ## Use a backend
 
 Run these commands from the `instrument-twins` folder with Python 3.9 or newer. They work offline and never open a device.

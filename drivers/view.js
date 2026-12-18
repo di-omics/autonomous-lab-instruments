@@ -63,7 +63,14 @@ function description(row){
  const fallback=row.interface_status==='no_native_interface' ?
   'This entry has no identified native interface. Only external observations are in scope.' :
   'Only the shared observation importer is available. An instrument-specific adapter is still missing.';
- line('Available code',row.adapter_scope || fallback);
+ line('Available code',row.adapter_scope || (row.scheduler ?
+    'The primary backend accepts external records. No direct instrument adapter here.' : fallback));
+ if(row.scheduler){
+   const s=row.scheduler;
+   line('Scheduler only · Cellario 4.5',s.driver+' · '+s.scope+
+     ' Compared the configured asset, driver version and reported state. A scheduler match cannot verify the physical unit.');
+   line('Synthetic scheduler checks','11 cases · 2 matching reports, 8 mismatches held and 1 timeout. A new driver version matched only with a separate reference.');
+ }
  if(row.inventory_scope && row.inventory_method!==row.default_method)line('Alternate inventory check',row.inventory_scope);
  const evidence=[];
  if(+row.adapter_checks)evidence.push(row.adapter_checks+' synthetic adapter checks passed.');
@@ -111,6 +118,10 @@ function description(row){
    else path='drivers/'+m+'.py';
    link(links,'Source code ↗',base+path);
  }
+ if(row.scheduler){
+   link(links,'Scheduler check ↗',base+'notes/cellario.md');
+   link(links,'Driver listing ↗',row.scheduler.reference);
+ }
  if(row.change)link(links,'Version test ↗',base+'tools/check_readback_changes.py');
  if(row.readback_notes)link(links,'Scope notes ↗',base+row.readback_notes);
  if(row.readback_notes==='notes/gen5_connector.md')link(links,'Connector API ↗','https://docs.unitelabs.io/devices/biotek-gen5/');
@@ -144,11 +155,11 @@ function hint(g){
 function render(){
  const s=$('scope').value, a=$('aisle').value, terms=$('query').value.split(/\s+/).map(plain);
  state.filtered=state.rows.filter(r=>{
-  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace);
+  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace)||(s==='scheduler'&&!!r.scheduler);
   const hit=group&&(a===''||r.aisle===Number(a))&&terms.every(t=>r.search.includes(t));
   r.square.classList.toggle('faded',!hit);return hit;
  });
- state.hint=a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
+ state.hint=s==='scheduler'?'Cellario software checks overlap the primary categories. No hardware verification.':a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
  $('hint').textContent=state.hint;
  document.querySelectorAll('.key button,.aisle').forEach(btn=>{
   const on=btn.dataset.kind?s===btn.dataset.kind:a===btn.dataset.aisle;
@@ -191,14 +202,16 @@ async function load(){
   }
   return byId;
  };
- const [tsv,meta,sim,lab,worlds,versions,reviews,changes]=await Promise.all([
+ const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
   get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
   get('../instrument-twins/bench_worlds/results/twins.tsv').then(x=>x.text()).catch(()=>''),
   optionalTable(results+'session_checks.tsv'),
   optionalTable('../instrument-twins/fleet/interfaces/route_review.tsv'),
-  optionalTable(results+'readback_changes.tsv')
+  optionalTable(results+'readback_changes.tsv'),
+  optionalTable(results+'scheduler_checks.tsv'),
+  optionalTable('../instrument-twins/fleet/interfaces/cellario.tsv')
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
  const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
@@ -218,6 +231,14 @@ async function load(){
   if(!kinds.includes(r.coverage)||!Number.isInteger(r.aisle))throw Error(r.hall_id);
   r.sim=fixtures.get(r.hall_id);
   r.version=versions.get(r.hall_id);
+  const check=scheduler.get(r.hall_id),source=sources.get(r.hall_id);
+  if(check && source && check.primary_coverage===r.coverage && check.driver===source.driver_name &&
+     /^[1-9]$|^1[0-8]$/.test(source.list_page) &&
+     check.reference==='https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page='+source.list_page &&
+     check.original==='match' && check.updated==='match' && check.timeout==='timeout' &&
+     ['swapped','wrong_driver','disabled','simulated','reassigned','state_changed','drift','rollback'].every(k=>check[k]==='hold')){
+    r.scheduler={driver:check.driver,reference:check.reference,scope:source.scope};
+  }
   const change=changes.get(r.hall_id);
   if(r.coverage==='device_facing' && ['reader_rejected','version_changed'].includes(change?.change_observed) &&
      ['virtual_profile_updated','held'].includes(change.virtual_outcome))r.change=change;
@@ -227,7 +248,7 @@ async function load(){
   if(lab?.evidence==='synthetic'&&lab.hardware_runs===0&&Array.isArray(trace)&&trace.length&&
      trace.every(t=>!t.receipt||(t.receipt.hall_id===r.hall_id&&t.receipt.hardware_verified===false)))r.trace=trace;
   if(!r.sim)throw Error('missing simulation');
-  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],types.get(r.hall_id)||'',task(r.sim)].map(plain).join(' ');return r;
+  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],types.get(r.hall_id)||'',r.scheduler?.driver||'',task(r.sim)].map(plain).join(' ');return r;
  });
  if(state.rows.length!==775||new Set(state.rows.map(r=>r.hall_id)).size!==775)throw Error('coverage inventory');
  state.rows.sort((x,y)=>kinds.indexOf(x.coverage)-kinds.indexOf(y.coverage)||x.manufacturer.localeCompare(y.manufacturer)||x.model.localeCompare(y.model));
@@ -241,6 +262,10 @@ async function load(){
  $('reset').onclick=()=>{$('scope').value=$('aisle').value=$('query').value='';render()};
  $('more').onclick=appendRows;
  for(const id of ['query','scope','aisle'])$(id).oninput=render;
+ const option=$('scope').querySelector('option[value="scheduler"]');
+ const mapped=state.rows.filter(r=>r.scheduler).length;
+ if(mapped)option.textContent+=' ('+mapped+')';
+ else option.disabled=true;
  const q=new URLSearchParams(location.search);$('query').value=q.get('q')||'';
  if(q.has('scope'))$('scope').value=q.get('scope');
  render();

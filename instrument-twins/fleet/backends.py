@@ -73,6 +73,14 @@ class BackendRegistry:
             raise LookupError(f"no additional readback for {key}")
         return binding
 
+    def scheduler(self, key):
+        """Select an explicitly mapped Cellario resource, independent of the default adapter."""
+        from drivers.readbacks.cellario import MODELS
+        mapping = MODELS.get(self.entry(key)["id"])
+        if mapping is None:
+            raise LookupError(f"no scheduler mapping for {key}")
+        return mapping
+
     def session(self, key, *, seed=0, case="nominal"):
         """Create a held, simulation-only backend. Call refresh() before use."""
         from .session import TwinSession

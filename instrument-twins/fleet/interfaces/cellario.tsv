@@ -1,0 +1,106 @@
+hall_id	driver_name	list_page	scope
+agilent-biotek-cytation-7	Biotek.Cytation	3	Host must match the listed variant.
+agilent-biotek-epoch	BioTek.Epoch	3	Host must match the listed variant.
+agilent-bravo-automated-liquid-handling-platform	Agilent.Bravo	1	Host must match the listed variant.
+agilent-cytation-5	Biotek.Cytation	3	Host must match the listed variant.
+agilent-cytation-c10	Biotek.Cytation	3	Host must match the listed variant.
+agilent-el405	BioTek.LHC	3	EL405 only. Excludes ELx405, TS and LS.
+agilent-el406	BioTek.LHC	3	Listed 406 variants only. Confirm the exact variant independently.
+agilent-multiflo	BioTek.LHC	3	Host must match the listed variant.
+agilent-multiflo-fx	BioTek.LHC	3	Host must match the listed variant.
+agilent-novocyte-advanteon	Agilent.NovoCyte	1	Host must match the listed variant.
+agilent-novocyte-penteon	Agilent.NovoCyte	1	Host must match the listed variant.
+agilent-novocyte-quanteon	Agilent.NovoCyte	1	Host must match the listed variant.
+agilent-plateloc-thermal-microplate-sealer	Agilent.PlateLoc	1	Host must match the listed variant.
+agilent-vspin	Agilent.VSpin	1	Standard configuration only.
+agilent-vspin-access2-loader	Agilent.VSpinAccess2	1	With the automated loader only.
+analytik-jena-biometra-trobot-ii	analytikjena.biometratrobot	1	Host must match the listed variant.
+analytik-jena-cybio-felix	AnalytikJena.CybioFelix	1	Host must match the listed variant.
+analytik-jena-cybio-well-vario	CyBio.Vario	5	Host must match the listed variant.
+azenta-life-sciences-fluidx-xdc-96-pro	FluidX.Xdc96Pro	6	Host must match the listed variant.
+azenta-life-sciences-tube-auditor	Brooks.TubeAuditor	4	Host must match the listed variant.
+azenta-life-sciences-xpeel-automated-plate-seal-remover	Brooks.XPeel	4	Host must match the listed variant.
+beckman-coulter-biomek-fxp	BioMek.NXFX	3	Host must match the listed variant.
+beckman-coulter-biomek-i5	Biomek.i7	3	Host must match the listed variant.
+beckman-coulter-biomek-i7	Biomek.i7	3	Host must match the listed variant.
+beckman-coulter-biomek-nxp	BioMek.NXFX	3	Host must match the listed variant.
+beckman-coulter-life-sciences-echo-525	BeckmanCoulter.Echo	2	Host must match the listed variant.
+beckman-coulter-life-sciences-echo-550	BeckmanCoulter.Echo	2	Host must match the listed variant.
+beckman-coulter-life-sciences-echo-555	BeckmanCoulter.Echo	2	Host must match the listed variant.
+beckman-coulter-life-sciences-echo-655	BeckmanCoulter.Echo	2	Host must match the listed variant.
+bio-rad-cfx-opus-384	BioRad.Maestro	3	Host must match the listed variant.
+bio-rad-cfx384-touch	BioRad.Maestro	3	Host must match the listed variant.
+bio-rad-ze5-cell-analyzer	BioRad.ZE5	3	Host must match the listed variant.
+bluecatbio-bluewasher	BlueCatBio.BlueWasher	3	Host must match the listed variant.
+brooks-automation-preciseflex-400	Precise.Robot	14	Listed ACell configuration only.
+brooks-automation-preciseflex-dd4	Precise.Robot	14	Listed ZCell configuration only.
+covaris-r230	Covaris.R230	5	Host must match the listed variant.
+dispendix-i-dot	dispendix.idot	6	Host must match the listed variant.
+formulatrix-tempest	Formulatrix.Tempest	6	Host must match the listed variant.
+hamilton-microlab-nimbus	Hamilton.MethodDriver	7	Host must match the listed variant.
+hamilton-microlab-star	Hamilton.MethodDriver	7	Host must match the listed variant.
+hamilton-microlab-starlet	Hamilton.MethodDriver	7	Host must match the listed variant.
+hamilton-microlab-starplus	Hamilton.MethodDriver	7	Host must match the listed variant.
+hamilton-microlab-vantage-1-3	Hamilton.MethodDriver	7	Host must match the listed variant.
+hamilton-microlab-vantage-2-0	Hamilton.MethodDriver	7	Host must match the listed variant.
+hamilton-storage-labelite-decapper	Hamilton.Decapper	7	Host must match the listed variant.
+hettich-rotanta-460-robotic	Hettich.RotantaRSC	7	Host must match the listed variant.
+highres-biosolutions-ambistore	HRB.HighResStore	7	Host must match the listed variant.
+highres-biosolutions-lidvalet	HRB.LidValet	8	Host must match the listed variant.
+highres-biosolutions-microserve	HRB.MicroServe	8	Host must match the listed variant.
+highres-biosolutions-microspin	HRB.MicroSpin	8	Host must match the listed variant.
+highres-biosolutions-steristore	HRB.HighResStore	7	Host must match the listed variant.
+highres-biosolutions-tundrastore	HRB.HighResStore	7	Host must match the listed variant.
+inheco-odtc-384	InHeco.ODTC	9	Host must match the listed variant.
+inheco-odtc-96	InHeco.ODTC	9	Host must match the listed variant.
+inheco-single-plate-incubator-dwp	Inheco.DWP	9	Host must match the listed variant.
+inheco-single-plate-incubator-mp	Inheco.DWP	9	Host must match the listed variant.
+keyence-bl-1300	Keyence.BL1300	10	Host must match the listed variant.
+keyence-sr-1000	Keyence.SR1000	10	Host must match the listed variant.
+kuhner-mps-z-automated	KuhnerShaker.MPS	10	Host must match the listed variant.
+liconic-licotel-lpx	Liconic.STX	10	LPX under the STX driver only.
+molecular-devices-flipr-penta	MolecularDevices.FLIPR.Remote	11	Host must match the listed variant.
+molecular-devices-imagexpress-micro-confocal	MolecularDevices.ImageXpressMicro	11	Host must match the listed variant.
+molecular-devices-spectramax-paradigm	MolecularDevices.SoftMax7	11	Host must match the listed variant.
+opentrons-temperature-module	Opentrons.TempDeck	12	Host must match the listed variant.
+promega-glomax-discover	Promega.GloMax	14	Host must match the listed variant.
+qiagen-qiacuity	QIAgen.QIAcuity	14	Host must match the listed variant.
+qinstruments-bioshake-3000-elm	QInstruments.BioShake	14	Host must match the listed variant.
+qinstruments-bioshake-3000-t-elm	QInstruments.BioShake	14	Host must match the listed variant.
+qinstruments-bioshake-5000-elm	QInstruments.BioShake	14	Host must match the listed variant.
+qinstruments-bioshake-d30-t-elm	QInstruments.BioShake	14	Host must match the listed variant.
+revvity-cellaca-mx	Nexcelom.Cellaca	12	Host must match the listed variant.
+revvity-ensight	PerkinElmer.RCI	13	Host must match the listed variant.
+revvity-envision-nexus	PerkinElmer.RCI	13	Host must match the listed variant.
+revvity-labchip-gxii-touch	PerkinElmer.LabchipGxTouch	12	Host must match the listed variant.
+revvity-opera-phenix-plus	PerkinElmer.RCI	13	Host must match the listed variant.
+revvity-operetta-cls	PerkinElmer.Operetta	13	Host must match the listed variant.
+sartorius-ique-3	Sartorius.iQue	15	Host must match the listed variant.
+sartorius-octet-rh96	ForteBio.Octet	6	RH96 only. No RH16 or HTX inference.
+sciex-triple-quad-6500	BeckmanCoulter.EchoMS	2	Only the 6500+ within an independently verified Echo MS configuration. No standalone or MS+ inference.
+scinomix-sci-print-vx2	Scinomix.SciPrintVX2	15	Host must match the listed variant.
+spt-labtech-biomicrolab-xl20	SPTLabtech.BioMicroLabXL	15	XL20 with a listed scale option only.
+spt-labtech-dragonfly-discovery	SPTLabtech.Dragonfly	15	Host must match the listed variant.
+spt-labtech-firefly	SPTLabtech.Firefly	15	Standard configuration only.
+spt-labtech-mosquito	TTPLabTech.Mosquito.Remote	17	X1, HV or LV only. No Xtal3 inference.
+tecan-fluent	Tecan.Fluent	16	Host must match the listed variant.
+tecan-freedom-evo	Tecan.FreedomEVO.Remote	16	Host must match the listed variant.
+tecan-hydrospeed	Tecan.Hydrospeed	16	Host must match the listed variant.
+tecan-infinite-m1000-pro	Tecan.M1000	16	Host must match the listed variant.
+tecan-resolvex-a200	Tecan.Resolvex	16	96 variant only.
+tecan-spark-cyto	Tecan.SparkControl	16	Host must match the listed variant.
+thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex	LifeTechnologies.ViiA7.Remote	10	Host must match the listed variant.
+thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	Thermo.QuantStudio7Pro	17	Host must match the listed variant.
+thermo-fisher-scientific-attune-cytpix	Thermo.Attune	16	Host must match the listed variant.
+thermo-fisher-scientific-attune-nxt-flow-cytometer	Thermo.Attune	16	Host must match the listed variant.
+thermo-fisher-scientific-cellinsight-cx7-lzr-pro	Thermo.CellInsight	16	Host must match the listed variant.
+thermo-fisher-scientific-cytomat-10-c-series	Thermo.Cytomat.Serial	16	10C designation only.
+thermo-fisher-scientific-cytomat-24-c-series	Thermo.Cytomat.Serial	16	C24 designation only. Independently confirm equivalence on the installation.
+thermo-fisher-scientific-cytomat-5c	Thermo.Cytomat.Serial	16	C5 designation only. Confirm this mapping on the installation.
+thermo-fisher-scientific-kingfisher-apex	Thermo.KingfisherApex	17	Host must match the listed variant.
+thermo-fisher-scientific-kingfisher-flex	Thermo.KingFisherFlex	17	Host must match the listed variant.
+thermo-fisher-scientific-kingfisher-presto	Thermo.KingfisherPresto	17	Host must match the listed variant.
+thermo-fisher-scientific-quantstudio-6-flex	LifeTechnologies.ViiA7.Remote	10	Host must match the listed variant.
+thermo-fisher-scientific-varioskan-lux	Thermo.VarioSkan.Remote	17	Host must match the listed variant.
+unchained-labs-big-tuna	unchainedlabs.bigtuna	17	Host must match the listed variant.
+ziath-datapaq-express-dp5-express	Ziath.DataPaq5	18	Host must match the listed variant.
