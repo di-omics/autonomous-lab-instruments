@@ -1,7 +1,7 @@
-"""Run a sequence of synthetic status replies through pinned SDK methods for ten profiles.
+"""Run a sequence of synthetic status replies through pinned SDK methods for twelve profiles.
 
 No device initialization, ports, network, samples or real run records. Only the
-transport stub has state. The command parser below the SDK hook is out of scope.
+transport stub has state. Verification stops at each in-memory hook.
 """
 import argparse
 import asyncio
@@ -17,7 +17,7 @@ from xml.etree.ElementTree import Element, SubElement
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import ProtocolError, TransportTimeout
-from drivers.readbacks import binding_for, session_status as ss
+from drivers.readbacks import binding_for, session_status as ss, simpliamp_metadata as meter
 from drivers.readbacks.plr_status import PIN
 
 
@@ -103,8 +103,44 @@ def scenario(key):
     return device, kw, field, value, stream
 
 
+async def compare_simpliamp():
+    """Run the legacy SDK only through in-memory I/O. Never invoke a constructor or setup."""
+    from unittest.mock import AsyncMock
+
+    backend = blank(meter.BACKEND)
+    backend.logger = logging.getLogger("synthetic-block")
+    backend.io = blank("io.socket.Socket")
+    backend.io._reader = asyncio.StreamReader()
+    backend.io._writer = SimpleNamespace(is_closing=lambda: False,
+                                          get_extra_info=lambda key: ("sim.invalid", 12345))
+    backend.io.write = AsyncMock()
+    backend.bid = "31"
+    report = b"OK TBC:BID? 31\r\n"
+    # The upstream parser collapses a read timeout to the empty string.
+    backend.io.read = ReplyStream([report, b"OK other? 31\r\n", TimeoutError(), report])
+    results = []
+    for index, expected in enumerate(("match", "reject", "reject", "match"), 1):
+        try:
+            item = await binding_for(meter.MODEL).operation(
+                backend, host_confirmed_hall_id=meter.MODEL, expected_block=backend.bid,
+                profile_confirmed=True, exclusive_session=True)
+        except ProtocolError:
+            actual = "reject"
+        else:
+            if (item["hardware_verified"] is not False or item["unit_verified"] is not False
+                    or item["block_reference_match"] is not True):
+                raise ValueError("unexpected metadata result")
+            actual = "match"
+        if (backend.io.write.await_count != index or backend.io.read.count != index
+                or actual != expected):
+            raise ValueError("unexpected synthetic block exchange")
+        backend.io.write.assert_awaited_with(b"TBC:BID?\r\n", timeout=1)
+        results.append(actual)
+    return results
+
+
 async def replay():
-    rows = {}
+    rows = {meter.MODEL: await compare_simpliamp()}
     for key, q in ss.MODELS.items():
         device, kw, field, expected, stream = scenario(key)
         signature = inspect.signature(getattr(device, q.method))

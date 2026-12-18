@@ -1,5 +1,5 @@
 {
-  "cases": 44,
+  "cases": 48,
   "evidence": "synthetic_sdk_replies",
   "hardware_runs": 0,
   "models": {
@@ -67,6 +67,12 @@
       "match",
       "reject",
       "timeout",
+      "match"
+    ],
+    "thermo-fisher-scientific-simpliamp-thermal-cycler": [
+      "match",
+      "reject",
+      "reject",
       "match"
     ]
   },

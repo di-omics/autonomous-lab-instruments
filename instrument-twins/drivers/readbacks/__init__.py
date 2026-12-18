@@ -29,7 +29,7 @@ from . import cfx_status
 from . import trobot_monitor
 from . import selekt_monitor
 from . import lpx_monitor
-from . import archive_identity, autosuite_files, metadata_records
+from . import archive_identity, autosuite_files, metadata_records, xl20_export
 from . import centrifuge_version
 from . import vicell_identity
 from . import qiacuity_status
@@ -41,6 +41,7 @@ from . import quantos_panel
 from . import rd235_monitor
 from . import meter_descriptor
 from . import bravo_monitor
+from . import simpliamp_metadata
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -193,7 +194,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 trobot_monitor,
                 selekt_monitor,
                 lpx_monitor,
-                archive_identity, autosuite_files, metadata_records,
+                archive_identity, autosuite_files, metadata_records, xl20_export,
                 centrifuge_version,
                 vicell_identity,
                 qiacuity_status,
@@ -205,6 +206,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 rd235_monitor,
                 meter_descriptor,
                 bravo_monitor,
+                simpliamp_metadata,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,

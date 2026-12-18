@@ -36,7 +36,7 @@ thermo-fisher-scientific-cytomat-2-c-50	34	device_facing	supplemental	5	repeat_c
 thermo-fisher-scientific-cytomat-2-c-lin	35	device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-kingfisher-flex	36	device_facing	supplemental	5	repeat_confirmed	1	1
 thermo-fisher-scientific-nanodrop-1000	37	device_facing	supplemental	5	repeat_confirmed	0	0
-thermo-fisher-scientific-simpliamp-thermal-cycler	38	observation_only	none	0	held_no_reader	0	0
+thermo-fisher-scientific-simpliamp-thermal-cycler	38	device_facing	supplemental	5	repeat_confirmed	0	0
 vapourtec-sf-10	39	device_facing	supplemental	5	repeat_confirmed	1	0
 agilent-1260-infinity-ii-lc	40	device_facing	supplemental	5	repeat_confirmed	1	0
 agilent-el405	41	observation_only	none	0	held_no_reader	0	1
@@ -80,7 +80,7 @@ sciex-echo-ms-system	78	observation_only	none	0	held_no_reader	0	1
 sciex-triple-quad-6500	79	data_only	none	0	held_file_only	0	1
 sciex-triple-quad-7500	80	data_only	none	0	held_file_only	0	0
 sciex-zenotof-7600	81	data_only	none	0	held_file_only	0	0
-spt-labtech-biomicrolab-xl20	82	observation_only	none	0	held_no_reader	0	1
+spt-labtech-biomicrolab-xl20	82	data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-vanquish-horizon-uhplc	83	device_facing	supplemental	5	repeat_confirmed	1	0
 unchained-labs-big-kahuna	84	device_facing	supplemental	5	repeat_confirmed	0	0
 waters-acquity-uplc-i-class-plus	85	device_facing	supplemental	5	repeat_confirmed	0	0

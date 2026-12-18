@@ -16,8 +16,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 228, "serial_readback": 42, "tcp_readback": 11,
-                          "export_identity": 90, "captured_result": 3})
+                         {"sdk_readback": 229, "serial_readback": 42, "tcp_readback": 11,
+                          "export_identity": 90, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
         gen5_access = {
@@ -97,7 +97,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import cfx_status
         from drivers.readbacks import trobot_monitor
         from drivers.readbacks import selekt_monitor
-        from drivers.readbacks import lpx_monitor, archive_identity, autosuite_files, metadata_records
+        from drivers.readbacks import lpx_monitor, archive_identity, autosuite_files, metadata_records, xl20_export
         from drivers.readbacks import centrifuge_version
         from drivers.readbacks import vicell_identity
         from drivers.readbacks import qiacuity_status
@@ -109,6 +109,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import rd235_monitor
         from drivers.readbacks import meter_descriptor
         from drivers.readbacks import bravo_monitor
+        from drivers.readbacks import simpliamp_metadata
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -125,7 +126,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        cfx_status,
                        trobot_monitor,
                        selekt_monitor,
-                       lpx_monitor, archive_identity, autosuite_files, metadata_records,
+                       lpx_monitor, archive_identity, autosuite_files, metadata_records, xl20_export,
                        centrifuge_version,
                        vicell_identity,
                        qiacuity_status,
@@ -137,15 +138,16 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        rd235_monitor,
                        meter_descriptor,
                        bravo_monitor,
+                       simpliamp_metadata,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):
                     binding = registry.readback(key)
                     desc = registry.describe(key)
-                    archive = module in (archive_identity, autosuite_files, metadata_records)
+                    archive = module in (archive_identity, autosuite_files, metadata_records, xl20_export)
                     self.assertEqual(desc["coverage"], "data_only" if archive else "device_facing")
                     if archive:
-                        self.assertEqual(binding.kind, "captured_result" if module is autosuite_files
+                        self.assertEqual(binding.kind, "captured_result" if module in (autosuite_files, xl20_export)
                                          else "export_identity")
                     self.assertIs(binding.source_function, route.operation)
                     self.assertEqual(desc["interface_source"], route.source)

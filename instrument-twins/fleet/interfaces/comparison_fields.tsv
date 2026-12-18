@@ -291,6 +291,7 @@ thermo-fisher-scientific-multidrop-combi	firmware	category	revision	firmware	ses
 thermo-fisher-scientific-nanodrop-1000	usb_serial_match	category	match	usb_serial_match	host_reference
 thermo-fisher-scientific-proflex-pcr-system	block_temperature_c	C	six_numbers	block_temperature_c	reported
 thermo-fisher-scientific-quantstudio-5-real-time-pcr-system	run_state	category	label	run_state	reported
+thermo-fisher-scientific-simpliamp-thermal-cycler	block_reference_match	category	match	block_reference_match	host_reference
 thermo-fisher-scientific-trace-1610	sdk_version	category	revision	sdk_version	sdk
 thermo-fisher-scientific-vanquish-horizon-uhplc	api_version	category	revision	api_version	api
 thermo-scientific-teleshake-1536	serial_match	category	match	serial_match	host_reference

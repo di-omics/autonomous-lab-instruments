@@ -79,7 +79,7 @@ sartorius-ique-3	data_only	Sartorius.iQue	https://www.highres.com/hubfs/hr-drive
 sartorius-octet-rh96	device_facing	ForteBio.Octet	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=6	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 sciex-triple-quad-6500	data_only	BeckmanCoulter.EchoMS	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 scinomix-sci-print-vx2	observation_only	Scinomix.SciPrintVX2	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-spt-labtech-biomicrolab-xl20	observation_only	SPTLabtech.BioMicroLabXL	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+spt-labtech-biomicrolab-xl20	data_only	SPTLabtech.BioMicroLabXL	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 spt-labtech-dragonfly-discovery	observation_only	SPTLabtech.Dragonfly	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 spt-labtech-firefly	observation_only	SPTLabtech.Firefly	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 spt-labtech-mosquito	observation_only	TTPLabTech.Mosquito.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold

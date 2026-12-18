@@ -35,9 +35,17 @@ class Scheduler(unittest.TestCase):
                 self.registry.scheduler(key)
 
     def test_does_not_replace_default_or_activate_fallback(self):
-        self.assertEqual(self.registry.describe(KEY)["coverage"], "observation_only")
+        self.assertEqual(self.registry.describe(KEY)["coverage"], "data_only")
+        self.assertIs(self.registry.readback(KEY), self.registry.export(KEY))
+        self.assertEqual(self.registry.export(KEY).kind, "captured_result")
+        self.assertEqual(self.mapping.driver_name, "SPTLabtech.BioMicroLabXL")
+        only = "agilent-el405"
+        self.assertEqual(self.registry.describe(only)["coverage"], "observation_only")
+        self.assertEqual(self.registry.scheduler(only).driver_name, "BioTek.LHC")
         with self.assertRaises(LookupError):
-            self.registry.readback(KEY)
+            self.registry.readback(only)
+        with self.assertRaises(LookupError):
+            self.registry.export(only)
         key = "sartorius-octet-rh96"
         self.assertEqual(self.registry.describe(key)["coverage"], "device_facing")
         self.assertEqual(self.registry.readback(key).kind, "tcp_readback")
@@ -46,7 +54,6 @@ class Scheduler(unittest.TestCase):
         self.assertEqual(self.registry.describe(other)["coverage"], "data_only")
         self.assertEqual(self.registry.readback(other).kind, "export_identity")
         self.assertEqual(self.registry.scheduler(key).driver_name, "ForteBio.Octet")
-        self.assertEqual(self.registry.scheduler("agilent-el405").driver_name, "BioTek.LHC")
 
     def test_invalid_host_pins_before_io(self):
         for change in (dict(driver_name="SPTLabtech.Wrong"), dict(hall_id="other-id"),
