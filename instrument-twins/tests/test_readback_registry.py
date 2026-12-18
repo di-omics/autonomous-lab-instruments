@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 226, "serial_readback": 36, "tcp_readback": 11,
+                         {"sdk_readback": 226, "serial_readback": 38, "tcp_readback": 11,
                           "export_identity": 85, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -65,10 +65,12 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                "cytiva-akta-pure", "sartorius-ambr-15-cell-culture"):
                         expected = "vendor_software_only"
                     # The MPA100 manual was found after the frozen interface census.
-                    if key == "stanford-research-systems-mpa100-optimelt":
+                    if key in ("stanford-research-systems-mpa100-optimelt", "sigma-laborzentrifugen-4-5krl"):
                         expected = "contract_unpublished"
                     if key == "beckman-coulter-vi-cell-blu":
                         expected = "licensed_integration"
+                    if key == "heidolph-hei-vap-ultimate-control":
+                        expected = "vendor_software_only"
                     if key == "qiagen-qiacuity":
                         expected = "result_file_only"
                     self.assertEqual(data[key]["interface_status"], gen5_access.get(key, expected))
@@ -100,6 +102,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import zen_focus
         from drivers.readbacks import octet_version
         from drivers.readbacks import cytomat_diagnostics
+        from drivers.readbacks import serial_panels
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -123,6 +126,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        zen_focus,
                        octet_version,
                        cytomat_diagnostics,
+                       serial_panels,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

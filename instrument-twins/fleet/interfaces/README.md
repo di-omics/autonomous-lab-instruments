@@ -73,15 +73,15 @@ python3 -B -I tools/check_driver_sim.py
 python3 -B -m unittest fleet.test_backends tests.test_qualification_queue
 ```
 
-`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 407 have additional local code for a device, service or data format.
+`list` writes one JSON object per ID. Look up `coverage` first, then read the scope, host requirements, reference operation and evidence for that ID. Every entry accepts a planned observation. Of these, 409 have additional local code for a device, service or data format.
 
 | Coverage | IDs | What a successful check establishes |
 | --- | ---: | --- |
-| `device_facing` | 312 | A device adapter or readback exists for the stated operation. Many only inspect status or identity. A host still needs to confirm the installed variant, access and behavior. |
+| `device_facing` | 314 | A device adapter or readback exists for the stated operation. Many only inspect status or identity. A host still needs to confirm the installed variant, access and behavior. |
 | `data_only` | 95 | Code can read a compatible export, captured result or results service. For example, the [SevenExcellence XML reader](../../notes/sevenexcellence.md) requires a host-confirmed compatible S470 and an independent timestamp. |
-| `observation_only` | 368 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. 4 passive entries require an external observer for physical records. |
+| `observation_only` | 366 | The shared backend validates a normalized observation. An instrument-specific adapter remains open. 4 passive entries require an external observer for physical records. |
 
-The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 362. 4 NovoCyte models and the MuVi-SPIM appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
+The catalog contributes 50 IDs and the [supplemental registry](../../drivers/readbacks/__init__.py) contributes 364. 4 NovoCyte models and the MuVi-SPIM appear in both. The interface census below measures published access separately. The 481 unresolved device interfaces overlap the coverage rows above.
 
 The [metadata queries](../../notes/device_metadata.md) cover one OptiMelt identity and two firmware reads on Reglo ICC and the YS6801-UC. Two [component queries](../../notes/component_firmware.md) check KX2 and Celigo firmware through host-selected SDK handles. The original interface census stays fixed. The coverage table links directly to the newer sources and lists the independent evidence still needed.
 
@@ -137,10 +137,10 @@ entry. The tests use two fictional records, so they cannot measure the physical 
 
 The [coverage table](../results/adapter_coverage.tsv) joins both code paths by exact catalog ID. `tools/check_driver_sim.py` tests matching and wrong-ID observations for all 775 entries. It also runs the device and data reader checks and compares the table byte for byte.
 
-* The default readback fixtures exercise a valid response and a fault on 254 IDs. This gives 508 checks. The column `paired_sim` reports just these pairs.
+* The default readback fixtures exercise a valid response and a fault on 256 IDs. This gives 512 checks. The column `paired_sim` reports just these pairs.
 * The [inventory receipt](../results/inventory_checks.json) covers 68 SDK bindings with 68 matched replies, 182 expected rejections and 77 handled errors. These 327 checks appear in the 3 `batch_` columns. See the notes for [device and module queries](../../notes/fleet_identity.md), [thermal modules](../../notes/module_identity.md), [potentiostats](../../notes/potentiostat_identity.md), [robots](../../notes/robot_identity.md) [reader and loader checks](../../notes/reader_identity.md), [3 version-specific queries](../../notes/extra_identity.md) and [Hettich cached identity](../../notes/hettich_identity.md).
 
-The suites overlap on 49 IDs. Together they exercise 835 cases on **273 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. 7 OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
+The suites overlap on 49 IDs. Together they exercise 839 cases on **275 distinct IDs**. A [third suite](../../tests/test_catalog_routes.py) checks 39 more entries with 78 positive and negative cases across 21 shared implementations. 7 OceanDirect entries exercise the serial guard only. A shared implementation can cover several models without distinguishing the physical units. The RV 10 and Temperature Module tests cover only the V-C and GEN2 variants, respectively. The BL-1300 response is a synthetic assumption.
 
 A [data reader suite](../../tests/test_result_routes.py) covers 95 entries and 99 routes with 198 checks. 4 NovoCyte entries each have 2 routes. The CSV and Insight readers cannot identify the physical device. These checks use synthetic exports and mocked services. [Replay 13 metadata checks offline](../../README.md#offline-metadata-checks).
 
@@ -148,14 +148,14 @@ A [data reader suite](../../tests/test_result_routes.py) covers 95 entries and 9
 
 [AutoSuite captures](../../notes/autosuite_files.md) compare saved status and response pairs for three host-selected profiles. The [other metadata comparisons](../../notes/archive_identity.md) check three Echo, three QuantStudio and four Illumina entries. The laboratory must supply independent references and verify its own export edition. None establishes a live instrument session.
 
-The coverage table records these 1111 cases across 407 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 368 entries awaiting their own adapter have 0 in this column. The shared observation checks and scripted reference trials have separate counts.
+The coverage table records these 1115 cases across 409 entries in `adapter_checks`. The `offline_scope` column shows which checks apply. The 366 entries awaiting their own adapter have 0 in this column. The shared observation checks and scripted reference trials have separate counts.
 
-The table below counts the default supplemental readback for each of the 273 IDs. The [fleet benchmark](../README.md#what-the-benchmark-measures) scores a separate task.
+The table below counts the default supplemental readback for each of the 275 IDs. The [fleet benchmark](../README.md#what-the-benchmark-measures) scores a separate task.
 
 | Supplemental device bindings | IDs | Evidence and limitations |
 | --- | ---: | --- |
 | SDK or controller inventory | 226 | [Session status](../../notes/session_status.md), [BÜCHI identity](../../notes/buchi_status.md), [Luxendo capabilities](../../notes/luxendo_status.md), [Robot SDK snapshots](../../notes/robot_status.md), [optical readers](../../notes/optics_status.md), [HiG4 link flag](../../notes/hig_link.md), [linear track cache](../../notes/rail_identity.md), [Gen5 identity](../../notes/gen5_connector.md), [Opened bench sessions](../../notes/bench_sessions.md), [PyLabRobot](../../notes/plr_status.md), [OT-2 modules](../../notes/ot2_modules.md), [INHECO](../../notes/inheco_status.md), [HighRes](../../notes/highres_identity.md), [UFACTORY](../../notes/ufactory_identity.md), [PalmSens](../../notes/palmsens_identity.md), [SoftMax Pro](../../notes/softmax_status.md), [SPECTROstar Nano](../../notes/bmg_status.md), [VANTAstar](../../notes/vantastar_status.md), [BioTek](../../notes/gen5_identity.md), [cameras](../../notes/camera_identity.md), [additional SDK inventory](../results/inventory_checks.json) |
-| Serial line | 36 | [Harvard identity](../../notes/harvard_identity.md), [Conditional reader serial](../../notes/optics_status.md), [Balance weights](../../notes/sbi_weight.md), [shaker readings](../../notes/shaker_serial.md), [QInstruments, KEYENCE and passive line input](../../notes/serial_identity.md) |
+| Serial line | 38 | [Harvard identity](../../notes/harvard_identity.md), [Conditional reader serial](../../notes/optics_status.md), [Balance weights](../../notes/sbi_weight.md), [shaker readings](../../notes/shaker_serial.md), [QInstruments, KEYENCE and passive line input](../../notes/serial_identity.md) |
 | Host-selected TCP service | 11 | [PreciseFlex version](../../notes/preciseflex_identity.md), [DataPaq scanner type](../../notes/ziath_identity.md) |
 
 Use `registry = fleet.backends.BackendRegistry()` to select an exact contract. The default is `registry.readback(id)`. To select the SDK inventory method explicitly, use `registry.readback(id, inventory=True)`. Inspect `.describe()` and the source note for that method before supplying a handle. On 49 entries the inventory and default contracts differ. On 19 entries the inventory method is the default. The selector never retries a failed read through a different route.
@@ -272,7 +272,7 @@ the new pin. This does not certify vendor firmware or authorize automatic instal
 ## Model-specific version comparisons
 
 The [version matrix](../results/readback_changes.tsv) runs the **registered
-readback code** on in-memory doubles for 98 entries. Its 683 synthetic reads
+readback code** on in-memory doubles for 99 entries. Its 690 synthetic reads
 are a separate stress test. Each example selects its own initial version and
 fictional candidate before observing either. Use a single ID to inspect why
 the case paused.
@@ -283,11 +283,11 @@ python3 -B -I tools/check_readback_changes.py --id hamilton-psd-4
 python3 -B -I tools/check_readback_changes.py --id agilent-biostack-4
 ```
 
-* 54 readers reject the changed reply or refuse an incompatible session.
+* 55 readers reject the changed reply or refuse an incompatible session.
 * 44 others parse a changed version. The [independent comparison](../version_pin.py)
   holds mismatches, missing components and type changes. Exact strings preserve
   leading zeros. No version is inferred from a neighboring model.
-* 97 simulated transitions proceed only after a clean candidate, a rejected
+* 98 simulated transitions proceed only after a clean candidate, a rejected
   fault, a rejected rollback, a fresh matching response and three class tests.
   The incompatible BioStack type library remains held. Regression failures
   preserve the prior profile. No interrupted request is replayed.

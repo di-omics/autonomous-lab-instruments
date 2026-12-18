@@ -117,6 +117,7 @@ hamilton-psd-4	firmware	category	revision	firmware	firmware
 hamilton-tilt-module	error_frame_match	category	match	error_frame_match	host_reference
 harvard-apparatus-phd-ultra	firmware	category	revision	firmware	firmware
 harvard-apparatus-pump-11-elite	firmware	category	revision	firmware	firmware
+heidolph-hei-vap-ultimate-control	software_version+hardware_version	category	revisions	software_version+hardware_version	software_and_hardware
 hettich-mikro-220-robotic	firmware	category	revision	firmware	session_cache
 hettich-rotanta-460-robotic	firmware	category	revision	firmware	session_cache
 hettich-rotina-380-robotic	firmware	category	revision	firmware	session_cache
@@ -250,6 +251,7 @@ shimadzu-lc-2070	api_version	category	revision	api_version	api
 shimadzu-lc-2070c	api_version	category	revision	api_version	api
 shimadzu-lc-2070c-3d	api_version	category	revision	api_version	api
 shimadzu-nexis-gc-2030	api_version	category	revision	api_version	api
+sigma-laborzentrifugen-4-5krl	reported_status	category	label	reported_status	reported
 stanford-research-systems-mpa100-optimelt	firmware	category	revision	firmware	firmware
 staubli-tx2-60	error_code	native	integer	error_code	reported
 tecan-cavro-xlp-6000	controller_busy	category	flag	controller_busy	reported

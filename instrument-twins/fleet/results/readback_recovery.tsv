@@ -369,7 +369,7 @@ hamilton-storage-labelite-i-d-capper		observation_only	none	0	held_no_reader	0	0
 hamilton-storage-labelite-i-d-reader		observation_only	none	0	held_no_reader	0	0
 harvard-apparatus-phd-ultra		device_facing	supplemental	5	repeat_confirmed	1	0
 harvard-apparatus-pump-11-elite		device_facing	supplemental	5	repeat_confirmed	1	0
-heidolph-hei-vap-ultimate-control		observation_only	none	0	held_no_reader	0	0
+heidolph-hei-vap-ultimate-control		device_facing	supplemental	5	repeat_confirmed	1	0
 hepatochem-evoluchem-photoredox-box		observation_only	none	0	held_no_reader	0	0
 hettich-mikro-220-robotic		device_facing	inventory	5	repeat_confirmed	1	0
 hettich-rotanta-460-robotic		device_facing	inventory	5	repeat_confirmed	1	1
@@ -636,7 +636,7 @@ shimadzu-lcms-2050		data_only	none	0	held_file_only	0	0
 shimadzu-nexera-uc-prep		observation_only	none	0	held_no_reader	0	0
 shimadzu-nexis-gc-2030		device_facing	supplemental	5	repeat_confirmed	1	0
 siemens-healthineers-advia-2120i		observation_only	none	0	held_no_reader	0	0
-sigma-laborzentrifugen-4-5krl		observation_only	none	0	held_no_reader	0	0
+sigma-laborzentrifugen-4-5krl		device_facing	supplemental	5	repeat_confirmed	0	0
 sony-biotechnology-id7000		data_only	none	0	held_file_only	0	0
 sony-biotechnology-ma900		data_only	none	0	held_file_only	0	0
 sony-biotechnology-sh800s		data_only	none	0	held_file_only	0	0

@@ -15,6 +15,7 @@ from tests import test_cds_session as system
 from tests import test_bmg_remote as bmg
 from tests import test_sila_identity as soap
 from tests import test_octet_version as octet
+from tests import test_serial_panels as panels
 from tests import test_cfx_status as cfx, test_centrifuge_version as centrifuge
 from tests import test_trobot_monitor as tr
 from tests import test_sila_service as sila
@@ -35,6 +36,8 @@ def cases():
     out = {k: Change("firmware", "firmware", old, new) for k, (old, new) in drift.PAIRS.items()}
     for key in (drift.c.LC, drift.h.SQUID):
         out[key] = Change("session_cache", "firmware", *drift.PAIRS[key])
+    out[panels.HEI] = Change("software_and_hardware", "software_version+hardware_version",
+                             panels.REV, panels.UPDATE)
     out[centrifuge.KEY] = Change("software_and_hardware", "software_version+hardware_version",
                                  centrifuge.ORIGINAL, centrifuge.OTHER)
     out[host.BRAVO] = Change("controller", "master_firmware", "1.2.3", "1.2.4")
@@ -171,6 +174,8 @@ def _bridge(key, version, expected, fault):
 
 
 def _sample(key, version, expected, fault):
+    if key == panels.HEI:
+        return panels.fixture(key, fault, observed=version, pinned=expected)
     if key in drift.PAIRS:
         # A valid response for the other revision is a strong negative control for a pinned reader.
         if fault:

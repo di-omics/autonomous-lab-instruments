@@ -46,6 +46,7 @@ hamilton-mpe2-monitored-positive-pressure-extraction	firmware	firmware	version_c
 hamilton-psd-4	firmware	firmware	reader_rejected	virtual_profile_updated	7
 harvard-apparatus-phd-ultra	firmware	firmware	version_changed	virtual_profile_updated	7
 harvard-apparatus-pump-11-elite	firmware	firmware	version_changed	virtual_profile_updated	7
+heidolph-hei-vap-ultimate-control	software_and_hardware	software_version+hardware_version	reader_rejected	virtual_profile_updated	7
 hettich-mikro-220-robotic	session_cache	firmware	version_changed	virtual_profile_updated	7
 hettich-rotanta-460-robotic	session_cache	firmware	version_changed	virtual_profile_updated	7
 hettich-rotina-380-robotic	session_cache	firmware	version_changed	virtual_profile_updated	7
