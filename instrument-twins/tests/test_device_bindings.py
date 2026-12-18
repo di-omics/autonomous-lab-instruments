@@ -33,6 +33,7 @@ from tests import test_octet_version
 from tests import test_cytomat_diagnostics
 from tests import test_serial_panels
 from tests import test_quantos_panel
+from tests import test_rd235_monitor
 from tests import test_reader_session, test_session_identity, test_tempo_identity
 from tests import test_buchi_status, test_harvard_identity, test_luxendo_status, test_session_status
 from tests import test_robot_status as robots, test_optics_status as optics
@@ -73,6 +74,7 @@ def fixtures(executor, fault):
                    test_cytomat_diagnostics,
                    test_serial_panels,
                    test_quantos_panel,
+                   test_rd235_monitor,
                    test_reader_session, test_session_identity, test_tempo_identity,
                    test_component_firmware, test_device_metadata, robots, optics, rail, modules,
                    ziath, bench, balances, shakers,
@@ -169,7 +171,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 257)
+        self.assertEqual(len(expected), 258)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()

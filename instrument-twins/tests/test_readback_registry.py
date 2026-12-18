@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 226, "serial_readback": 39, "tcp_readback": 11,
+                         {"sdk_readback": 226, "serial_readback": 40, "tcp_readback": 11,
                           "export_identity": 90, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -39,7 +39,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(key, data)
                 if binding.kind in ("sdk_readback", "serial_readback", "tcp_readback"):
                     # The host must confirm the scanner variant and the balance model separately.
-                    expected = ("model_match_required" if key in ("inheco-teleshake-95",
+                    expected = ("model_match_required" if key in ("inheco-teleshake-95", "micronic-rd235",
                                                                   "agilent-biostack-4",
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
@@ -104,6 +104,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import cytomat_diagnostics
         from drivers.readbacks import serial_panels
         from drivers.readbacks import quantos_panel
+        from drivers.readbacks import rd235_monitor
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -129,6 +130,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        cytomat_diagnostics,
                        serial_panels,
                        quantos_panel,
+                       rd235_monitor,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

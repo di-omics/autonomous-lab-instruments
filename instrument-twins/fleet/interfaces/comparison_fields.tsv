@@ -186,6 +186,7 @@ mettler-toledo-quantos	panel_reference_match	category	match	panel_reference_matc
 mettler-toledo-wx-and-wm-series-weigh-modules-mt-sics	serial_match	category	match	observation	reported
 mettler-toledo-wxs205sdu-15	serial_match	category	match	observation	reported
 micro-manager-project-pycro-manager	token_match	category	match	token_match	host_reference
+micronic-rd235	test_label_match	category	match	test_label_match	host_reference
 molecular-devices-filtermax-f5	status	category	label	status	reported
 molecular-devices-flexstation-3	status	category	label	status	reported
 molecular-devices-imagexpress-pico	compatible_filter_count	native	integer	compatible_filter_count	reported
