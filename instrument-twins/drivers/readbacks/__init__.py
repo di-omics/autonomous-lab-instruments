@@ -20,6 +20,8 @@ from . import biometra_identity
 from . import biostack_status
 from . import opc_status
 from . import masterflex_contacts
+from . import knauer_status
+from . import sila_service
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -154,6 +156,8 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 biostack_status,
                 opc_status,
                 masterflex_contacts,
+                knauer_status,
+                sila_service,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,

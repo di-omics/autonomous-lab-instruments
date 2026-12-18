@@ -14,6 +14,6 @@ The [manufacturer's robotic catalog](https://www.hettichlab.com/downloadcenter/P
 
 The [ROTANTA manual AH5680-01EN, page 39](https://www.hettweb.com/wp-content/uploads/2019/09/OM-ROBOTIC-CENTRIFUGE-COMMUNICATION-PARAMETERS-AH5680-01EN.pdf#page=39) describes the generation 2 version format. The reviewed subset accepts only `01.xx` with two decimal digits after the point. This conservative filter can reject other versions. The cached [SDK session](https://github.com/PyLabRobot/pylabrobot/blob/f489493bcc3c43d7f7d036e2e55ac9b737036a90/pylabrobot/hettich/_state.py#L28-L39) must report connected and idle with no recovery pending. A stale session can still contain plausible values.
 
-The [SBS 300 R Robotic datasheet](https://www.hettichlab.com/downloadcenter/Products/Datasheets/SBS300-300R-Robotic_EN.pdf#page=1) documents a serial interface. This review found no corresponding class or model code in PR 1217. That ID stays open, and the refrigerated ROTINA 380 variant is excluded.
+The [SBS 300 R Robotic datasheet](https://www.hettichlab.com/downloadcenter/Products/Datasheets/SBS300-300R-Robotic_EN.pdf#page=1) documents a serial interface. This review found no corresponding class or model code in PR 1217. A [separate SiLA service check](sila_service.md) covers the connector only. The refrigerated ROTINA 380 variant is excluded.
 
 Use `python3 -B -I run.py test test_hettich_identity` to exercise synthetic handles and failure controls. The fixtures simulate the source check and never load the SDK. No hardware was contacted.

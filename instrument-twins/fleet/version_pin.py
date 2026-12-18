@@ -11,7 +11,7 @@ import re
 _FIELDS = frozenset({
     "firmware", "firmware_version", "master_firmware", "device_version",
     "automation_api", "api_version", "versions", "tcs_version", "software_version",
-    "topspin_version", "type_library_version", "sdk_version", "server_build",
+    "topspin_version", "type_library_version", "sdk_version", "server_build", "server_version",
 })
 _PARTS = ("unit", "touchscreen", "light_curtain")
 

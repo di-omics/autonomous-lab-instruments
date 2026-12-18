@@ -10,6 +10,7 @@ from tests import test_harvard_identity as pump, test_highres_identity as storag
 from tests import test_opc_status as opc, test_optics_status as optics
 from tests import test_plr_status as plr, test_preciseflex_identity as arm
 from tests import test_session_identity as host, test_station_identity as station
+from tests import test_sila_service as sila
 from tests import test_tempo_identity as tempo, test_version_drift as drift
 
 
@@ -45,6 +46,8 @@ def cases():
     out[bio.b.TROBOT] = Change("sdk", "sdk_version", "1.2.3.4", "1.2.3.5")
     # The type library is pinned by code. This case must stay held even in simulation.
     out[stack.STACK] = Change("sdk", "type_library_version", "1.0", "2.0", False)
+    for k in sila.MODELS:
+        out[k] = Change("server", "server_version", "1.0", "1.1")
     for k in opc.MODELS:
         start = "2.1.17" if k.startswith("cytiva-") else "6.1.123"
         out[k] = Change("server", "server_build", start, "2.1.18" if start[0] == "2" else "6.1.124")
@@ -75,6 +78,13 @@ def _bridge(key, version, expected, fault):
         if fault:
             rows[1] = dict(name="SystemName", value="Other system")
         h.data = json.dumps({"results" if version == "1.0" else "data": rows, "apiVersion": version}).encode()
+    elif key in sila.MODELS:
+        h, args = sila.fixture(key)
+        args["expected_version"] = expected
+        stub = h.SiLAService._grpc_stub
+        stub.Get_ServerVersion.return_value = version
+        if fault:
+            stub.Get_ImplementedFeatures.return_value = [sila._FEATURES[0]]
     elif key in opc.MODELS:
         h, args = opc.fixture(key, fault=fault)
         server = (h[0] if type(h) is tuple else h).Parent.Parent

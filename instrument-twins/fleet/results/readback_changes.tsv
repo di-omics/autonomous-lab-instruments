@@ -23,6 +23,7 @@ cytiva-akta-pure	server	server_build	reader_rejected	virtual_profile_updated	7
 hamilton-psd-4	firmware	firmware	reader_rejected	virtual_profile_updated	7
 harvard-apparatus-phd-ultra	firmware	firmware	version_changed	virtual_profile_updated	7
 harvard-apparatus-pump-11-elite	firmware	firmware	version_changed	virtual_profile_updated	7
+hettich-sbs-300-r-robotic	server	server_version	reader_rejected	virtual_profile_updated	7
 highres-biosolutions-ambistore	firmware	firmware_version	version_changed	virtual_profile_updated	7
 highres-biosolutions-lidvalet	firmware	firmware	version_changed	virtual_profile_updated	7
 highres-biosolutions-steristore	firmware	firmware_version	version_changed	virtual_profile_updated	7
@@ -44,6 +45,7 @@ shimadzu-lc-2070c	api	api_version	reader_rejected	virtual_profile_updated	7
 shimadzu-lc-2070c-3d	api	api_version	reader_rejected	virtual_profile_updated	7
 shimadzu-nexis-gc-2030	api	api_version	reader_rejected	virtual_profile_updated	7
 stanford-research-systems-mpa100-optimelt	firmware	firmware	version_changed	virtual_profile_updated	7
+thermo-fisher-scientific-cytomat-2-c-50	server	server_version	reader_rejected	virtual_profile_updated	7
 thermo-fisher-scientific-kingfisher-flex	firmware	firmware	reader_rejected	virtual_profile_updated	7
 thermo-fisher-scientific-multidrop-combi	session_cache	firmware	version_changed	virtual_profile_updated	7
 thermo-fisher-scientific-vanquish-horizon-uhplc	api	api_version	reader_rejected	virtual_profile_updated	7

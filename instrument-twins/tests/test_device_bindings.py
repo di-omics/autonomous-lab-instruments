@@ -16,6 +16,8 @@ from tests import test_biometra_identity
 from tests import test_biostack_status
 from tests import test_opc_status
 from tests import test_masterflex_contacts
+from tests import test_knauer_status
+from tests import test_sila_service
 from tests import test_reader_session, test_session_identity, test_tempo_identity
 from tests import test_buchi_status, test_harvard_identity, test_luxendo_status, test_session_status
 from tests import test_robot_status as robots, test_optics_status as optics
@@ -39,6 +41,8 @@ def fixtures(executor, fault):
                    test_biostack_status,
                    test_opc_status,
                    test_masterflex_contacts,
+                   test_knauer_status,
+                   test_sila_service,
                    test_reader_session, test_session_identity, test_tempo_identity,
                    test_component_firmware, test_device_metadata, robots, optics, rail, modules,
                    ziath, bench, balances, shakers,
@@ -135,7 +139,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 223)
+        self.assertEqual(len(expected), 226)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()

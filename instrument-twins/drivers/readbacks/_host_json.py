@@ -37,7 +37,7 @@ def _body(response):
     return json.loads(data.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid)
 
 
-def read_object(client, root, endpoint, params, *, pins):
+def _read(client, root, endpoint, params, *, pins, reply_type):
     """The binding owns the relative endpoint, query keys and required header names."""
     try:
         valid = _root(client, root) and all(client.headers.get(k) == v for k, v in pins.items())
@@ -68,7 +68,7 @@ def read_object(client, root, endpoint, params, *, pins):
             doc = _body(response)
         finally:
             response.close()
-        if (not _root(client, root) or not matches(request) or type(doc) is not dict
+        if (not _root(client, root) or not matches(request) or type(doc) is not reply_type
                 or any(client.headers.get(k) != v for k, v in pins.items())):
             raise ValueError
         return doc
@@ -77,3 +77,12 @@ def read_object(client, root, endpoint, params, *, pins):
                 c.__module__ == "httpx" and c.__name__ == "TimeoutException" for c in type(exc).__mro__):
             raise TransportTimeout("metadata query timed out") from None
         raise ProtocolError("invalid or unavailable host metadata") from None
+
+
+def read_object(client, root, endpoint, params, *, pins):
+    return _read(client, root, endpoint, params, pins=pins, reply_type=dict)
+
+
+def read_status_word(client, root, endpoint):
+    """A JSON string, never a status-like property extracted from an error object."""
+    return _read(client, root, endpoint, {}, pins={}, reply_type=str)
