@@ -35,6 +35,7 @@ class Monitor:
 
     def stop(self):
         self.stops += 1
+        return True
 
     def drive(self, port):
         return Drive(

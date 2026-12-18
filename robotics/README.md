@@ -4,7 +4,19 @@ These Python backends translate an approved segment into SDK calls and check the
 
 ## Try an offline move
 
-Run from the repository root with Python 3.9 or newer. The basic tests and this example need only the standard library.
+Run from the repository root with Python 3.9 or newer. These commands use the standard library and synthetic endpoints. They accept no connection settings.
+
+```sh
+python3 -B -m robotics --sender yam --arm xarm7
+python3 -B -m robotics --sender yam --arm xarm7 --case seat_missing
+python3 -B -m robotics --arm yam --task weigh
+python3 -B -m robotics --arm fr3 --tool 2f_140 --task inlet
+python3 -B -m robotics --help
+```
+
+The first command stages a plate at a nest and transfers it to a mock inlet. The second withholds support confirmation. The receiver holds before opening its jaws, after five commands. Each leg reports the last confirmed custody and cumulative virtual time. Exit code 0 means the expected outcome occurred, including any requested fault. Code 2 includes unsupported mounts and unexpected results.
+
+For a single segment, give the simulated host the same single-use ticket that the arm receives.
 
 ```sh
 python3 -B -m unittest discover -s robotics/tests -t .
@@ -35,17 +47,28 @@ The 12 profiles use six families of SDK calls. A profile is a configuration of a
 | I2RT YAM | Six joint positions and one normalized linear gripper channel. The host must supply a checked mapping between the two endpoints in metres. | [I2RT SimRobot](https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/sim_robot.py) with MuJoCo, position commands and frozen feedback. Its position command directly sets simulated state. |
 | UFACTORY xArm 5, 6, 7 | Stationary state, zero errors and warnings, joint group in radians, optional BIO G2 jaws and separate track in whole mm | [Python SDK](https://github.com/xArm-Developer/xArm-Python-SDK/blob/2b49c2180b885971badeed6f0f24675033eeac7c/xarm/wrapper/xarm_api.py) 1.18.4, 1.18.12 and 1.18.16. Real Python joint translation with a fake controller, simulated synchronization and completion. Accessory doubles beneath the public wrapper. |
 | PF400 extended and standard | Named lift, shoulder, elbow and wrist, calibrated jaw width and optional rail | [PyLabRobot simulator](https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/brooks/precise_flex/driver/simulator.py) for the 400 mm extended configuration. Standard reach and rail use a double. |
-| Franka FR3 | Idle and error checks, JointMotion and optional Hand width | [franky-control](https://github.com/TimSchneider42/franky/tree/b999fd036f83060475b5758384860224060fe0c7) 2.1.0. Separate Linux [franky-sim](https://github.com/TimSchneider42/franky-sim) joint test. The Linux check also requests a simulated Hand width. See the job log for the result on a given revision. |
+| Franka FR3 | Idle and error checks, JointMotion and optional Hand width | [franky-control](https://github.com/TimSchneider42/franky/tree/b999fd036f83060475b5758384860224060fe0c7) 2.1.0. A separate Linux [franky-sim](https://github.com/TimSchneider42/franky-sim) 1.0.4 test moves a joint and the simulated Hand. The width may still be settling after the first acknowledgement. Check progress and two matching samples without repeating the command. |
 | ABB GoFa | Peer and sequence checks on EGM feedback, motors and program state, joint targets in degrees | [abb-robot-client](https://abb-robot-client.readthedocs.io/en/latest/abb_robot_client/api/egm.html) 0.4.0 decodes and encodes messages in memory. Synthetic feedback follows targets. No RobotStudio, RAPID program or controller timing test. |
 | UR3e, UR5e, UR7e, UR12e | Paired receive/control sessions, stationary sample, controller limits and blocking moveJ | [ur_rtde](https://sdurobotics.gitlab.io/ur_rtde/pages/examples/basic_motion/basic_move.html) 1.6.6 verifies native method availability and compiles joint paths in memory. A double exercises control flow. No URSim session or confirmed model compatibility. |
 
-For each installed optional package, run `python3 -B -m robotics.tests.sdk_checks NAME` with `yam`, `pf400`, `xarm`, `abb`, `fr3` `ur` or `robotiq`. Missing dependencies fail these checks explicitly. The workflow shows the required source revisions and isolated paths. The PyPI release of PyLabRobot used elsewhere in this repository does not supply this PF400 simulator. The FR3 test connects exclusively to a simulation server on loopback. No user-supplied host is accepted.
+For each installed optional package, run `python3 -B -m robotics.tests.sdk_checks NAME` with `yam`, `pf400`, `xarm`, `abb`, `fr3`, `ur`, `robotiq` or `paired`. The last check combines the ABB and UR fixtures with a 2F-140 SDK fake and runs each transfer. Missing dependencies fail these checks explicitly. The workflow shows the required source revisions and isolated paths. The PyPI release of PyLabRobot used elsewhere in this repository does not supply this PF400 simulator. The FR3 test connects exclusively to a simulation server on loopback. No user-supplied host is accepted.
 
 ## Integration contract
 
+The host supplies a verified, already commissioned session. Constructing the wrapper does not connect to a device or send a target. Substitute `XArm` for `Yam` with the matching UFACTORY profile and SDK session.
+
+```python
+from robotics.core import Drive
+from robotics.ports import Yam
+
+
+def bind_yam(profile, session, cell):
+    return Drive(Yam(profile, session), observe=cell.observe, approve=cell.approve, stop=cell.stop)
+```
+
 1. The commissioning host owns the SDK handles and exclusively binds each to a verified controller, arm, tool, software revision and calibration. Use the independent identity readers in the instrument inventory where applicable. Bind the UR receive and control channels to the same unit. The profile uses opaque labels. Never put serials, addresses or private calibration files here.
 2. Supply an immutable `Profile` with reviewed limits, a matching adapter and three host callbacks to `Drive`. The host must independently verify every version, status and source. `observe()` returns a `Witness` with the identity, strictly increasing acquisition sequence, monotonic capture time and a health decision. Restamping a cached sample is invalid. Python objects cannot authenticate a physical source. A new revision requires independent review and a newly pinned session.
-3. `approve(profile, step, witness)` must check the exact start and end, a collision-checked path, tool and payload limits, interlocks, exclusive ownership and a single-use lease that survives a restart. Deny on any missing check. `stop()` requests a separate supervised stop. The host must enforce watchdogs and stop on link loss, including while a blocking SDK call is outstanding. An elapsed-time check after return cannot interrupt a blocked call. The test Monitor, fixtures and bounds are exclusively for simulation.
+3. `approve(profile, step, witness)` must check the exact start and end, a collision-checked path, tool and payload limits, interlocks, exclusive ownership and a single-use lease that survives a restart. Deny on any missing check. `stop()` requests a separate supervised stop. Only a literal `True` acknowledges receipt of that request. Anything else leaves the session closed with `stop-unconfirmed`. The host must enforce watchdogs and stop on link loss, including while a blocking SDK call is outstanding. An elapsed-time check after return cannot interrupt a blocked call. The test Monitor, fixtures and bounds are exclusively for simulation.
 4. Two fresh matching readings allow a new check. The drive checks again before dispatch and twice after. Only one channel can change per segment. Poses use radians and metres. The PF lift is linear. `Step.seconds` determines interpolation for YAM and GoFa only. Other ports use the SDK's local trajectory generator. Software step limits and tolerances are conservative test assumptions, never rated hardware limits.
 5. A missing acknowledgement, endpoint disagreement, permission loss during a write or uncertain stop closes the session. Keep custody unresolved and independently reconcile actual position, tool state and load before commissioning a replacement. Never replay the interrupted command. No SDK success code or jaw position proves a grasp or seated object.
 
@@ -73,6 +96,8 @@ For a host integration, provide an immutable `Job`, a supervised `Drive` and a c
 
 The caller pins the provider and revision and owns the camera and transforms. Offsets refer to the target reference for the current phase. A missing, stale, reused or conflicting observation blocks advancement. A digest binds bytes to a response but does not establish that the detector observed them. Astra, Fable and Dream are supported as provenance labels on this interface. The test detector is synthetic. No external model runs, receives a frame or chooses a motion.
 
+Run `python3 -B -m robotics.tests.camera` with NumPy to check the image path. A local detector measures a marked silhouette in eight synthetic views, including a reversed plate, an incorrect mark, an obstruction and excessive offset or rotation. This covers only a calibrated, ideal top view.
+
 ### Actuators
 
 [WithRobotiq](actuator.py) wraps an arm that has no integrated tool. The [provisional SDK](https://github.com/robotiq/robotiq-sdk/tree/8e0edd391dec555b1902d925b002f6053a0680bc/grippers/sdk_python) supplies five profiles. The optional `robotiq` check uses the SDK's in-process fake, including an inactive device, commanded widths, readback and independent arm movement. The composite requires the host to identify the attached unit and pin the SDK revision. Never activate or attempt to recover a real device as part of identification. Stops on unexpected objects, timeouts and faults require reconciliation.
@@ -87,3 +112,28 @@ Run `python3 -B -m robotics.contact` with NumPy 2.2.6 and MuJoCo 3.4.0. [These t
 - Five dry-material simulations use an open scoop, six inert spheres and a receiving cup on a damped spring. Count the lifted bodies before tipping. Compare the stable net spring load with the target and independently count the bodies inside the cup. Tests include partial pickup, missed pickup, an off-centre pour and a biased scale. No powders, chemistry, dosing instructions or hardware are involved.
 
 The plate model omits compliance and the beads omit cohesion, adhesion, electrostatics and particle-size distributions. The spring measures simulated load. None of these exercises validates an inlet, gripper or balance on a real system.
+
+## Comparing a prediction with a future observation
+
+[The local comparison](evidence.py) accepts a completed prediction and a separate, ordered observation of the same plan. This example only computes a digest in memory.
+
+```python
+from robotics.bench import Cell
+from robotics.evidence import digest, prediction
+
+run = Cell("yam", "inlet")
+run.run()
+record = prediction(run.transfer, elapsed_tolerance_us=100_000)
+print(digest(record))
+```
+
+The example window is illustrative. Set it before observing. Retain the prediction and independently pin its SHA-256 before the comparison. The plan digest covers the job, model, identity, tool, calibration, limits and waypoints. Predictions must be generated for the same plan and revision as the observation. Fixture timing does not predict a controller's performance.
+
+The observer supplies version 1 JSON with the same model, plan digest, time window and event schema, `source` set to `external_observer`, a later `created_ns` and an extra `original_sha256` field. Each of the eight phases needs its cumulative elapsed microseconds, readback pose, retention and support before the action, and resulting custody. Keep the independent original capture and its separate digest. Do not upload raw records, local identifiers, camera frames or calibration data to the repository.
+
+```sh
+python3 -B -m robotics.evidence prediction.json observed.json \
+  --pin "$PREDICTION_SHA256" --original observer.bin --original-sha256 "$OBSERVER_SHA256"
+```
+
+The result contains only agreement categories. Status 0 means the recorded fields agree within the pinned time window and pose tolerances. Status 1 names differences in timing, joints, lift, jaw, rail or custody. Status 2 means the evidence is inconclusive, for example from an incomplete sequence, mismatched hashes or different plans. The comparator checks file integrity. It cannot establish source independence, validate the transformation from raw data, verify physical identity or grant permission to move.

@@ -170,6 +170,7 @@ class Drive:
     observe() supplies a new sample from a trusted, independent cell monitor.
     approve(profile, step, witness) checks the exact path and a live lease before
     each SDK write. stop() requests the cell's independent supervised stop.
+    Only True acknowledges receipt of that request. It never proves a stopped arm.
     """
 
     def __init__(self, port, *, observe, approve, stop, clock=time.monotonic, sleep=time.sleep):
@@ -246,7 +247,8 @@ class Drive:
             self._closed = True
             self._reason = "reconcile"
             try:
-                self._stop()
+                if self._stop() is not True:
+                    self._reason = "stop-unconfirmed"
             except Exception:
                 self._reason = "stop-unconfirmed"
 

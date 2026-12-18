@@ -39,12 +39,7 @@ def mm(x):
     return int(round(raw))
 
 
-def _series(port, step, authorize, clock, sleep, period, send):
-    """Quintic interpolation with no catch-up bursts or open-loop continuation.
-
-    The real-time host must own the continuous idle/hold stream. This finite
-    segment generator does not implement a controller watchdog or a safety stop.
-    """
+def _stream_limits(step):
     start, end = step.start, step.end
     for a, b in zip(start.q, end.q):
         require(
@@ -53,6 +48,16 @@ def _series(port, step, authorize, clock, sleep, period, send):
         )
     if start.gap is not None:
         require(abs(end.gap - start.gap) * 1.875 <= step.seconds * 0.06, "jaw-rate")
+
+
+def _series(port, step, authorize, clock, sleep, period, send):
+    """Quintic interpolation with no catch-up bursts or open-loop continuation.
+
+    The real-time host must own the continuous idle/hold stream. This finite
+    segment generator does not implement a controller watchdog or a safety stop.
+    """
+    _stream_limits(step)
+    start, end = step.start, step.end
     count = math.ceil(step.seconds / period)
     origin = clock()
     prior = start
@@ -106,6 +111,9 @@ class Yam:
         require(0 <= g <= 1, "yam-gripper")
         lo, hi = self.profile.gap
         return Sample(Pose(q, lo + g * (hi - lo)))
+
+    def validate(self, channel, step):
+        _stream_limits(step)
 
     def write(self, channel, step, authorize, clock, sleep):
         import numpy as np
@@ -211,6 +219,8 @@ class XArm:
                 self.api.arm._bio_gripper_version == 2 and self.api.arm._bio_gripper_mode == 1,
                 "bio-g2-mode",
             )
+            bio = _value(self.api.get_bio_gripper_status())
+            require(type(bio) is int and bio in (8, 10), "bio-disabled-busy-or-faulted")
         state = _value(self.api.get_state())
         require(type(state) is int and state == 2, "xarm-not-stationary")
         codes = _value(self.api.get_err_warn_code())
@@ -379,6 +389,9 @@ class GoFa:
         self._last = header.seqno
         q = tuple(map(math.radians, vector(state.joint_angles, 6)))
         return Sample(Pose(q), self._last)
+
+    def validate(self, channel, step):
+        _stream_limits(step)
 
     def write(self, channel, step, authorize, clock, sleep):
         def send(p):

@@ -160,12 +160,16 @@ class GateTests(unittest.TestCase):
             self.arm.poll()
 
     def test_host_stop_failure(self):
-        self.prepare()
-        self.arm._stop = lambda: 1 / 0
-        self.twin.fault = "lost"
-        with self.assertRaises(Hold):
-            self.arm.execute(self.step)
-        self.assertEqual(self.arm.reason, "stop-unconfirmed")
+        for stop in (lambda: 1 / 0, lambda: False, lambda: None, lambda: 1):
+            self.prepare()
+            self.arm._stop = stop
+            self.twin.fault = "lost"
+            with self.assertRaises(Hold):
+                self.arm.execute(self.step)
+            self.assertEqual(self.arm.reason, "stop-unconfirmed")
+            with self.assertRaisesRegex(Hold, "stop-unconfirmed"):
+                self.arm.poll()
+            self.assertEqual(self.twin.writes, 1)
 
     def test_fresh_pair_required_after_interruption(self):
         self.prepare()

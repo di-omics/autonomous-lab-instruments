@@ -46,7 +46,10 @@ jobs:
           PYTHONPATH="$RUNNER_TEMP/i2rt" python -B -m robotics.tests.sdk_checks yam
           PYTHONPATH="$RUNNER_TEMP/pylabrobot" python -B -m robotics.tests.sdk_checks pf400
       - name: Loose plate and bead contact simulations
-        run: python -B -m robotics.contact
+        run: |
+          python -B -m robotics.contact
+          python -B -m robotics.tests.camera
+          python -B -m robotics --sender yam --arm xarm7 --case seat_missing
       - name: ABB in-memory EGM messages, UR path translation and xArm simulated controller
         run: |
           python -m pip install --only-binary=:all: abb-robot-client==0.4.0 ur-rtde==1.6.6 'setuptools<81'
@@ -66,6 +69,7 @@ jobs:
           git -C "$RUNNER_TEMP/grip" checkout -q --detach "$GRIP"
           python -m pip install "$RUNNER_TEMP/grip/grippers/sdk_python"
           python -B -m robotics.tests.sdk_checks robotiq
+          python -B -m robotics.tests.sdk_checks paired
   franka:
     runs-on: ubuntu-24.04
     timeout-minutes: 6

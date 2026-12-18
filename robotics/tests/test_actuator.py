@@ -3,7 +3,7 @@ from types import SimpleNamespace as Obj
 from unittest import TestCase
 
 from robotics.actuator import SDK_PIN, WithRobotiq
-from robotics.core import Hold
+from robotics.core import Hold, Step, require
 from robotics.twins import Twin
 
 from .helpers import exercise
@@ -67,6 +67,21 @@ class ActuatorTests(TestCase):
         self.status.object_detection = 2
         with self.assertRaisesRegex(Hold, "hand-contact"):
             self.port.read()
+
+    def test_preflight_reaches_wrapped_arm_before_a_write(self):
+        def validate(channel, bare):
+            self.assertEqual(channel, "q")
+            self.assertIsNone(bare.start.gap)
+            self.assertIsNone(bare.end.gap)
+            require(False, "arm-blocked")
+
+        self.robot.validate = validate
+        start = self.port.read().pose
+        goal = replace(start, q=(0.02, *start.q[1:]))
+        with self.assertRaisesRegex(Hold, "arm-blocked"):
+            exercise(self.port, goal)
+        self.port.validate("gap", Step("jaw", start, replace(start, gap=0.10), 10))
+        self.assertEqual((self.robot.writes, self.requests), (0, 0))
 
     def test_wrong_tool_and_profile(self):
         self.device.max_opening = 0.085

@@ -41,6 +41,9 @@ class XBus:
     def get_err_warn_code(self):
         return self.codes
 
+    def get_bio_gripper_status(self):
+        return 0, 8
+
     def get_bio_gripper_g2_position(self, *, check_baud):
         if check_baud:
             raise ValueError()
@@ -109,6 +112,14 @@ class Ports(unittest.TestCase):
                     XArm(fixture("xarm6")[0], api).read()
                 self.assertFalse(api.calls)
 
+    def test_bio_disabled_moving_fault_or_cached_error(self):
+        for reply in ((0, 0), (0, 4), (0, 9), (0, 11), (8, 8), (0, True), (0, 40)):
+            api = XBus()
+            api.get_bio_gripper_status = lambda reply=reply: reply
+            with self.assertRaises(Hold):
+                XArm(fixture("xarm6")[0], api).read()
+            self.assertFalse(api.calls)
+
     def test_xarm_no_auto_setup(self):
         for k, v in (
             ("_baud_checkset", True),
@@ -159,6 +170,22 @@ class Ports(unittest.TestCase):
         del data[5]
         with self.assertRaises(Hold):
             port.read()
+
+    def test_yam_rates_checked_before_starting_job(self):
+        from robotics.bench import synthetic_job
+        from robotics.transfer import Transfer
+
+        p, start = fixture("yam")
+        drive = Monitor(p).drive(Yam(p, object()))
+        job = synthetic_job(p, start, "inlet")
+        route = replace(job.route, above=(0.25, *job.route.above[1:]))
+        with self.assertRaisesRegex(Hold, "stream-rate"):
+            drive.validate(replace(replace(job, route=route).steps(p)[3], seconds=0.5))
+        wide = replace(p, gap=(0.0, 0.12))
+        drive = Monitor(wide).drive(Yam(wide, object()))
+        job = synthetic_job(wide, replace(start, gap=0.12), "weigh")
+        with self.assertRaisesRegex(Hold, "jaw-rate"):
+            Transfer(job, drive, clock=lambda: 1.0)
 
     def test_yam_encoder_and_missing_feedback(self):
         p, _ = fixture("yam")

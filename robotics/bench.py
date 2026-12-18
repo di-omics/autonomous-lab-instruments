@@ -116,6 +116,8 @@ class Cell:
         )
         self.port = Twin(model, unit=unit)
         if tool:
+            if model.startswith("pf") or model == "yam" or tool not in OPENINGS:
+                raise Hold("unsupported-mount")
             p = self.port.profile
             self.port.profile = replace(
                 p, identity=replace(p.identity, tool=tool), gap=(0.0, OPENINGS[tool])

@@ -166,6 +166,7 @@ class UFactory(unittest.TestCase):
                 x._bio_gripper_version, x._bio_gripper_mode = 2, 1
                 # Peripheral calls go through XArmAPI, with doubles below the wrapper.
                 tools = XBus(n)
+                x.get_bio_gripper_status = tools.get_bio_gripper_status
                 x.get_bio_gripper_g2_position = tools.get_bio_gripper_g2_position
                 x.set_bio_gripper_g2_position = tools.set_bio_gripper_g2_position
                 x.get_linear_motor_registers = tools.get_linear_motor_registers
@@ -232,6 +233,8 @@ class ABB(unittest.TestCase):
             target = Pose((0.02, 0, 0, 0, 0, 0))
             self.assertTrue(port.profile.close(exercise(port, target, seconds=0.5), target))
             self.assertEqual(session.socket.sendto.call_count, 125)
+            if isinstance(self, Paired):
+                self.check_with_tool(port)
             message.motorState.state = message.motorState.MOTORS_OFF
             with self.assertRaisesRegex(Hold, "egm-state"):
                 port.read()
@@ -317,6 +320,34 @@ class UR(unittest.TestCase):
             self.assertIn(
                 "movej([0.02,0,0,0,0,0],a=0.4,v=0.15,r=0)", unit.commands[0].replace(" ", "")
             )
+
+            if isinstance(self, Paired):
+                self.check_with_tool(port)
+
+
+class Paired(ABB, UR):
+    """Exercise a full EGM or native UR path fixture plus an in-process gripper."""
+
+    def check_with_tool(self, bare):
+        from datetime import timedelta
+
+        import robotiq_grippers as sdk
+
+        from robotics.actuator import SDK_PIN, WithRobotiq
+
+        fake = sdk.make_fake_gripper()
+        self.assertEqual(sdk.activate(fake, timedelta(seconds=4)), sdk.ActivationResult.Activated)
+        device = sdk.profile_named("2f_140")
+        self.assertEqual(
+            sdk.open(
+                fake, device, speed=device.min_speed, effort=0.1, timeout=timedelta(seconds=5)
+            ).outcome,
+            sdk.MotionOutcome.Reached,
+        )
+        port = WithRobotiq(
+            bare, sdk=sdk, handle=fake, tool="2f_140", revision="sim", sdk_pin=SDK_PIN
+        )
+        workflow(self, port)
 
 
 class FR3(unittest.TestCase):
@@ -417,6 +448,7 @@ if __name__ == "__main__":
         "ur": (UR, "ur-rtde"),
         "fr3": (FR3, "franky-control"),
         "robotiq": (Robotiq, "robotiq-grippers"),
+        "paired": (Paired, "robotiq-grippers"),
     }
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         sys.exit("select one of " + ", ".join(suites))

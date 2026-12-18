@@ -65,6 +65,18 @@ class WithRobotiq:
         )
         return Sample(replace(base.pose, gap=number(jaw.opening_metres)), base.tick)
 
+    @staticmethod
+    def _bare(step):
+        return replace(step, start=replace(step.start, gap=None), end=replace(step.end, gap=None))
+
+    def validate(self, channel, step):
+        require(self._base == self._arm.profile, "arm-changed")
+        if channel != "gap":
+            bare = self._bare(step)
+            require(bare.channel(self._base) == channel, "arm-channel")
+            if hasattr(self._arm, "validate"):
+                self._arm.validate(channel, bare)
+
     def write(self, channel, step, authorize, clock, sleep):
         self._health()
         if channel == "gap":
@@ -79,9 +91,7 @@ class WithRobotiq:
             )
             require(answer.outcome == self._sdk.MotionOutcome.Reached, "hand-outcome")
         else:
-            bare = replace(
-                step, start=replace(step.start, gap=None), end=replace(step.end, gap=None)
-            )
+            bare = self._bare(step)
 
             def checked():
                 self._health()
