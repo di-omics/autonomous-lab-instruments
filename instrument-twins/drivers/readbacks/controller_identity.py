@@ -1,6 +1,5 @@
 """Fixed, non-motion identity checks on exclusively held, already configured sessions."""
 
-import array
 import asyncio
 import ipaddress
 from functools import reduce
@@ -10,6 +9,7 @@ import re
 from core import ProtocolError, TransportTimeout
 from ._identifiers import identified
 from .device_metadata import Route
+from ._usb_descriptors import bound
 from .sbi_weight import finite_timeout
 
 C1000 = "bio-rad-c1000-touch"
@@ -114,40 +114,22 @@ def read_teleshake(port, *, hall_id, host_confirmed_hall_id, expected_port, expe
     return _success(TELE, identity_source="serial_reply", serial_match=True)
 
 
-def _usb_session(handle, ctx, session, bus, address):
-    try:
-        return (_class(handle) == "usb.core.Device" and handle._ctx is ctx and session is not None
-                and ctx.handle is session and (handle.bus, handle.address) == (bus, address)
-                and (handle.idVendor, handle.idProduct) == (0x0614, 0x057B)
-                and (handle.bDeviceClass, handle.bDeviceSubClass, handle.bDeviceProtocol,
-                     handle.bMaxPacketSize0, handle.bNumConfigurations) == (0, 0, 0, 16, 1))
-    except Exception:
-        return False
-
-
 def read_usb(handle, *, hall_id, host_confirmed_hall_id, expected_bus, expected_address):
     """Compare one standard USB IN device descriptor under the existing PyUSB lock."""
     _confirm(hall_id, host_confirmed_hall_id, C1000)
-    ctx = getattr(handle, "_ctx", None)
-    session = getattr(ctx, "handle", None)
-    if (not callable(getattr(getattr(ctx, "lock", None), "acquire", None))
-            or type(expected_bus) is not int or not 1 <= expected_bus <= 255
-            or type(expected_address) is not int or not 1 <= expected_address <= 127
-            or not _usb_session(handle, ctx, session, expected_bus, expected_address)
-            or not ctx.lock.acquire(False)):
-        raise ValueError("require the confirmed open USB endpoint")
-    try:
-        if not _usb_session(handle, ctx, session, expected_bus, expected_address):
-            raise ValueError("USB session changed")
-        reply = _query(lambda: handle.ctrl_transfer(0x80, 6, 0x0100, 0, 18, timeout=1000))
-        if (not _usb_session(handle, ctx, session, expected_bus, expected_address)
-                or type(reply) is not array.array or reply.typecode != "B" or len(reply) != 18
-                or bytes(reply[:2]) != b"\x12\x01" or reply[17] != 1
-                or bytes(reply[4:12]) != b"\0\0\0\x10\x14\x06\x7b\x05"):
+
+    def profile():
+        fields = ("bDeviceClass", "bDeviceSubClass", "bDeviceProtocol", "bMaxPacketSize0", "bNumConfigurations")
+        values = tuple(getattr(handle, f, None) for f in fields)
+        return all(type(v) is int for v in values) and values == (0, 0, 0, 16, 1)
+
+    with bound(handle, expected_bus, expected_address, (0x0614, 0x057B)) as descriptor:
+        if not profile():
+            raise ValueError("require the confirmed C1000 Touch USB profile")
+        reply = descriptor()
+        if not profile() or reply[17] != 1 or reply[4:8] != b"\0\0\0\x10":
             raise ProtocolError("C1000 Touch USB descriptor or session mismatch")
         return _success(C1000, identity_source="usb_descriptor", descriptor_match=True)
-    finally:
-        ctx.lock.release()
 
 
 def _lc_session(handle, sock, info, host):

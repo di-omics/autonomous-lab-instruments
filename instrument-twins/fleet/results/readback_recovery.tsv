@@ -88,7 +88,7 @@ beckman-coulter-au480	86	observation_only	none	0	held_no_reader	0	0
 beckman-coulter-life-sciences-echo-655	87	data_only	none	0	held_file_only	0	1
 buchi-pure-c-850-flashprep	88	observation_only	none	0	held_no_reader	0	0
 inheco-teleshake-95	89	device_facing	supplemental	5	repeat_confirmed	0	1
-mettler-toledo-sevenexcellence-s470	90	data_only	none	0	held_file_only	0	0
+mettler-toledo-sevenexcellence-s470	90	device_facing	supplemental	5	repeat_confirmed	1	0
 micronic-rd235	91	device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	92	data_only	none	0	held_file_only	0	1
 10x-genomics-chromium-x		observation_only	none	0	held_no_reader	0	0

@@ -92,10 +92,10 @@ class PinChecks(unittest.TestCase):
         rows = asyncio.run(review.run(cases()))
         self.assertEqual(review.RECEIPT.read_bytes(), review.render(rows).encode())
         self.assertEqual(len(rows), len({r["hall_id"] for r in rows}))
-        self.assertEqual(len(rows), 99)
-        self.assertEqual(sum(r["synthetic_reads"] for r in rows), 690)
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(sum(r["synthetic_reads"] for r in rows), 697)
         self.assertEqual(Counter(r["change_observed"] for r in rows),
-                         {"reader_rejected": 55, "version_changed": 44})
+                         {"reader_rejected": 56, "version_changed": 44})
         self.assertEqual([r["hall_id"] for r in rows if r["virtual_outcome"] == "held"], [stack.STACK])
         for row in rows:
             if row["virtual_outcome"] != "held":

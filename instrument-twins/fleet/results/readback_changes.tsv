@@ -64,6 +64,7 @@ kbioscience-kube	firmware	firmware	version_changed	virtual_profile_updated	7
 kbiosystems-ultraseal-epro	firmware	firmware	version_changed	virtual_profile_updated	7
 keyence-sr-1000	firmware	firmware	version_changed	virtual_profile_updated	7
 metrohm-930-compact-ic-flex	sdk	sdk_version	reader_rejected	virtual_profile_updated	7
+mettler-toledo-sevenexcellence-s470	usb_descriptor	device_version	reader_rejected	virtual_profile_updated	7
 opentrons-flex	software	software_version	version_changed	virtual_profile_updated	7
 opentrons-ot-2	software	software_version	version_changed	virtual_profile_updated	7
 paa-kx2	component	firmware	version_changed	virtual_profile_updated	7

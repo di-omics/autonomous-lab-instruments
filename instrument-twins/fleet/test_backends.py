@@ -103,7 +103,7 @@ class BackendTests(unittest.TestCase):
 
     def test_distinct_coverage_and_overlapping_export_routes(self):
         stats = self.registry.check()
-        self.assertEqual(stats["coverage"], {"device_facing": 317, "data_only": 100, "observation_only": 358})
+        self.assertEqual(stats["coverage"], {"device_facing": 318, "data_only": 99, "observation_only": 358})
         self.assertEqual(sum(stats["coverage"].values()), 775)
         self.assertEqual(stats["specific_adapter_entries"] + stats["coverage"]["observation_only"], 775)
         self.assertEqual(stats["overlapping_adapter_ids"], 5)

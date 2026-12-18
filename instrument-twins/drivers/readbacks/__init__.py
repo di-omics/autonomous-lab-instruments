@@ -39,6 +39,7 @@ from . import cytomat_diagnostics
 from . import serial_panels
 from . import quantos_panel
 from . import rd235_monitor
+from . import meter_descriptor
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -201,6 +202,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 serial_panels,
                 quantos_panel,
                 rd235_monitor,
+                meter_descriptor,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,

@@ -2,6 +2,8 @@
 
 The [pinned community reader](https://github.com/JeroenvO/mt-sevenexcellence-python/blob/75684d2cf82beec66f4e71cdbad3628114f2c201/db_mt7.py#L28-L39) maps three group prefixes to pH, ORP and conductivity. Its [result parser](https://github.com/JeroenvO/mt-sevenexcellence-python/blob/75684d2cf82beec66f4e71cdbad3628114f2c201/db_mt7.py#L83-L116) identifies the local timestamp and three numeric fields. The author names the SevenExcellence family. The instrument model, firmware and reporting units for that example are unknown.
 
+[Device metadata](meter_descriptor.md) uses a separate comparison. Select saved XML explicitly with `BackendRegistry.export`.
+
 Use this compatibility check only for an existing, host-confirmed S470 capture. Compare the nameplate and firmware with the host log first. Supply the full group ID with any suffix and the unambiguous instrument-local time from a separate record. The input is a single complete UTF-8 XML document, up to 64 KiB, with one direct `ResultMessage` under its wrapper. The parser rejects multiple results, status frames, end-of-method records, DTDs and namespaces.
 
 ```python

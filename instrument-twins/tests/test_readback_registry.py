@@ -16,8 +16,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 227, "serial_readback": 40, "tcp_readback": 11,
-                          "export_identity": 90, "captured_result": 4})
+                         {"sdk_readback": 228, "serial_readback": 40, "tcp_readback": 11,
+                          "export_identity": 90, "captured_result": 3})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
         gen5_access = {
@@ -71,6 +71,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                         expected = "licensed_integration"
                     if key == "heidolph-hei-vap-ultimate-control":
                         expected = "vendor_software_only"
+                    if key == "mettler-toledo-sevenexcellence-s470":
+                        expected = "device_readback"
                     if key == "qiagen-qiacuity":
                         expected = "result_file_only"
                     self.assertEqual(data[key]["interface_status"], gen5_access.get(key, expected))
@@ -105,6 +107,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import serial_panels
         from drivers.readbacks import quantos_panel
         from drivers.readbacks import rd235_monitor
+        from drivers.readbacks import meter_descriptor
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -131,6 +134,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        serial_panels,
                        quantos_panel,
                        rd235_monitor,
+                       meter_descriptor,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

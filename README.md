@@ -21,7 +21,7 @@
 <p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/twins/">Digital twins</a></b><br>Run a simulation for any entry in the browser.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://di-omics.github.io/autonomous-lab-instruments/drivers/"><img src="drivers/coverage.png" alt="775 catalog entries grouped by aisle: 317 have device-facing code, 100 have a data reader only and 358 await dedicated adapters"></a>
+<a href="https://di-omics.github.io/autonomous-lab-instruments/drivers/"><img src="drivers/coverage.png" alt="775 catalog entries grouped by aisle: 318 have device-facing code, 99 have a data reader only and 358 await dedicated adapters"></a>
 <p><b><a href="https://di-omics.github.io/autonomous-lab-instruments/drivers/">Drivers</a></b><br>417 entries have dedicated code, checked offline.</p>
 </td>
 </tr>
@@ -59,7 +59,7 @@ These are proposed layouts in a simulation. They do not establish device compati
 | --- | --- | --- |
 | **Interfaces** | 286 entries have a documented device route and 4 a limited readback. 481 are unresolved and 4 have no native interface. | A documented route is evidence in a cited source, not a tested connection. |
 | **Digital twins** | 52 simulation classes cover all 775 entries. A script that checks every reply solved 18,600 of 18,600 trials; a single pass without retries solved 3,100. | Twins use generic operations, synthetic readings and simulated time. No class twin has been compared with hardware. |
-| **Drivers** | 417 entries have dedicated code: 317 device-facing and 100 data readers. All 1131 adapter checks passed offline. | 301 of the 317 cover a readback such as a status or serial number; 16 have broader code. The other 358 entries still need a dedicated adapter. |
+| **Drivers** | 417 entries have dedicated code: 318 device-facing and 99 data readers. All 1131 adapter checks passed offline. | 302 of the 318 cover a readback such as a status or serial number; 16 have broader code. The other 358 entries still need a dedicated adapter. |
 | **Reference tasks** | A scripted policy passed all 37,200 trials across 775 entries. 2 simpler policies each passed 24,800. | Simulated fixtures, 0 hardware runs, and no AI agent tested. |
 | **Late feedback** | In a separate 49,600-case challenge, 2 scripts that tied on the reference tasks stopped too early on all 12,400 delayed cases. Both scripts with a second wait passed every case. | The delay is artificial. [Timing results](instrument-twins/fleet/results/timing.json) |
 
