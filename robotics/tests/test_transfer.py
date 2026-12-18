@@ -1,0 +1,178 @@
+"""Test ticket binding, independent support and every pre-release condition."""
+
+import unittest
+from dataclasses import replace
+
+from robotics.bench import Cell, edit, evidence, matrix
+from robotics.core import DOF, Hold
+from robotics.transfer import PHASES, Transfer
+
+
+class TransferTests(unittest.TestCase):
+    def at(self, phase, task="inlet"):
+        cell = Cell("yam", task)
+        while cell.transfer.phase != phase:
+            cell.advance()
+        return cell
+
+    def test_matrix(self):
+        rows = list(matrix())
+        self.assertEqual(len(rows), 396)
+        self.assertEqual(sum(r["status"] == "complete" for r in rows), 36)
+        for r in rows:
+            self.assertEqual(r["writes"], min(len(r["trace"]), 7))
+            if r["case"] == "seat_missing":
+                self.assertEqual(r["writes"], 5)
+                self.assertNotEqual(r["custody"], "nest")
+
+    def test_all_relay_pairs(self):
+        for first in DOF:
+            for second in DOF:
+                with self.subTest(first=first, second=second):
+
+                    def tool(model):
+                        return None if model.startswith(("pf", "xarm", "yam")) else "2f_140"
+
+                    a = Cell(first, tool=tool(first))
+                    self.assertEqual(a.run(), "nest")
+                    b = Cell(second, "inlet", tool=tool(second), preceding=a)
+                    self.assertEqual(b.run(), "mock-inlet")
+                    with self.assertRaisesRegex(Hold, "handoff-unproven"):
+                        Cell("yam", "inlet", preceding=a)
+
+    def test_never_start_second_arm_on_partial_handoff(self):
+        for phase in PHASES:
+            cell = self.at(phase, "handoff")
+            with self.assertRaisesRegex(Hold, "handoff-unproven"):
+                Cell("xarm7", "inlet", preceding=cell)
+
+    def test_invalid_or_impossible_tool_fits(self):
+        for model, tool in (
+            ("ur5e", None),
+            ("fr3", None),
+            ("ur12e", "2f_85"),
+            ("gofa", "hand_e_c10"),
+            ("ur3e", "hand_e"),
+        ):
+            with self.assertRaises(Hold):
+                Cell(model, "inlet", tool=tool)
+        self.assertEqual(Cell("fr3", "weigh").run(), "balance")
+
+    def test_sensor_proof_before_release(self):
+        for key, val in (
+            ("source_empty", False),
+            ("target_empty", True),
+            ("supported", False),
+            ("retained", False),
+            ("clear", False),
+            ("clear", 1),
+            ("item", "other"),
+            ("contact_n", float("nan")),
+            ("contact_n", 1.01),
+        ):
+            cell = self.at("release")
+            with self.assertRaises(Hold):
+                cell.advance(lambda f, s, key=key, val=val: (f, replace(s, **{key: val})))
+            self.assertEqual(cell.port.writes, 5)
+            self.assertLess(cell.port.pose.gap, 0.096)
+            with self.assertRaisesRegex(Hold, "closed"):
+                cell.advance()
+
+    def test_prediction_has_no_command_channel(self):
+        for bad in (
+            {"confidence": True},
+            {"yaw_rad": float("nan")},
+            {"command": "go"},
+            {"visible": 1},
+            {"confidence": 0.949},
+            {"at": "target"},
+            {"sha256": "0" * 64},
+            {"yaw_rad": 0.014},
+            {"dx_m": 0.0007},
+            {"uncertainty_m": -0.1},
+        ):
+            cell = self.at("insert")
+            with self.assertRaises(Hold):
+                cell.advance(lambda f, s, bad=bad: (edit(f, **bad), s))
+            self.assertEqual(cell.port.writes, 4)
+        cell = self.at("insert")
+        cell.advance(lambda f, s: (edit(f, yaw_rad=0.005), s))
+        self.assertEqual(cell.transfer.phase, "release")
+
+    def test_provider_contract_is_the_same_for_all_fixtures(self):
+        for provider in ("astra", "fable", "dream", "fixture"):
+            cell = Cell("xarm6", provider=provider)
+            cell.advance()
+            with self.assertRaisesRegex(Hold, "vision-pin"):
+                cell.advance(lambda f, s: (replace(f, revision="unapproved"), s))
+
+    def test_wrong_ticket_reused_frame_and_json(self):
+        for mutation in (
+            lambda f, s: (replace(f, ticket="other"), s),
+            lambda f, s: (f, replace(s, ticket="other")),
+            lambda f, s: (replace(f, prediction="no"), s),
+            lambda f, s: (replace(f, prediction='{"item":"x","item":"y"}'), s),
+            lambda f, s: (replace(f, calibration="old"), s),
+            lambda f, s: (replace(f, captured=f.captured - 0.09), s),
+            lambda f, s: (replace(f, captured=f.captured + 0.1), s),
+            lambda f, s: (f, replace(s, sequence=0)),
+        ):
+            with self.assertRaises(Hold):
+                self.at("insert").advance(mutation)
+        cell = Cell("yam")
+        f, s = evidence(cell.transfer, cell.clock, 1)
+        cell.transfer.advance(f, s)
+        with self.assertRaisesRegex(Hold, "reused-frame"):
+            cell.advance(
+                lambda new, s: (
+                    replace(edit(new, sha256=f.digest), digest=f.digest, sequence=2),
+                    replace(s, sequence=2),
+                )
+            )
+
+    def test_prediction_expires_inside_permission_callback(self):
+        cell = self.at("release")
+
+        def delayed(*args):
+            cell.clock.sleep(0.16)
+            return True
+
+        cell.arm._approve = delayed
+        with self.assertRaisesRegex(Hold, "evidence-expired"):
+            cell.advance(lambda f, s: (replace(f, captured=f.captured - 0.048), s))
+        self.assertEqual(cell.port.writes, 5)
+
+    def test_ambiguous_outcome(self):
+        cell = self.at("release")
+        cell.port.fault = "lost"
+        with self.assertRaises(Hold):
+            cell.advance()
+        self.assertEqual(cell.transfer.custody, "unresolved")
+        self.assertEqual(cell.host.stops, 1)
+
+    def test_invalid_late_segment_rejected_before_first_motion(self):
+        cell = Cell("yam")
+        job = cell.transfer.job
+        bad = replace(job, route=replace(job.route, clear=(9.0,) * 6))
+        with self.assertRaises(Hold):
+            Transfer(bad, cell.arm, clock=cell.clock.now)
+        self.assertEqual(cell.port.writes, 0)
+
+    def test_balance_tare_stability_and_amount(self):
+        for phase, values in (
+            ("approach", (0.1,) * 3),
+            ("confirm", (0,) * 3),
+            ("confirm", (10, 10, 10.018)),
+            ("confirm", (10, float("nan"), 10)),
+        ):
+            cell = self.at(phase, "weigh")
+
+            def corrupt(f, s, values=values):
+                weights = tuple((a[0], v) for a, v in zip(s.balance_g, values))
+                return f, replace(s, balance_g=weights)
+
+            with self.assertRaises(Hold):
+                cell.advance(corrupt)
+        cell = self.at("confirm", "weigh")
+        with self.assertRaises(Hold):
+            cell.advance(lambda f, s: (f, replace(s, balance_g=s.balance_g[:1] * 3)))

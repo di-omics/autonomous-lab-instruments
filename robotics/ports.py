@@ -133,6 +133,8 @@ class PreciseFlex:
 
     def read(self):
         require((self.driver.rail is None) == (self.profile.rail is None), "pf-rail")
+        require(self.driver._recover_out_of_range is False, "pf-auto-retry")
+        require(0 < number(self.run(self.driver.arm._request_speed())) <= 5.0, "pf-speed")
         config = self.driver.configuration
         k = config.arm.kinematics
         links = (302.0, 289.0) if self.profile.identity.model == "pf400" else (225.0, 210.0)
@@ -140,13 +142,21 @@ class PreciseFlex:
         data = self.run(self.driver.arm.request_joint_state())
         require(set(data) == {*self.order, self.axis.GRIPPER, self.axis.RAIL}, "pf-layout")
         base, *j = (number(data[k]) for k in self.order)
-        number(data[self.axis.GRIPPER])  # Raw firmware units are not the calibrated width.
-        gap = number(self.driver.gripper.resource.jaw_width) / 1000
+        raw = number(data[self.axis.GRIPPER])
+        actual = number(self.driver.gripper._firmware_units_to_mm(raw))
+        require(abs(actual - number(self.driver.gripper.resource.jaw_width)) < 1e-6, "pf-jaw-cache")
+        gap = actual / 1000
         rail = number(data[self.axis.RAIL]) / 1000
         if self.profile.rail is None:
             require(rail == 0, "pf-rail")
             rail = None
         return Sample(Pose((base / 1000, *map(math.radians, j)), gap, rail))
+
+    def validate(self, channel, step):
+        if channel == "gap":
+            raw = number(self.driver.gripper._mm_to_firmware_units(step.end.gap * 1000))
+            low, high = self.driver.gripper.configuration.soft_limit_range
+            require(low + 0.5 <= raw <= high - 0.5, "pf-jaw-margin")
 
     def write(self, channel, step, authorize, clock, sleep):
         goal = step.end
@@ -158,7 +168,7 @@ class PreciseFlex:
             if goal.rail is not None:
                 joints[self.axis.RAIL] = goal.rail * 1000
             authorize()
-            self.run(self.driver.arm.move_to_joint_state(joints, speed_percent=5.0))
+            self.run(self.driver.arm.move_to_joint_state(joints))
 
 
 def _ok(code):
@@ -226,6 +236,10 @@ class XArm:
             rail = number(track["pos"]) / 1000
         self._status()
         return Sample(Pose(j[:n], gap, rail))
+
+    def validate(self, channel, step):
+        if channel != "q":
+            mm(getattr(step.end, channel))
 
     def write(self, channel, step, authorize, clock, sleep):
         p = step.end

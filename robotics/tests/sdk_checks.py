@@ -19,6 +19,37 @@ from robotics.twins import Monitor, fixture
 from .helpers import exercise
 
 
+def workflow(test, port):
+    from robotics.bench import evidence, synthetic_job
+    from robotics.transfer import Transfer
+
+    for task in ("handoff", "inlet", "weigh"):
+        host = Monitor(port.profile)
+        start = port.read().pose
+        opening = 0.133 if type(port) is PreciseFlex else port.profile.gap[1]
+        if start.gap != opening:
+            start = exercise(port, replace(start, gap=opening), seconds=4.0)
+        job = synthetic_job(port.profile, start, task, key="sim-" + task)
+        from robotics.core import Drive
+
+        plan = job.steps(port.profile)
+        arm = Drive(
+            port,
+            observe=host.observe,
+            stop=host.stop,
+            approve=lambda p, s, w, plan=plan: replace(s, expires=0, start_by=None) in plan,
+            clock=host.clock.now,
+            sleep=host.clock.sleep,
+        )
+        arm.poll()
+        arm.poll()
+        transfer = Transfer(job, arm, clock=host.clock.now)
+        for seq in range(1, 9):
+            transfer.advance(*evidence(transfer, host.clock, seq))
+        test.assertEqual(transfer.phase, "complete")
+        test.assertEqual(transfer.custody, job.target)
+
+
 class I2RT(unittest.TestCase):
     def test_yam(self):
         from i2rt.robots.get_robot import get_yam_robot
@@ -46,6 +77,8 @@ class I2RT(unittest.TestCase):
             with self.assertRaisesRegex(Hold, "tracking|endpoint"):
                 exercise(port, replace(grasp, q=(0.08, *before.q[1:])))
 
+        workflow(self, port)
+
 
 class PLR(unittest.TestCase):
     def test_pf400(self):
@@ -60,15 +93,25 @@ class PLR(unittest.TestCase):
         self.addCleanup(loop.close)
         run = loop.run_until_complete
         run(robot.setup())
+        robot.driver.arm.simulated_speed_percent = 5.0
+        robot.driver._recover_out_of_range = False
         port = PreciseFlex(fixture("pf400")[0], robot.driver, PreciseFlexAxis, run)
         q = port.read().pose
         goal = Pose((q.q[0] - 0.01, 0.02, *q.q[2:]), q.gap)
         self.assertTrue(port.profile.close(exercise(port, goal), goal))
         actual = port.read().pose
         self.assertAlmostEqual(exercise(port, replace(actual, gap=0.130)).gap, 0.130)
+        with self.assertRaisesRegex(Hold, "pf-jaw-margin"):
+            exercise(port, replace(port.read().pose, gap=0.134))
+        robot.driver._recover_out_of_range = True
+        with self.assertRaisesRegex(Hold, "pf-auto-retry"):
+            port.read()
+        robot.driver._recover_out_of_range = False
         with patch.object(robot.driver.arm, "request_joint_state", side_effect=TimeoutError):
             with self.assertRaisesRegex(Hold, "sdk-failure"):
                 Monitor(port.profile).drive(port).poll()
+
+        workflow(self, port)
 
 
 class _Controller:
@@ -142,6 +185,7 @@ class UFactory(unittest.TestCase):
                 self.assertEqual(exercise(port, replace(goal, gap=0.13)).gap, 0.13)
                 self.assertEqual(exercise(port, replace(goal, gap=0.13, rail=0.12)).rail, 0.12)
                 self.assertIs(tools.calls[-1]["auto_enable"], False)
+                workflow(self, port)
                 x.arm_cmd.error = 7
                 with self.assertRaises(Hold):
                     port.read()
@@ -153,7 +197,7 @@ class UFactory(unittest.TestCase):
                 x._stream.connected = False
                 with self.assertRaises(Hold):
                     port.read()
-                self.assertEqual(x.arm_cmd.writes, 1)
+                self.assertEqual(x.arm_cmd.writes, 16)
 
 
 class ABB(unittest.TestCase):
@@ -250,6 +294,54 @@ class FR3(unittest.TestCase):
                 self.assertTrue(p.close(arm.execute(host.ticket), goal))
 
 
+class Robotiq(unittest.TestCase):
+    def test_profiles(self):
+        from datetime import timedelta
+
+        import robotiq_grippers as sdk
+
+        from robotics.actuator import OPENINGS, SDK_PIN, WithRobotiq
+        from robotics.twins import Twin
+
+        self.assertEqual(version("robotiq-grippers"), "3.2.0")
+        for name, high in OPENINGS.items():
+            with self.subTest(tool=name):
+                # The only activation in this test is on a newly created SDK fake.
+                fake = sdk.make_fake_gripper()
+                port = WithRobotiq(
+                    Twin("ur5e"),
+                    sdk=sdk,
+                    handle=fake,
+                    tool=name,
+                    revision="sim-only",
+                    sdk_pin=SDK_PIN,
+                )
+                with self.assertRaises(Hold):
+                    port.read()
+                self.assertEqual(
+                    sdk.activate(fake, timedelta(seconds=4)), sdk.ActivationResult.Activated
+                )
+                first = sdk.open(
+                    fake,
+                    sdk.profile_named(name),
+                    speed=sdk.profile_named(name).min_speed,
+                    effort=0.1,
+                    timeout=timedelta(seconds=5),
+                )
+                self.assertEqual(first.outcome, sdk.MotionOutcome.Reached)
+                before = port.read().pose
+                goal = replace(before, gap=high * 0.4)
+                after = exercise(port, goal)
+                self.assertTrue(port.profile.close(after, goal))
+                travelling = replace(after, q=(0.03, *after.q[1:]))
+                self.assertTrue(port.profile.close(exercise(port, travelling), travelling))
+                self.assertTrue(
+                    port.profile.close(
+                        exercise(port, replace(travelling, gap=high)), replace(travelling, gap=high)
+                    )
+                )
+
+
 if __name__ == "__main__":
     suites = {
         "yam": (I2RT, None),
@@ -258,6 +350,7 @@ if __name__ == "__main__":
         "abb": (ABB, "abb-robot-client"),
         "ur": (UR, "ur-rtde"),
         "fr3": (FR3, "franky-control"),
+        "robotiq": (Robotiq, "robotiq-grippers"),
     }
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         sys.exit("select one of " + ", ".join(suites))

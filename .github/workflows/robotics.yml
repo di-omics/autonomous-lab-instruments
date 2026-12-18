@@ -54,6 +54,16 @@ jobs:
             python -m pip install --only-binary=:all: "xarm-python-sdk==$v"
             timeout 45s python -B -m robotics.tests.sdk_checks xarm
           done
+      - name: Robotiq SDK simulated grips
+        env:
+          GRIP: 8e0edd391dec555b1902d925b002f6053a0680bc
+          CMAKE_BUILD_PARALLEL_LEVEL: "2"
+        run: |
+          git init -q "$RUNNER_TEMP/grip"
+          git -C "$RUNNER_TEMP/grip" fetch --depth=1 https://github.com/robotiq/robotiq-sdk.git "$GRIP"
+          git -C "$RUNNER_TEMP/grip" checkout -q --detach "$GRIP"
+          python -m pip install "$RUNNER_TEMP/grip/grippers/sdk_python"
+          python -B -m robotics.tests.sdk_checks robotiq
   franka:
     runs-on: ubuntu-24.04
     timeout-minutes: 6

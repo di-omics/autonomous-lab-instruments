@@ -138,9 +138,15 @@ class Ports(unittest.TestCase):
         p, _ = fixture("pf400s", with_track=True)
         arm = Obj(
             request_joint_state=lambda: data,
-            move_to_joint_state=lambda j, speed_percent: data.update(j),
+            move_to_joint_state=lambda j: data.update(j),
+            _request_speed=lambda: 5.0,
         )
-        driver = Obj(arm=arm, rail=object(), gripper=Obj(resource=Obj(jaw_width=125)))
+        driver = Obj(
+            arm=arm,
+            rail=object(),
+            _recover_out_of_range=False,
+            gripper=Obj(resource=Obj(jaw_width=125), _firmware_units_to_mm=lambda x: 125 + x),
+        )
         driver.configuration = Obj(robot_type=12, arm=Obj(kinematics=Obj(l1=225, l2=210)))
         port = PreciseFlex(p, driver, a, lambda result: result)
         goal = Pose((0.3, 0.02, math.pi, math.pi), 0.125, 0.1)

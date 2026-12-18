@@ -52,3 +52,29 @@ For each installed optional package, run `python3 -B -m robotics.tests.sdk_check
 YAM and EGM require a host that continuously maintains the real-time stream and safe hold between segments. The finite Python streams are experimental. The host must reject missed deadlines and incompatible control modes. xArm accessories require a prepared link with automatic baud changes disabled. The xArm adapter checks SDK internals for synchronization, device type and G2 mode. Those checks are deliberately version sensitive. Neither the SDK nor these tests can exclude synthesized or cached values in every controller response.
 
 Keep physical use on hold pending site-specific risk assessment, guarding, independent stop validation, source freshness, tool and frame calibration, and supervised testing. See [OSHA guidance on industrial robot systems](https://www.osha.gov/otm/section-4-safety-hazards/chapter-4). These checks are application logic, never a safety controller.
+
+## Transfer tests
+
+Run `python3 -B -m robotics.bench` for a reproducible summary. [The matrix](bench.py) has 12 configurations × 3 jobs × 11 conditions. It checks that each normal job completes and each fault stops at the expected phase. A separate test covers all 144 ordered pairs with a fresh second arm and the same intermediate nest. These are synthetic state transitions, separate from the viewer’s 324 physical-model trials. They test neither reach nor collisions. The optional I2RT, PyLabRobot and xArm checks additionally run the three normal jobs through the corresponding command translations, with synthetic sensor evidence.
+
+| Job | What the workflow requires |
+| --- | --- |
+| Handoff | A confirmed grasp, an empty receiver, then support before release. A second arm can claim a completed placement once, after withdrawal, and must inspect the nest again. There is no simultaneous grip exchange. |
+| Mock mass-spec inlet | A free and interlocked receiver, identity, bounded contact and a clearance test on the rotated plate footprint including view uncertainty. Software thresholds describe an invented aperture. No model of a particular autosampler or instrument control is included. |
+| Dry weighing | Grip a sealed reference carrier, verify the tare, then verify three distinct stable readings against a fictional reference mass. This exercises pickup and release. It provides no evidence about powder properties or dispensing accuracy. |
+
+[Transfer](transfer.py) takes a job with independently taught joint waypoints. It checks every segment before the first move. The eight phases are approach, grip, lift, carry, insert, release, withdraw and confirm. A held transfer has no resume command. A lost acknowledgement makes custody unresolved. The host must enforce persistent, exclusive item and nest ownership across processes. The in-memory claim prevents reuse of that placement in one session.
+
+For a host integration, provide an immutable `Job`, a supervised `Drive` and a common monotonic clock. Supply a new frame and independent `Sensors` to `advance` on each phase. `frame_from_image` gives a host-selected detector image bytes and their digest. The detector returns only the following JSON fields.
+
+```json
+{"sha256":"<64 lower-case hexadecimal digits>","item":"mock-1","at":"rack","visible":true,"confidence":0.99,"dx_m":0.0,"dy_m":0.0,"yaw_rad":0.0,"uncertainty_m":0.0001}
+```
+
+The caller pins the provider and revision and owns the camera and transforms. Offsets refer to the target reference for the current phase. A missing, stale, reused or conflicting observation blocks advancement. A digest binds bytes to a response but does not establish that the detector observed them. Astra, Fable and Dream are supported as provenance labels on this interface. The test detector is synthetic. No external model runs, receives a frame or chooses a motion.
+
+### Actuators
+
+[WithRobotiq](actuator.py) wraps an arm that has no integrated tool. The [provisional SDK](https://github.com/robotiq/robotiq-sdk/tree/8e0edd391dec555b1902d925b002f6053a0680bc/grippers/sdk_python) supplies five profiles. The optional `robotiq` check uses the SDK's in-process fake, including an inactive device, commanded widths, readback and independent arm movement. The composite requires the host to identify the attached unit and pin the SDK revision. Never activate or attempt to recover a real device as part of identification. Stops on unexpected objects, timeouts and faults require reconciliation.
+
+The 2F-140 is a hypothetical mounting for the UR and GoFa tests and for FR3 plate jobs. The stock Franka Hand and 2F-85 cannot clear the 85.48 mm edge with the required margin. Hand-E C10 is a three-finger model and excluded from the parallel-jaw tasks. No mounting, TCP, grip force or payload is physically verified. The PF400 path requires the host to have disallowed out-of-range recovery and independently constrained the existing profile speed. It rejects jaw targets the pinned driver would silently move inward.

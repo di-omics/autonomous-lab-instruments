@@ -139,10 +139,13 @@ class Step:
     expires: float  # monotonic deadline
     seconds: float = 1.0  # interpolation time for streaming ports only
 
+    start_by: Optional[float] = None  # freshness boundary for pre-action evidence
+
     def channel(self, profile):
         require(
             tag(self.key)
             and finite(self.expires)
+            and (self.start_by is None or (finite(self.start_by) and self.start_by <= self.expires))
             and finite(self.seconds)
             and 0.1 <= self.seconds <= 10,
             "ticket",
@@ -280,12 +283,18 @@ class Drive:
         self._reason = None if matched else "two-readings-required"
         return here
 
+    def validate(self, step):
+        require(type(step) is Step, "ticket")
+        channel = step.channel(self.profile)
+        if hasattr(self._port, "validate"):
+            self._port.validate(channel, step)
+        return channel
+
     def execute(self, step):
         return self._exclusive(self._execute, step)
 
     def _execute(self, step):
-        require(type(step) is Step, "ticket")
-        channel = step.channel(self.profile)
+        channel = self.validate(step)
         require(step.key not in self._spent, "spent")
         self._spent.add(step.key)
         require(self.reason is None, "held")
@@ -298,6 +307,8 @@ class Drive:
             require(self._approve(self.profile, step, w) is True, "no-lease")
             now = self._time()
             require(now < step.expires and now - w.captured <= 0.2, "expired")
+            if not self._pending and step.start_by is not None:
+                require(now < step.start_by, "evidence-expired")
             self._pending = True
 
         self._port.write(channel, step, authorize, self._time, self._sleep)
