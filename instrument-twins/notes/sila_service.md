@@ -10,6 +10,7 @@ is included. The service can also represent a simulator.
 
 | Hall entry | Conditional binding |
 | --- | --- |
+| Agilent Microplate Labeler | [V-Code](https://sila-standard.com/sila_device/v-code-labeler/) only, with the [listed SiLA 2 connector](https://sila-standard.com/sila_version/sila-2-1-1/). No reliance on the separate ActiveX last-error value. |
 | SBS 300 R Robotic | [UniteLabs Hettich connector](https://unitelabs.io/hub/hettich-sbs-300/) for the Generation 2 C-control family, including the refrigerated 300 R. |
 | Cytomat 2 C_50 | [UniteLabs Cytomat 2 connector](https://unitelabs.io/hub/thermo-cytomat-2/). Family listing only. The host must verify the C_50 variant on the installation independently. |
 

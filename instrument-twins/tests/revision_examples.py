@@ -11,6 +11,7 @@ from tests import test_opc_status as opc, test_optics_status as optics
 from tests import test_plr_status as plr, test_preciseflex_identity as arm
 from tests import test_session_identity as host, test_station_identity as station
 from tests import test_cds_session as system
+from tests import test_bmg_remote as bmg
 from tests import test_sila_service as sila
 from tests import test_tempo_identity as tempo, test_version_drift as drift
 
@@ -49,6 +50,8 @@ def cases():
     out[stack.STACK] = Change("sdk", "type_library_version", "1.0", "2.0", False)
     for k in system.MODELS:
         out[k] = Change("sdk", "sdk_version", "3.0.201.1", "3.0.201.2")
+    for k in bmg.MODELS:
+        out[k] = Change("software", "software_version+type_library_version", ("1.07", "1.0"), ("1.08", "1.0"))
     for k in sila.MODELS:
         out[k] = Change("server", "server_version", "1.0", "1.1")
     for k in opc.MODELS:
@@ -84,6 +87,10 @@ def _bridge(key, version, expected, fault):
     elif key in system.MODELS:
         h, args = system.fixture(key, fault=fault, version=version)
         args["assembly_version"] = expected
+    elif key in bmg.MODELS:
+        h, args = bmg.fixture(key, fault=fault)
+        h.handle.GetVersion.return_value = version[0]
+        args["remote_version"] = expected[0]
     elif key in sila.MODELS:
         h, args = sila.fixture(key)
         args["expected_version"] = expected

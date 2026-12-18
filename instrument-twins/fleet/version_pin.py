@@ -13,6 +13,7 @@ _FIELDS = frozenset({
     "automation_api", "api_version", "versions", "tcs_version", "software_version",
     "topspin_version", "type_library_version", "sdk_version", "server_build", "server_version",
 })
+_PAIRS = frozenset({"device_version+automation_api", "software_version+type_library_version"})
 _PARTS = ("unit", "touchscreen", "light_curtain")
 
 
@@ -34,9 +35,9 @@ class VersionPin:
     def __post_init__(self):
         if (type(self.hall_id) is not str or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", self.hall_id)
                 or type(self.field) is not str
-                or self.field not in _FIELDS | {"device_version+automation_api"}):
+                or self.field not in _FIELDS | _PAIRS):
             raise ValueError("a model and known version field are required")
-        size = {"versions": 3, "device_version+automation_api": 2}.get(self.field)
+        size = 2 if self.field in _PAIRS else {"versions": 3}.get(self.field)
         if size is None:
             valid = _valid(self.expected)
         else:

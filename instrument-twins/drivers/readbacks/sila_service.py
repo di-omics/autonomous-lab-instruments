@@ -117,6 +117,8 @@ def _route(label, link):
 
 
 ROUTES = {
+    "agilent-microplate-labeler": _route("Agilent V-Code labeler, EQUIcon connector",
+                                        "https://sila-standard.com/sila_device/v-code-labeler/"),
     "hettich-sbs-300-r-robotic": _route("SBS 300 R, UniteLabs Gen 2 C-control connector",
                                         "https://unitelabs.io/hub/hettich-sbs-300/"),
     "thermo-fisher-scientific-cytomat-2-c-50": _route("Cytomat 2 C_50, host-confirmed UniteLabs Cytomat 2 variant",

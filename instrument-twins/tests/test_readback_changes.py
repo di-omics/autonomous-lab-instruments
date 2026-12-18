@@ -31,6 +31,15 @@ class PinChecks(unittest.TestCase):
             self.assertEqual(pin.compare(row), reason)
         self.assertEqual(pin.expected, 1)
 
+    def test_library_and_application_need_separate_pins(self):
+        pin = VersionPin("test", "software_version+type_library_version", ("1.07", "1.0"))
+        good = dict(hall_id="test", type_library_version="1.0", software_version="1.07")
+        self.assertEqual(pin.compare(good), "match")
+        self.assertEqual(pin.compare(dict(good, type_library_version="2.0")), "version_changed")
+        self.assertEqual(pin.compare(dict(good, software_version="1.7")), "version_changed")
+        del good["type_library_version"]
+        self.assertEqual(pin.compare(good), "field_mismatch")
+
     def test_components_cannot_mask_each_other(self):
         pin = VersionPin("test", "versions", ("0001", "0002", "0003"))
         components = dict(unit="0001", touchscreen="0002", light_curtain="0003")
@@ -68,10 +77,10 @@ class PinChecks(unittest.TestCase):
         rows = asyncio.run(review.run(cases()))
         self.assertEqual(review.RECEIPT.read_bytes(), review.render(rows).encode())
         self.assertEqual(len(rows), len({r["hall_id"] for r in rows}))
-        self.assertEqual(len(rows), 68)
-        self.assertEqual(sum(r["synthetic_reads"] for r in rows), 473)
+        self.assertEqual(len(rows), 72)
+        self.assertEqual(sum(r["synthetic_reads"] for r in rows), 501)
         self.assertEqual(Counter(r["change_observed"] for r in rows),
-                         {"reader_rejected": 40, "version_changed": 28})
+                         {"reader_rejected": 44, "version_changed": 28})
         self.assertEqual([r["hall_id"] for r in rows if r["virtual_outcome"] == "held"], [stack.STACK])
         for row in rows:
             if row["virtual_outcome"] != "held":
