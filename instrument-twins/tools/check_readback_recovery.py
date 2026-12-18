@@ -17,6 +17,7 @@ from core import ProtocolError
 from fleet.backends import BackendRegistry
 from tests.test_device_bindings import fixtures, invoke, paired_ids
 from tests.revision_examples import cases
+from tests import legacy_readbacks as legacy
 from drivers.readbacks.cellario import MODELS as SCHEDULER
 
 REVIEW = ROOT / "fleet/interfaces/route_review.tsv"
@@ -107,12 +108,12 @@ class Trial:
         self._old = ticket
         self._record(stage, "repeat_match")
 
-    async def attempt(self, binding, stage, handle, args):
+    async def attempt(self, stage, pending):
         self._ticket = self.twin.sample()
         ticket = self._ticket
         self._calls += 1
         try:
-            reply = await invoke(binding, self.key, handle, args)
+            reply = await pending
         except ProtocolError:
             self._ticket = None
             self._stop(stage, "reader_rejected")
@@ -149,8 +150,12 @@ def index():
 async def run(only=None):
     reg = BackendRegistry()
     leads = index()
-    eligible = paired_ids(reg)
-    all_ids = eligible | set(leads)
+    paired = paired_ids(reg)
+    eligible = paired | legacy.KEYS
+    all_ids = set(reg.entries)
+    devices = {key for key in all_ids if reg.describe(key)["coverage"] == "device_facing"}
+    if paired & legacy.KEYS or eligible != devices or set(leads) - all_ids:
+        raise AssertionError("readback coverage or binding mismatch")
     if only is not None and only not in all_ids:
         raise ValueError("outside this replay")
     targets = all_ids if only is None else {only}
@@ -160,13 +165,17 @@ async def run(only=None):
         with ThreadPoolExecutor(max_workers=1) as pool:
             for stage in STAGES:
                 seen = set()
-                for key, handle, args in fixtures(pool, fault=stage == "bad_reply"):
+                fault = stage == "bad_reply"
+                for key in sorted(chosen & legacy.KEYS):
+                    await trials[key].attempt(stage, legacy.read(reg, key, fault=fault))
+                    seen.add(key)
+                for key, handle, args in fixtures(pool, fault=fault) if chosen & paired else ():
                     if key not in chosen:
                         continue
                     if key in seen:
                         raise AssertionError(("duplicate handle", key))
                     seen.add(key)
-                    await trials[key].attempt(reg.readback(key), stage, handle, args)
+                    await trials[key].attempt(stage, invoke(reg.readback(key), key, handle, args))
                 if seen != chosen:
                     raise AssertionError("missing fixture")
     versions = set(cases())
@@ -174,7 +183,9 @@ async def run(only=None):
     for key in sorted(trials, key=lambda k: (leads.get(k, 999), k)):
         trial = trials[key]
         desc = reg.describe(key)
+        scope = "none"
         if key in chosen:
+            scope = legacy.kind(key) if key in legacy.KEYS else "supplemental"
             calls = trial.verify()
             outcome = "repeat_confirmed"
         else:
@@ -184,7 +195,7 @@ async def run(only=None):
             trial._record("selection", reason)
             calls = 0
             outcome = "held_" + reason
-        out.append(dict(hall_id=key, lead=leads.get(key, ""), primary_coverage=desc["coverage"],
+        out.append(dict(hall_id=key, lead=leads.get(key, ""), primary_coverage=desc["coverage"], read_scope=scope,
                         synthetic_reads=calls, result=outcome, version_case=int(key in versions),
                         scheduler_case=int(key in SCHEDULER), events=trial.trace))
     return out
@@ -199,6 +210,7 @@ def build():
     writer.writerows(rows)
     stats = dict(evidence="synthetic_adapter_recovery", hardware_runs=0, outcomes=Counter(r["result"] for r in rows),
                  synthetic_reads=sum(r["synthetic_reads"] for r in rows),
+                 scopes=Counter(r["read_scope"] for r in rows),
                  original_85=Counter(r["result"] for r in rows if r["lead"] and r["lead"] <= 85))
     return buf.getvalue().encode(), stats
 

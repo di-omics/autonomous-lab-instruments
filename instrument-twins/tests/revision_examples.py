@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import json
 
+from tests import legacy_readbacks as legacy
 from tests import test_biometra_identity as bio, test_biostack_status as stack
 from tests import test_camera_identity as camera, test_component_firmware as part
 from tests import test_device_metadata as meta, test_empower_status as cds
@@ -82,6 +83,23 @@ def cases():
             out[k] = Change("api", field, 3, 4)
         elif field == "versions":
             out[k] = Change("component", field, ("0002", "0003", "0004"), ("0002", "0003", "0005"))
+    for key in legacy.cache.CASES:
+        out[key] = Change("session_cache", "firmware", "01.21", "01.22")
+    for key, query in legacy.extra_identity.MODELS.items():
+        if query.method == "request_firmware_version":
+            out[key] = Change("firmware", "firmware", "v1.23", "v1.24")
+    for key in legacy.FLEET:
+        field = legacy.fleet_identity.MODELS[key].field
+        if field == "firmware_build":
+            # A build date alone can change, even when the firmware text is unchanged.
+            out[key] = Change("firmware", field, ("7.6S", "2021-11-05"), ("7.6S", "2021-11-06"))
+        elif field == "version_report":
+            out[key] = Change("firmware", field, "MS-1.3.3", "MS-1.3.4")
+        elif field == "firmware":
+            out[key] = Change("firmware", field, "v1.2", "v1.3")
+    out["keyence-sr-1000"] = Change("firmware", "firmware", "2.01", "2.02")
+    out["paa-kx2-onboard-barcode-reader"] = Change("component", "software_version", "SIM 2.4", "SIM 2.5")
+    out["vacuubrand-cvc-3000"] = Change("firmware", "firmware", "1.23", "1.24")
     return out
 
 

@@ -88,7 +88,8 @@ function description(row){
  if(row.recovery){
    const r=row.recovery;
    if(r.result==='repeat_confirmed'){
-     line('Repeatability · simulated','Two reads matched. A bad reply and an old ticket both kept the twin on hold. Two fresh matching reads cleared it.');
+     const label=r.read_scope==='serial_guard'?'Serial check only. ':r.read_scope==='inventory'?'Inventory check only. ':'';
+     line('Repeatability · simulated',label+'Two reads matched. A bad reply and an old ticket both kept the twin on hold. Two fresh matching reads cleared it.');
    }else{
      line('Repeatability · held',r.result==='held_file_only'?
        'A file reader cannot confirm a device session. No device read was attempted.':

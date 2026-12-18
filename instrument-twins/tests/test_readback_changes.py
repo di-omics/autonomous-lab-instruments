@@ -56,6 +56,21 @@ class PinChecks(unittest.TestCase):
         self.assertEqual(both.compare(dict(row, automation_api="2.1")), "version_changed")
         self.assertEqual(both.compare(dict(row, device_version="1.1")), "version_changed")
 
+    def test_build_pins_need_version_and_exact_reported_date(self):
+        key = "hamilton-microlab-star"
+        spec = cases()[key]
+        pin = VersionPin(key, spec.field, spec.original)
+        def compare(**build):
+            return pin.compare(dict(hall_id=key, firmware_build=build))
+        self.assertEqual(compare(version="7.6S", reported_date="2021-11-05"), "match")
+        self.assertEqual(compare(version="7.6S", reported_date="2021-11-06"), "version_changed")
+        self.assertEqual(compare(version="7.6T", reported_date="2021-11-05"), "version_changed")
+        self.assertEqual(compare(version="7.6S"), "field_mismatch")
+        self.assertEqual(compare(version="7.6S", reported_date="2021-11-05", extra=0), "field_mismatch")
+        for day in ["20211105", "2021-02-29", "2021-11-5", True]:
+            with self.assertRaises(ValueError):
+                VersionPin(key, spec.field, ("7.6S", day))
+
     def test_no_enrollment_from_partial_or_unrecognized_versions(self):
         for field, version in (("versions", "1"), ("versions", ("1", None, "1")), ("versions", ("1", "2")),
                                ("device_version+automation_api", ("1",)), ("api_version", True),
@@ -77,10 +92,10 @@ class PinChecks(unittest.TestCase):
         rows = asyncio.run(review.run(cases()))
         self.assertEqual(review.RECEIPT.read_bytes(), review.render(rows).encode())
         self.assertEqual(len(rows), len({r["hall_id"] for r in rows}))
-        self.assertEqual(len(rows), 78)
-        self.assertEqual(sum(r["synthetic_reads"] for r in rows), 543)
+        self.assertEqual(len(rows), 94)
+        self.assertEqual(sum(r["synthetic_reads"] for r in rows), 655)
         self.assertEqual(Counter(r["change_observed"] for r in rows),
-                         {"reader_rejected": 50, "version_changed": 28})
+                         {"reader_rejected": 50, "version_changed": 44})
         self.assertEqual([r["hall_id"] for r in rows if r["virtual_outcome"] == "held"], [stack.STACK])
         for row in rows:
             if row["virtual_outcome"] != "held":

@@ -20,6 +20,7 @@ from fleet.backends import BackendRegistry
 from fleet.session import NEXT
 from fleet.version_pin import VersionPin
 from tests.revision_examples import cases, fixture
+from tests import legacy_readbacks as legacy
 from tests.test_device_bindings import invoke
 
 RECEIPT = ROOT / "fleet/results/readback_changes.tsv"
@@ -28,10 +29,14 @@ RECEIPT = ROOT / "fleet/results/readback_changes.tsv"
 async def probe(registry, pin, observed, *, fault=False):
     """Keep rejection at the adapter boundary distinct from a version mismatch."""
     key = pin.hall_id
-    route = registry.readback(key)
-    handle, args = fixture(key, observed=observed, pinned=pin.expected, fault=fault)
+    if key in legacy.KEYS:
+        pending = legacy.read(registry, key, fault=fault, version=observed)
+    else:
+        route = registry.readback(key)
+        handle, args = fixture(key, observed=observed, pinned=pin.expected, fault=fault)
+        pending = invoke(route, key, handle, args)
     try:
-        report = await invoke(route, key, handle, args)
+        report = await pending
     except TransportTimeout:
         return "timeout"
     except (ProtocolError, ValueError):

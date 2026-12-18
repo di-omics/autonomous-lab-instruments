@@ -1,9 +1,9 @@
-"""The first 85 checks include honest holds. Never substitute a scheduler snapshot."""
+"""Account for every device and every hold. Never substitute a scheduler snapshot."""
 import asyncio
 import unittest
 
 from fleet.backends import BackendRegistry
-from tests.test_device_bindings import paired_ids
+from tests import legacy_readbacks as legacy
 from tools import check_readback_recovery as coverage
 
 
@@ -13,15 +13,31 @@ class ReadbackRecovery(unittest.TestCase):
         cls.registry = BackendRegistry()
         cls.key = "analytik-jena-biometra-trobot"
 
-    def test_all_leads_and_supplemental_bindings(self):
+    def test_all_registered_routes_and_holds(self):
         data, stats = coverage.build()
         self.assertEqual(coverage.TABLE.read_bytes(), data)
         all_keys = [r.split("\t")[0] for r in data.decode().splitlines()[1:]]
-        self.assertEqual(set(all_keys), set(coverage.index()) | paired_ids(self.registry))
+        self.assertEqual(set(all_keys), set(self.registry.entries))
         self.assertEqual(len(set(all_keys)), len(all_keys))
         self.assertEqual(sum(stats["original_85"].values()), 85)
-        self.assertEqual(stats["synthetic_reads"], 5 * len(paired_ids(self.registry)))
+        devices = {k for k in all_keys if self.registry.describe(k)["coverage"] == "device_facing"}
+        self.assertEqual(stats["synthetic_reads"], 5 * len(devices))
+        self.assertEqual(stats["outcomes"]["repeat_confirmed"], len(devices))
+        self.assertEqual(stats["scopes"]["serial_guard"], 7)
+        self.assertEqual(stats["scopes"]["none"], len(all_keys) - len(devices))
         self.assertNotIn(b"serial", data.splitlines()[0])
+
+    def test_legacy_scopes_and_faults(self):
+        for key, scope in [("hamilton-microlab-star", "inventory"), ("tecan-spark-20m", "inventory"),
+                           ("liconic-stx220", "catalog"), ("ocean-optics-hr4", "serial_guard")]:
+            with self.subTest(key=key):
+                row, = asyncio.run(coverage.run(key))
+                self.assertEqual(row["read_scope"], scope)
+                self.assertEqual(row["result"], "repeat_confirmed")
+                self.assertEqual(row["synthetic_reads"], 5)
+                self.assertEqual([r["held"] for r in row["events"]], [True, False, True, True, True, False])
+        with self.assertRaises(ValueError):
+            legacy.kind("other")
 
     def test_unavailable_and_data_only_cannot_borrow_scheduler_status(self):
         for key, reason in [("agilent-el405", "no_reader"), ("sartorius-octet-rh96", "file_only")]:

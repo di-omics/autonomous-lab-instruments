@@ -5,17 +5,26 @@ a unit, testing its capabilities or authorizing an action.
 """
 
 from dataclasses import dataclass
+from datetime import date
 import re
 
 
 _FIELDS = frozenset({
-    "firmware", "firmware_version", "master_firmware", "device_version",
+    "firmware", "firmware_version", "firmware_build", "version_report", "master_firmware", "device_version",
     "automation_api", "api_version", "versions", "tcs_version", "software_version",
     "topspin_version", "type_library_version", "sdk_version", "server_build", "server_version",
 })
 _PAIRS = frozenset({"device_version+automation_api", "software_version+type_library_version", "firmware+api_version",
                     "software_version+firmware", "software_version+api_version"})
-_PARTS = ("unit", "touchscreen", "light_curtain")
+_BUNDLES = {"versions": ("unit", "touchscreen", "light_curtain"),
+            "firmware_build": ("version", "reported_date")}
+
+
+def _canonical_date(value):
+    try:
+        return value == date.fromisoformat(value).isoformat()
+    except (TypeError, ValueError):
+        return False
 
 
 def _valid(value):
@@ -38,12 +47,16 @@ class VersionPin:
                 or type(self.field) is not str
                 or self.field not in _FIELDS | _PAIRS):
             raise ValueError("a model and known version field are required")
-        size = 2 if self.field in _PAIRS else {"versions": 3}.get(self.field)
+        size = 2 if self.field in _PAIRS else None
+        if self.field in _BUNDLES:
+            size = len(_BUNDLES[self.field])
         if size is None:
             valid = _valid(self.expected)
         else:
             valid = (type(self.expected) is tuple and len(self.expected) == size
                      and all(type(s) is str and _valid(s) for s in self.expected))
+        if valid and self.field == "firmware_build":
+            valid = _canonical_date(self.expected[1])
         if not valid:
             raise ValueError("missing or ambiguous version pin")
 
@@ -58,11 +71,12 @@ class VersionPin:
         fields = self.field.split("+")
         if (_FIELDS & receipt.keys()) != set(fields):
             return "field_mismatch"
-        if self.field == "versions":
-            bundle = receipt["versions"]
-            if type(bundle) is not dict or set(bundle) != set(_PARTS):
+        if self.field in _BUNDLES:
+            parts = _BUNDLES[self.field]
+            bundle = receipt[self.field]
+            if type(bundle) is not dict or set(bundle) != set(parts):
                 return "field_mismatch"
-            actual = tuple(bundle[k] for k in _PARTS)
+            actual = tuple(bundle[k] for k in parts)
         elif len(fields) == 2:
             actual = tuple(receipt[k] for k in fields)
         else:

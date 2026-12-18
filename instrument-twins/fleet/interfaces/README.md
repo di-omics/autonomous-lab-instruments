@@ -8,8 +8,9 @@ The register covers 775 instrument identities in the OpenRSI build. It joins 553
 
 ## Repeatability and recovery
 
-[Replay results](../results/readback_recovery.tsv) include all 85 original
-leads, the seven follow-ups and every supplemental reader with paired fixtures.
+[Replay results](../results/readback_recovery.tsv) give one outcome for every
+catalog entry. The first 85 leads and seven follow-ups retain their numbers.
+A blank lead number means the entry is outside those two groups.
 The [offline runner](../../tools/check_readback_recovery.py) calls each supported
 function five times on separate in-memory handles. Two matching replies establish
 a comparison for this exercise. A negative control must fail at the reader.
@@ -33,9 +34,16 @@ python3 -B -I tools/check_readback_recovery.py --id analytik-jena-biometra-trobo
 python3 -B -I tools/check_readback_recovery.py --id agilent-el405
 ```
 
-The seven follow-ups use lead numbers 86 through 92. A blank lead number
-denotes another paired reader. Inventory-only and legacy catalog tests run
-separately through `tools/check_driver_sim.py`. These are overlapping suites.
+The scope identifies which default method ran. Supplemental and inventory
+entries exercise their registered bindings. Catalog entries use the earlier
+in-memory transport tests. Seven OceanDirect entries exercise the serial
+guard only. No spectrum is collected. The inventory fixtures substitute the
+source digest for synthetic Hettich and selected SDK handles. The cached
+values remain cache checks. The harness adds the Hall ID to legacy records
+when the method returns only a value. The label alone cannot prove identity.
+
+The replay overlaps `tools/check_driver_sim.py`. Its totals are not additional
+devices or independent hardware observations.
 
 ## Scheduler reports
 
@@ -243,7 +251,7 @@ the new pin. This does not certify vendor firmware or authorize automatic instal
 ## Model-specific version comparisons
 
 The [version matrix](../results/readback_changes.tsv) runs the **registered
-readback code** on in-memory doubles for 78 entries. Its 543 synthetic reads
+readback code** on in-memory doubles for 94 entries. Its 655 synthetic reads
 are a separate stress test. Each example selects its own initial version and
 fictional candidate before observing either. Use a single ID to inspect why
 the case paused.
@@ -255,10 +263,10 @@ python3 -B -I tools/check_readback_changes.py --id agilent-biostack-4
 ```
 
 * 50 readers reject the changed reply or refuse an incompatible session.
-* 28 others parse a changed version. The [independent comparison](../version_pin.py)
+* 44 others parse a changed version. The [independent comparison](../version_pin.py)
   holds mismatches, missing components and type changes. Exact strings preserve
   leading zeros. No version is inferred from a neighboring model.
-* 77 simulated transitions proceed only after a clean candidate, a rejected
+* 93 simulated transitions proceed only after a clean candidate, a rejected
   fault, a rejected rollback, a fresh matching response and three class tests.
   The incompatible BioStack type library remains held. Regression failures
   preserve the prior profile. No interrupted request is replayed.
@@ -267,5 +275,9 @@ The scope column separates firmware, component, software, API, SDK, server and
 cache checks. Cached observations may be stale. Several IDs share a service
 or adapter. An API selection can be a host preference. The matrix neither
 installs firmware nor establishes vendor support, identity or readiness.
+For the three STAR frame simulations, a changed build date with unchanged
+version text must still pause the profile. The comparison requires both
+fields and an exact calendar date. Those fixtures are synthetic.
+
 Only the simulator profile changes. The [fixtures](../../tests/revision_examples.py)
 are test cases, never a release allowlist for physical devices.
