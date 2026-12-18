@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 from .core import DOF, YAM_DOF, Drive, Hold, Identity, Pose, Profile, Sample, Witness
-from .ports import BINDINGS
+from .ports import BINDINGS, U_TYPES
 
 
 class Clock:
@@ -63,7 +63,12 @@ def fixture(model, *, with_track=False, unit="sim-A"):
     if model == "fr3":
         tool, gap = "franka-hand", (0.0, 0.08)
         q = (0.0, -0.6, 0.0, -2.0, 0.0, 1.5, 0.7)
-    family = "yam" if model in YAM_DOF else next(k for k in BINDINGS if model.startswith(k))
+    if model in YAM_DOF:
+        family = "yam"
+    elif model in U_TYPES:
+        family = "xarm"
+    else:
+        family = next(k for k in BINDINGS if model.startswith(k))
     identity = Identity(
         model, unit, "sim-fw-1", BINDINGS[family][0], tool, "sim-tool-1", "sim-frame-1"
     )

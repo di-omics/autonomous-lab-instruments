@@ -59,7 +59,7 @@ jobs:
             python -m pip install --only-binary=:all: "xarm-python-sdk==$v"
             timeout 45s python -B -m robotics.tests.sdk_checks xarm
           done
-      - name: YAM and xArm 7 moving the same free plate
+      - name: YAM and xArm 7 shared plate and weighing checks
         env:
           MENAGERIE: c78175e250ba36b0c131b8886bdce64eb77bb22a
         run: |

@@ -2,10 +2,11 @@
 
 import unittest
 from dataclasses import replace
+from unittest.mock import Mock
 
-from robotics.bench import Cell, edit, evidence, matrix
-from robotics.core import DOF, YAM_DOF, Hold
-from robotics.transfer import PHASES, Transfer
+from robotics.bench import TRANSFER_MODELS, Cell, edit, evidence, matrix
+from robotics.core import JOINT_ONLY, YAM_DOF, Hold
+from robotics.transfer import PHASES, Capture, Transfer
 
 
 class TransferTests(unittest.TestCase):
@@ -26,8 +27,8 @@ class TransferTests(unittest.TestCase):
                 self.assertNotEqual(r["custody"], "nest")
 
     def test_all_relay_pairs(self):
-        for first in DOF:
-            for second in DOF:
+        for first in TRANSFER_MODELS:
+            for second in TRANSFER_MODELS:
                 with self.subTest(first=first, second=second):
 
                     def tool(model):
@@ -49,6 +50,13 @@ class TransferTests(unittest.TestCase):
             cell = self.at(phase, "handoff")
             with self.assertRaisesRegex(Hold, "handoff-unproven"):
                 Cell("xarm7", "inlet", preceding=cell)
+
+    def test_joint_only_never_counts_as_transfer(self):
+        self.assertEqual(len(TRANSFER_MODELS), 18)
+        for arm in JOINT_ONLY:
+            for tool in (None, "2f_140"):
+                with self.assertRaisesRegex(Hold, "joint-only"):
+                    Cell(arm, tool=tool)
 
     def test_invalid_or_impossible_tool_fits(self):
         for model, tool in (
@@ -109,6 +117,80 @@ class TransferTests(unittest.TestCase):
             cell.advance()
             with self.assertRaisesRegex(Hold, "vision-pin"):
                 cell.advance(lambda f, s: (replace(f, revision="unapproved"), s))
+
+    def camera(self, provider="astra"):
+        cell = Cell("xarm7", "inlet", provider=provider)
+        frame, sensors = evidence(cell.transfer, cell.clock, 1)
+        capture = Capture(
+            frame.ticket, frame.calibration, frame.sequence, frame.captured, frame.ticket.encode()
+        )
+        detector = Mock()
+        detector.identity.return_value = (frame.provider, frame.revision)
+        detector.detect.return_value = frame.prediction
+        return cell, capture, sensors, detector
+
+    def test_vision_checks_revision_on_both_sides_of_inference(self):
+        for provider in ("astra", "fable", "dream"):
+            cell, capture, sensors, detector = self.camera(provider)
+            cell.transfer.advance_image(capture, sensors, detector)
+            self.assertEqual(detector.identity.call_count, 2)
+            self.assertEqual(cell.port.writes, 1)
+            self.assertEqual(detector.detect.call_count, 1)
+            self.assertEqual(len(detector.detect.call_args.args), 2)
+            self.assertIs(detector.detect.call_args.args[0], capture.image)
+            cell, capture, sensors, detector = self.camera(provider)
+            detector.identity.side_effect = [(provider, "fixture-v1"), (provider, "v2")]
+            with self.assertRaisesRegex(Hold, "vision-pin"):
+                cell.transfer.advance_image(capture, sensors, detector)
+            self.assertEqual(cell.port.writes, 0)
+            with self.assertRaisesRegex(Hold, "closed"):
+                cell.advance()
+
+    def test_invalid_request_never_invokes_detector(self):
+        for bad in ("identity", "calibration", "stale", "ticket", "interlock", "payload"):
+            cell, capture, sensors, detector = self.camera()
+            if bad == "identity":
+                detector.identity.return_value = ("fable", "fixture-v1")
+            elif bad == "calibration":
+                capture = replace(capture, calibration="wrong-camera")
+            elif bad == "stale":
+                cell.clock.sleep(0.21)
+            elif bad == "ticket":
+                capture = replace(capture, ticket="other")
+            elif bad == "interlock":
+                sensors = replace(sensors, clear=False)
+            else:
+                capture = replace(capture, image=b"")
+            with self.assertRaises(Hold):
+                cell.transfer.advance_image(capture, sensors, detector)
+            detector.detect.assert_not_called()
+            self.assertEqual(cell.port.writes, 0)
+
+    def test_detector_delay_failure_and_repeat(self):
+        cell, capture, sensors, detector = self.camera()
+        detector.detect.side_effect = TimeoutError("private detail")
+        with self.assertRaisesRegex(Hold, "^vision-unavailable$") as caught:
+            cell.transfer.advance_image(capture, sensors, detector)
+        self.assertIsNone(caught.exception.__context__)
+        self.assertEqual(cell.port.writes, 0)
+        cell, capture, sensors, detector = self.camera()
+
+        def slow(*args):
+            cell.clock.sleep(0.21)
+            return detector.detect.return_value
+
+        detector.detect.side_effect = slow
+        with self.assertRaisesRegex(Hold, "stale-evidence"):
+            cell.transfer.advance_image(capture, sensors, detector)
+        self.assertEqual(cell.port.writes, 0)
+        cell, capture, sensors, detector = self.camera()
+        cell.transfer.advance_image(capture, sensors, detector)
+        frame, sensors = evidence(cell.transfer, cell.clock, 2)
+        repeat = replace(capture, ticket=frame.ticket, sequence=2, captured=frame.captured)
+        with self.assertRaisesRegex(Hold, "reused-frame"):
+            cell.transfer.advance_image(repeat, sensors, detector)
+        self.assertEqual(cell.port.writes, 1)
+        self.assertEqual(detector.detect.call_count, 1)
 
     def test_wrong_ticket_reused_frame_and_json(self):
         for mutation in (

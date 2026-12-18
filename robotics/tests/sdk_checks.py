@@ -232,6 +232,31 @@ def xarm_fixture(n):
 
 
 class UFactory(unittest.TestCase):
+    def test_joint_only_variants(self):
+        for model, device, flag in (("lite6", 9, "is_lite6"), ("uf850", 12, "is_850")):
+            with self.subTest(model=model):
+                _, _, api, tools = xarm_fixture(6)
+                x = api.arm
+                x._arm_type = device
+                self.assertIs(getattr(x, flag), True)
+                p, start = fixture(model)
+                p = replace(
+                    p,
+                    identity=replace(
+                        p.identity, sdk="xarm-python-sdk@" + version("xarm-python-sdk")
+                    ),
+                )
+                port = XArm(p, api)
+                goal = replace(start, q=(0.02, *start.q[1:]))
+                self.assertEqual(exercise(port, goal), goal)
+                self.assertEqual(x.arm_cmd.writes, 1)
+                for other in {6, 9, 12} - {device}:
+                    x._arm_type = other
+                    with self.assertRaisesRegex(Hold, "xarm-link"):
+                        port.read()
+                self.assertFalse(tools.calls)
+                self.assertEqual(x.arm_cmd.writes, 1)
+
     def test_sdk(self):
         for n in (5, 6, 7):
             with self.subTest(n=n):

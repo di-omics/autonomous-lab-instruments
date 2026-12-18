@@ -18,6 +18,21 @@ class GateTests(unittest.TestCase):
         self.end = replace(self.start, q=(*q[:-1], q[-1] + 0.02))
         self.host.ticket = self.step = Step("move-1", self.start, self.end, 10)
 
+    def test_offline_joint_example_and_unreviewed_accessories(self):
+        from robotics.__main__ import joint_trial
+        from robotics.core import JOINT_ONLY
+
+        for model in DOF:
+            row = joint_trial(model)
+            self.assertTrue(row["as_expected"])
+            self.assertEqual(len(row["positions"]), DOF[model])
+        for model in JOINT_ONLY:
+            p = Twin(model).profile
+            with self.assertRaisesRegex(Hold, "joint-only"):
+                replace(p, rail=(0, 0.1))
+            with self.assertRaisesRegex(Hold, "joint-only"):
+                replace(p, identity=replace(p.identity, tool="bio-g2"), gap=(0.071, 0.150))
+
     def test_each_profile_moves_once_then_rejects_replay(self):
         for model in DOF:
             with self.subTest(model=model):

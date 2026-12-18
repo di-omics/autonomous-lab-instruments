@@ -3,12 +3,13 @@
 import json
 import math
 import unittest
+from types import SimpleNamespace
 
 import numpy as np
 
 from robotics.bench import Cell, evidence
 from robotics.core import Hold
-from robotics.transfer import PLATE, frame_from_image
+from robotics.transfer import PLATE, Capture
 
 SHAPE = (460, 640)
 PITCH = 0.00025
@@ -76,19 +77,15 @@ class Camera(unittest.TestCase):
                 for _ in range(4):
                     cell.advance()
                 _, sensor = evidence(cell.transfer, cell.clock, 5)
-                frame = frame_from_image(
-                    cell.transfer.ticket,
-                    "fixture",
-                    "fixture-v1",
-                    "sim-frame-1",
-                    5,
-                    cell.clock.now(),
-                    render(**kw),
-                    segment,
+                capture = Capture(
+                    cell.transfer.ticket, "sim-frame-1", 5, cell.clock.now(), render(**kw)
+                )
+                detector = SimpleNamespace(
+                    identity=lambda: ("fixture", "fixture-v1"), detect=segment
                 )
                 actual = None
                 try:
-                    cell.transfer.advance(frame, sensor)
+                    cell.transfer.advance_image(capture, sensor, detector)
                 except Hold as exc:
                     actual = str(exc)
                 self.assertEqual(actual, expected)

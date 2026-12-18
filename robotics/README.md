@@ -12,6 +12,7 @@ python3 -B -m robotics --sender yam --arm xarm7 --case seat_missing
 python3 -B -m robotics --arm yam --task weigh
 python3 -B -m robotics --sender yam_7dof_left --sender-tool linear3507 --arm yam_7dof_right
 python3 -B -m robotics --arm fr3 --tool 2f_140 --task inlet
+python3 -B -m robotics --arm lite6 --task joint
 python3 -B -m robotics --help
 ```
 
@@ -41,12 +42,13 @@ PY
 
 ## Scope of the evidence
 
-The 18 profiles use six families of SDK calls. A profile is a configuration of a shared adapter. This count includes UR5e and six more YAM variants alongside the 11 configurations in the arm viewer. It overlaps the instrument inventory. Do not add it to a count of unique devices.
+The 20 profiles use six shared arm adapters. All 20 have joint checks. The transfer matrix covers 18 profiles. Lite6 and UFACTORY 850 are limited to joint motion and feedback. The transfer count includes UR5e and six more YAM variants alongside the 11 configurations in the arm viewer. It overlaps the instrument inventory. Do not add it to a count of unique devices.
 
 | Profiles | Command and feedback | What the optional tests exercise |
 | --- | --- | --- |
 | I2RT YAM, Pro, Ultra v1 and v2, Big YAM, seven-axis left and right | Six or seven joint positions and one normalized linear gripper channel. The host must supply a checked mapping between the two endpoints in metres. | [I2RT SimRobot](https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/sim_robot.py) with MuJoCo, position commands and frozen feedback. Its position command directly sets simulated state. The tests load each arm with both Linear 4310 and Linear 3507 and check model and tool mismatches. |
 | UFACTORY xArm 5, 6, 7 | Stationary state, zero errors and warnings, joint group in radians, optional BIO G2 jaws and separate track in whole mm | [Python SDK](https://github.com/xArm-Developer/xArm-Python-SDK/blob/2b49c2180b885971badeed6f0f24675033eeac7c/xarm/wrapper/xarm_api.py) 1.18.4, 1.18.12 and 1.18.16. Real Python joint translation with a fake controller, simulated synchronization and completion. Accessory doubles beneath the public wrapper. |
+| UFACTORY Lite6 and 850 | Six joints with distinct device type checks on the same SDK. No rail or gripper. | All three SDK versions above with the offline controller. Tests exercise the SDK’s [model flags](https://github.com/xArm-Developer/xArm-Python-SDK/blob/2b49c2180b885971badeed6f0f24675033eeac7c/xarm/x3/base.py), reject substitution of another six-axis controller and verify one joint command. |
 | PF400 extended and standard | Named lift, shoulder, elbow and wrist, calibrated jaw width and optional rail | [PyLabRobot simulator](https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/brooks/precise_flex/driver/simulator.py) for the 400 mm extended configuration. Standard reach and rail use a double. |
 | Franka FR3 | Idle and error checks, JointMotion and optional Hand width | [franky-control](https://github.com/TimSchneider42/franky/tree/b999fd036f83060475b5758384860224060fe0c7) 2.1.0. A separate Linux [franky-sim](https://github.com/TimSchneider42/franky-sim) 1.0.4 test moves a joint and the simulated Hand. The width may still be settling after the first acknowledgement. Check progress and two matching samples without repeating the command. |
 | ABB GoFa | Peer and sequence checks on EGM feedback, motors and program state, joint targets in degrees | [abb-robot-client](https://abb-robot-client.readthedocs.io/en/latest/abb_robot_client/api/egm.html) 0.4.0 decodes and encodes messages in memory. Synthetic feedback follows targets. No RobotStudio, RAPID program or controller timing test. |
@@ -91,13 +93,30 @@ Run `python3 -B -m robotics.bench` for a reproducible summary. [The matrix](benc
 
 [Transfer](transfer.py) takes a job with independently taught joint waypoints. It checks every segment before the first move. The eight phases are approach, grip, lift, carry, insert, release, withdraw and confirm. A held transfer has no resume command. A lost acknowledgement makes custody unresolved. The host must enforce persistent, exclusive item and nest ownership across processes. The in-memory claim prevents reuse of that placement in one session.
 
-For a host integration, provide an immutable `Job`, a supervised `Drive` and a common monotonic clock. Supply a new frame and independent `Sensors` to `advance` on each phase. `frame_from_image` gives a host-selected detector image bytes and their digest. The detector returns only the following JSON fields.
+### Vision integration
+
+For a host integration, provide an immutable `Job`, a supervised `Drive` and a common monotonic clock. Pin the detector provider, revision and camera frame in the job. The host supplies a detector with `identity()` returning the actual `(provider, revision)` and `detect(image_bytes, sha256_hex)` returning JSON text. Use only a host-approved detector and authorized images.
+
+```python
+from robotics.transfer import Capture
+
+
+def next_phase(transfer, camera, sensors, detector):
+    capture = Capture(
+        transfer.ticket, camera.calibration, camera.sequence, camera.captured, camera.image
+    )
+    transfer.advance_image(capture, sensors, detector)
+```
+
+The transfer checks independent sensors before invoking the detector. It checks the provider revision before and after inference. An expired frame, repeated image, changed model or unavailable detector ends that transfer. The 200 ms freshness window includes detection and pre-action checks. A slow provider requires a separate observation strategy. Never restamp a result or switch detectors to clear a hold. Hosts that already verify detector identity can supply their own fresh `Frame` and independent `Sensors` to `advance`.
+
+The detector receives image bytes and the digest. It must return only the following JSON fields.
 
 ```json
 {"sha256":"<64 lower-case hexadecimal digits>","item":"mock-1","at":"rack","visible":true,"confidence":0.99,"dx_m":0.0,"dy_m":0.0,"yaw_rad":0.0,"uncertainty_m":0.0001}
 ```
 
-The caller pins the provider and revision and owns the camera and transforms. Offsets refer to the target reference for the current phase. A missing, stale, reused or conflicting observation blocks advancement. A digest binds bytes to a response but does not establish that the detector observed them. Astra, Fable and Dream are supported as provenance labels on this interface. The test detector is synthetic. No external model runs, receives a frame or chooses a motion.
+The caller owns the camera and transforms. Offsets refer to the target reference for the current phase. A missing, stale, reused or conflicting observation blocks advancement. A digest binds bytes to a response but does not establish that the detector observed them. Astra, Fable and Dream are supported as provenance labels on this interface. The test detector is synthetic. No external model runs, receives a frame or chooses a motion.
 
 Run `python3 -B -m robotics.tests.camera` with NumPy to check the image path. A local detector measures a marked silhouette in eight synthetic views, including a reversed plate, an incorrect mark, an obstruction and excessive offset or rotation. This covers only a calibrated, ideal top view.
 
@@ -109,7 +128,7 @@ The 2F-140 is a hypothetical mounting for the UR and GoFa tests and for FR3 plat
 
 ## YAM to xArm 7 with one free plate
 
-[The coupled test](tests/relay.py) solves joint waypoints from the I2RT YAM grasp frame and a [pinned xArm 7 kinematic model](https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/ufactory_xarm7/xarm7.xml). It checks the XML digest before parsing. Use the optional dependencies and I2RT source revision from the [CI workflow](../.github/workflows/robotics.yml), then run the command with that original XML.
+[The coupled test](tests/relay.py) solves joint waypoints from the I2RT YAM grasp frame and a [pinned xArm 7 kinematic model](https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/ufactory_xarm7/xarm7.xml). It checks the XML digest before parsing. Use the optional dependencies including xarm-python-sdk 1.18.16 and the I2RT source revision from the [CI workflow](../.github/workflows/robotics.yml), then run the command with that original XML.
 
 ```sh
 python3 -B -m robotics.tests.relay /path/to/xarm7.xml
@@ -123,6 +142,8 @@ The YAM places one free box at a shared nest and returns to the rack. The xArm 7
 | Weak grip on either arm | Loss of the plate prevents carrying it. A sender failure leaves the receiver unused. |
 | Missing nest or inlet floor | No release command while the plate is unsupported |
 | Unobserved 2 mm inlet offset | Rim contact detected and release withheld |
+
+Six more runs exercise weighing with the same joint solvers. The YAM grips a 40 mm carrier and the xArm 7 grips a 100 mm carrier. The virtual balance samples the vertical contact force on its platform three times, independently of the expected mass. On each arm a 10 g sealed reference must pass, a 0.1 g tare bias must block the first command, and a 9.8 g carrier must fail confirmation even when supported. This idealized load sensor does not model a commercial balance.
 
 The test samples the actual I2RT simulation commands. It interpolates between xArm SDK endpoints because the controller is a double. The upstream xArm hand is removed and a hypothetical 172 mm tool transform is used. Both tools have simplified, force-limited pads that follow the computed wrist poses. Only the plate, pads and fixtures share the contact calculation. The test omits arm-link collisions, cables, gripping surface tolerances, real controller timing and camera errors. The spacing, gains and tiny simulated placement residuals are specific to this fixture. They cannot establish hardware accuracy or signal that a cell is ready for operation.
 

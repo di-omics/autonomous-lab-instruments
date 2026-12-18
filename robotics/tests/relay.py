@@ -1,4 +1,4 @@
-"""Offline YAM to xArm 7 relay with a single free body. No external device handles."""
+"""Offline plate relay and weighing with a single free body. No external device handles."""
 
 import argparse
 import json
@@ -102,19 +102,24 @@ class Kinematics:
 
 
 class Bench:
-    """One free plate and two force-limited pairs of pads. Track the tool frames with simulated position servos."""
+    """A free payload, force-limited pads and position servos that track the tool frames."""
 
-    def __init__(self, *, missing=None, shift=0.0, weak=None):
+    def __init__(self, *, missing=None, shift=0.0, weak=None, weigh=None, mass_g=10.0, bias_g=0.0):
+        self.scale = {"yam": "nest", "xarm7": "inlet", None: None}[weigh]
+        self.bias_g = bias_g
+        length, width = {"yam": (0.06, 0.04), "xarm7": (0.10, 0.06), None: PLATE}[weigh]
+        start_y = NEST if weigh == "xarm7" else RACK
+        mass = mass_g / 1000 if weigh else 0.08
         world = f"""
         <geom type="plane" name="catch" size="1 1 0.1" pos="0 0 -0.1"/>
-        <body name="plate" pos="{X} {RACK} {FLOOR + HEIGHT / 2}">
-            <freejoint/><geom type="box" name="plate" mass=".08" size="{PLATE[0] / 2} {PLATE[1] / 2} {HEIGHT / 2}"/>
+        <body name="plate" pos="{X} {start_y} {FLOOR + HEIGHT / 2}">
+            <freejoint/><geom type="box" name="plate" mass="{mass}" size="{length / 2} {width / 2} {HEIGHT / 2}"/>
         </body>"""
         for name, y in STATIONS.items():
             x = X + (shift if name == "inlet" else 0)
             if name != missing:
                 world += f'<geom name="{name}" type="box" size=".065 .044 .002" pos="{x} {y} {FLOOR - 0.002}"/>'
-            if name != "rack":
+            if name != "rack" and not weigh:
                 margin = 0.00075 if name == "inlet" else 0.0015
                 for sign in (-1, 1):
                     world += f'<geom type="box" name="rim{x}-{y}-{sign}-a" size=".001 .045 .0015" pos="{x + sign * (PLATE[0] / 2 + margin + 0.001)} {y} {FLOOR + 0.0015}"/>'
@@ -124,7 +129,7 @@ class Bench:
         self.origin = {}
         self.offset = {}
         for i, (arm, opening) in enumerate(self.gaps.items()):
-            y = RACK if arm == "yam" else INLET
+            y = RACK if arm == "yam" else NEST if weigh == "xarm7" else INLET
             self.origin[arm] = np.array([X, y, LEVEL + LIFT])
             self.offset[arm] = i * 8
             world += f"""<body name="{arm}" gravcomp="1" pos="{X} {y} {LEVEL + LIFT}">
@@ -168,9 +173,25 @@ class Bench:
         mj.mj_step(self.m, self.d)
         self.struck |= bool(self.touches() & self.rims)
 
+    def weigh_g(self):
+        # Resolve only the upward force on the receiver from the free test weight.
+        platform = self.m.geom(self.scale).id
+        payload = self.m.geom("plate").id
+        net = 0.0
+        for i, c in enumerate(self.d.contact):
+            if set(c.geom) == {platform, payload}:
+                force = np.zeros(6)
+                mj.mj_contactForce(self.m, self.d, i, force)
+                direction = 1 if c.geom[0] == platform else -1
+                net += direction * (c.frame.reshape(3, 3).T @ force[:3])[2]
+        return float(1000 * net / -self.m.opt.gravity[2]) + self.bias_g
+
     def wait(self):
-        for _ in range(120):
+        self.readings = []
+        for i in range(1, 121):
             self.step()
+            if self.scale and i % 40 == 0:
+                self.readings.append(self.weigh_g())
 
     def replay(self, k, arm, samples, seconds):
         """Track the arm FK between samples, while the plate evolves freely."""
@@ -257,6 +278,7 @@ class Bench:
             supported,
             held,
             rim_force,
+            tuple((stamp - (2 - i) * 0.04, value) for i, value in enumerate(self.readings)),
         )
         return frame, sensors
 
@@ -318,13 +340,14 @@ def _relay(path, robot, **fault):
     completed = None
     clock = Clock()
     result = {}
-    for yam in (True, False):
+    weighing = fault.get("weigh")
+    for yam in (True, False) if not weighing else (weighing == "yam",):
         name = "yam" if yam else "xarm7"
         k = Kinematics(robot._model if yam else xarm_model(path), yam)
         source, target = ("rack", "nest") if yam else ("nest", "inlet")
-        r = k.route(
-            STATIONS[source], STATIONS[target], bench.gaps[name], PLATE[1] if yam else 0.128
-        )
+        span = (0.04 if yam else 0.10) if weighing else PLATE[1 if yam else 0]
+        width = span if yam else round(span, 3)
+        r = k.route(STATIONS[source], STATIONS[target], bench.gaps[name], width)
         # Initialize only offline simulators. Neither SDK opens a transport.
         axes = tuple(tuple(map(float, row)) for row in k.limits)
         if yam:
@@ -334,7 +357,7 @@ def _relay(path, robot, **fault):
         else:
             p, _, api, _ = xarm_fixture(7)
             p = replace(p, identity=replace(p.identity, unit="sim-B"), axes=axes, rail=None)
-            api.arm.arm_cmd.joints = list(r.clear)
+            api.arm.arm_cmd.joints = list(r.start.q if weighing else r.clear)
             adapter = XArm(p, api)
         port = Coupled(bench, adapter, k)
         job = Job(
@@ -342,16 +365,17 @@ def _relay(path, robot, **fault):
             "mock-1",
             source,
             target,
-            "handoff" if yam else "inlet",
+            "weigh" if weighing else "handoff" if yam else "inlet",
             "fixture",
             "geometry-v1",
             p.identity.calibration,
             r,
-            PLATE[1 if yam else 0],
+            span,
+            10.0 if weighing else None,
         )
         # Each arm parks at the outer station while its counterpart uses the nest.
         park = Step(name + "/transit", Pose(r.clear, r.start.gap), r.start, 0, seconds=2.0)
-        plan = (*job.steps(p), park)
+        plan = job.steps(p) if weighing else (*job.steps(p), park)
         host = Monitor(p)
         host.clock = clock
         drive = Drive(
@@ -364,9 +388,13 @@ def _relay(path, robot, **fault):
         )
         drive.poll()
         drive.poll()
-        if not yam:
+        if not yam and not weighing:
             drive.execute(replace(park, expires=clock.now() + 8))
-        transfer = Transfer(job, drive, clock=clock.now) if yam else completed.relay(job, drive)
+        transfer = (
+            Transfer(job, drive, clock=clock.now)
+            if completed is None
+            else completed.relay(job, drive)
+        )
         seq = 0
         try:
             while transfer.phase != "complete":
@@ -384,7 +412,7 @@ def _relay(path, robot, **fault):
                 rim=bench.struck,
             )
             return result
-        if yam:
+        if yam and not weighing:
             drive.execute(replace(park, expires=clock.now() + 8))
         (x, y, _), _ = bench.snapshot()
         require(
@@ -392,8 +420,13 @@ def _relay(path, robot, **fault):
         )
         center = X if yam else X + bench.shift
         error = float(np.hypot(x - center, y - STATIONS[target]))
-        require(error < (0.0015 if yam else 0.00075) and port.writes == 8, "placement")
+        require(
+            error < (0.0015 if yam else 0.00075) and port.writes == (7 if weighing else 8),
+            "placement",
+        )
         result[name] = dict(status="seated", writes=port.writes, error_mm=round(error * 1000, 3))
+        if weighing:
+            result[name].update(status="weighed", mass_g=round(bench.readings[-1], 3))
         completed = transfer
     return result
 
@@ -433,6 +466,19 @@ def main():
             )
         if label == "rim":
             require(final["rim"], label)
+    for name in ("yam", "xarm7"):
+        for label, kwargs, expected in (
+            ("reference", {}, ("weighed", None, 7)),
+            ("bad-tare", {"bias_g": 0.1}, ("balance-disagreement", "approach", 0)),
+            ("underweight", {"mass_g": 9.8}, ("balance-disagreement", "confirm", 7)),
+        ):
+            row = study(args.xarm_model, weigh=name, **kwargs)[name]
+            outcomes[f"{name}/{label}"] = row
+            require((row["status"], row.get("phase"), row["writes"]) == expected, label)
+            if label == "reference":
+                require(abs(row["mass_g"] - 10.0) <= 0.02, label)
+            if label == "underweight":
+                require(row["supported"] and not row["retained"], label)
     print(json.dumps(outcomes, indent=2))
 
 

@@ -6,7 +6,7 @@ supply observations only. No language model receives an SDK object or a motion A
 
 import json
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 from threading import Lock
 from typing import Optional
@@ -98,6 +98,17 @@ class Job:
         for step in steps:
             step.channel(profile)
         return steps
+
+
+@dataclass(frozen=True)
+class Capture:
+    """Raw image and metadata from the host's calibrated camera."""
+
+    ticket: str
+    calibration: str
+    sequence: int
+    captured: float
+    image: bytes = field(repr=False)
 
 
 @dataclass(frozen=True)
@@ -313,11 +324,23 @@ class Transfer:
             self._lock.release()
 
     def advance(self, frame, sensors):
+        """A host-supplied prediction, pinned and timed by the host."""
+        self._process(frame, sensors, Frame, None)
+
+    def advance_image(self, capture, sensors, detector):
+        """Ask a pinned detector for an observation, with no control handle."""
+        self._process(capture, sensors, Capture, detector)
+
+    def _process(self, data, sensors, kind, detector):
         require(self._lock.acquire(blocking=False), "busy")
         try:
             require(self.hold is None and self.phase != "complete", "closed")
             try:
-                self._advance(frame, sensors)
+                if kind is Capture:
+                    self._fresh(data, sensors, Capture)
+                    _witness(self.job, self.phase, sensors, self._after)
+                    data = self._detect(data, sensors, detector)
+                self._advance(data, sensors)
             except Hold as exc:
                 self.hold = str(exc)
                 raise
@@ -331,11 +354,42 @@ class Transfer:
         finally:
             self._lock.release()
 
-    def _advance(self, frame, sensors):
-        phase = self.phase
+    def _detect(self, capture, sensors, detector):
+        job = self.job
+        require(capture.calibration == job.frame, "vision-pin")
+        digest = _image_digest(capture.image)
+        require(digest not in self._frames, "reused-frame")
+        pin = (job.provider, job.revision)
+
+        def call(method, *args):
+            try:
+                return getattr(detector, method)(*args)
+            except Exception:
+                pass
+            raise Hold("vision-unavailable")
+
+        def verify():
+            actual = call("identity")
+            require(type(actual) is tuple and actual == pin, "vision-pin")
+
+        verify()
+        self._fresh(capture, sensors, Capture)
+        prediction = call("detect", capture.image, digest)
+        verify()
+        return Frame(
+            capture.ticket,
+            *pin,
+            capture.calibration,
+            capture.sequence,
+            capture.captured,
+            digest,
+            prediction,
+        )
+
+    def _fresh(self, frame, sensors, kind):
         now = self._clock()
         require(
-            type(frame) is Frame
+            type(frame) is kind
             and type(sensors) is Sensors
             and frame.ticket == sensors.ticket == self.ticket,
             "wrong-ticket",
@@ -351,6 +405,11 @@ class Transfer:
                 "stale-evidence",
             )
         require(abs(frame.captured - sensors.captured) <= 0.05, "clock-skew")
+        return now
+
+    def _advance(self, frame, sensors):
+        phase = self.phase
+        now = self._fresh(frame, sensors, Frame)
         _view(self.job, frame, phase)
         require(frame.digest not in self._frames, "reused-frame")
         _witness(self.job, phase, sensors, self._after)
@@ -402,10 +461,14 @@ class Transfer:
         self._index += 1
 
 
-def frame_from_image(ticket, provider, revision, calibration, sequence, captured, image, detect):
-    """Local host entry point. Call with a trusted detector and an authorized frame."""
+def _image_digest(image):
     require(type(image) is bytes and 0 < len(image) <= 16 * 1024 * 1024, "image")
-    digest = sha256(image).hexdigest()
+    return sha256(image).hexdigest()
+
+
+def frame_from_image(ticket, provider, revision, calibration, sequence, captured, image, detect):
+    """Low-level helper for hosts that verify detector identity themselves."""
+    digest = _image_digest(image)
     return Frame(
         ticket, provider, revision, calibration, sequence, captured, digest, detect(image, digest)
     )

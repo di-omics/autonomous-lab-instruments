@@ -209,14 +209,16 @@ def _value(reply):
     return reply[1]
 
 
+U_TYPES = {"xarm5": 5, "xarm6": 6, "xarm7": 7, "lite6": 9, "uf850": 12}
+
+
 class XArm:
-    """UFACTORY X4. Host preconfigures the bus and verifies the optional G2 and track."""
+    """UFACTORY joint commands. Only X4 profiles include accessory translations."""
 
     def __init__(self, profile, api):
         binding(profile, "xarm")
         require(
-            profile.identity.model in ("xarm5", "xarm6", "xarm7")
-            and profile.identity.tool in ("none", "bio-g2"),
+            profile.identity.model in U_TYPES and profile.identity.tool in ("none", "bio-g2"),
             "xarm-layout",
         )
         if profile.gap:
@@ -228,7 +230,11 @@ class XArm:
     def _status(self):
         n = len(self.profile.axes)
         require(
-            self.api.connected is True and self.api.axis == n and self.api.device_type == n,
+            self.api.connected is True
+            and type(self.api.axis) is int
+            and self.api.axis == n
+            and type(self.api.device_type) is int
+            and self.api.device_type == U_TYPES[self.profile.identity.model],
             "xarm-link",
         )
         require(self.api.arm._is_sync is True and self.api.arm._need_sync is False, "xarm-unsynced")

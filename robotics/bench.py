@@ -6,7 +6,7 @@ from dataclasses import replace
 from hashlib import sha256
 
 from .actuator import OPENINGS
-from .core import DOF, YAM_DOF, Drive, Hold
+from .core import DOF, JOINT_ONLY, YAM_DOF, Drive, Hold
 from .ports import YAM_TOOLS
 from .transfer import PLATE, Job, Route, Sensors, Transfer, frame_from_image
 from .twins import Monitor, Twin
@@ -115,6 +115,8 @@ class Cell:
         key, source, unit = (
             ("sim", "rack", "sim-A") if preceding is None else ("sim2", "nest", "sim-B")
         )
+        if model in JOINT_ONLY:
+            raise Hold("joint-only")
         self.port = Twin(model, unit=unit)
         if tool in YAM_TOOLS and model in YAM_DOF:
             p = self.port.profile
@@ -193,9 +195,12 @@ CASES = {
 }
 
 
+TRANSFER_MODELS = tuple(m for m in DOF if m not in JOINT_ONLY)
+
+
 def matrix():
     """One proposed mounting per task and profile. Keep impossible stock fits visible."""
-    for model in DOF:
+    for model in TRANSFER_MODELS:
         for task in ("handoff", "inlet", "weigh"):
             external = (
                 model.startswith("ur") or model == "gofa" or (model == "fr3" and task != "weigh")

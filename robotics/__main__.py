@@ -2,11 +2,13 @@
 
 import argparse
 import json
+from dataclasses import replace
 
 from .actuator import OPENINGS
 from .bench import CASES, Cell
-from .core import DOF, Hold
+from .core import DOF, Hold, Step
 from .ports import YAM_TOOLS
+from .twins import Monitor, Twin
 
 
 def trial(model, task, case, *, tool=None, preceding=None):
@@ -40,16 +42,40 @@ def trial(model, task, case, *, tool=None, preceding=None):
     return cell, result
 
 
+def joint_trial(model):
+    twin = Twin(model)
+    host = Monitor(twin.profile)
+    drive = host.drive(twin)
+    drive.poll()
+    start = drive.poll()
+    target = replace(start, q=(*start.q[:-1], start.q[-1] + 0.02))
+    host.ticket = Step("sim/joint", start, target, host.clock.now() + 5)
+    reached = drive.execute(host.ticket)
+    return dict(
+        model=model,
+        task="joint",
+        writes=twin.writes,
+        positions=reached.q,
+        as_expected=twin.writes == 1 and reached == target,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arm", choices=DOF, default="yam")
     choices = (*OPENINGS, *YAM_TOOLS)
     parser.add_argument("--tool", choices=choices)
-    parser.add_argument("--task", choices=("inlet", "weigh", "handoff"), default="inlet")
+    parser.add_argument("--task", choices=("inlet", "weigh", "handoff", "joint"), default="inlet")
     parser.add_argument("--case", choices=CASES, default="normal")
     parser.add_argument("--sender", choices=DOF)
     parser.add_argument("--sender-tool", choices=choices)
     args = parser.parse_args()
+    if args.task == "joint":
+        if args.sender or args.sender_tool or args.tool or args.case != "normal":
+            parser.error("the isolated joint check takes only an arm profile")
+        leg = joint_trial(args.arm)
+        print(json.dumps(dict(simulation=True, legs=[leg]), indent=2))
+        return 0 if leg["as_expected"] else 2
     if args.sender and args.task != "inlet":
         parser.error("the second leg of this demonstration goes from the nest to the inlet")
     if args.sender_tool and not args.sender:

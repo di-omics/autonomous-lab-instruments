@@ -15,12 +15,15 @@ YAM_DOF = {
     "yam_7dof_left": 7,
     "yam_7dof_right": 7,
 }
+JOINT_ONLY = ("lite6", "uf850")
 DOF = {
     "pf400": 4,
     "pf400s": 4,
     "xarm5": 5,
     "xarm6": 6,
     "xarm7": 7,
+    "lite6": 6,
+    "uf850": 6,
     **YAM_DOF,
     "fr3": 7,
     "gofa": 6,
@@ -114,6 +117,8 @@ class Profile:
                 "limits",
             )
         require((i.tool == "none") == (self.gap is None), "tool-layout")
+        if i.model in JOINT_ONLY:
+            require(self.gap is None and self.rail is None, "joint-only")
         require(self.gap is None or self.gap[0] >= 0, "gap-limits")
 
     def check(self, p):
