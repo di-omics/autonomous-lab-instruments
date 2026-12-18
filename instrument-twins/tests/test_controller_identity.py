@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock, Mock
 
 from core import ProtocolError, TransportTimeout
 from drivers.readbacks.controller_identity import (
-    BLUE, C1000, CRANE, CYT, F200, FLEX, HIP, OT, LC, SF10, XLP, TELE, ROUTES,
+    BLUE, C1000, CRANE, CYT, TOWER, F200, FLEX, HIP, OT, LC, SF10, XLP, TELE, ROUTES,
 )
 
 MODELS = tuple(ROUTES)
@@ -85,6 +85,9 @@ def fixture(key, fault=False):
         elif key == HIP:
             args.update(controller="ATMega_Arduino")
             handle.read = Mock(return_value=bytes.fromhex("44 01 00 00 00 43" if fault else "44 01 00 00 00 45"))
+        elif key == TOWER:
+            args.update(pss_id="50122578", tower=1, expected_display=123)
+            handle.read_until = Mock(return_value=b"pb 0124\r" if fault else b"pb 0123\r")
         elif key == CYT:
             handle.read_until = Mock(return_value=b"bs 08\r" if fault else b"bs 00\r")
         elif key == SF10:
@@ -140,11 +143,28 @@ class ControllerChecks(unittest.IsolatedAsyncioTestCase):
                     handle.backend.io.read.assert_awaited_once_with(timeout=5, size=128)
                 else:
                     expected = {BLUE: b"$rackgetoutsensor\r\n", CRANE: b"GETPOS\r\n",
-                                CYT: b"ch:bs\r", HIP: bytes.fromhex("44 00 00 00 00 44"), SF10: b"GV\r",
+                                CYT: b"ch:bs\r", TOWER: b"ch:pb 20\r", HIP: bytes.fromhex("44 00 00 00 00 44"), SF10: b"GV\r",
                                 OT: b"config-get sd alpha_max_travel\r\n", XLP: b"/1Q\r",
                                 TELE: bytes.fromhex("60 23 00 00 00 83")}
                     handle.write.assert_called_once_with(expected[key])
                     self.assertNotIn(args["expected_port"], repr(receipt))
+
+    async def test_tower_model_gate_and_single_query(self):
+        port, args = fixture(TOWER)
+        for change in (dict(pss_id="50113542"), dict(pss_id=None), dict(tower=True), dict(tower=3),
+                       dict(expected_display=1.5), dict(expected_display=True), dict(expected_display=-1)):
+            with self.assertRaises(ValueError):
+                await read(TOWER, port, dict(args, **change))
+        port.write.assert_not_called()
+        self.assertTrue((await read(TOWER, port, dict(args, tower=2)))["parameter_match"])
+        port.write.assert_called_once_with(b"ch:pb 21\r")
+        for bad in (b"pb 00123\r", b"pb 123\r\n", b"ok 00\r", b"pb 123x\r", b"pb +123\r"):
+            port, args = fixture(TOWER)
+            port.read_until.return_value = bad
+            with self.assertRaises(ProtocolError):
+                await read(TOWER, port, args)
+            port.write.assert_called_once()
+            port.read_until.assert_called_once_with(b"\r", 9)
 
     async def test_corrupted_response(self):
         for key in MODELS:

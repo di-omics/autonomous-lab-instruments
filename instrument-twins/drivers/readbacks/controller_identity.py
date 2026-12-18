@@ -20,6 +20,7 @@ HIP = "hiperistaltic-hiperistaltic"
 CRANE = "hudson-robotics-platecrane-ex"
 F200 = "tecan-infinite-f200-pro"
 CYT = "thermo-fisher-scientific-cytomat-2-c-lin"
+TOWER = "thermo-fisher-scientific-cytomat-tower-shaker"
 FLEX = "thermo-fisher-scientific-kingfisher-flex"
 SF10 = "vapourtec-sf-10"
 
@@ -219,6 +220,22 @@ def read_platecrane(port, *, hall_id, host_confirmed_hall_id, expected_port, exp
     return _success(CRANE, identity_source="host", position_match=True)
 
 
+def read_tower(port, *, hall_id, host_confirmed_hall_id, expected_port, pss_id, tower,
+               expected_display):
+    """Compare one parameter to an independently read display. No speed measurement."""
+    _confirm(hall_id, host_confirmed_hall_id, TOWER)
+    if (type(pss_id) is not str or pss_id != "50122578" or type(tower) is not int or tower not in (1, 2)
+            or type(expected_display) is not int or not 0 <= expected_display <= 9999):
+        raise ValueError("confirm the PSS software ID, installed tower and display value")
+    # One fixed status request without the retry in the reference implementation.
+    request = b"ch:pb 20\r" if tower == 1 else b"ch:pb 21\r"
+    reply = _exchange(port, expected_port, 9600, request, lambda: port.read_until(b"\r", 9))
+    match = re.fullmatch(rb"pb ([0-9]{1,4})\r", reply)
+    if not match or int(match[1]) != expected_display:
+        raise ProtocolError("mismatched tower parameter")
+    return _success(TOWER, identity_source="host", tower=tower, parameter_match=True)
+
+
 def read_cytomat(port, *, hall_id, host_confirmed_hall_id, expected_port):
     """One status byte without the upstream convenience wrapper's automatic retry."""
     _confirm(hall_id, host_confirmed_hall_id, CYT)
@@ -399,6 +416,10 @@ ROUTES = {
                 "Infinite F200 PRO four populated excitation slots compared to the host inventory.",
                 "https://github.com/kaisei0316/tecan-infinite-connector/blob/30ab72f27503a47809c2f1e8c38f0131d54c7d8c/src/tecan_infinite_connector/driver.py#L251-L265",
                 "Confirm filter-based F200 PRO and match the four codes with the installed slide."),
+    TOWER: Route("serial_readback", read_tower,
+                 "Cytomat Tower Shaker on host-confirmed PSS 50122578. One parameter comparison, no motion sensing.",
+                 "https://github.com/smartlab-network/open-cytomat/blob/7b67fc4b6bb7f779a13a578c40ba4ada3b18512f/src/cytomat/shaker_controller.py#L11-L25",
+                 "Check the installed PSS ID, tower number, reply framing and displayed parameter independently."),
     CYT: Route("serial_readback", read_cytomat,
                "Cytomat 2 C-LiN PSS overview busy bits only with confirmed command set.",
                "https://github.com/smartlab-network/open-cytomat/blob/50c4a4e38ce5e79b222f1261ea48c822dc64726d/src/cytomat/serial_port.py#L185-L211",

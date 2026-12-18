@@ -15,6 +15,7 @@ from . import ufactory_identity, vantastar_status
 from . import bmg_status, palmsens_identity, preciseflex_identity
 from . import component_firmware, device_metadata, ot2_modules, ziath_identity
 from . import controller_identity, empower_status, host_monitor, sdk_inventory, station_identity
+from . import masterflex_status
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -144,6 +145,7 @@ for _models, _fn, _scope in (
         _register(_key, "export_identity", _fn,
                   f"Conditional {_scope} check. Requires a matching host export. No device access.")
 for _module in (device_metadata, component_firmware, reader_session, session_identity, tempo_identity,
+                masterflex_status,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,

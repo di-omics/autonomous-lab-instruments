@@ -49,3 +49,16 @@ Compare a single [VER reply](https://github.com/PyLabRobot/pylabrobot/blob/75708
 ## Vapourtec SF-10
 
 Check the [GV response](https://github.com/emgardner/vapourtec-sf10/blob/e35a54b888194648fcccdcd3aeeb2ea1dc4681f3/src/sf10.rs#L35-L50) against an independent revision on an existing remote session. Only the [upstream test format](https://github.com/emgardner/vapourtec-sf10/blob/e35a54b888194648fcccdcd3aeeb2ea1dc4681f3/tests/sf10.rs#L132-L139) is in scope. The upstream constructor changes mode. This route never calls it.
+
+## Cytomat Tower Shaker
+
+The host must confirm the attached tower, the exact status interface and the
+PSS software ID 50122578. The [software guide, section 2.1.1](https://github.com/smartlab-network/open-cytomat/blob/7b67fc4b6bb7f779a13a578c40ba4ada3b18512f/docs/SD_Cytomat_2_Lin__50113635A__DE.pdf)
+distinguishes that variant from the one without a tower. The
+[shaker controller](https://github.com/smartlab-network/open-cytomat/blob/7b67fc4b6bb7f779a13a578c40ba4ada3b18512f/src/cytomat/shaker_controller.py#L11-L25)
+defines the parameter read. Use only a synchronized, dedicated session. The
+[serial reference](https://github.com/smartlab-network/open-cytomat/blob/7b67fc4b6bb7f779a13a578c40ba4ada3b18512f/src/cytomat/serial_port.py#L185-L225)
+accepts a wider range of replies and can retry. Here only one tightly framed
+integer matching an independent display value qualifies. The prefix does not
+echo the tower. A parameter match does not measure rotation or identify the
+attached hardware. No fault reset, start, stop or configuration change occurs.
