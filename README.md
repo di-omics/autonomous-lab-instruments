@@ -29,6 +29,16 @@
 
 **Simulation only.** Hardware validation is pending, and every result below says what it does not show. The same pages are also on [Hugging Face](https://huggingface.co/spaces/di-omics/autonomous-lab-instruments).
 
+## OpenRSI Autolab
+
+[Open Autolab](https://di-omics.github.io/autonomous-lab-instruments/autolab/) · [Run the arm lab](https://di-omics.github.io/autonomous-lab-instruments/autolab/arm-lab.html) · [Review 324 reader handoffs](https://di-omics.github.io/autonomous-lab-instruments/autolab/arm-lab.html#benchmark) · [Hugging Face mirror](https://di-omics-autonomous-lab-instruments.static.hf.space/autolab/index.html)
+
+Compare 11 arm configurations, play seven timed moves or drive a virtual arm by hand. The tour covers six distinct transfers and repeats one. The 324 reader replays cover 18 recorded layouts and 18 conditions. Mixed playback adds no new trials.
+
+Select **End** to compare the final plate position with the controller’s decision. In 90 of the 216 holds, the simulated plate was seated. The controller can still lack enough evidence to release it. Mecka’s physical WetLabs results appear separately as a reference.
+
+The [standalone viewer](autolab/arm-lab.html) includes the recordings, model notices and a JSON download of the controller checks. Save the HTML and open it in a WebGL browser to run it offline.
+
 ## Four assay simulations
 
 [**IP-One**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=ipone) · [**β-arrestin**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=arrestin) · [**cAMP**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=camp) · [**Plasma stability**](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workflow/?workflow=plasma)

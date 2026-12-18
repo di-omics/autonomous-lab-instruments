@@ -1,6 +1,6 @@
 # Third-party code
 
-The web pages include 1 library that the author did not write. Records and facts that `instrument-twins` takes from PyLabRobot (MIT) are listed in [instrument-twins/THIRD_PARTY.md](instrument-twins/THIRD_PARTY.md).
+The web pages use three.js and third-party models. Records and facts that `instrument-twins` takes from PyLabRobot (MIT) are listed in [instrument-twins/THIRD_PARTY.md](instrument-twins/THIRD_PARTY.md).
 
 ## three.js r128
 
@@ -35,3 +35,7 @@ SOFTWARE.
 ## OpenRSI Foundation branding
 
 The [brand mark](https://openrsi.foundation/brand-mark.svg) and [favicon](https://openrsi.foundation/favicon.svg) are unchanged copies of the assets used on the OpenRSI Foundation website.
+
+## Autolab arm viewer
+
+The standalone [arm lab](autolab/arm-lab.html#notices) includes the licenses and sources for three.js r128 and the UFACTORY, Franka Robotics, PyLabRobot and I2RT geometry. The additional housings and hook gripper are illustrations. Simulation scores use separate collision geometry.

@@ -1,0 +1,2 @@
+# The offline viewer bundles compressed recordings, minified scripts and model licenses.
+autolab/arm-lab.html -text -diff linguist-generated=true

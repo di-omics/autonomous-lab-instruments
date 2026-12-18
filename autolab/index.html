@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenRSI Autolab · Di Hu</title>
+  <meta name="author" content="Di Hu">
+  <meta name="description" content="Follow a virtual plate through four assay simulations. Explore the instrument catalog, inspect Python handlers and see how a human reviews synthetic results.">
+  <meta name="theme-color" content="#f3f2ee">
+  <link rel="canonical" href="https://di-omics.github.io/autonomous-lab-instruments/autolab/index.html">
+  <meta property="og:title" content="OpenRSI Autolab">
+  <meta property="og:description" content="Follow the plate, the schedule and the code through four simulated assays.">
+  <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/preview.jpg">
+  <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/autolab/index.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+:root{--paper:#f7f7f5;--ink:#191919;--graphite:#414141;--muted:#585858;--line:#d5d5d2;--blue:#244aa9;--blue-glow:#a9bcff;--faded:#c4c4c4;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #5787ff;outline-offset:4px}
+.skip{position:fixed;top:8px;left:-100vw;padding:10px;background:white;z-index:20}.skip:focus{left:10px}
+.wrap{width:min(90%,1320px);margin:auto}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,3vw,42px)}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:24px;letter-spacing:-.055em}
+.brand-sub{font-size:10px;letter-spacing:.15em;display:block;line-height:1.1}
+.nav-cta{border:1px solid var(--line);padding:10px 18px;align-items:center}
+nav,.nav-cta,footer{font-size:14px}
+header a:hover,footer a:hover{color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:24px 0;flex-wrap:wrap}
+[hidden]{display:none!important}p{margin:0}
+@media(max-width:550px){.lab header nav{font-size:13px}.lab footer{font-size:13px}.lab footer .brand{display:none}}
+.lab{--font-base:Manrope,"Helvetica Neue",Arial,sans-serif;--edge:#383834;--faded:#b9b8b0}
+.lab header{min-height:90px}
+.lab .nav-cta{display:flex;gap:16px;align-items:center;border-radius:50px}
+.lab .nav-cta span{margin:0;font-size:18px}
+.lab .eyebrow,.lab .stats,.lab figcaption,.lab .watch span,.lab .choices span,.lab .chapter,.lab .credit{
+  font:500 11px/1.5 "SFMono-Regular",Consolas,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase
+}
+.lab .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 20px}
+.lab .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.lab h1,.lab h2,.lab h3{margin:0;font-weight:500}
+.lab h1{font-size:clamp(68px,7.6vw,116px);line-height:.97;letter-spacing:-.048em}
+.lab h2{font-size:clamp(38px,4.2vw,64px);line-height:1.09;letter-spacing:-.038em}
+.lab h3{font-size:clamp(27px,2.8vw,42px);line-height:1.16;letter-spacing:-.042em}
+.lab-intro{display:grid;grid-template-columns:39fr 58fr;gap:5%;align-items:center;padding:clamp(52px,6vw,92px) 0}
+.lab-intro .lead{max-width:43ch;font-size:clamp(16px,1.28vw,20px);line-height:1.6;color:var(--graphite);margin:25px 0 30px}
+.calls{display:flex;align-items:center;flex-wrap:wrap;gap:14px 25px;font-size:14px}
+.solid{display:inline-flex;align-items:center;justify-content:center;border-radius:32px;gap:18px;padding:13px 21px;background:var(--ink);color:var(--paper);font-weight:500;line-height:1.4}
+.solid span{font-size:19px;line-height:1}
+.text-link{display:inline-flex;gap:5px;align-items:center;font-weight:500;border-bottom:1px solid currentColor;padding:2px 0}
+.lab .solid:hover{background:var(--blue);color:white}
+.text-link:hover,.credit a:hover{color:var(--blue)}
+.lab figure{margin:0;min-width:0}
+.poster{display:block;position:relative;border-radius:16px;overflow:hidden;isolation:isolate;background:#fff}
+.poster img{display:block;width:100%;height:auto;aspect-ratio:1.64;object-fit:cover}
+.watch{position:absolute;bottom:6%;left:4%;display:flex;align-items:center;gap:12px;font-weight:500;font-size:14px;line-height:1;padding:15px 20px;background:rgba(10,10,10,.92);border-radius:60px;color:#fff}
+.watch i{width:0;height:0;border:6px solid transparent;border-left:10px solid white;border-right:none}
+.lab .watch span{color:#d8d7d0;letter-spacing:0}
+.poster:hover .watch{background:var(--blue)}
+.lab figcaption{margin-top:14px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}
+.lab .assays,.lab #library{padding:clamp(50px,5.5vw,85px) 0}
+.assays{background:var(--ink);color:var(--paper)}
+.section-intro{display:grid;grid-template-columns:1fr 41%;gap:5%;align-items:end;margin-bottom:44px}
+.section-intro>p{font-size:16px;line-height:1.65;margin:0;max-width:53ch;color:var(--muted)}
+.assays .eyebrow:before{background:var(--blue-glow)}
+.assays .eyebrow,.assays .section-intro>p,.assays article>p,.assays .scope{color:var(--faded)}
+.chooser{display:grid;grid-template-columns:32% 1fr;border-block:1px solid var(--edge)}
+.choices{border-right:1px solid var(--edge);display:grid;grid-template-rows:repeat(4,1fr)}
+.choices a{display:flex;gap:20px;align-items:center;padding:21px 18px 21px 6px;font-size:clamp(17px,1.6vw,24px);font-weight:500;letter-spacing:-.025em;color:#b9b8b0}
+.choices a+a{border-top:1px solid var(--edge)}
+.choices a[aria-selected=true],.choices a:hover{color:white;background:linear-gradient(90deg,#101117,#1d2135)}
+.choices a[aria-selected=true]:after{content:"→";margin-left:auto;color:var(--blue-glow)}
+.choices span{color:#98968d}
+.choices [aria-selected=true] span{color:#96abff}
+.stories{align-self:center}
+.stories article{padding:34px 0 34px clamp(32px,6vw,92px)}
+.assays article .stats{color:#96abff;margin:0 0 14px}
+.assays h3{max-width:28ch}
+.assays article h3+p{max-width:63ch;line-height:1.65;margin:15px 0 23px}
+.assays .solid{background:var(--paper);color:var(--ink)}
+.assays .text-link:hover,.assays .chapter:hover{color:#a5b7ff}
+.assays .chapter{font-size:12px;color:var(--faded)}
+.assays .chapter:before{content:"▷";margin-right:7px}
+.assays .scope{margin:22px 0 0;max-width:97ch;font-size:14px;line-height:1.7}
+.inventory{border-top:1px solid var(--ink)}
+.inventory a{display:grid;grid-template-columns:36% minmax(0,1fr) 40px;gap:4%;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.inventory a:hover,.inventory a:hover:after{color:var(--blue)}
+.inventory a:after{content:"↗";font-size:26px;justify-self:end}
+.inventory h3{font-size:clamp(23px,2.1vw,34px)}
+.inventory p{margin:0;color:var(--muted)}
+.lab .credit{margin:26px 0 0;line-height:2.1;color:var(--muted)}
+.credit a{border-bottom:1px solid #a09c91}
+#cinema{padding:0;border:0;color:white;background:#131311;width:min(94vw,64vh,630px);border-radius:14px;max-height:96vh}
+#cinema::backdrop{background:rgba(0,0,0,.8)}
+.film-head{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;font-size:14px}
+.film-head button{font:inherit;cursor:pointer;color:white;background:none;border:1px solid #555;border-radius:30px;padding:7px 13px}
+#film{display:block;width:100%;aspect-ratio:4/5;background:#000}
+#retry{margin:12px 16px}
+#retry a{text-decoration:underline}
+body:has(#cinema[open]){overflow:hidden}
+@media(max-width:1020px){
+ .lab-intro{grid-template-columns:42fr 56fr;gap:3%}
+ .lab .calls{font-size:13px;gap:16px}
+ .lab figcaption{font-size:9px}
+ .lab .solid{padding:13px 16px;gap:10px}
+ .lab .section-intro{grid-template-columns:1fr 47%}
+}
+@media(max-width:800px){
+ .lab header{min-height:70px;padding:17px 0;display:flex;gap:10px;flex-wrap:wrap}
+ .lab header nav{order:3;display:flex;width:100%;justify-content:flex-start;gap:22px;padding-top:7px}
+ .lab header .brand{font-size:22px}
+ .lab header .nav-cta{padding:10px 15px;font-size:13px;min-height:38px}
+ .lab-intro,.lab .section-intro,.chooser{display:block}
+ .lab-intro{padding:38px 0}
+ .lab h1{font-size:clamp(37px,10.3vw,68px)}
+ .lab h1 br{display:none}
+ .lab h1 br+span:before{content:" "}
+ .lab-intro .lead{margin:18px 0 22px;max-width:54ch}
+ .lab figure{margin-top:30px}
+ .lab .eyebrow{margin-bottom:14px}
+ .lab .section-intro{margin-bottom:25px}
+ .lab .section-intro>p{margin-top:15px}
+ .choices{border:0;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:1px;background:var(--edge);border-bottom:1px solid var(--edge)}
+ .choices a,.choices a+a{background:var(--ink);padding:14px 8px;gap:9px;font-size:16px;border:0}
+ .choices a[aria-selected=true]{background:#1c223d}
+ .choices a[aria-selected=true]:after{content:""}
+ .stories article{padding:28px 0}
+ .inventory a{grid-template-columns:1fr auto;gap:9px 14px;padding:21px 0}
+ .inventory a:after{grid-row:1;grid-column:2;font-size:21px}
+ .inventory p{grid-column:1/-1;font-size:15px}
+ .watch{font-size:12px;gap:9px;padding:12px 16px}
+ .watch i{border-width:5px 0 5px 8px}
+ .lab .credit,.lab .watch span{font-size:10px}
+}
+@media(max-width:400px){
+ .choices a,.choices a+a{font-size:14px;gap:7px}
+ .lab figcaption{letter-spacing:0}
+ .lab .calls{gap:12px}
+}
+</style>
+
+
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="../index.html" aria-label="Instrument Hall home"><span>OpenRSI<span class="brand-sub">AUTOLAB</span></span></a>
+  <nav aria-label="Autolab"><a href="../index.html#hall">Instrument hall</a><a href="#assays">Assays</a><a href="#library">Instruments</a></nav>
+  <a class="nav-cta" rel="noopener noreferrer" target="_blank" href="https://github.com/di-omics/autonomous-lab-instruments">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+  <section class="wrap lab-intro" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">Simulation &nbsp; / &nbsp; By Di Hu</p>
+      <h1 id="title">OpenRSI<br><span>Autolab</span></h1>
+      <p class="lead">Follow a plate through a virtual lab. See how an agent schedules instruments, checks their replies and flags results for a scientist to review.</p>
+      <div class="calls">
+        <a class="solid" href="#assays">Choose an assay <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="arm-lab.html">Open the arm lab <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure>
+      <a class="poster" data-start="0" href="../functional-units/assay-tour.mp4" aria-label="Watch the four-assay film, 45 seconds">
+        <img src="../functional-units/preview.jpg" width="1200" height="627" alt="A simulated lab with a rail arm between its instrument stations">
+        <span class="watch"><i aria-hidden="true"></i> Watch the demo <span>00:45</span></span>
+      </a>
+      <figcaption>Four assays in simulation <span>OpenRSI Autolab</span></figcaption>
+    </figure>
+  </section>
+  <section id="assays" class="assays">
+    <div class="wrap">
+      <div class="section-intro">
+        <div><p class="eyebrow">01 &nbsp; / &nbsp; Interactive demos</p><h2>Follow a plate</h2></div>
+        <p>Choose a workflow to explore its schedule, plate map and Python code. Each demo starts with a single virtual plate.</p>
+      </div>
+      <div class="chooser">
+        <div class="choices" aria-label="Assay simulations">
+          <a href="#ipone"><span>01</span>IP-One</a>
+          <a href="#arrestin"><span>02</span>β-arrestin</a>
+          <a href="#camp"><span>03</span>cAMP</a>
+          <a href="#plasma"><span>04</span>Plasma stability</a>
+        </div>
+        <div class="stories">
+          <article id="ipone">
+            <p class="stats">17 steps &nbsp; / &nbsp; 6 handoffs</p>
+            <h3>Which curves belong on the shortlist?</h3>
+            <p>Compare a ranked curve with a flat trace. The review rule holds the flat trace for a scientist and proposes a replay when a fit falls outside the simulated range.</p>
+            <div class="calls">
+              <a class="solid" href="../functional-units/workflow/index.html?workflow=ipone">Open IP-One <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../functional-units/workflow/index.html?workflow=ipone&amp;view=code&amp;step=qc">Review code ↗</a>
+              <a class="chapter" data-start="0" href="../functional-units/assay-tour.mp4#t=0">Film · 00:00</a>
+            </div>
+          </article>
+          <article id="arrestin">
+            <p class="stats">15 steps &nbsp; / &nbsp; 6 handoffs</p>
+            <h3>Did the reader return a new frame?</h3>
+            <p>Follow the trace IDs from the plate to the light signal. Look for two identical frames and see how the agent distinguishes them from a trace that never changes.</p>
+            <div class="calls">
+              <a class="solid" href="../functional-units/workflow/index.html?workflow=arrestin">Open β-arrestin <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../functional-units/workflow/index.html?workflow=arrestin&amp;view=code&amp;step=light">Reader code ↗</a>
+              <a class="chapter" data-start="16" href="../functional-units/assay-tour.mp4#t=16">Film · 00:16</a>
+            </div>
+          </article>
+          <article id="camp">
+            <p class="stats">12 steps &nbsp; / &nbsp; 4 handoffs</p>
+            <h3>Where did this ratio come from?</h3>
+            <p>Choose well A13 on the 384-well map and open its simulated result. You can trace a single point on the chart back to the two signals behind it.</p>
+            <div class="calls">
+              <a class="solid" href="../functional-units/workflow/index.html?workflow=camp">Open cAMP <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../functional-units/workflow/index.html?workflow=camp&amp;view=code&amp;step=ratio">Ratio code ↗</a>
+              <a class="chapter" data-start="23.75" href="../functional-units/assay-tour.mp4#t=23.75">Film · 00:24</a>
+            </div>
+          </article>
+          <article id="plasma">
+            <p class="stats">5 steps &nbsp; / &nbsp; 1 handoff</p>
+            <h3>Who holds the plate while LC-MS is busy?</h3>
+            <p>Switch to the two-station view with Hamilton STAR and LC-MS. Choose the busy scenario and follow the virtual plate until the receiving station is available.</p>
+            <div class="calls">
+              <a class="solid" href="../functional-units/workflow/index.html?workflow=plasma">Open plasma stability <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../functional-units/workflow/index.html?workflow=plasma&amp;view=code&amp;step=move6">Handoff code ↗</a>
+              <a class="chapter" data-start="31.75" href="../functional-units/assay-tour.mp4#t=31.75">Film · 00:32</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="scope">The agent follows programmed rules. A person approves each proposed replay. All signals, timing and volumes are synthetic. No physical instruments are connected.</p>
+    </div>
+  </section>
+  <section id="library" class="wrap">
+    <div class="section-intro">
+      <div><p class="eyebrow">02 &nbsp; / &nbsp; Open resources</p><h2>Inside the lab</h2></div>
+      <p>Explore individual instruments, the interfaces behind them and the workcells that bring them together.</p>
+    </div>
+    <div class="inventory">
+      <a href="arm-lab.html#benchmark"><h3>Arm benchmark</h3><p>Compare transfer times and review 324 simulated handoffs. See where the plate landed and why the controller stopped.</p></a>
+      <a href="../index.html#hall"><h3>Instrument hall</h3><p>Browse 775 catalog entries across 17 aisles and check the sources for each one.</p></a>
+      <a href="../twins/index.html"><h3>Digital twins</h3><p>Explore the 52 shared simulation classes that represent the instruments.</p></a>
+      <a href="../drivers/index.html"><h3>Driver coverage</h3><p>See which entries have device-facing code, data readers or only a shared importer.</p></a>
+      <a href="../functional-units/index.html"><h3>Workcells</h3><p>Visit five virtual workcells and follow plate handoffs between instruments.</p></a>
+      <a rel="noopener noreferrer" target="_blank" href="https://github.com/di-omics/autonomous-lab-instruments/tree/20851ecab9264fb65fa602bdae3ee334bb8ed4a1/functional-units"><h3>Code and tests</h3><p>Read the Python, review the assumptions and reproduce the software checks for this release.</p></a>
+    </div>
+    <p class="credit">Built by <a rel="noopener noreferrer" target="_blank" href="https://github.com/di-omics">Di Hu</a> · <a rel="noopener noreferrer" target="_blank" href="https://github.com/di-omics/autonomous-lab-instruments/commit/20851ecab9264fb65fa602bdae3ee334bb8ed4a1">Instrument release 20851ec</a> · <a rel="noopener noreferrer" target="_blank" href="https://huggingface.co/spaces/di-omics/autonomous-lab-instruments">Hugging Face ↗</a></p>
+  </section>
+</main>
+<footer class="wrap"><a href="#main" class="brand"><span>Autolab</span></a><a href="../index.html#hall">Instrument hall ↗</a><span>Project by <a rel="noopener noreferrer" target="_blank" href="https://github.com/di-omics">Di Hu</a></span></footer>
+<dialog aria-label="Four assay simulations" id="cinema">
+  <div class="film-head"><span>OpenRSI Autolab</span><form method="dialog"><button autofocus>Close ✕</button></form></div>
+  <video id="film" playsinline controls preload="none" aria-label="Four simulated assays with on-screen captions"></video>
+  <p id="retry" hidden>Video unavailable here. <a href="../functional-units/assay-tour.mp4">Open the film directly ↗</a></p>
+</dialog>
+<script>
+'use strict'
+// With JavaScript disabled the jump links and all four articles remain available.
+const list=document.querySelector('.choices')
+const tabs=[...list.querySelectorAll('a')]
+const panels=tabs.map(tab=>document.querySelector(tab.hash))
+list.setAttribute('role','tablist')
+function show(index,focus=false){
+  tabs.forEach((tab,i)=>{
+    const active=i===index
+    tab.setAttribute('aria-selected',String(active))
+    tab.tabIndex=active?0:-1
+    panels[i].hidden=!active
+  })
+  if(focus) tabs[index].focus({preventScroll:true})
+}
+function setAssay(index){
+  show(index,true)
+  if(location.protocol!=='file:') history.replaceState(null,'',tabs[index].hash)
+}
+tabs.forEach((tab,i)=>{
+  tab.setAttribute('role','tab')
+  tab.id='select-'+panels[i].id
+  tab.setAttribute('aria-controls',panels[i].id)
+  panels[i].setAttribute('role','tabpanel')
+  panels[i].setAttribute('aria-labelledby',tab.id)
+  tab.addEventListener('click',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey) return
+    e.preventDefault()
+    setAssay(i)
+  })
+  tab.addEventListener('keydown',e=>{
+    const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]
+    const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:step?(i+step+tabs.length)%tabs.length:null
+    if(next===null) return
+    e.preventDefault()
+    setAssay(next)
+  })
+})
+function orient(){list.setAttribute('aria-orientation',matchMedia('(max-width:800px)').matches?'horizontal':'vertical')}
+orient()
+window.addEventListener('resize',orient)
+function fromURL(){
+  const index=tabs.findIndex(tab=>tab.hash===location.hash)
+  if(index>=0) show(index)
+}
+show(0)
+fromURL()
+window.addEventListener('hashchange',fromURL)
+
+// The release film is fetched only when requested. Keep direct links as a fallback.
+const cinema=document.getElementById('cinema')
+const film=document.getElementById('film')
+const retry=document.getElementById('retry')
+const links=document.querySelectorAll('[data-start]')
+if(typeof cinema.showModal==='function' && film.canPlayType('video/mp4')){
+  for(const link of links) link.addEventListener('click',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey) return
+    e.preventDefault()
+    retry.hidden=true
+    cinema.showModal()
+    if(!film.hasAttribute('src')||film.error) film.src=links[0].href
+    film.currentTime=Number(link.dataset.start)
+    film.play().catch(error=>{if(cinema.open&&error.name!=='AbortError') retry.hidden=false})
+  })
+  film.addEventListener('error',()=>{retry.hidden=false})
+  cinema.addEventListener('close',()=>film.pause())
+  cinema.addEventListener('click',e=>{if(e.target===cinema) cinema.close()})
+}
+
+</script>
+</body>
+</html>
