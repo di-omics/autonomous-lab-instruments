@@ -16,8 +16,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 226, "serial_readback": 38, "tcp_readback": 11,
-                          "export_identity": 85, "captured_result": 4})
+                         {"sdk_readback": 226, "serial_readback": 39, "tcp_readback": 11,
+                          "export_identity": 90, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
         gen5_access = {
@@ -44,7 +44,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
-                    if key in ("promega-glomax-discover", "liconic-licotel-lpx", "zeiss-lattice-lightsheet-7",
+                    if key in ("mettler-toledo-quantos", "promega-glomax-discover", "liconic-licotel-lpx", "zeiss-lattice-lightsheet-7",
                                 "bio-rad-s1000"):
                         expected = "interface_unverified"
                     if key in ("analytik-jena-cybio-felix", "hamilton-clean-air-protection-cap-fan-hood",
@@ -95,7 +95,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import cfx_status
         from drivers.readbacks import trobot_monitor
         from drivers.readbacks import selekt_monitor
-        from drivers.readbacks import lpx_monitor, archive_identity, autosuite_files
+        from drivers.readbacks import lpx_monitor, archive_identity, autosuite_files, metadata_records
         from drivers.readbacks import centrifuge_version
         from drivers.readbacks import vicell_identity
         from drivers.readbacks import qiacuity_status
@@ -103,6 +103,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import octet_version
         from drivers.readbacks import cytomat_diagnostics
         from drivers.readbacks import serial_panels
+        from drivers.readbacks import quantos_panel
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -119,7 +120,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        cfx_status,
                        trobot_monitor,
                        selekt_monitor,
-                       lpx_monitor, archive_identity, autosuite_files,
+                       lpx_monitor, archive_identity, autosuite_files, metadata_records,
                        centrifuge_version,
                        vicell_identity,
                        qiacuity_status,
@@ -127,12 +128,13 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        octet_version,
                        cytomat_diagnostics,
                        serial_panels,
+                       quantos_panel,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):
                     binding = registry.readback(key)
                     desc = registry.describe(key)
-                    archive = module in (archive_identity, autosuite_files)
+                    archive = module in (archive_identity, autosuite_files, metadata_records)
                     self.assertEqual(desc["coverage"], "data_only" if archive else "device_facing")
                     if archive:
                         self.assertEqual(binding.kind, "captured_result" if module is autosuite_files

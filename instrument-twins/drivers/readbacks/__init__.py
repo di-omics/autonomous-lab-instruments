@@ -29,7 +29,7 @@ from . import cfx_status
 from . import trobot_monitor
 from . import selekt_monitor
 from . import lpx_monitor
-from . import archive_identity, autosuite_files
+from . import archive_identity, autosuite_files, metadata_records
 from . import centrifuge_version
 from . import vicell_identity
 from . import qiacuity_status
@@ -37,6 +37,7 @@ from . import zen_focus
 from . import octet_version
 from . import cytomat_diagnostics
 from . import serial_panels
+from . import quantos_panel
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -183,7 +184,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 trobot_monitor,
                 selekt_monitor,
                 lpx_monitor,
-                archive_identity, autosuite_files,
+                archive_identity, autosuite_files, metadata_records,
                 centrifuge_version,
                 vicell_identity,
                 qiacuity_status,
@@ -191,6 +192,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 octet_version,
                 cytomat_diagnostics,
                 serial_panels,
+                quantos_panel,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,

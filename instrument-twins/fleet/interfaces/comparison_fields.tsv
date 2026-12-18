@@ -182,6 +182,7 @@ metrohm-899-coulometer	state	category	label	observation.state	reported
 metrohm-930-compact-ic-flex	sdk_version	category	revision	sdk_version	sdk
 mettler-toledo-industrial-weighing-terminals-and-scales-with-mt-sics	serial_match	category	match	serial_match	host_reference
 mettler-toledo-laboratory-balances-with-mt-sics-excellence-xpr-xsr-and	serial_match	category	match	observation	reported
+mettler-toledo-quantos	panel_reference_match	category	match	panel_reference_match	host_reference
 mettler-toledo-wx-and-wm-series-weigh-modules-mt-sics	serial_match	category	match	observation	reported
 mettler-toledo-wxs205sdu-15	serial_match	category	match	observation	reported
 micro-manager-project-pycro-manager	token_match	category	match	token_match	host_reference

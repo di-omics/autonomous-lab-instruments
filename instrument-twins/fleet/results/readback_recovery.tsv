@@ -93,7 +93,7 @@ micronic-rd235	91	observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	92	data_only	none	0	held_file_only	0	1
 10x-genomics-chromium-x		observation_only	none	0	held_no_reader	0	0
 10x-genomics-visium-cytassist		observation_only	none	0	held_no_reader	0	0
-10x-genomics-xenium-analyzer		observation_only	none	0	held_no_reader	0	0
+10x-genomics-xenium-analyzer		data_only	none	0	held_file_only	0	0
 3dhistech-pannoramic-250-flash-iii		observation_only	none	0	held_no_reader	0	0
 abberior-stedycon		observation_only	none	0	held_no_reader	0	0
 advanced-instruments-vips-pro		observation_only	none	0	held_no_reader	0	0
@@ -303,7 +303,7 @@ cytiva-biacore-1s		data_only	none	0	held_file_only	0	0
 cytiva-biacore-8k		data_only	none	0	held_file_only	0	0
 cytiva-biacore-8s		data_only	none	0	held_file_only	0	0
 cytiva-biacore-8s-plus		data_only	none	0	held_file_only	0	0
-cytiva-biacore-t200		observation_only	none	0	held_no_reader	0	0
+cytiva-biacore-t200		data_only	none	0	held_file_only	0	0
 cytiva-biacore-x100		observation_only	none	0	held_no_reader	0	0
 cytiva-in-cell-analyzer-6500hs		observation_only	none	0	held_no_reader	0	1
 deepcell-rem-i		observation_only	none	0	held_no_reader	0	0
@@ -480,7 +480,7 @@ metrohm-omnis-titrator		observation_only	none	0	held_no_reader	0	0
 mettler-toledo-excellence-t7		observation_only	none	0	held_no_reader	0	0
 mettler-toledo-industrial-weighing-terminals-and-scales-with-mt-sics		device_facing	supplemental	5	repeat_confirmed	0	0
 mettler-toledo-laboratory-balances-with-mt-sics-excellence-xpr-xsr-and		device_facing	catalog	5	repeat_confirmed	0	0
-mettler-toledo-quantos		observation_only	none	0	held_no_reader	0	0
+mettler-toledo-quantos		device_facing	supplemental	5	repeat_confirmed	0	0
 mettler-toledo-wx-and-wm-series-weigh-modules-mt-sics		device_facing	catalog	5	repeat_confirmed	0	0
 mettler-toledo-wxs205sdu-15		device_facing	catalog	5	repeat_confirmed	0	0
 mgi-tech-dnbseq-g400		observation_only	none	0	held_no_reader	0	0
@@ -578,8 +578,8 @@ revvity-cellometer-ascend		observation_only	none	0	held_no_reader	0	0
 revvity-cellometer-auto-2000		observation_only	none	0	held_no_reader	0	0
 revvity-cellometer-k2		data_only	none	0	held_file_only	0	0
 revvity-chemagic-360		observation_only	none	0	held_no_reader	0	0
-revvity-ensight		observation_only	none	0	held_no_reader	0	1
-revvity-envision-2105		observation_only	none	0	held_no_reader	0	0
+revvity-ensight		data_only	none	0	held_file_only	0	1
+revvity-envision-2105		data_only	none	0	held_file_only	0	0
 revvity-envision-nexus		observation_only	none	0	held_no_reader	0	1
 revvity-flexdrop-plus		observation_only	none	0	held_no_reader	0	0
 revvity-ivis-lumina-iii		observation_only	none	0	held_no_reader	0	0
@@ -738,7 +738,7 @@ thermo-fisher-scientific-sorvall-legend-micro-21r		observation_only	none	0	held_
 thermo-fisher-scientific-sorvall-lynx-4000		observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-trace-1610		device_facing	supplemental	5	repeat_confirmed	1	0
 thermo-fisher-scientific-varioskan-alf		observation_only	none	0	held_no_reader	0	0
-thermo-fisher-scientific-varioskan-lux		observation_only	none	0	held_no_reader	0	1
+thermo-fisher-scientific-varioskan-lux		data_only	none	0	held_file_only	0	1
 thrive-bioscience-cellassist-50		observation_only	none	0	held_no_reader	0	0
 tse-systems-phenomaster-ng		observation_only	none	0	held_no_reader	0	0
 ufactory-lite-6		device_facing	supplemental	5	repeat_confirmed	0	0

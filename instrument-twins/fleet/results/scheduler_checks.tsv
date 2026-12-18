@@ -70,7 +70,7 @@ qinstruments-bioshake-3000-t-elm	device_facing	QInstruments.BioShake	https://www
 qinstruments-bioshake-5000-elm	device_facing	QInstruments.BioShake	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 qinstruments-bioshake-d30-t-elm	device_facing	QInstruments.BioShake	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 revvity-cellaca-mx	data_only	Nexcelom.Cellaca	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=12	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-revvity-ensight	observation_only	PerkinElmer.RCI	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=13	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+revvity-ensight	data_only	PerkinElmer.RCI	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=13	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 revvity-envision-nexus	observation_only	PerkinElmer.RCI	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=13	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 revvity-labchip-gxii-touch	observation_only	PerkinElmer.LabchipGxTouch	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=12	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 revvity-opera-phenix-plus	observation_only	PerkinElmer.RCI	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=13	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
@@ -101,6 +101,6 @@ thermo-fisher-scientific-kingfisher-apex	observation_only	Thermo.KingfisherApex	
 thermo-fisher-scientific-kingfisher-flex	device_facing	Thermo.KingFisherFlex	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-kingfisher-presto	device_facing	Thermo.KingfisherPresto	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 thermo-fisher-scientific-quantstudio-6-flex	data_only	LifeTechnologies.ViiA7.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-thermo-fisher-scientific-varioskan-lux	observation_only	Thermo.VarioSkan.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+thermo-fisher-scientific-varioskan-lux	data_only	Thermo.VarioSkan.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 unchained-labs-big-tuna	observation_only	unchainedlabs.bigtuna	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=17	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 ziath-datapaq-express-dp5-express	device_facing	Ziath.DataPaq5	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=18	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
