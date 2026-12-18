@@ -14,6 +14,7 @@ from tests import test_session_identity as host, test_station_identity as statio
 from tests import test_cds_session as system
 from tests import test_bmg_remote as bmg
 from tests import test_sila_identity as soap
+from tests import test_octet_version as octet
 from tests import test_cfx_status as cfx, test_centrifuge_version as centrifuge
 from tests import test_trobot_monitor as tr
 from tests import test_sila_service as sila
@@ -59,6 +60,8 @@ def cases():
     for k in bmg.MODELS:
         out[k] = Change("software", "software_version+type_library_version", ("1.07", "1.0"), ("1.08", "1.0"))
     out[tr.tr.MODEL] = Change("software", "software_version+api_version", tr.OLD, tr.NEW)
+    for k in octet.MODELS:
+        out[k] = Change("software", "software_version+api_version", octet.ORIGINAL, octet.CANDIDATE)
     for k in cfx.MODELS:
         out[k] = Change("component", "software_version+firmware", (cfx.SOFTWARE, "1.01|2.02|3.03|4.04"),
                         (cfx.SOFTWARE, "1.01|2.02|3.03|4.05"))
@@ -106,6 +109,8 @@ def cases():
 
 
 def _bridge(key, version, expected, fault):
+    if key in octet.MODELS:
+        return octet.fixture(key, fault=fault, observed=version, pinned=expected)
     if key == centrifuge.KEY:
         return centrifuge.fixture(key, fault=fault, observed=version, pinned=expected)
     if key in cds.MODELS:

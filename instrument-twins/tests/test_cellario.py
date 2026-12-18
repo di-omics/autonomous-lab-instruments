@@ -39,8 +39,12 @@ class Scheduler(unittest.TestCase):
         with self.assertRaises(LookupError):
             self.registry.readback(KEY)
         key = "sartorius-octet-rh96"
-        self.assertEqual(self.registry.describe(key)["coverage"], "data_only")
-        self.assertEqual(self.registry.readback(key).kind, "export_identity")
+        self.assertEqual(self.registry.describe(key)["coverage"], "device_facing")
+        self.assertEqual(self.registry.readback(key).kind, "tcp_readback")
+        self.assertEqual(self.registry.export(key).kind, "export_identity")
+        other = "beckman-coulter-life-sciences-echo-550"
+        self.assertEqual(self.registry.describe(other)["coverage"], "data_only")
+        self.assertEqual(self.registry.readback(other).kind, "export_identity")
         self.assertEqual(self.registry.scheduler(key).driver_name, "ForteBio.Octet")
         self.assertEqual(self.registry.scheduler("agilent-el405").driver_name, "BioTek.LHC")
 

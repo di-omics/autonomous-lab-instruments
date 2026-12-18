@@ -421,7 +421,7 @@
   "label": "SYNTHETIC",
   "schema": "inventory-adapter-checks/1",
   "sha256": {
-    "drivers/readbacks/__init__.py": "e091eb646183a10e4cf4a8ae8d8df131ad8b1bfbe514e8b655c5f4543bdb653b",
+    "drivers/readbacks/__init__.py": "8504530d86bca4c5978ffb1114d379b438e85c8f415788815c17026efba639bc",
     "drivers/readbacks/_identifiers.py": "c3127cf49d2cb1e6ec4c59a7ac5b43f3593efff0041cb69716343bb7af555f6c",
     "drivers/readbacks/extra_identity.py": "7258a5d12eebb1bfb843728729f21b4f98250cffa5399c8d5c57033942a77c34",
     "drivers/readbacks/fleet_identity.py": "c8fc454a49ac171b7e311134d3d46acd42158dbda52db5324105f947cdc843a5",

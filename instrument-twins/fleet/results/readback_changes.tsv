@@ -73,6 +73,8 @@ revvity-celigo	component	firmware	version_changed	virtual_profile_updated	7
 roche-lightcycler-480-ii	session_cache	firmware	reader_rejected	virtual_profile_updated	7
 sartorius-ambr-15-cell-culture	server	server_build	reader_rejected	virtual_profile_updated	7
 sartorius-ambr-250-high-throughput	server	server_build	reader_rejected	virtual_profile_updated	7
+sartorius-octet-rh16	software	software_version+api_version	reader_rejected	virtual_profile_updated	7
+sartorius-octet-rh96	software	software_version+api_version	reader_rejected	virtual_profile_updated	7
 shimadzu-lc-2070	api	api_version	reader_rejected	virtual_profile_updated	7
 shimadzu-lc-2070c	api	api_version	reader_rejected	virtual_profile_updated	7
 shimadzu-lc-2070c-3d	api	api_version	reader_rejected	virtual_profile_updated	7

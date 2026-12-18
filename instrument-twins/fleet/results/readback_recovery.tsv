@@ -74,8 +74,8 @@ liconic-biolix-stc	72	observation_only	none	0	held_no_reader	0	0
 liconic-biolix-stt	73	observation_only	none	0	held_no_reader	0	0
 liconic-stx88	74	device_facing	supplemental	5	repeat_confirmed	0	0
 sartorius-ambr-250-high-throughput	75	device_facing	supplemental	5	repeat_confirmed	1	0
-sartorius-octet-rh16	76	data_only	none	0	held_file_only	0	0
-sartorius-octet-rh96	77	data_only	none	0	held_file_only	0	1
+sartorius-octet-rh16	76	device_facing	supplemental	5	repeat_confirmed	1	0
+sartorius-octet-rh96	77	device_facing	supplemental	5	repeat_confirmed	1	1
 sciex-echo-ms-system	78	observation_only	none	0	held_no_reader	0	1
 sciex-triple-quad-6500	79	data_only	none	0	held_file_only	0	1
 sciex-triple-quad-7500	80	data_only	none	0	held_file_only	0	0

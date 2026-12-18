@@ -34,6 +34,7 @@ from . import centrifuge_version
 from . import vicell_identity
 from . import qiacuity_status
 from . import zen_focus
+from . import octet_version
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -185,6 +186,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 vicell_identity,
                 qiacuity_status,
                 zen_focus,
+                octet_version,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,

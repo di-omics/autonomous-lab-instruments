@@ -76,7 +76,7 @@ revvity-labchip-gxii-touch	observation_only	PerkinElmer.LabchipGxTouch	https://w
 revvity-opera-phenix-plus	observation_only	PerkinElmer.RCI	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=13	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 revvity-operetta-cls	observation_only	PerkinElmer.Operetta	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=13	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 sartorius-ique-3	data_only	Sartorius.iQue	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-sartorius-octet-rh96	data_only	ForteBio.Octet	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=6	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+sartorius-octet-rh96	device_facing	ForteBio.Octet	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=6	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 sciex-triple-quad-6500	data_only	BeckmanCoulter.EchoMS	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=2	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 scinomix-sci-print-vx2	observation_only	Scinomix.SciPrintVX2	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 spt-labtech-biomicrolab-xl20	observation_only	SPTLabtech.BioMicroLabXL	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=15	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
