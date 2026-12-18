@@ -59,6 +59,14 @@ jobs:
             python -m pip install --only-binary=:all: "xarm-python-sdk==$v"
             timeout 45s python -B -m robotics.tests.sdk_checks xarm
           done
+      - name: YAM and xArm 7 moving the same free plate
+        env:
+          MENAGERIE: c78175e250ba36b0c131b8886bdce64eb77bb22a
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 \
+            "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/$MENAGERIE/ufactory_xarm7/xarm7.xml" \
+            --output "$RUNNER_TEMP/xarm7.xml"
+          PYTHONPATH="$RUNNER_TEMP/i2rt" python -B -m robotics.tests.relay "$RUNNER_TEMP/xarm7.xml"
       - name: Robotiq SDK simulated grips
         env:
           GRIP: 8e0edd391dec555b1902d925b002f6053a0680bc

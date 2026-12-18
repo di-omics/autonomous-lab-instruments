@@ -8,6 +8,7 @@ import asyncio
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from dataclasses import replace
 from importlib.metadata import version
 from types import SimpleNamespace as Obj
@@ -51,19 +52,23 @@ def workflow(test, port):
         test.assertEqual(transfer.custody, job.target)
 
 
-class I2RT(unittest.TestCase):
-    def setUp(self):
-        # The pinned factory writes temporary merged XML to a hardcoded /tmp.
-        # Give this test an isolated directory and release it after closing all models.
-        scratch = tempfile.TemporaryDirectory()
-        self.addCleanup(scratch.cleanup)
+@contextmanager
+def local_yam_models():
+    # Isolate the factory's temporary merged XML. Its default path is hardcoded.
+    with tempfile.TemporaryDirectory() as scratch:
 
         def merged(**kwargs):
-            return tempfile.NamedTemporaryFile(**{**kwargs, "dir": scratch.name})
+            return tempfile.NamedTemporaryFile(**{**kwargs, "dir": scratch})
 
-        xml = patch("i2rt.robots.utils.tempfile", Obj(NamedTemporaryFile=merged))
-        xml.start()
-        self.addCleanup(xml.stop)
+        with patch("i2rt.robots.utils.tempfile", Obj(NamedTemporaryFile=merged)):
+            yield
+
+
+class I2RT(unittest.TestCase):
+    def setUp(self):
+        context = local_yam_models()
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
 
     def test_yam_variants_and_tools(self):
         from i2rt.robots.get_robot import get_yam_robot
@@ -190,44 +195,48 @@ class _Controller:
         return [0]
 
 
+def xarm_fixture(n):
+    from xarm.wrapper import XArmAPI
+
+    from .test_ports import XBus
+
+    api = XArmAPI(do_not_open=True, baud_checkset=False)
+    if api.connected:
+        raise RuntimeError("expected offline SDK")
+    x = api.arm
+    x._stream = Obj(connected=True)
+    x._version = "v2.6.107"
+    x._is_sync = True
+    x._arm_axis = x._arm_type = n
+    x._major_version_number, x._minor_version_number, x._revision_version_number = (
+        2,
+        6,
+        107,
+    )
+    x.arm_cmd = _Controller()
+    x.wait_move = Mock(return_value=0)
+    x._sync = Mock()
+    x._bio_gripper_version, x._bio_gripper_mode = 2, 1
+    # Peripheral calls go through XArmAPI, with doubles below the wrapper.
+    tools = XBus(n)
+    x.get_bio_gripper_status = tools.get_bio_gripper_status
+    x.get_bio_gripper_g2_position = tools.get_bio_gripper_g2_position
+    x.set_bio_gripper_g2_position = tools.set_bio_gripper_g2_position
+    x.get_linear_motor_registers = tools.get_linear_motor_registers
+    x.set_linear_motor_pos = tools.set_linear_motor_pos
+    p, start = fixture(f"xarm{n}", with_track=True)
+    p = replace(
+        p, identity=replace(p.identity, sdk="xarm-python-sdk@" + version("xarm-python-sdk"))
+    )
+    return p, start, api, tools
+
+
 class UFactory(unittest.TestCase):
     def test_sdk(self):
-        from xarm.wrapper import XArmAPI
-
-        from .test_ports import XBus
-
         for n in (5, 6, 7):
             with self.subTest(n=n):
-                api = XArmAPI(do_not_open=True, baud_checkset=False)
-                self.assertFalse(api.connected)
+                p, start, api, tools = xarm_fixture(n)
                 x = api.arm
-                x._stream = Obj(connected=True)
-                x._version = "v2.6.107"
-                x._is_sync = True
-                x._arm_axis = x._arm_type = n
-                x._major_version_number, x._minor_version_number, x._revision_version_number = (
-                    2,
-                    6,
-                    107,
-                )
-                x.arm_cmd = _Controller()
-                x.wait_move = Mock(return_value=0)
-                x._sync = Mock()
-                x._bio_gripper_version, x._bio_gripper_mode = 2, 1
-                # Peripheral calls go through XArmAPI, with doubles below the wrapper.
-                tools = XBus(n)
-                x.get_bio_gripper_status = tools.get_bio_gripper_status
-                x.get_bio_gripper_g2_position = tools.get_bio_gripper_g2_position
-                x.set_bio_gripper_g2_position = tools.set_bio_gripper_g2_position
-                x.get_linear_motor_registers = tools.get_linear_motor_registers
-                x.set_linear_motor_pos = tools.set_linear_motor_pos
-                p, start = fixture(f"xarm{n}", with_track=True)
-                p = replace(
-                    p,
-                    identity=replace(
-                        p.identity, sdk="xarm-python-sdk@" + version("xarm-python-sdk")
-                    ),
-                )
                 port = XArm(p, api)
                 goal = replace(start, q=(0.02, *start.q[1:]))
                 self.assertEqual(exercise(port, goal), goal)

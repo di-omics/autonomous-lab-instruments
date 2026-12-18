@@ -107,6 +107,25 @@ Run `python3 -B -m robotics.tests.camera` with NumPy to check the image path. A 
 
 The 2F-140 is a hypothetical mounting for the UR and GoFa tests and for FR3 plate jobs. The stock Franka Hand and 2F-85 cannot clear the 85.48 mm edge with the required margin. Hand-E C10 is a three-finger model and excluded from the parallel-jaw tasks. No mounting, TCP, grip force or payload is physically verified. The PF400 path requires the host to have disallowed out-of-range recovery and independently constrained the existing profile speed. It rejects jaw targets the pinned driver would silently move inward.
 
+## YAM to xArm 7 with one free plate
+
+[The coupled test](tests/relay.py) solves joint waypoints from the I2RT YAM grasp frame and a [pinned xArm 7 kinematic model](https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/ufactory_xarm7/xarm7.xml). It checks the XML digest before parsing. Use the optional dependencies and I2RT source revision from the [CI workflow](../.github/workflows/robotics.yml), then run the command with that original XML.
+
+```sh
+python3 -B -m robotics.tests.relay /path/to/xarm7.xml
+```
+
+The YAM places one free box at a shared nest and returns to the rack. The xArm 7 approaches the nest only after the YAM withdraws, picks the same object up by the other two faces and places it at a mock inlet. The object has no weld, scripted position reset or attachment switch. The next phase uses simulated plate pose, contact on both pads, support, movement and rim contact. The identity is synthetic. A report counts a transit between stations as one additional command on each arm.
+
+| Perturbation | Required outcome |
+| --- | --- |
+| Nominal or 0.25 mm inlet offset | Both placements supported after release and withdrawal |
+| Weak grip on either arm | Loss of the plate prevents carrying it. A sender failure leaves the receiver unused. |
+| Missing nest or inlet floor | No release command while the plate is unsupported |
+| Unobserved 2 mm inlet offset | Rim contact detected and release withheld |
+
+The test samples the actual I2RT simulation commands. It interpolates between xArm SDK endpoints because the controller is a double. The upstream xArm hand is removed and a hypothetical 172 mm tool transform is used. Both tools have simplified, force-limited pads that follow the computed wrist poses. Only the plate, pads and fixtures share the contact calculation. The test omits arm-link collisions, cables, gripping surface tolerances, real controller timing and camera errors. The spacing, gains and tiny simulated placement residuals are specific to this fixture. They cannot establish hardware accuracy or signal that a cell is ready for operation.
+
 ## Independent contact checks
 
 Run `python3 -B -m robotics.contact` with NumPy 2.2.6 and MuJoCo 3.4.0. [These tests](contact.py) are separate from the synthetic pose sequences. They use an ideal carriage and wrist, so they do not establish reach or dexterity for a particular arm.
