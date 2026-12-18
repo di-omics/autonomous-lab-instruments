@@ -73,9 +73,14 @@ class BackendRegistry:
             raise LookupError(f"no additional readback for {key}")
         return binding
 
-    def scheduler(self, key):
-        """Select an explicitly mapped Cellario resource, independent of the default adapter."""
-        from drivers.readbacks.cellario import MODELS
+    def scheduler(self, key, *, platform="cellario"):
+        """Select one scheduler explicitly. Never fall back to another report or a device."""
+        if platform == "cellario":
+            from drivers.readbacks.cellario import MODELS
+        elif platform == "momentum":
+            from drivers.readbacks.momentum import MODELS
+        else:
+            raise ValueError("unknown scheduler")
         mapping = MODELS.get(self.entry(key)["id"])
         if mapping is None:
             raise LookupError(f"no scheduler mapping for {key}")

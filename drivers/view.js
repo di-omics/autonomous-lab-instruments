@@ -63,13 +63,18 @@ function description(row){
  const fallback=row.interface_status==='no_native_interface' ?
   'This entry has no identified native interface. Only external observations are in scope.' :
   'Only the shared observation importer is available. An instrument-specific adapter is still missing.';
- line('Available code',row.adapter_scope || (row.scheduler ?
+ line('Available code',row.adapter_scope || (row.scheduler || row.momentum ?
     'The primary backend accepts external records. No direct instrument adapter here.' : fallback));
  if(row.scheduler){
    const s=row.scheduler;
    line('Scheduler only · Cellario 4.5',s.driver+' · '+s.scope+
      ' Compared the configured asset, driver version and reported state. A scheduler match cannot verify the physical unit.');
    line('Synthetic scheduler checks','11 cases · 2 matching reports, 8 mismatches held and 1 timeout. A new driver version matched only with a separate reference.');
+ }
+ if(row.momentum){
+   const m=row.momentum;
+   line('Scheduler only · Momentum 7.3.0',m.driver+' · '+m.scope);
+   line('Synthetic inventory checks','16 cases · 2 matching reports, 13 holds and 1 timeout. Compared the reported unit, software and firmware. No hardware verification.');
  }
  if(row.inventory_scope && row.inventory_method!==row.default_method)line('Alternate inventory check',row.inventory_scope);
  const evidence=[];
@@ -130,8 +135,12 @@ function description(row){
    link(links,'Source code ↗',base+path);
  }
  if(row.scheduler){
-   link(links,'Scheduler check ↗',base+'notes/cellario.md');
-   link(links,'Driver listing ↗',row.scheduler.reference);
+   link(links,'Cellario check ↗',base+'notes/cellario.md');
+   link(links,'Cellario listing ↗',row.scheduler.reference);
+ }
+ if(row.momentum){
+   link(links,'Momentum check ↗',base+'notes/momentum.md');
+   link(links,'Momentum guide ↗',row.momentum.reference);
  }
  if(row.recovery)link(links,'Repeatability ↗',base+'fleet/results/readback_recovery.tsv');
  if(row.change)link(links,'Version test ↗',base+'tools/check_readback_changes.py');
@@ -167,11 +176,11 @@ function hint(g){
 function render(){
  const s=$('scope').value, a=$('aisle').value, terms=$('query').value.split(/\s+/).map(plain);
  state.filtered=state.rows.filter(r=>{
-  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace)||(s==='scheduler'&&!!r.scheduler)||(s==='leads'&&r.recovery?.lead>0&&r.recovery.lead<=85);
+  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace)||(s==='scheduler'&&!!(r.scheduler||r.momentum))||(s==='leads'&&r.recovery?.lead>0&&r.recovery.lead<=85);
   const hit=group&&(a===''||r.aisle===Number(a))&&terms.every(t=>r.search.includes(t));
   r.square.classList.toggle('faded',!hit);return hit;
  });
- state.hint=s==='leads'?'The first 85 candidates. Open a model to see the repeatability check or the reason for a hold.':s==='scheduler'?'Cellario software checks overlap the primary categories. No hardware verification.':a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
+ state.hint=s==='leads'?'The first 85 candidates. Open a model to see the repeatability check or the reason for a hold.':s==='scheduler'?'Search for Cellario or Momentum. Scheduler reports overlap the primary categories and cannot verify hardware.':a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
  $('hint').textContent=state.hint;
  document.querySelectorAll('.key button,.aisle').forEach(btn=>{
   const on=btn.dataset.kind?s===btn.dataset.kind:a===btn.dataset.aisle;
@@ -214,7 +223,7 @@ async function load(){
   }
   return byId;
  };
- const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources,recovery]=await Promise.all([
+ const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources,momentum,docs,recovery]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
   get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
@@ -224,6 +233,8 @@ async function load(){
   optionalTable(results+'readback_changes.tsv'),
   optionalTable(results+'scheduler_checks.tsv'),
   optionalTable('../instrument-twins/fleet/interfaces/cellario.tsv'),
+  optionalTable(results+'momentum_checks.tsv'),
+  optionalTable('../instrument-twins/fleet/interfaces/momentum.tsv'),
   optionalTable(results+'readback_recovery.tsv')
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
@@ -252,6 +263,16 @@ async function load(){
      ['swapped','wrong_driver','disabled','simulated','reassigned','state_changed','drift','rollback'].every(k=>check[k]==='hold')){
     r.scheduler={driver:check.driver,reference:check.reference,scope:source.scope};
   }
+  const report=momentum.get(r.hall_id),guide=docs.get(r.hall_id);
+  const dir='https://apps.thermofisher.com/apps/lahr/LA_Online_Help_Resource/en-us/Content/Topics/Drivers/';
+  if(report && guide && report.primary_coverage===r.coverage && report.driver===guide.documented_name &&
+     report.reference===guide.reference && guide.reference?.startsWith(dir) &&
+     /^(?:[A-Za-z0-9_/-]|%[0-9A-F]{2})+\.htm$/.test(guide.reference.slice(dir.length)) &&
+     report.original==='match' && report.updated==='match' && report.timeout==='timeout' &&
+     ['suite_change','global_sim','unit_sim','missing','different_model','duplicate','reassigned','changed_software',
+      'swapped','status_change','suite_end','drift','rollback'].every(k=>report[k]==='hold')){
+    r.momentum={driver:report.driver,reference:report.reference,scope:guide.scope};
+  }
   const change=changes.get(r.hall_id);
   if(r.coverage==='device_facing' && ['reader_rejected','version_changed'].includes(change?.change_observed) &&
      ['virtual_profile_updated','held'].includes(change.virtual_outcome))r.change=change;
@@ -265,7 +286,7 @@ async function load(){
   if(lab?.evidence==='synthetic'&&lab.hardware_runs===0&&Array.isArray(trace)&&trace.length&&
      trace.every(t=>!t.receipt||(t.receipt.hall_id===r.hall_id&&t.receipt.hardware_verified===false)))r.trace=trace;
   if(!r.sim)throw Error('missing simulation');
-  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],types.get(r.hall_id)||'',r.scheduler?.driver||'',task(r.sim)].map(plain).join(' ');return r;
+  r.search=[r.manufacturer,r.model,r.hall_id,meta.aisles[r.aisle],types.get(r.hall_id)||'',r.scheduler?'Cellario '+r.scheduler.driver:'',r.momentum?'Momentum '+r.momentum.driver:'',task(r.sim)].map(plain).join(' ');return r;
  });
  if(state.rows.length!==775||new Set(state.rows.map(r=>r.hall_id)).size!==775)throw Error('coverage inventory');
  state.rows.sort((x,y)=>kinds.indexOf(x.coverage)-kinds.indexOf(y.coverage)||x.manufacturer.localeCompare(y.manufacturer)||x.model.localeCompare(y.model));
@@ -280,7 +301,7 @@ async function load(){
  $('more').onclick=appendRows;
  for(const id of ['query','scope','aisle'])$(id).oninput=render;
  const option=$('scope').querySelector('option[value="scheduler"]');
- const mapped=state.rows.filter(r=>r.scheduler).length;
+ const mapped=state.rows.filter(r=>r.scheduler||r.momentum).length;
  if(mapped)option.textContent+=' ('+mapped+')';
  else option.disabled=true;
  const initial=state.rows.filter(r=>r.recovery?.lead>0&&r.recovery.lead<=85);

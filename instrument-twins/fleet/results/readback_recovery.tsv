@@ -1,7 +1,7 @@
 hall_id	lead	primary_coverage	read_scope	synthetic_reads	result	version_case	scheduler_case
 agilent-1290-infinity-ii-lc	1	device_facing	supplemental	5	repeat_confirmed	0	0
 beckman-coulter-life-sciences-echo-525	2	device_facing	supplemental	5	repeat_confirmed	0	1
-beckman-coulter-life-sciences-echo-650	3	device_facing	supplemental	5	repeat_confirmed	0	0
+beckman-coulter-life-sciences-echo-650	3	device_facing	supplemental	5	repeat_confirmed	0	1
 bio-rad-c1000-touch	4	device_facing	supplemental	5	repeat_confirmed	0	0
 cephla-squid	5	device_facing	supplemental	5	repeat_confirmed	1	0
 cole-parmer-masterflex-l-s-07551-20	6	device_facing	supplemental	5	repeat_confirmed	0	0
@@ -12,7 +12,7 @@ opentrons-ot-one	10	device_facing	supplemental	5	repeat_confirmed	0	0
 pioreactor-pioreactor-20ml	11	device_facing	supplemental	5	repeat_confirmed	0	0
 roche-lightcycler-480-ii	12	device_facing	supplemental	5	repeat_confirmed	1	0
 tecan-cavro-xlp-6000	13	device_facing	supplemental	5	repeat_confirmed	0	0
-thermo-fisher-scientific-automated-thermal-cycler-atc	14	device_facing	supplemental	5	repeat_confirmed	0	0
+thermo-fisher-scientific-automated-thermal-cycler-atc	14	device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-cytomat-tower-shaker	15	device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-scientific-teleshake-1536	16	device_facing	supplemental	5	repeat_confirmed	0	0
 agilent-bravo-orbital-shaking-station	17	observation_only	none	0	held_no_reader	0	0
@@ -22,7 +22,7 @@ bluecatbio-bluewasher	20	device_facing	supplemental	5	repeat_confirmed	0	1
 btx-ht-200	21	observation_only	none	0	held_no_reader	0	0
 chemspeed-technologies-formax	22	data_only	none	0	held_file_only	0	0
 cole-parmer-masterflex-l-s-07522-20	23	device_facing	supplemental	5	repeat_confirmed	0	0
-curiox-biosystems-laminar-wash-ht2000	24	device_facing	supplemental	5	repeat_confirmed	0	0
+curiox-biosystems-laminar-wash-ht2000	24	device_facing	supplemental	5	repeat_confirmed	0	1
 hamilton-co-re-dual-chamber-wash-station-star	25	observation_only	none	0	held_no_reader	0	0
 hamilton-psd-4	26	device_facing	supplemental	5	repeat_confirmed	1	0
 hiperistaltic-hiperistaltic	27	device_facing	supplemental	5	repeat_confirmed	0	0
@@ -40,7 +40,7 @@ thermo-fisher-scientific-simpliamp-thermal-cycler	38	observation_only	none	0	hel
 vapourtec-sf-10	39	device_facing	supplemental	5	repeat_confirmed	1	0
 agilent-1260-infinity-ii-lc	40	device_facing	supplemental	5	repeat_confirmed	1	0
 agilent-el405	41	observation_only	none	0	held_no_reader	0	1
-agilent-microplate-labeler	42	device_facing	supplemental	5	repeat_confirmed	1	0
+agilent-microplate-labeler	42	device_facing	supplemental	5	repeat_confirmed	1	1
 agilent-openlab-cds	43	device_facing	supplemental	5	repeat_confirmed	0	0
 analytik-jena-biometra-trobot	44	device_facing	supplemental	5	repeat_confirmed	1	0
 analytik-jena-biometra-trobot-ii	45	device_facing	supplemental	5	repeat_confirmed	1	1
@@ -61,14 +61,14 @@ bruker-samplejet	59	observation_only	none	0	held_no_reader	0	0
 chemspeed-technologies-crystal-powderdose	60	observation_only	none	0	held_no_reader	0	0
 chemspeed-technologies-flex-isynth	61	data_only	none	0	held_file_only	0	0
 chemspeed-technologies-swing	62	data_only	none	0	held_file_only	0	0
-covaris-le220-plus	63	observation_only	none	0	held_no_reader	0	0
+covaris-le220-plus	63	observation_only	none	0	held_no_reader	0	1
 covaris-r230	64	observation_only	none	0	held_no_reader	0	1
 ctc-analytics-pal-rtc	65	observation_only	none	0	held_no_reader	0	0
 dispendix-i-dot	66	device_facing	supplemental	5	repeat_confirmed	0	1
-dynamic-devices-lynx	67	device_facing	supplemental	5	repeat_confirmed	0	0
+dynamic-devices-lynx	67	device_facing	supplemental	5	repeat_confirmed	0	1
 eppendorf-dasbox-mini-bioreactor-system	68	observation_only	none	0	held_no_reader	0	0
 hamilton-storage-sam-hd	69	observation_only	none	0	held_no_reader	0	0
-hettich-sbs-300-r-robotic	70	device_facing	supplemental	5	repeat_confirmed	1	0
+hettich-sbs-300-r-robotic	70	device_facing	supplemental	5	repeat_confirmed	1	1
 liconic-biolix-fab	71	observation_only	none	0	held_no_reader	0	0
 liconic-biolix-stc	72	observation_only	none	0	held_no_reader	0	0
 liconic-biolix-stt	73	observation_only	none	0	held_no_reader	0	0
@@ -76,7 +76,7 @@ liconic-stx88	74	device_facing	supplemental	5	repeat_confirmed	0	0
 sartorius-ambr-250-high-throughput	75	device_facing	supplemental	5	repeat_confirmed	1	0
 sartorius-octet-rh16	76	data_only	none	0	held_file_only	0	0
 sartorius-octet-rh96	77	data_only	none	0	held_file_only	0	1
-sciex-echo-ms-system	78	observation_only	none	0	held_no_reader	0	0
+sciex-echo-ms-system	78	observation_only	none	0	held_no_reader	0	1
 sciex-triple-quad-6500	79	data_only	none	0	held_file_only	0	1
 sciex-triple-quad-7500	80	data_only	none	0	held_file_only	0	0
 sciex-zenotof-7600	81	data_only	none	0	held_file_only	0	0
@@ -87,7 +87,7 @@ waters-acquity-uplc-i-class-plus	85	device_facing	supplemental	5	repeat_confirme
 beckman-coulter-au480	86	observation_only	none	0	held_no_reader	0	0
 beckman-coulter-life-sciences-echo-655	87	data_only	none	0	held_file_only	0	1
 buchi-pure-c-850-flashprep	88	observation_only	none	0	held_no_reader	0	0
-inheco-teleshake-95	89	device_facing	supplemental	5	repeat_confirmed	0	0
+inheco-teleshake-95	89	device_facing	supplemental	5	repeat_confirmed	0	1
 mettler-toledo-sevenexcellence-s470	90	data_only	none	0	held_file_only	0	0
 micronic-rd235	91	observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-applied-biosystems-quantstudio-7-pro	92	data_only	none	0	held_file_only	0	1
@@ -101,7 +101,7 @@ advion-interchim-scientific-expression-cms		observation_only	none	0	held_no_read
 advion-interchim-scientific-puriflash-5-250		observation_only	none	0	held_no_reader	0	0
 agilent-1260-infinity-ii-preparative-lc-msd-system		device_facing	supplemental	5	repeat_confirmed	1	0
 agilent-2100-bioanalyzer		observation_only	none	0	held_no_reader	0	0
-agilent-405-ts		device_facing	supplemental	5	repeat_confirmed	0	0
+agilent-405-ts		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-4150-tapestation		data_only	none	0	held_file_only	0	0
 agilent-4200-tapestation		data_only	none	0	held_file_only	0	0
 agilent-5300-fragment-analyzer		observation_only	none	0	held_no_reader	0	0
@@ -118,13 +118,13 @@ agilent-benchcel-4r		device_facing	supplemental	5	repeat_confirmed	0	0
 agilent-biocel-direct-drive-robot-ddr		observation_only	none	0	held_no_reader	0	0
 agilent-biospa-8		observation_only	none	0	held_no_reader	0	0
 agilent-biostack-4		device_facing	supplemental	5	repeat_confirmed	1	0
-agilent-biotek-cytation-1-cell-imaging-multi-mode-reader		device_facing	supplemental	5	repeat_confirmed	0	0
+agilent-biotek-cytation-1-cell-imaging-multi-mode-reader		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-biotek-cytation-7		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-biotek-epoch		device_facing	supplemental	5	repeat_confirmed	0	1
-agilent-biotek-epoch-2		device_facing	supplemental	5	repeat_confirmed	0	0
-agilent-biotek-synergy-htx		device_facing	supplemental	5	repeat_confirmed	0	0
+agilent-biotek-epoch-2		device_facing	supplemental	5	repeat_confirmed	0	1
+agilent-biotek-synergy-htx		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-biotek-synergy-lx		device_facing	supplemental	5	repeat_confirmed	0	0
-agilent-biotek-synergy-neo2		device_facing	supplemental	5	repeat_confirmed	0	0
+agilent-biotek-synergy-neo2		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-bravo-automated-liquid-handling-platform		device_facing	supplemental	5	repeat_confirmed	1	1
 agilent-bravo-vacuum-filtration-station		observation_only	none	0	held_no_reader	0	0
 agilent-cary-60		data_only	none	0	held_file_only	0	0
@@ -138,7 +138,7 @@ agilent-infinitylab-lc-purification-system		device_facing	supplemental	5	repeat_
 agilent-labware-minihub		device_facing	catalog	5	repeat_confirmed	0	0
 agilent-lionheart-fx		device_facing	supplemental	5	repeat_confirmed	0	0
 agilent-microflo-select		observation_only	none	0	held_no_reader	0	0
-agilent-microplate-centrifuge		observation_only	none	0	held_no_reader	0	0
+agilent-microplate-centrifuge		observation_only	none	0	held_no_reader	0	1
 agilent-multiflo		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-multiflo-fx		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-novocyte-advanteon		data_only	none	0	held_file_only	0	1
@@ -151,7 +151,7 @@ agilent-powerwave-x		device_facing	supplemental	5	repeat_confirmed	0	0
 agilent-rapidfire-400		observation_only	none	0	held_no_reader	0	0
 agilent-seahorse-xf-hs-mini		observation_only	none	0	held_no_reader	0	0
 agilent-seahorse-xf-pro		observation_only	none	0	held_no_reader	0	0
-agilent-synergy-h1		device_facing	supplemental	5	repeat_confirmed	0	0
+agilent-synergy-h1		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-synergy-ht		device_facing	supplemental	5	repeat_confirmed	0	0
 agilent-vspin		device_facing	supplemental	5	repeat_confirmed	0	1
 agilent-vspin-access2-loader		device_facing	supplemental	5	repeat_confirmed	1	1
@@ -184,10 +184,10 @@ axion-biosystems-omni-br		observation_only	none	0	held_no_reader	0	0
 axion-biosystems-omni-fl		observation_only	none	0	held_no_reader	0	0
 axion-biosystems-omni-pro-12		observation_only	none	0	held_no_reader	0	0
 azenta-life-sciences-a220-cryogenic-freezer		observation_only	none	0	held_no_reader	0	0
-azenta-life-sciences-a4s-automated-roll-heat-sealer		device_facing	supplemental	5	repeat_confirmed	0	0
+azenta-life-sciences-a4s-automated-roll-heat-sealer		device_facing	supplemental	5	repeat_confirmed	0	1
 azenta-life-sciences-biostore-iii-cryo		observation_only	none	0	held_no_reader	0	0
 azenta-life-sciences-cryo-store-pico		observation_only	none	0	held_no_reader	0	0
-azenta-life-sciences-fluidx-intellixcap-96		device_facing	supplemental	5	repeat_confirmed	1	0
+azenta-life-sciences-fluidx-intellixcap-96		device_facing	supplemental	5	repeat_confirmed	1	1
 azenta-life-sciences-fluidx-xdc-96-pro		observation_only	none	0	held_no_reader	0	1
 azenta-life-sciences-tube-auditor		observation_only	none	0	held_no_reader	0	1
 azenta-life-sciences-xpeel-automated-plate-seal-remover		device_facing	supplemental	5	repeat_confirmed	0	1
@@ -216,9 +216,9 @@ beckman-coulter-life-sciences-echo-550		data_only	none	0	held_file_only	0	1
 beckman-coulter-life-sciences-echo-555		data_only	none	0	held_file_only	0	1
 beckman-coulter-multisizer-4e		observation_only	none	0	held_no_reader	0	0
 beckman-coulter-optima-xpn-100		observation_only	none	0	held_no_reader	0	0
-beckman-coulter-vi-cell-blu		observation_only	none	0	held_no_reader	0	0
+beckman-coulter-vi-cell-blu		observation_only	none	0	held_no_reader	0	1
 beckman-coulter-vi-cell-xr		data_only	none	0	held_file_only	0	0
-bigbear-orbital-shaker		device_facing	inventory	5	repeat_confirmed	0	0
+bigbear-orbital-shaker		device_facing	inventory	5	repeat_confirmed	0	1
 binder-kbf-240		observation_only	none	0	held_no_reader	0	0
 bio-rad-c1000		observation_only	none	0	held_no_reader	0	0
 bio-rad-cfx-opus-384		device_facing	supplemental	5	repeat_confirmed	1	1
@@ -232,14 +232,14 @@ bio-techne-ella		observation_only	none	0	held_no_reader	0	0
 bio-techne-hana		observation_only	none	0	held_no_reader	0	0
 bio-techne-jess		observation_only	none	0	held_no_reader	0	0
 bio-techne-maurice		observation_only	none	0	held_no_reader	0	0
-bionex-solutions-hig4		device_facing	supplemental	5	repeat_confirmed	0	0
+bionex-solutions-hig4		device_facing	supplemental	5	repeat_confirmed	0	1
 biotage-extrahera-classic		observation_only	none	0	held_no_reader	0	0
 biotage-initiator		observation_only	none	0	held_no_reader	0	0
 biotage-isolera		observation_only	none	0	held_no_reader	0	0
 biotage-selekt		device_facing	supplemental	5	repeat_confirmed	0	0
 biotage-syro-ii		observation_only	none	0	held_no_reader	0	0
 biotage-turbovap-96-dual		observation_only	none	0	held_no_reader	0	0
-bmg-labtech-clariostar		device_facing	catalog	5	repeat_confirmed	0	0
+bmg-labtech-clariostar		device_facing	catalog	5	repeat_confirmed	0	1
 bmg-labtech-clariostar-plus		device_facing	catalog	5	repeat_confirmed	0	0
 bmg-labtech-spectrostar-nano		device_facing	supplemental	5	repeat_confirmed	0	0
 bmg-labtech-vantastar		device_facing	supplemental	5	repeat_confirmed	0	0
@@ -254,7 +254,7 @@ bruker-invi-spim-lattice-pro		device_facing	supplemental	5	repeat_confirmed	0	0
 bruker-isolight		observation_only	none	0	held_no_reader	0	0
 bruker-lcs-spim		device_facing	supplemental	5	repeat_confirmed	0	0
 bruker-papilio5d		device_facing	supplemental	5	repeat_confirmed	0	0
-bruker-rapiflex-maldi-pharmapulse		data_only	none	0	held_file_only	0	0
+bruker-rapiflex-maldi-pharmapulse		data_only	none	0	held_file_only	0	1
 bruker-timstof-pro-2		data_only	none	0	held_file_only	0	0
 bruker-trulive3d-imager		device_facing	supplemental	5	repeat_confirmed	0	0
 btx-gemini-x2		device_facing	supplemental	5	repeat_confirmed	0	0
@@ -305,7 +305,7 @@ cytiva-biacore-8s		data_only	none	0	held_file_only	0	0
 cytiva-biacore-8s-plus		data_only	none	0	held_file_only	0	0
 cytiva-biacore-t200		observation_only	none	0	held_no_reader	0	0
 cytiva-biacore-x100		observation_only	none	0	held_no_reader	0	0
-cytiva-in-cell-analyzer-6500hs		observation_only	none	0	held_no_reader	0	0
+cytiva-in-cell-analyzer-6500hs		observation_only	none	0	held_no_reader	0	1
 deepcell-rem-i		observation_only	none	0	held_no_reader	0	0
 diagenode-bioruptor-pico		observation_only	none	0	held_no_reader	0	0
 discover-echo-revolve		observation_only	none	0	held_no_reader	0	0
@@ -332,7 +332,7 @@ formulatrix-nt8		observation_only	none	0	held_no_reader	0	0
 formulatrix-rock-imager-1000		observation_only	none	0	held_no_reader	0	0
 formulatrix-tempest		observation_only	none	0	held_no_reader	0	1
 franka-robotics-franka-research-3		device_facing	supplemental	5	repeat_confirmed	0	0
-fritz-gyger-certus-flex		device_facing	supplemental	5	repeat_confirmed	0	0
+fritz-gyger-certus-flex		device_facing	supplemental	5	repeat_confirmed	0	1
 fujifilm-visualsonics-vevo-3100		observation_only	none	0	held_no_reader	0	0
 fujifilm-visualsonics-vevo-f2-lt		observation_only	none	0	held_no_reader	0	0
 gator-bio-gator-pilot		observation_only	none	0	held_no_reader	0	0
@@ -400,12 +400,12 @@ inheco-odtc-96		device_facing	supplemental	5	repeat_confirmed	0	1
 inheco-scila		device_facing	supplemental	5	repeat_confirmed	0	0
 inheco-single-plate-incubator-dwp		device_facing	supplemental	5	repeat_confirmed	0	1
 inheco-single-plate-incubator-mp		device_facing	supplemental	5	repeat_confirmed	0	1
-inheco-single-plate-incubator-mp-dwp		device_facing	supplemental	5	repeat_confirmed	0	0
+inheco-single-plate-incubator-mp-dwp		device_facing	supplemental	5	repeat_confirmed	0	1
 inheco-single-plate-incubator-shaker-dwp		device_facing	supplemental	5	repeat_confirmed	0	0
 inheco-single-plate-incubator-shaker-mp		device_facing	supplemental	5	repeat_confirmed	0	0
 inheco-single-tec-control-stc		device_facing	supplemental	5	repeat_confirmed	0	0
-inheco-thermoshake		device_facing	supplemental	5	repeat_confirmed	0	0
-inheco-thermoshake-ac		device_facing	supplemental	5	repeat_confirmed	0	0
+inheco-thermoshake		device_facing	supplemental	5	repeat_confirmed	0	1
+inheco-thermoshake-ac		device_facing	supplemental	5	repeat_confirmed	0	1
 inheco-thermoshake-rm		device_facing	supplemental	5	repeat_confirmed	0	0
 integra-biosciences-assist-plus		observation_only	none	0	held_no_reader	0	0
 intel-realsense-d435i		device_facing	supplemental	5	repeat_confirmed	1	0
@@ -425,7 +425,7 @@ julabo-magio-ms-1000f		device_facing	catalog	5	repeat_confirmed	0	0
 kbioscience-kube		device_facing	supplemental	5	repeat_confirmed	1	0
 kbiosystems-ultraseal-epro		device_facing	supplemental	5	repeat_confirmed	1	0
 kbiosystems-ultraseal-pro		device_facing	supplemental	5	repeat_confirmed	0	0
-kbiosystems-ultraseal-xt-pro		device_facing	supplemental	5	repeat_confirmed	0	0
+kbiosystems-ultraseal-xt-pro		device_facing	supplemental	5	repeat_confirmed	0	1
 kessil-pr160l		observation_only	none	0	held_no_reader	0	0
 keyence-bl-1300		device_facing	catalog	5	repeat_confirmed	0	1
 keyence-bl-600ha		device_facing	supplemental	5	repeat_confirmed	0	0
@@ -451,7 +451,7 @@ liconic-compoundx-cpx		observation_only	none	0	held_no_reader	0	0
 liconic-licotel-lpx		device_facing	supplemental	5	repeat_confirmed	0	1
 liconic-stx220		device_facing	catalog	5	repeat_confirmed	0	0
 logos-biosystems-luna-fx7		observation_only	none	0	held_no_reader	0	0
-luminex-flexmap-3d		data_only	none	0	held_file_only	0	0
+luminex-flexmap-3d		data_only	none	0	held_file_only	0	1
 luminex-xmap-intelliflex		data_only	none	0	held_file_only	0	0
 malvern-panalytical-aeris		observation_only	none	0	held_no_reader	0	0
 malvern-panalytical-microcal-auto-itc200		observation_only	none	0	held_no_reader	0	0
@@ -504,7 +504,7 @@ molecular-devices-imagexpress-hcs-ai		observation_only	none	0	held_no_reader	0	0
 molecular-devices-imagexpress-micro-4		data_only	none	0	held_file_only	0	0
 molecular-devices-imagexpress-micro-confocal		data_only	none	0	held_file_only	0	1
 molecular-devices-imagexpress-nano		data_only	none	0	held_file_only	0	0
-molecular-devices-imagexpress-pico		device_facing	inventory	5	repeat_confirmed	0	0
+molecular-devices-imagexpress-pico		device_facing	inventory	5	repeat_confirmed	0	1
 molecular-devices-qpix-460		observation_only	none	0	held_no_reader	0	0
 molecular-devices-spectramax-abs-plus		device_facing	supplemental	5	repeat_confirmed	0	0
 molecular-devices-spectramax-gemini-em		device_facing	supplemental	5	repeat_confirmed	0	0
@@ -558,7 +558,7 @@ qiagen-qiacube-connect		observation_only	none	0	held_no_reader	0	0
 qiagen-qiacuity		data_only	none	0	held_file_only	0	1
 qiagen-qiaxcel-connect		observation_only	none	0	held_no_reader	0	0
 qiagen-tissuelyser-iii		observation_only	none	0	held_no_reader	0	0
-qinstruments-bioshake-3000		device_facing	supplemental	5	repeat_confirmed	0	0
+qinstruments-bioshake-3000		device_facing	supplemental	5	repeat_confirmed	0	1
 qinstruments-bioshake-3000-elm		device_facing	supplemental	5	repeat_confirmed	0	1
 qinstruments-bioshake-3000-t-elm		device_facing	supplemental	5	repeat_confirmed	0	1
 qinstruments-bioshake-5000-elm		device_facing	supplemental	5	repeat_confirmed	0	1
@@ -572,7 +572,7 @@ quanterix-simoa-microplate-washer		observation_only	none	0	held_no_reader	0	0
 quanterix-simoa-sr-x		observation_only	none	0	held_no_reader	0	0
 radleys-reactor-ready-flex-lab-reactor		observation_only	none	0	held_no_reader	0	0
 refeyn-twomp		observation_only	none	0	held_no_reader	0	0
-revvity-celigo		device_facing	supplemental	5	repeat_confirmed	1	0
+revvity-celigo		device_facing	supplemental	5	repeat_confirmed	1	1
 revvity-cellaca-mx		data_only	none	0	held_file_only	0	1
 revvity-cellometer-ascend		observation_only	none	0	held_no_reader	0	0
 revvity-cellometer-auto-2000		observation_only	none	0	held_no_reader	0	0
@@ -645,7 +645,7 @@ sophion-bioscience-qube-384		observation_only	none	0	held_no_reader	0	0
 sp-genevac-rocket-synergy-2		observation_only	none	0	held_no_reader	0	0
 spt-labtech-apricot-dc1		observation_only	none	0	held_no_reader	0	0
 spt-labtech-apricot-s2		observation_only	none	0	held_no_reader	0	0
-spt-labtech-arktic		observation_only	none	0	held_no_reader	0	0
+spt-labtech-arktic		observation_only	none	0	held_no_reader	0	1
 spt-labtech-biomicrolab-labelpro		observation_only	none	0	held_no_reader	0	0
 spt-labtech-biomicrolab-volumecheck-384		observation_only	none	0	held_no_reader	0	0
 spt-labtech-compiler		observation_only	none	0	held_no_reader	0	0
@@ -671,7 +671,7 @@ ta-instruments-discovery-tga-5500		data_only	none	0	held_file_only	0	0
 ta-instruments-nano-dsc		observation_only	none	0	held_no_reader	0	0
 ta-instruments-nano-itc		observation_only	none	0	held_no_reader	0	0
 ta-instruments-rapid-screening-dsc		observation_only	none	0	held_no_reader	0	0
-tecan-d300e-digital-dispenser		observation_only	none	0	held_no_reader	0	0
+tecan-d300e-digital-dispenser		observation_only	none	0	held_no_reader	0	1
 tecan-duo-digital-dispenser		observation_only	none	0	held_no_reader	0	0
 tecan-fluent		device_facing	supplemental	5	repeat_confirmed	0	1
 tecan-freedom-evo		device_facing	supplemental	5	repeat_confirmed	0	1
@@ -689,8 +689,8 @@ teledyne-isco-combiflash-nextgen-300		observation_only	none	0	held_no_reader	0	0
 telesis-bio-bioxp		observation_only	none	0	held_no_reader	0	0
 thalesnano-phoenix-flow-reactor		observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-alps-300		device_facing	supplemental	5	repeat_confirmed	0	0
-thermo-fisher-scientific-alps-3000		device_facing	supplemental	5	repeat_confirmed	0	0
-thermo-fisher-scientific-alps-5000		device_facing	supplemental	5	repeat_confirmed	0	0
+thermo-fisher-scientific-alps-3000		device_facing	supplemental	5	repeat_confirmed	0	1
+thermo-fisher-scientific-alps-5000		device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-applied-biosystems-quantstudio-12k-flex		data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-attune-cytpix		data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-attune-nxt-flow-cytometer		data_only	none	0	held_file_only	0	1
@@ -704,12 +704,12 @@ thermo-fisher-scientific-cytomat-2-c425		device_facing	supplemental	5	repeat_con
 thermo-fisher-scientific-cytomat-2-c450-shake		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-cytomat-24-c-series		observation_only	none	0	held_no_reader	0	1
 thermo-fisher-scientific-cytomat-5c		device_facing	supplemental	5	repeat_confirmed	0	1
-thermo-fisher-scientific-cytomat-6000		device_facing	supplemental	5	repeat_confirmed	0	0
+thermo-fisher-scientific-cytomat-6000		device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-cytomat-6002		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-dionex-inuvion-ic-system		device_facing	supplemental	5	repeat_confirmed	1	0
 thermo-fisher-scientific-e-gel-power-snap		observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-evos-m5000		observation_only	none	0	held_no_reader	0	0
-thermo-fisher-scientific-evos-m7000		observation_only	none	0	held_no_reader	0	0
+thermo-fisher-scientific-evos-m7000		observation_only	none	0	held_no_reader	0	1
 thermo-fisher-scientific-heracell-vios-160i-250i		device_facing	catalog	5	repeat_confirmed	0	0
 thermo-fisher-scientific-heraeus-cytomat-legacy-unit		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-iblot-2		observation_only	none	0	held_no_reader	0	0
@@ -721,7 +721,7 @@ thermo-fisher-scientific-kingfisher-plasmidpro-maxi		observation_only	none	0	hel
 thermo-fisher-scientific-kingfisher-presto		device_facing	supplemental	5	repeat_confirmed	0	1
 thermo-fisher-scientific-maxq-8000		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-multidrop-combi		device_facing	supplemental	5	repeat_confirmed	1	0
-thermo-fisher-scientific-multidrop-pico-8		observation_only	none	0	held_no_reader	0	0
+thermo-fisher-scientific-multidrop-pico-8		observation_only	none	0	held_no_reader	0	1
 thermo-fisher-scientific-nanodrop-one		data_only	none	0	held_file_only	0	0
 thermo-fisher-scientific-nanodrop-onec		data_only	none	0	held_file_only	0	0
 thermo-fisher-scientific-neon-nxt		observation_only	none	0	held_no_reader	0	0
@@ -730,7 +730,7 @@ thermo-fisher-scientific-powerease-touch-power-supply		observation_only	none	0	h
 thermo-fisher-scientific-proflex-pcr-system		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-quantstudio-5-real-time-pcr-system		device_facing	supplemental	5	repeat_confirmed	0	0
 thermo-fisher-scientific-quantstudio-6-flex		data_only	none	0	held_file_only	0	1
-thermo-fisher-scientific-quantstudio-absolute-q		data_only	none	0	held_file_only	0	0
+thermo-fisher-scientific-quantstudio-absolute-q		data_only	none	0	held_file_only	0	1
 thermo-fisher-scientific-qubit-4-fluorometer		data_only	none	0	held_file_only	0	0
 thermo-fisher-scientific-savant-speedvac-spd2030		observation_only	none	0	held_no_reader	0	0
 thermo-fisher-scientific-solaris-4000		observation_only	none	0	held_no_reader	0	0
@@ -765,8 +765,8 @@ waters-xevo-tq-xs		data_only	none	0	held_file_only	0	0
 world-precision-instruments-evom-auto		observation_only	none	0	held_no_reader	0	0
 world-precision-instruments-rems-autosampler		observation_only	none	0	held_no_reader	0	0
 yamazen-smart-flash-akros		observation_only	none	0	held_no_reader	0	0
-yokogawa-cellvoyager-cv8000		observation_only	none	0	held_no_reader	0	0
-yokogawa-cq1		observation_only	none	0	held_no_reader	0	0
+yokogawa-cellvoyager-cv8000		observation_only	none	0	held_no_reader	0	1
+yokogawa-cq1		observation_only	none	0	held_no_reader	0	1
 yolink-smart-power-strip		device_facing	supplemental	5	repeat_confirmed	1	0
 yolink-ys8003-uc		device_facing	catalog	5	repeat_confirmed	0	0
 zeiss-lattice-lightsheet-7		data_only	none	0	held_file_only	0	0

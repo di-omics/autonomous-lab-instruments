@@ -18,7 +18,9 @@ from fleet.backends import BackendRegistry
 from tests.test_device_bindings import fixtures, invoke, paired_ids
 from tests.revision_examples import cases
 from tests import legacy_readbacks as legacy
-from drivers.readbacks.cellario import MODELS as SCHEDULER
+from drivers.readbacks import cellario, momentum
+
+SCHEDULER = frozenset(cellario.MODELS) | frozenset(momentum.MODELS)
 
 REVIEW = ROOT / "fleet/interfaces/route_review.tsv"
 TABLE = ROOT / "fleet/results/readback_recovery.tsv"

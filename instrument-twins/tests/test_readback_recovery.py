@@ -40,7 +40,8 @@ class ReadbackRecovery(unittest.TestCase):
             legacy.kind("other")
 
     def test_unavailable_and_data_only_cannot_borrow_scheduler_status(self):
-        for key, reason in [("agilent-el405", "no_reader"), ("sartorius-octet-rh96", "file_only")]:
+        for key, reason in [("agilent-el405", "no_reader"), ("covaris-le220-plus", "no_reader"),
+                            ("sartorius-octet-rh96", "file_only")]:
             row, = asyncio.run(coverage.run(key))
             self.assertEqual(row["scheduler_case"], 1)
             self.assertEqual(row["result"], "held_" + reason)

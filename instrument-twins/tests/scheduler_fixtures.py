@@ -32,7 +32,8 @@ def messages(mapping, version=VERSION):
 
 
 class MockSession:
-    def __init__(self, responses):
+    def __init__(self, responses, paths=PATHS):
+        self.paths = paths
         self.base_url = ROOT
         self.headers = {}
         self.rows = responses
@@ -47,7 +48,7 @@ class MockSession:
     def send(self, request, *, auth, stream, follow_redirects):
         pos = len(self.calls)
         assert auth is None and stream and not follow_redirects
-        assert request.method == "GET" and request.url == PATHS[pos]
+        assert request.method == "GET" and request.url == self.paths[pos]
         self.calls.append(request.url)
         row = self.rows[pos]
         if isinstance(row, Exception):

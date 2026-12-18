@@ -53,6 +53,14 @@ overlap the primary categories. These checks do not expand the device-facing cou
 Use `registry.scheduler(key)` to select a supported reader. This path never
 runs on a failed direct read or in place of a file reader.
 
+[Momentum](../../notes/momentum.md) covers 100 possible mappings under 70
+driver topics. Its [model list](momentum.tsv) and [offline checks](../results/momentum_checks.tsv)
+include changes to the scheduler, resource, software and reported firmware.
+Select `registry.scheduler(key, platform="momentum")` explicitly.
+The two schedulers overlap on 57 entries, leaving 148 distinct IDs.
+A match is software evidence only. A catalog mapping does not establish
+availability of an installed driver or a response from hardware.
+
 ## Use a backend
 
 Run these commands from the `instrument-twins` folder with Python 3.9 or newer. They work offline and never open a device.

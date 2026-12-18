@@ -86,3 +86,8 @@ def read_object(client, root, endpoint, params, *, pins):
 def read_status_word(client, root, endpoint):
     """A JSON string, never a status-like property extracted from an error object."""
     return _read(client, root, endpoint, {}, pins={}, reply_type=str)
+
+
+def read_array(client, root, endpoint):
+    """One bounded JSON list. Reject other envelope shapes, including an error object."""
+    return _read(client, root, endpoint, {}, pins={}, reply_type=list)
