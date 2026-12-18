@@ -434,7 +434,7 @@ knauer-azura-as-6-1l		device_facing	supplemental	5	repeat_confirmed	0	0
 kuhner-isf1-z-basic-beluga		observation_only	none	0	held_no_reader	0	0
 kuhner-mps-z-automated		device_facing	supplemental	5	repeat_confirmed	1	1
 labconco-centrivap-pro-vacuum-concentrator		observation_only	none	0	held_no_reader	0	0
-labconco-freezone-benchtop-freeze-dryer		observation_only	none	0	held_no_reader	0	0
+labconco-freezone-benchtop-freeze-dryer		device_facing	supplemental	5	repeat_confirmed	0	0
 leica-biosystems-aperio-gt-450		observation_only	none	0	held_no_reader	0	0
 leica-biosystems-bond-rx		observation_only	none	0	held_no_reader	0	0
 leica-microsystems-dmi1		observation_only	none	0	held_no_reader	0	0

@@ -42,6 +42,7 @@ from . import rd235_monitor
 from . import meter_descriptor
 from . import bravo_monitor
 from . import simpliamp_metadata
+from . import freezone_monitor
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -207,6 +208,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 meter_descriptor,
                 bravo_monitor,
                 simpliamp_metadata,
+                freezone_monitor,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,

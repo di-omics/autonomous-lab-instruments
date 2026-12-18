@@ -178,6 +178,7 @@ keyence-sr-1000	firmware	category	revision	firmware	firmware
 knauer-azura-as-6-1l	status_match	category	match	status_match	host_reference
 kuhner-mps-z-automated	server_version	category	revision	server_version	server
 kuka-kmr-iiwa	connection_quality	native	integer	connection_quality	reported
+labconco-freezone-benchtop-freeze-dryer	base_display_match	category	match	base_display_match	host_reference
 li-cor-odyssey-classic	scanner_state	category	label	scanner_state	reported
 liconic-licotel-lpx	controller_bit	category	flag	controller_bit	reported
 liconic-stx220	transfer_sensor	category	flag	observation	reported
