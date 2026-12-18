@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="style.css?v=dec18">
-<script src="view.js?v=dec18-323" defer></script>
+<script src="view.js?v=dec18-323b" defer></script>
 </head>
 <body>
 <a class="skip" href="#directory">Skip to instruments</a>
@@ -40,7 +40,7 @@
   <div class="filters">
    <input type="search" id="query" aria-label="Search by model, manufacturer or simulated task" placeholder="Search models or simulated tasks">
    <select id="aisle" aria-label="Aisle"><option value="">All aisles</option></select>
-   <select id="scope" aria-label="Coverage"><option value="">All entries</option><option value="ready">With code</option><option value="sessions">Session replays</option><option value="scheduler">Scheduler checks</option><option value="leads">First 85 candidates</option><option value="device_facing">Device-facing code</option><option value="data_only">Data readers only</option><option value="observation_only">Shared importer only</option><option value="route">Listed route, missing adapter</option></select>
+   <select id="scope" aria-label="Coverage"><option value="">All entries</option><option value="ready">With code</option><option value="sessions">Session replays</option><option value="scheduler">Scheduler checks</option><option value="leads">First 85 candidates</option><option value="missing">First 85 · missing readback</option><option value="device_facing">Device-facing code</option><option value="data_only">Data readers only</option><option value="observation_only">Shared importer only</option><option value="route">Listed route, missing adapter</option></select>
    <button id="reset">Reset</button>
   </div>
   <p id="state" aria-live="polite">Loading the coverage table…</p>
@@ -72,6 +72,7 @@
    <h3>Observation checks</h3><p>All 775 entries accepted a matching synthetic record and rejected a record with a different ID. All entries can use this shared importer, including those without a dedicated adapter.</p>
    <h3>Adapter checks</h3><p>1143 checks covered the 423 entries with dedicated code. The 935 device checks include valid replies, mismatches and errors. Another 208 checks exercised data readers. Some checks cover only a shared family method or a serial number.</p>
    <h3>Reference trials</h3><p>A scripted policy passed 37,200 synthetic trials across 110 fixture families. Each entry has 16 seeds for each of 3 conditions, covering normal behavior, a transient discrepancy and a persistent discrepancy. The simulated task can differ from the available driver method. Each directory entry lists the task and its assumptions.</p>
+   <h3>Scheduler and device</h3><p>Can a scheduler report hide a missing device reply? Compare the two sources across Cellario and Momentum. <a href="../instrument-twins/fleet/results/scheduler_pairing.tsv">Paired checks</a> · <a href="?scope=missing#directory">Unresolved candidates</a></p>
    <h3>What remains open</h3><p>Device compatibility, physical accuracy and agent performance on real equipment need independent evidence. These scores measure software behavior. They do not establish hardware reliability.</p>
    <div class="buttons"><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins#continue-the-driver-inventory">Run the checks ↗</a><a href="../instrument-twins/fleet/results/scorecard.json">Scorecard ↗</a></div>
   </div>

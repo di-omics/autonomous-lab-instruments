@@ -9,6 +9,8 @@ const template=(tag,txt,parent,css='')=>{
  el.textContent=txt; parent.append(el);return el;
 };
 const link=(parent,txt,url)=>{const a=template('a',txt,parent);a.href=url;return a;};
+const first85=r=>r.recovery?.lead>0 && r.recovery.lead<=85;
+const missing=r=>first85(r) && r.coverage!=='device_facing';
 const route=r=>r.coverage==='observation_only' && r.interface_status==='device_route_listed';
 const shortNames=['Compound\nmgmt','Storage','Liquid\nhandling','Dispense\n& wash','Cell\nculture','Incubate','Thermal\n& shake','Plate\nlogistics','Arms\n& rails','Plate\nreaders','Imaging','Flow\ncytometry','Protein\nscience','Genomics','Analytical\n& LC-MS','DMPK\n& more','Utilities'];
 const pad=n=>String(n+1).padStart(2,'0');
@@ -76,6 +78,7 @@ function description(row){
    line('Scheduler only · Momentum 7.3.0',m.driver+' · '+m.scope);
    line('Synthetic inventory checks','16 cases · 2 matching reports, 13 holds and 1 timeout. Compared the reported unit, software and firmware. No hardware verification.');
  }
+ if(row.joint)line('Scheduler and device · simulated',row.joint);
  if(row.inventory_scope && row.inventory_method!==row.default_method)line('Alternate inventory check',row.inventory_scope);
  const evidence=[];
  if(+row.adapter_checks)evidence.push(row.adapter_checks+' synthetic adapter checks passed.');
@@ -148,6 +151,7 @@ function description(row){
    link(links,'Momentum check ↗',base+'notes/momentum.md');
    link(links,'Momentum guide ↗',row.momentum.reference);
  }
+ if(row.joint)link(links,'Paired reports ↗','../instrument-twins/fleet/results/scheduler_pairing.tsv');
  if(row.pair)link(links,'Compare records ↗',base+'notes/compare_readbacks.md');
  if(row.recovery)link(links,'Repeatability ↗',base+'fleet/results/readback_recovery.tsv');
  if(row.change)link(links,'Version test ↗',base+'tools/check_readback_changes.py');
@@ -161,7 +165,9 @@ function description(row){
 }
 function appendRows(){
  const frag=document.createDocumentFragment();
- const end=Math.min(state.shown+25,state.filtered.length);
+ // Keep the last few matches together instead of hiding a single row on another page.
+ const remaining=state.filtered.length-state.shown;
+ const end=remaining<=30?state.filtered.length:state.shown+25;
  while(state.shown<end){
   const r=state.filtered[state.shown++];
   const details=template('details','',frag);details.dataset.id=r.hall_id;
@@ -174,7 +180,8 @@ function appendRows(){
   });
  }
  $('rows').append(frag);$('more').hidden=end===state.filtered.length;
- $('more').textContent='Show '+Math.min(25,state.filtered.length-end)+' more';
+ const left=state.filtered.length-end;
+ $('more').textContent='Show '+(left<=30?left:25)+' more';
 }
 function hint(g){
  const n=g.reduce((v,r)=>{v[kinds.indexOf(r.coverage)]++;return v},[0,0,0]);
@@ -183,11 +190,11 @@ function hint(g){
 function render(){
  const s=$('scope').value, a=$('aisle').value, terms=$('query').value.split(/\s+/).map(plain);
  state.filtered=state.rows.filter(r=>{
-  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace)||(s==='scheduler'&&!!(r.scheduler||r.momentum))||(s==='leads'&&r.recovery?.lead>0&&r.recovery.lead<=85);
+  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace)||(s==='scheduler'&&!!(r.scheduler||r.momentum))||(s==='leads'&&first85(r))||(s==='missing'&&missing(r));
   const hit=group&&(a===''||r.aisle===Number(a))&&terms.every(t=>r.search.includes(t));
   r.square.classList.toggle('faded',!hit);return hit;
  });
- state.hint=s==='leads'?'The first 85 candidates. Open a model to see the repeatability check or the reason for a hold.':s==='scheduler'?'Search for Cellario or Momentum. Scheduler reports overlap the primary categories and cannot verify hardware.':a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
+ state.hint=s==='missing'?'Initial candidates still missing a device readback. Open a row to see the evidence needed.':s==='leads'?'The first 85 candidates. Open a model to see the repeatability check or the reason for a hold.':s==='scheduler'?'Search for Cellario or Momentum. Scheduler reports overlap the primary categories and cannot verify hardware.':a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
  $('hint').textContent=state.hint;
  document.querySelectorAll('.key button,.aisle').forEach(btn=>{
   const on=btn.dataset.kind?s===btn.dataset.kind:a===btn.dataset.aisle;
@@ -219,18 +226,19 @@ function draw(){
 async function load(){
  const get=async url=>{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error(url);return r};
  const results='../instrument-twins/fleet/results/';
- const optionalTable=async path=>{
+ const optionalTable=async (path,key=entry=>entry.hall_id)=>{
   const text=await get(path).then(r=>r.text()).catch(()=>'');
   const [columns,...rows]=text.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
   const byId=new Map();
   for(const values of rows){
    const entry=Object.fromEntries(columns.map((key,i)=>[key,values[i]]));
-   if(!entry.hall_id||byId.has(entry.hall_id)||columns.length!==values.length)return new Map();
-   byId.set(entry.hall_id,entry);
+   const id=key(entry);
+   if(!entry.hall_id||!id||byId.has(id)||columns.length!==values.length)return new Map();
+   byId.set(id,entry);
   }
   return byId;
  };
- const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources,momentum,docs,recovery,pairs]=await Promise.all([
+ const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources,momentum,docs,recovery,pairs,joint]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
   get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
@@ -243,7 +251,8 @@ async function load(){
   optionalTable(results+'momentum_checks.tsv'),
   optionalTable('../instrument-twins/fleet/interfaces/momentum.tsv'),
   optionalTable(results+'readback_recovery.tsv'),
-  optionalTable('../instrument-twins/fleet/interfaces/comparison_fields.tsv')
+  optionalTable('../instrument-twins/fleet/interfaces/comparison_fields.tsv'),
+  optionalTable(results+'scheduler_pairing.tsv',e=>['cellario','momentum'].includes(e.platform)&&e.platform+'/'+e.hall_id)
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
  const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
@@ -290,6 +299,20 @@ async function load(){
   const recoveryScope={device_facing:['repeat_confirmed','5'],data_only:['held_file_only','0'],observation_only:['held_no_reader','0']};
   if(trial && trial.primary_coverage===r.coverage && trial.result===recoveryScope[r.coverage][0] &&
      trial.synthetic_reads===recoveryScope[r.coverage][1])r.recovery=trial;
+  const jointRows=['cellario','momentum'].filter(k=>k==='cellario'?r.scheduler:r.momentum)
+    .map(k=>joint.get(k+'/'+r.hall_id));
+  if(jointRows.length && jointRows.every(e=>e?.coverage===r.coverage)){
+    if(r.coverage==='device_facing' && jointRows.every(e=>e.initial==='consistent_reports' &&
+       e.bad_reply==='device_rejected' && e.scheduler_drift==='scheduler_rejected' && e.rebound==='binding_changed' &&
+       e.absent==='missing_device_reply' && e.stale==='old_window' && e.restored==='consistent_reports' &&
+       (r.change?(['reader_rejected','version_changed'].includes(e.adapter_drift)&&e.device_reads==='11'):
+         (e.adapter_drift===''&&e.device_reads==='10'))))
+      r.joint='A missing reply, stale confirmation or changed binding stopped the comparison. Fresh reports matched again.';
+    else if(r.coverage==='data_only' && jointRows.every(e=>e.initial==='file_only' && e.file_pair==='checked' && e.device_reads==='0'))
+      r.joint='Held. The scheduler and file checks passed, but neither supplied a device readback.';
+    else if(r.coverage==='observation_only' && jointRows.every(e=>e.initial==='no_device_reader' && e.device_reads==='0'))
+      r.joint='Held. The scheduler replied, but no device readback is available.';
+  }
   const review=reviews.get(r.hall_id);
   if(review?.coverage===r.coverage)r.review=review;
   const trace=lab?.traces?.[r.hall_id];
@@ -314,7 +337,10 @@ async function load(){
  const mapped=state.rows.filter(r=>r.scheduler||r.momentum).length;
  if(mapped)option.textContent+=' ('+mapped+')';
  else option.disabled=true;
- const initial=state.rows.filter(r=>r.recovery?.lead>0&&r.recovery.lead<=85);
+ const initial=state.rows.filter(first85);
+ const gaps=$('scope').querySelector('option[value="missing"]');
+ if(initial.length===85)gaps.textContent+=' ('+initial.filter(missing).length+')';
+ else gaps.disabled=true;
  $('scope').querySelector('option[value="leads"]').disabled=initial.length!==85;
  const q=new URLSearchParams(location.search);$('query').value=q.get('q')||'';
  if(q.has('scope'))$('scope').value=q.get('scope');

@@ -61,6 +61,36 @@ The two schedulers overlap on 57 entries, leaving 148 distinct IDs.
 A match is software evidence only. A catalog mapping does not establish
 availability of an installed driver or a response from hardware.
 
+### When a scheduler and a reader disagree
+
+[Paired results](../results/scheduler_pairing.tsv) contain 205 mappings across
+148 entries. The same ID can appear once for each scheduler. The
+[runner](../../tools/check_scheduler_pairing.py) uses in-memory handles only.
+Start in `instrument-twins` and compare three cases.
+
+```sh
+python3 -B -I tools/check_scheduler_pairing.py --id hamilton-microlab-star
+python3 -B -I tools/check_scheduler_pairing.py --id spt-labtech-biomicrolab-xl20
+python3 -B -I tools/check_scheduler_pairing.py --id agilent-el405
+python3 -B -I tools/check_scheduler_pairing.py
+```
+
+* STAR has both kinds of code. A comparison requires a stable scheduler
+  binding around two fresh matching readbacks. A missed reply, stale ticket,
+  bad second read or changed scheduler reference stops the comparison. Even
+  an individually valid replacement reference must wait for a new window.
+  Only fresh checks under the original test profile restore it.
+* XL20 stays held despite passing a separate file check. EL405 stays held
+  with a scheduler alone. Neither receives a simulated device call here.
+
+The adapter drift column applies only where a separate version case exists.
+A reader can reject the message or return a revision that conflicts with
+its reference. An empty cell means that challenge was inapplicable.
+The synthetic ticket binds a response to a local attempt. It cannot prove
+the freshness of an instrument cache. Each side is tested against its own
+fixture. Consistency does not establish a physical unit match, operational
+readiness or permission to act. These cases overlap the other checks.
+
 ## Use a backend
 
 Run these commands from the `instrument-twins` folder with Python 3.9 or newer. They work offline and never open a device.
