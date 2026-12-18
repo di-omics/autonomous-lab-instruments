@@ -10,6 +10,7 @@ from core import ProtocolError, TransportTimeout
 from ._identifiers import identified
 from .device_metadata import Route
 
+_KUHNER = "kuhner-mps-z-automated"
 _ROOT = "org.silastandard/core/SiLAService/v1"
 _FIELDS = ("ServerUUID", "ServerType", "ServerVersion", "ImplementedFeatures")
 _NUMBER = r"(?:0|[1-9][0-9]*)"
@@ -68,7 +69,8 @@ def _bindings(client):
 
 
 def read_connector(client, *, hall_id, host_confirmed_hall_id, exclusive_mapping,
-                   expected_server_uuid, expected_server_type, expected_version, expected_features):
+                   expected_server_uuid, expected_server_type, expected_version, expected_features,
+                   exclusive_child_order=None):
     """Compare the connector's identity, software version and exact advertised feature set."""
     if (type(hall_id) is not str or hall_id not in ROUTES or type(host_confirmed_hall_id) is not str
             or host_confirmed_hall_id != hall_id or exclusive_mapping is not True
@@ -78,6 +80,13 @@ def read_connector(client, *, hall_id, host_confirmed_hall_id, exclusive_mapping
             or type(expected_version) is not str or len(expected_version) > 80
             or not _VERSION.fullmatch(expected_version)):
         raise ValueError("require an independently matched model, exclusive connector and software revision")
+    # The model has no parent role. A controller for multiple children cannot
+    # establish this association, even if its UUID and features match.
+    if hall_id == _KUHNER:
+        if type(exclusive_child_order) is not str or exclusive_child_order != "109682":
+            raise ValueError("require an exclusive MPS-Z Automated child and independent order label")
+    elif exclusive_child_order is not None:
+        raise ValueError("child order confirmation applies only to MPS-Z Automated")
     features = _feature_set(expected_features)
     refs = _bindings(client)
 
@@ -109,11 +118,11 @@ def read_connector(client, *, hall_id, host_confirmed_hall_id, exclusive_mapping
                 connector_uuid_match=True, server_version=expected_version, feature_count=len(features))
 
 
-def _route(label, link):
+def _route(label, link, *, extra=""):
     return Route("sdk_readback", read_connector,
                  f"{label}. SiLA 2 service UUID, software revision and advertised features only.",
                  link, "Confirm exclusive installed connector, model, UUID, server type, version and features. "
-                 "Independently verify the physical unit and simulator setting.")
+                 "Independently verify the physical unit and simulator setting." + extra)
 
 
 ROUTES = {
@@ -123,4 +132,7 @@ ROUTES = {
                                         "https://unitelabs.io/hub/hettich-sbs-300/"),
     "thermo-fisher-scientific-cytomat-2-c-50": _route("Cytomat 2 C_50, host-confirmed UniteLabs Cytomat 2 variant",
                                                        "https://unitelabs.io/hub/thermo-cytomat-2/"),
+    _KUHNER: _route("MPS-Z Automated, exclusive child service",
+                    "https://kuhner.com/wAssets/docs/download/Maschinendokumentation/KHA_Broschuere_MPS-Z-Automated.pdf#page=7",
+                    extra=" Confirm one dedicated child with order label 109682. Exclude MPS-ZC and shared services."),
 }

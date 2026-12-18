@@ -25,6 +25,7 @@ def _values(key, fault):
 
 def _args(key):
     return dict(host_confirmed_hall_id=key, exclusive_mapping=True, expected_server_uuid=_ID,
+                exclusive_child_order="109682" if key == "kuhner-mps-z-automated" else None,
                 expected_server_type=_values(key, False)["ServerType"],
                 expected_version="1.0", expected_features=tuple(reversed(_FEATURES)))
 
@@ -75,6 +76,23 @@ class Connector(unittest.TestCase):
             with self.assertRaises(ValueError):
                 _read(_KEY, client, dict(args, **change))
             client.SiLAService._grpc_stub.Get_ServerUUID.assert_not_called()
+
+    def test_exclusive_child_confirmation_before_connector_calls(self):
+        key = "kuhner-mps-z-automated"
+        client, args = fixture(key)
+        del args["exclusive_child_order"]
+        with self.assertRaises(ValueError):
+            _read(key, client, args)
+        for value in (None, True, "107274", "109682 ", 109682):
+            with self.assertRaises(ValueError):
+                _read(key, client, dict(args, exclusive_child_order=value))
+        with self.assertRaises(ValueError):
+            _read(key, client, dict(args, exclusive_child_order="109682", exclusive_mapping=False))
+        client.SiLAService._grpc_stub.Get_ServerUUID.assert_not_called()
+        client, args = fixture(_KEY)
+        with self.assertRaises(ValueError):
+            _read(_KEY, client, dict(args, exclusive_child_order="109682"))
+        client.SiLAService._grpc_stub.Get_ServerUUID.assert_not_called()
 
     def test_foreign_client_or_altered_property_binding(self):
         first, args = fixture(_KEY)

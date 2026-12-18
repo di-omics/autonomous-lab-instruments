@@ -177,7 +177,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 263)
+        self.assertEqual(len(expected), 264)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()

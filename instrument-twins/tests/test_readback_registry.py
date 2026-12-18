@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 229, "serial_readback": 42, "tcp_readback": 11,
+                         {"sdk_readback": 230, "serial_readback": 42, "tcp_readback": 11,
                           "export_identity": 90, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -65,7 +65,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                "cytiva-akta-pure", "sartorius-ambr-15-cell-culture"):
                         expected = "vendor_software_only"
                     # The MPA100 manual was found after the frozen interface census.
-                    if key in ("stanford-research-systems-mpa100-optimelt", "sigma-laborzentrifugen-4-5krl"):
+                    if key in ("stanford-research-systems-mpa100-optimelt", "sigma-laborzentrifugen-4-5krl",
+                               "kuhner-mps-z-automated"):
                         expected = "contract_unpublished"
                     if key == "beckman-coulter-vi-cell-blu":
                         expected = "licensed_integration"
