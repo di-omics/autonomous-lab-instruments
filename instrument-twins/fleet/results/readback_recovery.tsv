@@ -555,7 +555,7 @@ promega-maxwell-rsc		observation_only	none	0	held_no_reader	0	0
 promega-maxwell-rsc-48		observation_only	none	0	held_no_reader	0	0
 proteinsimple-maurice		observation_only	none	0	held_no_reader	0	0
 qiagen-qiacube-connect		observation_only	none	0	held_no_reader	0	0
-qiagen-qiacuity		data_only	none	0	held_file_only	0	1
+qiagen-qiacuity		device_facing	supplemental	5	repeat_confirmed	0	1
 qiagen-qiaxcel-connect		observation_only	none	0	held_no_reader	0	0
 qiagen-tissuelyser-iii		observation_only	none	0	held_no_reader	0	0
 qinstruments-bioshake-3000		device_facing	supplemental	5	repeat_confirmed	0	1

@@ -64,7 +64,7 @@ molecular-devices-imagexpress-micro-confocal	data_only	MolecularDevices.ImageXpr
 molecular-devices-spectramax-paradigm	device_facing	MolecularDevices.SoftMax7	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=11	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 opentrons-temperature-module	device_facing	Opentrons.TempDeck	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=12	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 promega-glomax-discover	device_facing	Promega.GloMax	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-qiagen-qiacuity	data_only	QIAgen.QIAcuity	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+qiagen-qiacuity	device_facing	QIAgen.QIAcuity	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 qinstruments-bioshake-3000-elm	device_facing	QInstruments.BioShake	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 qinstruments-bioshake-3000-t-elm	device_facing	QInstruments.BioShake	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 qinstruments-bioshake-5000-elm	device_facing	QInstruments.BioShake	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=14	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold

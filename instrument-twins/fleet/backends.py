@@ -7,7 +7,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from drivers.readbacks import DEVICE_KINDS, binding_for, inventory_for, supported_ids
+from drivers.readbacks import DEVICE_KINDS, binding_for, export_for, inventory_for, supported_ids
 
 from .env import FleetEnv, REGISTRY, ROOT
 from .observations import ObservationBackend, template
@@ -71,6 +71,13 @@ class BackendRegistry:
         binding = select(self.entry(key)["id"])
         if binding is None:
             raise LookupError(f"no additional readback for {key}")
+        return binding
+
+    def export(self, key):
+        """A separate registered file or result reader. No device call and no automatic fallback."""
+        binding = export_for(self.entry(key)["id"])
+        if binding is None:
+            raise LookupError(f"no registered data binding for {key}")
         return binding
 
     def scheduler(self, key, *, platform="cellario"):

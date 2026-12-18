@@ -32,6 +32,7 @@ from . import lpx_monitor
 from . import archive_identity, autosuite_files
 from . import centrifuge_version
 from . import vicell_identity
+from . import qiacuity_status
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -57,10 +58,13 @@ class Binding:
 
 _BINDINGS = {}
 _INVENTORY = {}
+_EXPORTS = {}
 
 
 def _register(key, kind, fn, scope, bind=True, *, inventory=False, source="", next_evidence=""):
     table = _INVENTORY if inventory else _BINDINGS
+    if kind in ("export_identity", "captured_result"):
+        table = _EXPORTS
     if key in table:
         raise ValueError(f"duplicate readback for {key}")
     if not bind:
@@ -178,6 +182,7 @@ for _module in (device_metadata, component_firmware, reader_session, session_ide
                 archive_identity, autosuite_files,
                 centrifuge_version,
                 vicell_identity,
+                qiacuity_status,
                 controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,
@@ -226,7 +231,12 @@ _register(optics_status.L96, "sdk_readback", optics_status.read_l96_status,
 
 def binding_for(hall_id: str) -> Optional[Binding]:
     """Return only an explicitly supported additional binding, or None."""
-    return _BINDINGS.get(hall_id) or _INVENTORY.get(hall_id)
+    return _BINDINGS.get(hall_id) or _INVENTORY.get(hall_id) or _EXPORTS.get(hall_id)
+
+
+def export_for(hall_id: str) -> Optional[Binding]:
+    """Select a registered data route explicitly, including alongside a device route."""
+    return _EXPORTS.get(hall_id)
 
 
 def inventory_for(hall_id: str) -> Optional[Binding]:
@@ -235,4 +245,4 @@ def inventory_for(hall_id: str) -> Optional[Binding]:
 
 
 def supported_ids():
-    return tuple(sorted(_BINDINGS.keys() | _INVENTORY.keys()))
+    return tuple(sorted(_BINDINGS.keys() | _INVENTORY.keys() | _EXPORTS.keys()))
