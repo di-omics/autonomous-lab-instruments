@@ -216,7 +216,7 @@ beckman-coulter-life-sciences-echo-550		data_only	none	0	held_file_only	0	1
 beckman-coulter-life-sciences-echo-555		data_only	none	0	held_file_only	0	1
 beckman-coulter-multisizer-4e		observation_only	none	0	held_no_reader	0	0
 beckman-coulter-optima-xpn-100		observation_only	none	0	held_no_reader	0	0
-beckman-coulter-vi-cell-blu		observation_only	none	0	held_no_reader	0	1
+beckman-coulter-vi-cell-blu		device_facing	supplemental	5	repeat_confirmed	0	1
 beckman-coulter-vi-cell-xr		data_only	none	0	held_file_only	0	0
 bigbear-orbital-shaker		device_facing	inventory	5	repeat_confirmed	0	1
 binder-kbf-240		observation_only	none	0	held_no_reader	0	0

@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 222, "serial_readback": 35, "tcp_readback": 9,
+                         {"sdk_readback": 223, "serial_readback": 35, "tcp_readback": 9,
                           "export_identity": 89, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -66,6 +66,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                     # The MPA100 manual was found after the frozen interface census.
                     if key == "stanford-research-systems-mpa100-optimelt":
                         expected = "contract_unpublished"
+                    if key == "beckman-coulter-vi-cell-blu":
+                        expected = "licensed_integration"
                     self.assertEqual(data[key]["interface_status"], gen5_access.get(key, expected))
                 self.assertTrue(callable(binding.operation))
                 description = binding.describe()
@@ -90,6 +92,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import selekt_monitor
         from drivers.readbacks import lpx_monitor, archive_identity, autosuite_files
         from drivers.readbacks import centrifuge_version
+        from drivers.readbacks import vicell_identity
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -108,6 +111,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        selekt_monitor,
                        lpx_monitor, archive_identity, autosuite_files,
                        centrifuge_version,
+                       vicell_identity,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):
