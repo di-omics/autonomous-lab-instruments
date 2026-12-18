@@ -127,3 +127,40 @@ The offline tests check record identities, route projections, roadmap coverage a
 ## Update the driver map preview
 
 After refreshing the release checks and coverage table, update the totals in the driver map. From the repository root, run `python3 -B drivers/aisles.py`. With Chrome and playwright-core available, serve the checkout locally and run `node instrument-twins/tools/render_driver_card.cjs http://127.0.0.1:8000/drivers/`. The renderer compares the directory and caption with the release totals before it replaces the image.
+
+## Versioned offline sessions
+
+All 775 entries have a session backed by one of 52 [class twins](../../bench_worlds/README.md).
+Try a single entry or verify the complete [per-ID replay](../results/session_checks.tsv).
+
+```sh
+python3 -B -I tools/check_sessions.py --id cephla-squid
+python3 -B -I tools/check_sessions.py
+```
+
+From Python in instrument-twins, use a fresh session for each simulated episode.
+
+```python
+from fleet.backends import BackendRegistry
+from fleet.session import PATCH
+from bench_worlds import scripted
+
+twin = BackendRegistry().session("cephla-squid", case="stale_result")
+print(twin.refresh())           # pinned simulation profile
+print(twin.refresh(PATCH))      # exercise the second status decoder
+scripted(twin)
+print(twin.outcome, twin.events)
+```
+
+Every session starts held. A fresh matching identity and status unlock the virtual
+world. Only a listed transition at an unused episode boundary can select a new
+decoder, after regression checks in three disposable worlds. A failure keeps the
+previous pin and blocks further steps. For a timeout use `sample()` followed by
+`observe(None)`. An old reply cannot clear a newer hold. For entries with no
+native interface, the transition covers the host API alone.
+
+Each row checks ten version and identity events and six scripted scenarios on
+each of two profiles. Persistent instrument faults require a hold. These scenarios
+reuse the class suite. They are separate from adapter checks and should not be
+added to the fleet score. Both profiles and both reply layouts are fictional.
+No firmware is installed. No communication with physical units occurs.

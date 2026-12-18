@@ -73,6 +73,11 @@ class BackendRegistry:
             raise LookupError(f"no additional readback for {key}")
         return binding
 
+    def session(self, key, *, seed=0, case="nominal"):
+        """Create a held, simulation-only backend. Call refresh() before use."""
+        from .session import TwinSession
+        return TwinSession(self.entry(key), seed=seed, case=case)
+
     def reference(self, key):
         """Return a separate offline reference environment with its own modeled task."""
         return FleetEnv(self.entry(key)["id"])
