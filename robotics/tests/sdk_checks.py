@@ -256,6 +256,68 @@ class UR(unittest.TestCase):
                 self.assertTrue(callable(getattr(t, name)))
         self.assertIn("asynchronous", rtde_control.RTDEControlInterface.moveJ.__doc__)
 
+    def test_native_path_translation(self):
+        import rtde_control as rtde
+
+        from robotics.ports import UniversalRobots
+
+        class VirtualControl:
+            def __init__(self):
+                self.commands = []
+                self.timestamp = 0
+                self.q = [0.0] * 6
+
+            def isConnected(self):
+                return True
+
+            def isProgramRunning(self):
+                return True
+
+            def isJointsWithinSafetyLimits(self, q):
+                return len(q) == 6
+
+            def getSafetyMode(self):
+                return 1
+
+            def getRobotMode(self):
+                return 7
+
+            def getActualQ(self):
+                return list(self.q)
+
+            def getActualQd(self):
+                return [0.0] * 6
+
+            def getTimestamp(self):
+                self.timestamp += 1
+                return (self.timestamp + 1) // 2
+
+            def moveJ(self, q, speed, acceleration, asynchronous):
+                if asynchronous is not False:
+                    return False
+                # Compile the same parameters in the native Path library, in memory only.
+                entry = rtde.PathEntry(
+                    rtde.PathEntry.MoveJ,
+                    rtde.PathEntry.PositionJoints,
+                    [*q, speed, acceleration, 0.0],
+                )
+                path = rtde.Path()
+                path.addEntry(entry)
+                self.commands.append(path.toScriptCode())
+                self.q = list(q)
+                return True
+
+        for model in ("ur3e", "ur5e", "ur7e", "ur12e"):
+            unit = VirtualControl()
+            p, start = fixture(model)
+            port = UniversalRobots(p, unit, unit)
+            target = replace(start, q=(0.02, 0, 0, 0, 0, 0))
+            self.assertEqual(exercise(port, target), target)
+            self.assertEqual(len(unit.commands), 1)
+            self.assertIn(
+                "movej([0.02,0,0,0,0,0],a=0.4,v=0.15,r=0)", unit.commands[0].replace(" ", "")
+            )
+
 
 class FR3(unittest.TestCase):
     def test_local_sim(self):
@@ -277,10 +339,9 @@ class FR3(unittest.TestCase):
                 p = replace(
                     p,
                     axes=tuple((x - 0.1, x + 0.1) for x in q),
-                    gap=None,
-                    identity=replace(p.identity, tool="none"),
                 )
-                port = Franka(p, robot, franky)
+                hand = franky.Gripper(model.hostname)
+                port = Franka(p, robot, franky, hand)
                 host = Monitor(p)
                 arm = host.drive(port)
                 # Controller state has a native clock. Let the simulator advance it.
@@ -288,10 +349,15 @@ class FR3(unittest.TestCase):
                 arm.poll()
                 time.sleep(0.025)
                 start = arm.poll()
-                goal = Pose((start.q[0] + 0.012, *start.q[1:]))
+                goal = replace(start, q=(start.q[0] + 0.012, *start.q[1:]))
                 host.ticket = Step("sim", start, goal, 15)
                 time.sleep(0.025)
-                self.assertTrue(p.close(arm.execute(host.ticket), goal))
+                reached = arm.execute(host.ticket)
+                self.assertTrue(p.close(reached, goal))
+                opened = replace(reached, gap=0.05)
+                host.ticket = Step("hand", reached, opened, 15)
+                time.sleep(0.025)
+                self.assertTrue(p.close(arm.execute(host.ticket), opened))
 
 
 class Robotiq(unittest.TestCase):
