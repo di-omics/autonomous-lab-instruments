@@ -16,8 +16,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 224, "serial_readback": 35, "tcp_readback": 9,
-                          "export_identity": 88, "captured_result": 4})
+                         {"sdk_readback": 226, "serial_readback": 35, "tcp_readback": 9,
+                          "export_identity": 87, "captured_result": 4})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
         gen5_access = {
@@ -44,7 +44,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
-                    if key in ("promega-glomax-discover", "liconic-licotel-lpx"):
+                    if key in ("promega-glomax-discover", "liconic-licotel-lpx", "zeiss-lattice-lightsheet-7",
+                                "bio-rad-s1000"):
                         expected = "interface_unverified"
                     if key in ("analytik-jena-cybio-felix", "hamilton-clean-air-protection-cap-fan-hood",
                                "bio-rad-cfx-opus-384", "bio-rad-cfx384-touch"):
@@ -96,6 +97,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import centrifuge_version
         from drivers.readbacks import vicell_identity
         from drivers.readbacks import qiacuity_status
+        from drivers.readbacks import zen_focus
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -116,6 +118,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        centrifuge_version,
                        vicell_identity,
                        qiacuity_status,
+                       zen_focus,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

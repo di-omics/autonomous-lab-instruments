@@ -226,7 +226,7 @@ bio-rad-cfx384-touch		device_facing	supplemental	5	repeat_confirmed	1	1
 bio-rad-chemidoc-mp		observation_only	none	0	held_no_reader	0	0
 bio-rad-ptc-tempo		device_facing	supplemental	5	repeat_confirmed	1	0
 bio-rad-qx600-droplet-digital-pcr-system		observation_only	none	0	held_no_reader	0	0
-bio-rad-s1000		observation_only	none	0	held_no_reader	0	0
+bio-rad-s1000		device_facing	supplemental	5	repeat_confirmed	1	0
 bio-rad-ze5-cell-analyzer		data_only	none	0	held_file_only	0	1
 bio-techne-ella		observation_only	none	0	held_no_reader	0	0
 bio-techne-hana		observation_only	none	0	held_no_reader	0	0
@@ -769,7 +769,7 @@ yokogawa-cellvoyager-cv8000		observation_only	none	0	held_no_reader	0	1
 yokogawa-cq1		observation_only	none	0	held_no_reader	0	1
 yolink-smart-power-strip		device_facing	supplemental	5	repeat_confirmed	1	0
 yolink-ys8003-uc		device_facing	catalog	5	repeat_confirmed	0	0
-zeiss-lattice-lightsheet-7		data_only	none	0	held_file_only	0	0
+zeiss-lattice-lightsheet-7		device_facing	supplemental	5	repeat_confirmed	0	0
 zeiss-lightsheet-7		data_only	none	0	held_file_only	0	0
 ziath-datapaq-cube		device_facing	supplemental	5	repeat_confirmed	0	0
 ziath-datapaq-express-dp5-express		device_facing	supplemental	5	repeat_confirmed	0	1

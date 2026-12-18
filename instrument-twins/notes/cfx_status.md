@@ -36,3 +36,24 @@ reconnection, hardware command or retry is performed.
 
 The offline tests use invented strings, including the reported simulator flag.
 No vendor DLL, Windows installation or physical instrument was tested.
+
+## Paired S1000 profile
+
+Maestro lists the [conventional S1000](https://www.bio-rad.com/sites/default/files/webroot/web/pdf/lsr/literature/10000126764.pdf#page=27).
+The [Security Edition guide](https://www.bio-rad.com/webroot/web/pdf/lsr/literature/10000068704.pdf#page=15)
+describes a C1000 Touch connection. The [S1000 manual](https://www.bio-rad.com/webroot/web/pdf/lsr/literature/10010306.pdf#page=11)
+includes a 384 module, and the [API overview](https://www.bio-rad.com/sites/default/files/2021-12/10000132623.pdf#page=8)
+describes status for connected systems.
+
+This separate conditional profile accepts exactly two registered blocks, a
+non-real-time S1000 with a host-approved 384 module and a C1000 Touch companion
+with a real-time 384 module. Supply the companion base, block and four firmware
+fields as a separate tuple. Both require their own matching identities and
+firmware. The reader matches the S1000 by its base and block, never by list order.
+An extra block, a missing companion or an inconsistent second record fails
+the comparison. A normal single-system read still rejects every multi-block reply.
+
+The XML with two devices is an invented test fixture. Confirm that the installed
+service actually exposes this structure, serial fields and connectivity before
+using this profile. The report does not prove the physical topology. No support
+is inferred for a bare S1000 or the older C1000.

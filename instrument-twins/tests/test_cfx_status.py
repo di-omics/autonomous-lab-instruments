@@ -6,7 +6,8 @@ from xml.etree import ElementTree as ET
 from core import ProtocolError, TransportTimeout
 from drivers.readbacks import cfx_status as cfx
 
-MODELS = ("bio-rad-cfx-opus-384", "bio-rad-cfx384-touch")
+S1000 = "bio-rad-s1000"
+MODELS = ("bio-rad-cfx-opus-384", "bio-rad-cfx384-touch", S1000)
 NS = "http://schemas.bio-rad.com/LSG/GXD/CfxComSchema.xsd"
 SOFTWARE = "2.2.0.14"
 PINS = ("1.01", "2.02", "3.03", "4.04")
@@ -21,12 +22,19 @@ REPLY = f"""<Blocks xmlns="{NS}">
 
 def fixture(key, fault=False):
     raw = REPLY.replace("C-72", "C-73") if fault else REPLY
+    extra = {}
+    if key == S1000:
+        # Identity and firmware of the companion are independently approved.
+        peer = REPLY[REPLY.index("<BlockArray>"):REPLY.index("</Blocks>")]
+        peer = peer.replace("B-71", "D-75").replace("C-72", "E-76").replace("4.04", "7.06")
+        extra["companion"] = ("D-75", "E-76", ("1.01", "2.02", "3.03", "7.06"))
+        raw = raw.replace("RealTime>true", "RealTime>false").replace("</Blocks>", peer + "</Blocks>")
     client = type("CFXManagerClient", (), dict(__module__="BioRad.Example_Client",
                                               IsConnected=Mock(return_value=True),
                                               SendServiceRequest=Mock(return_value=raw)))
     return client, dict(host_confirmed_hall_id=key, registration_id="DEMO-43", exclusive_session=True,
                         expected_base="B-71", expected_block="C-72", expected_software=SOFTWARE,
-                        expected_firmware=PINS)
+                        expected_firmware=PINS, **extra)
 
 
 class Status(unittest.TestCase):
@@ -46,6 +54,35 @@ class Status(unittest.TestCase):
             self.assertEqual([(v.tag, v.text, len(v), v.attrib) for v in req],
                              [("{%s}RegistrationID" % NS, "DEMO-43", 0, {}),
                               ("{%s}QueryBlocks" % NS, None, 0, {})])
+
+    def test_s1000_is_not_the_controller_or_a_second_standalone_unit(self):
+        client, args = fixture(S1000)
+        raw = client.SendServiceRequest.return_value.replace("Idle", "Paused", 1)
+        head, rest = raw.split("<BlockArray>", 1)
+        target, peer = rest.split("<BlockArray>")
+        reverse = head + "<BlockArray>" + peer.replace("</Blocks>", "") + "<BlockArray>" + target + "</Blocks>"
+        for data in (raw, reverse):
+            client.SendServiceRequest.return_value = data
+            result = cfx.read_status(client, hall_id=S1000, **args)
+            self.assertEqual(result["status"], "Paused")
+            self.assertNotIn("D-75", str(result))
+        for invalid in [REPLY, head + "<BlockArray>" + target + "</Blocks>",
+                        raw.replace("D-75", "B-71"), raw.replace("E-76", "F-77"),
+                        raw.replace("7.06", "7.07"), raw.replace("4.04", "4.05"),
+                        raw.replace("RealTime>false", "RealTime>true"), raw.replace("RealTime>true", "RealTime>false"),
+                        raw.replace("Idle", "Error"), raw.replace("</Blocks>", "<BlockArray/></Blocks>")]:
+            client.SendServiceRequest.return_value = invalid
+            with self.assertRaises(ProtocolError):
+                cfx.read_status(client, hall_id=S1000, **args)
+
+    def test_s1000_requires_distinct_approved_labels_before_io(self):
+        client, args = fixture(S1000)
+        for invalid in (None, (), ("D-75", "C-72", PINS), ("D-75", "E-76", PINS[:2])):
+            with self.assertRaises(ValueError):
+                cfx.read_status(client, hall_id=S1000, **dict(args, companion=invalid))
+        with self.assertRaises(ValueError):
+            cfx.read_status(client, hall_id=MODELS[0], **dict(args, host_confirmed_hall_id=MODELS[0]))
+        client.SendServiceRequest.assert_not_called()
 
     def test_no_io_for_wrong_identity_or_unsupported_profile(self):
         for change in [dict(expected_firmware=PINS[:2]), dict(expected_firmware=PINS[:3] + ("unknown",)),

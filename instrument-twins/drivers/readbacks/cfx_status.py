@@ -12,6 +12,7 @@ from ._identifiers import identified
 from .device_metadata import Route
 
 _MODELS = {"bio-rad-cfx-opus-384": "CFX Opus 384", "bio-rad-cfx384-touch": "CFX384 Touch"}
+_SATELLITE = "bio-rad-s1000"
 _NS = "http://schemas.bio-rad.com/LSG/GXD/CfxComSchema.xsd"
 _PREFIX = "{" + _NS + "}"
 _PARTS = ("PXA270", "FX2", "HC12", "LID")
@@ -64,9 +65,9 @@ def _scalar(items, name):
     return child.text
 
 
-def _status(raw, registration_id, software, base, block, firmware):
-    # One response, one connected system. The schema represents arrays with repeated
-    # elements. Any ErrorArray, duplicate value or second system invalidates this profile.
+def _status(raw, registration_id, software, base, block, firmware, companion):
+    # S1000 requires exactly one host-confirmed companion. A standalone CFX
+    # session must have exactly one block. Never select a unit by array order.
     if type(raw) is not str or not 0 < len(raw) <= 65536 or "<!" in raw or "\x00" in raw:
         raise ValueError
     root = ET.fromstring(raw)
@@ -75,18 +76,38 @@ def _status(raw, registration_id, software, base, block, firmware):
     for node in root.iter():
         if not node.tag.startswith(_PREFIX) or node.tag == _PREFIX + "ErrorArray":
             raise ValueError
-    reply = _fields(root, _HEADER)
+    blocks = root.findall(_PREFIX + "BlockArray")
+    if len(blocks) != (2 if companion else 1):
+        raise ValueError
+    for child in blocks:
+        if (child.tail or "").strip():
+            raise ValueError
+        root.remove(child)
+    reply = _fields(root, _HEADER - {"BlockArray"})
     if (_scalar(reply, "RegistrationID") != registration_id
             or _scalar(reply, "CFXManagerVersion") != software):
         raise ValueError
-    unit = _fields(reply["BlockArray"], _BODY)
+    units = [_fields(b, _BODY) for b in blocks]
+    # Validate the whole registered pair, even if the first unit matches.
+    if companion:
+        extra_base, extra_block, extra_version = companion
+        by_id = {_scalar(row, "SerialNumber"): row for row in units}
+        if set(by_id) != {base, extra_base}:
+            raise ValueError
+        _block_status(by_id[extra_base], extra_base, extra_block, extra_version, realtime=True)
+        return _block_status(by_id[base], base, block, firmware, realtime=False)
+    return _block_status(units[0], base, block, firmware, realtime=True)
+
+
+def _block_status(unit, base, block, firmware, *, realtime):
     serials = _fields(unit["SerialNumbers"], {"Base", "Block", "Shuttle", "OpticalHead"})
     versions = _fields(unit["FirmwareVersions"], set(_PARTS))
     state = _scalar(unit, "Status")
     if (_scalar(unit, "SerialNumber") != base or _scalar(serials, "Base") != base
             or _scalar(serials, "Block") != block
             or (_scalar(unit, "Rows"), _scalar(unit, "Columns")) != ("16", "24")
-            or _scalar(unit, "RealTime") != "true" or _scalar(unit, "Dual") != "false"
+            or _scalar(unit, "RealTime") != ("true" if realtime else "false")
+            or _scalar(unit, "Dual") != "false"
             or _scalar(unit, "Simulated") != "false" or state not in _STATES
             or tuple(_scalar(versions, part) for part in _PARTS) != firmware):
         raise ValueError
@@ -94,9 +115,19 @@ def _status(raw, registration_id, software, base, block, firmware):
 
 
 def read_status(client, *, hall_id, host_confirmed_hall_id, exclusive_session, registration_id,
-                expected_software, expected_base, expected_block, expected_firmware):
+                expected_software, expected_base, expected_block, expected_firmware,
+                companion=None):
     """Compare the CFX base, block and four component revisions. Return no serials or session ID."""
-    if (type(hall_id) is not str or hall_id not in _MODELS or type(host_confirmed_hall_id) is not str
+    if type(hall_id) is str and hall_id == _SATELLITE:
+        if (type(companion) is not tuple or len(companion) != 3
+                or not all(_token(v) for v in (*companion[:2], expected_base, expected_block))
+                or len({companion[0], companion[1], expected_base, expected_block}) != 4
+                or type(companion[2]) is not tuple or len(companion[2]) != len(_PARTS)
+                or not all(_version(v) for v in companion[2])):
+            raise ValueError("confirm both S1000 and companion labels and revisions")
+    elif type(hall_id) is not str or hall_id not in _MODELS or companion is not None:
+        raise ValueError("require an approved single CFX system")
+    if (type(host_confirmed_hall_id) is not str
             or hall_id != host_confirmed_hall_id or exclusive_session is not True
             or not all(_token(s) for s in (registration_id, expected_base, expected_block))
             or expected_base == expected_block or not _version(expected_software)
@@ -109,7 +140,7 @@ def read_status(client, *, hall_id, host_confirmed_hall_id, exclusive_session, r
     try:
         response = client.SendServiceRequest(request)
         state = _status(response, registration_id, expected_software, expected_base, expected_block,
-                        expected_firmware)
+                        expected_firmware, companion)
         if not _open(client):
             raise ValueError
     except (TransportTimeout, TimeoutError):
@@ -128,3 +159,10 @@ ROUTES = {
                "384 geometry, host mapping, software and all four firmware fields independently.")
     for key, label in _MODELS.items()
 }
+
+ROUTES[_SATELLITE] = Route(
+    "sdk_readback", read_status,
+    "S1000 reported status only. Require a host-mapped non-real-time 384 block and one approved "
+    "C1000 Touch companion with a real-time 384 block in the same CFX Maestro response.",
+    _SOURCE, "Confirm the installed Suite supports this two-block projection. Verify the physical topology, "
+    "both pairings and component versions independently. No standalone S1000 support.")

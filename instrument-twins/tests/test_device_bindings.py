@@ -28,6 +28,7 @@ from tests import test_lpx_monitor
 from tests import test_centrifuge_version
 from tests import test_vicell_identity
 from tests import test_qiacuity_status
+from tests import test_zen_focus
 from tests import test_reader_session, test_session_identity, test_tempo_identity
 from tests import test_buchi_status, test_harvard_identity, test_luxendo_status, test_session_status
 from tests import test_robot_status as robots, test_optics_status as optics
@@ -63,6 +64,7 @@ def fixtures(executor, fault):
                    test_centrifuge_version,
                    test_vicell_identity,
                    test_qiacuity_status,
+                   test_zen_focus,
                    test_reader_session, test_session_identity, test_tempo_identity,
                    test_component_firmware, test_device_metadata, robots, optics, rail, modules,
                    ziath, bench, balances, shakers,
@@ -159,7 +161,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 249)
+        self.assertEqual(len(expected), 251)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()
