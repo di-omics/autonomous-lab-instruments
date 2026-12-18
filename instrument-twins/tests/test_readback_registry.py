@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 220, "serial_readback": 34, "tcp_readback": 9,
+                         {"sdk_readback": 221, "serial_readback": 35, "tcp_readback": 9,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -44,7 +44,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
-                    if key == "promega-glomax-discover":
+                    if key in ("promega-glomax-discover", "liconic-licotel-lpx"):
                         expected = "interface_unverified"
                     if key in ("analytik-jena-cybio-felix", "hamilton-clean-air-protection-cap-fan-hood",
                                "bio-rad-cfx-opus-384", "bio-rad-cfx384-touch"):
@@ -60,7 +60,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                             expected = "vendor_software_only"
                     if key in ("thermo-fisher-scientific-cytomat-10-c-series", "knauer-azura-as-6-1l"):
                         expected = "interface_unverified"
-                    if key in ("hamilton-microlab-vantage-2-0", "cytiva-akta-avant", "cytiva-akta-go",
+                    if key in ("biotage-selekt", "hamilton-microlab-vantage-2-0", "cytiva-akta-avant", "cytiva-akta-go",
                                "cytiva-akta-pure", "sartorius-ambr-15-cell-culture"):
                         expected = "vendor_software_only"
                     # The MPA100 manual was found after the frozen interface census.
@@ -87,6 +87,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         from drivers.readbacks import sila_identity
         from drivers.readbacks import cfx_status
         from drivers.readbacks import trobot_monitor
+        from drivers.readbacks import selekt_monitor
+        from drivers.readbacks import lpx_monitor
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
         for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
@@ -102,6 +104,8 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                        sila_identity,
                        cfx_status,
                        trobot_monitor,
+                       selekt_monitor,
+                       lpx_monitor,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

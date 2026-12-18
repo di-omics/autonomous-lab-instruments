@@ -236,7 +236,7 @@ bionex-solutions-hig4		device_facing	supplemental	5	repeat_confirmed	0	0
 biotage-extrahera-classic		observation_only	none	0	held_no_reader	0	0
 biotage-initiator		observation_only	none	0	held_no_reader	0	0
 biotage-isolera		observation_only	none	0	held_no_reader	0	0
-biotage-selekt		observation_only	none	0	held_no_reader	0	0
+biotage-selekt		device_facing	supplemental	5	repeat_confirmed	0	0
 biotage-syro-ii		observation_only	none	0	held_no_reader	0	0
 biotage-turbovap-96-dual		observation_only	none	0	held_no_reader	0	0
 bmg-labtech-clariostar		device_facing	catalog	5	repeat_confirmed	0	0
@@ -448,7 +448,7 @@ li-cor-odyssey-m		observation_only	none	0	held_no_reader	0	0
 liconic-biolix-sab		observation_only	none	0	held_no_reader	0	0
 liconic-biolix-stv		observation_only	none	0	held_no_reader	0	0
 liconic-compoundx-cpx		observation_only	none	0	held_no_reader	0	0
-liconic-licotel-lpx		observation_only	none	0	held_no_reader	0	1
+liconic-licotel-lpx		device_facing	supplemental	5	repeat_confirmed	0	1
 liconic-stx220		device_facing	catalog	5	repeat_confirmed	0	0
 logos-biosystems-luna-fx7		observation_only	none	0	held_no_reader	0	0
 luminex-flexmap-3d		data_only	none	0	held_file_only	0	0

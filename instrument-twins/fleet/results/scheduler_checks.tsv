@@ -58,7 +58,7 @@ inheco-single-plate-incubator-mp	device_facing	Inheco.DWP	https://www.highres.co
 keyence-bl-1300	device_facing	Keyence.BL1300	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 keyence-sr-1000	device_facing	Keyence.SR1000	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 kuhner-mps-z-automated	observation_only	KuhnerShaker.MPS	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
-liconic-licotel-lpx	observation_only	Liconic.STX	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
+liconic-licotel-lpx	device_facing	Liconic.STX	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=10	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 molecular-devices-flipr-penta	observation_only	MolecularDevices.FLIPR.Remote	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=11	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 molecular-devices-imagexpress-micro-confocal	data_only	MolecularDevices.ImageXpressMicro	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=11	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
 molecular-devices-spectramax-paradigm	device_facing	MolecularDevices.SoftMax7	https://www.highres.com/hubfs/hr-driver-list-03.02.2026.pdf#page=11	match	hold	hold	hold	hold	hold	hold	timeout	hold	match	hold
