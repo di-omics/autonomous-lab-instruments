@@ -6,14 +6,15 @@ configuration file from the user, or handle can be passed on the command line.
 
 import asyncio
 import sys
+import tempfile
 import unittest
 from dataclasses import replace
 from importlib.metadata import version
 from types import SimpleNamespace as Obj
 from unittest.mock import Mock, patch
 
-from robotics.core import Hold, Pose, Step
-from robotics.ports import Franka, GoFa, PreciseFlex, XArm, Yam
+from robotics.core import YAM_DOF, Hold, Pose, Step
+from robotics.ports import YAM_TOOLS, Franka, GoFa, PreciseFlex, XArm, Yam
 from robotics.twins import Monitor, fixture
 
 from .helpers import exercise
@@ -51,6 +52,55 @@ def workflow(test, port):
 
 
 class I2RT(unittest.TestCase):
+    def setUp(self):
+        # The pinned factory writes temporary merged XML to a hardcoded /tmp.
+        # Give this test an isolated directory and release it after closing all models.
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+
+        def merged(**kwargs):
+            return tempfile.NamedTemporaryFile(**{**kwargs, "dir": scratch.name})
+
+        xml = patch("i2rt.robots.utils.tempfile", Obj(NamedTemporaryFile=merged))
+        xml.start()
+        self.addCleanup(xml.stop)
+
+    def test_yam_variants_and_tools(self):
+        from i2rt.robots.get_robot import get_yam_robot
+        from i2rt.robots.sim_robot import SimRobot
+        from i2rt.robots.utils import ArmType, GripperType
+
+        for model, n in YAM_DOF.items():
+            for name, tool in YAM_TOOLS.items():
+                with self.subTest(model=model, tool=name):
+                    p, _ = fixture(model)
+                    p = replace(p, identity=replace(p.identity, tool=name))
+                    robot = get_yam_robot(
+                        arm_type=ArmType(model), gripper_type=GripperType(tool), sim=True
+                    )
+                    self.assertIs(type(robot), SimRobot)
+                    try:
+                        port = Yam(p, robot)
+                        start = port.read().pose
+                        self.assertEqual(len(start.q), n)
+                        goal = replace(start, q=(*start.q[:-1], 0.02))
+                        reached = exercise(port, goal)
+                        self.assertEqual(reached, goal)
+                        self.assertAlmostEqual(robot._data.qpos[n - 1], 0.02)
+                        self.assertAlmostEqual(robot._data.qpos[n], robot._model.jnt_range[n, 0])
+                        workflow(self, port)
+                        self.assertAlmostEqual(robot._data.qpos[n], robot._model.jnt_range[n, 1])
+                        wrong = next(k for k in YAM_TOOLS if k != name)
+                        mismatch = replace(p, identity=replace(p.identity, tool=wrong))
+                        with self.assertRaisesRegex(Hold, "yam-sim-model"):
+                            Yam(mismatch, robot).read()
+                        sibling = next(k for k, m in YAM_DOF.items() if k != model and m == n)
+                        mismatch = replace(p, identity=replace(p.identity, model=sibling))
+                        with self.assertRaisesRegex(Hold, "yam-sim-model"):
+                            Yam(mismatch, robot).read()
+                    finally:
+                        robot.close()
+
     def test_yam(self):
         from i2rt.robots.get_robot import get_yam_robot
         from i2rt.robots.sim_robot import SimRobot

@@ -10,6 +10,7 @@ Run from the repository root with Python 3.9 or newer. These commands use the st
 python3 -B -m robotics --sender yam --arm xarm7
 python3 -B -m robotics --sender yam --arm xarm7 --case seat_missing
 python3 -B -m robotics --arm yam --task weigh
+python3 -B -m robotics --sender yam_7dof_left --sender-tool linear3507 --arm yam_7dof_right
 python3 -B -m robotics --arm fr3 --tool 2f_140 --task inlet
 python3 -B -m robotics --help
 ```
@@ -40,11 +41,11 @@ PY
 
 ## Scope of the evidence
 
-The 12 profiles use six families of SDK calls. A profile is a configuration of a shared adapter. This count includes UR5e alongside the 11 configurations in the arm viewer. It overlaps the instrument inventory. Do not add it to a count of unique devices.
+The 18 profiles use six families of SDK calls. A profile is a configuration of a shared adapter. This count includes UR5e and six more YAM variants alongside the 11 configurations in the arm viewer. It overlaps the instrument inventory. Do not add it to a count of unique devices.
 
 | Profiles | Command and feedback | What the optional tests exercise |
 | --- | --- | --- |
-| I2RT YAM | Six joint positions and one normalized linear gripper channel. The host must supply a checked mapping between the two endpoints in metres. | [I2RT SimRobot](https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/sim_robot.py) with MuJoCo, position commands and frozen feedback. Its position command directly sets simulated state. |
+| I2RT YAM, Pro, Ultra v1 and v2, Big YAM, seven-axis left and right | Six or seven joint positions and one normalized linear gripper channel. The host must supply a checked mapping between the two endpoints in metres. | [I2RT SimRobot](https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/sim_robot.py) with MuJoCo, position commands and frozen feedback. Its position command directly sets simulated state. The tests load each arm with both Linear 4310 and Linear 3507 and check model and tool mismatches. |
 | UFACTORY xArm 5, 6, 7 | Stationary state, zero errors and warnings, joint group in radians, optional BIO G2 jaws and separate track in whole mm | [Python SDK](https://github.com/xArm-Developer/xArm-Python-SDK/blob/2b49c2180b885971badeed6f0f24675033eeac7c/xarm/wrapper/xarm_api.py) 1.18.4, 1.18.12 and 1.18.16. Real Python joint translation with a fake controller, simulated synchronization and completion. Accessory doubles beneath the public wrapper. |
 | PF400 extended and standard | Named lift, shoulder, elbow and wrist, calibrated jaw width and optional rail | [PyLabRobot simulator](https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/brooks/precise_flex/driver/simulator.py) for the 400 mm extended configuration. Standard reach and rail use a double. |
 | Franka FR3 | Idle and error checks, JointMotion and optional Hand width | [franky-control](https://github.com/TimSchneider42/franky/tree/b999fd036f83060475b5758384860224060fe0c7) 2.1.0. A separate Linux [franky-sim](https://github.com/TimSchneider42/franky-sim) 1.0.4 test moves a joint and the simulated Hand. The width may still be settling after the first acknowledgement. Check progress and two matching samples without repeating the command. |
@@ -72,13 +73,15 @@ def bind_yam(profile, session, cell):
 4. Two fresh matching readings allow a new check. The drive checks again before dispatch and twice after. Only one channel can change per segment. Poses use radians and metres. The PF lift is linear. `Step.seconds` determines interpolation for YAM and GoFa only. Other ports use the SDK's local trajectory generator. Software step limits and tolerances are conservative test assumptions, never rated hardware limits.
 5. A missing acknowledgement, endpoint disagreement, permission loss during a write or uncertain stop closes the session. Keep custody unresolved and independently reconcile actual position, tool state and load before commissioning a replacement. Never replay the interrupted command. No SDK success code or jaw position proves a grasp or seated object.
 
+YAM requires the pinned position-control interface, a positive effort limit, a checked mapping for the full gripper stroke and a host envelope inside the native joint limits. The simulator uses the pinned factory XML name as a cross-check because SimRobot omits model and tool in its metadata. That name is never sufficient evidence of physical identity. Teaching handles and operational-space control are excluded.
+
 YAM and EGM require a host that continuously maintains the real-time stream and safe hold between segments. The finite Python streams are experimental. The host must reject missed deadlines and incompatible control modes. xArm accessories require a prepared link with automatic baud changes disabled. The xArm adapter checks SDK internals for synchronization, device type and G2 mode. Those checks are deliberately version sensitive. Neither the SDK nor these tests can exclude synthesized or cached values in every controller response.
 
 Keep physical use on hold pending site-specific risk assessment, guarding, independent stop validation, source freshness, tool and frame calibration, and supervised testing. See [OSHA guidance on industrial robot systems](https://www.osha.gov/otm/section-4-safety-hazards/chapter-4). These checks are application logic, never a safety controller.
 
 ## Transfer tests
 
-Run `python3 -B -m robotics.bench` for a reproducible summary. [The matrix](bench.py) has 12 configurations × 3 jobs × 11 conditions. It checks that each normal job completes and each fault stops at the expected phase. A separate test covers all 144 ordered pairs with a fresh second arm and the same intermediate nest. These are synthetic state transitions, separate from the viewer’s 324 physical-model trials. They test neither reach nor collisions. The optional I2RT, PyLabRobot and xArm checks additionally run the three normal jobs through the corresponding command translations, with synthetic sensor evidence.
+Run `python3 -B -m robotics.bench` for a reproducible summary. [The matrix](bench.py) has 18 configurations × 3 jobs × 11 conditions. It checks that each normal job completes and each fault stops at the expected phase. A separate test covers all 324 ordered pairs with a fresh second arm and the same intermediate nest. These are synthetic state transitions, separate from the viewer’s 324 physical-model trials. They test neither reach nor collisions. The optional I2RT, PyLabRobot and xArm checks additionally run the three normal jobs through the corresponding command translations, with synthetic sensor evidence.
 
 | Job | What the workflow requires |
 | --- | --- |

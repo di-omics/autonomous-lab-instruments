@@ -6,13 +6,22 @@ from dataclasses import dataclass, replace
 from threading import Lock
 from typing import Optional, Tuple
 
+YAM_DOF = {
+    "yam": 6,
+    "yam_pro": 6,
+    "yam_ultra": 6,
+    "yam_ultra_2": 6,
+    "big_yam": 6,
+    "yam_7dof_left": 7,
+    "yam_7dof_right": 7,
+}
 DOF = {
     "pf400": 4,
     "pf400s": 4,
     "xarm5": 5,
     "xarm6": 6,
     "xarm7": 7,
-    "yam": 6,
+    **YAM_DOF,
     "fr3": 7,
     "gofa": 6,
     "ur3e": 6,

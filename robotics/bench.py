@@ -6,7 +6,8 @@ from dataclasses import replace
 from hashlib import sha256
 
 from .actuator import OPENINGS
-from .core import DOF, Drive, Hold
+from .core import DOF, YAM_DOF, Drive, Hold
+from .ports import YAM_TOOLS
 from .transfer import PLATE, Job, Route, Sensors, Transfer, frame_from_image
 from .twins import Monitor, Twin
 
@@ -115,8 +116,11 @@ class Cell:
             ("sim", "rack", "sim-A") if preceding is None else ("sim2", "nest", "sim-B")
         )
         self.port = Twin(model, unit=unit)
-        if tool:
-            if model.startswith("pf") or model == "yam" or tool not in OPENINGS:
+        if tool in YAM_TOOLS and model in YAM_DOF:
+            p = self.port.profile
+            self.port.profile = replace(p, identity=replace(p.identity, tool=tool))
+        elif tool:
+            if model.startswith("pf") or model in YAM_DOF or tool not in OPENINGS:
                 raise Hold("unsupported-mount")
             p = self.port.profile
             self.port.profile = replace(

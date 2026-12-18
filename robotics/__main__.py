@@ -6,6 +6,7 @@ import json
 from .actuator import OPENINGS
 from .bench import CASES, Cell
 from .core import DOF, Hold
+from .ports import YAM_TOOLS
 
 
 def trial(model, task, case, *, tool=None, preceding=None):
@@ -42,11 +43,12 @@ def trial(model, task, case, *, tool=None, preceding=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arm", choices=DOF, default="yam")
-    parser.add_argument("--tool", choices=OPENINGS)
+    choices = (*OPENINGS, *YAM_TOOLS)
+    parser.add_argument("--tool", choices=choices)
     parser.add_argument("--task", choices=("inlet", "weigh", "handoff"), default="inlet")
     parser.add_argument("--case", choices=CASES, default="normal")
     parser.add_argument("--sender", choices=DOF)
-    parser.add_argument("--sender-tool", choices=OPENINGS)
+    parser.add_argument("--sender-tool", choices=choices)
     args = parser.parse_args()
     if args.sender and args.task != "inlet":
         parser.error("the second leg of this demonstration goes from the nest to the inlet")

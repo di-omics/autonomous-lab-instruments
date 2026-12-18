@@ -4,7 +4,7 @@ import unittest
 from dataclasses import replace
 
 from robotics.bench import Cell, edit, evidence, matrix
-from robotics.core import DOF, Hold
+from robotics.core import DOF, YAM_DOF, Hold
 from robotics.transfer import PHASES, Transfer
 
 
@@ -17,8 +17,8 @@ class TransferTests(unittest.TestCase):
 
     def test_matrix(self):
         rows = list(matrix())
-        self.assertEqual(len(rows), 396)
-        self.assertEqual(sum(r["status"] == "complete" for r in rows), 36)
+        self.assertEqual(len(rows), 594)
+        self.assertEqual(sum(r["status"] == "complete" for r in rows), 54)
         for r in rows:
             self.assertEqual(r["writes"], min(len(r["trace"]), 7))
             if r["case"] == "seat_missing":
@@ -31,7 +31,11 @@ class TransferTests(unittest.TestCase):
                 with self.subTest(first=first, second=second):
 
                     def tool(model):
-                        return None if model.startswith(("pf", "xarm", "yam")) else "2f_140"
+                        return (
+                            None
+                            if model in YAM_DOF or model.startswith(("pf", "xarm"))
+                            else "2f_140"
+                        )
 
                     a = Cell(first, tool=tool(first))
                     self.assertEqual(a.run(), "nest")

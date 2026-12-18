@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from .core import DOF, Drive, Hold, Identity, Pose, Profile, Sample, Witness
+from .core import DOF, YAM_DOF, Drive, Hold, Identity, Pose, Profile, Sample, Witness
 from .ports import BINDINGS
 
 
@@ -53,7 +53,7 @@ def fixture(model, *, with_track=False, unit="sim-A"):
     tool, gap = "none", None
     rail = (0.0, 0.7) if with_track else None
     q = (0.0,) * n
-    if model == "yam":
+    if model in YAM_DOF:
         tool, gap = "linear4310", (0.0, 0.096)
     if model.startswith("pf"):
         tool, gap = "pf-servo", (0.069, 0.134)
@@ -63,12 +63,14 @@ def fixture(model, *, with_track=False, unit="sim-A"):
     if model == "fr3":
         tool, gap = "franka-hand", (0.0, 0.08)
         q = (0.0, -0.6, 0.0, -2.0, 0.0, 1.5, 0.7)
-    family = next(k for k in BINDINGS if model.startswith(k))
+    family = "yam" if model in YAM_DOF else next(k for k in BINDINGS if model.startswith(k))
     identity = Identity(
         model, unit, "sim-fw-1", BINDINGS[family][0], tool, "sim-tool-1", "sim-frame-1"
     )
     # A deliberately narrow, fictional window around a test pose.
     bounds = tuple((x - 0.35, x + 0.35) for x in q)
+    if model in YAM_DOF and n == 6:
+        bounds = (bounds[0], (0.0, 0.35), (0.0, 0.35), *bounds[3:])
     if model.startswith("pf"):
         bounds = ((0.01, 0.4), *bounds[1:])
     return (

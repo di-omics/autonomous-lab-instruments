@@ -182,17 +182,47 @@ class Ports(unittest.TestCase):
         with self.assertRaisesRegex(Hold, "stream-rate"):
             drive.validate(replace(replace(job, route=route).steps(p)[3], seconds=0.5))
         wide = replace(p, gap=(0.0, 0.12))
-        drive = Monitor(wide).drive(Yam(wide, object()))
-        job = synthetic_job(wide, replace(start, gap=0.12), "weigh")
+        with self.assertRaisesRegex(Hold, "yam-layout"):
+            Yam(wide, object())
         with self.assertRaisesRegex(Hold, "jaw-rate"):
-            Transfer(job, drive, clock=lambda: 1.0)
+            drive.validate(replace(job.steps(p)[1], seconds=0.1))
+        Transfer(job, drive, clock=lambda: 1.0)
+
+    def test_yam_metadata_and_joint_clipping(self):
+        p, _ = fixture("yam_7dof_right")
+        info = dict(
+            arm_type=Obj(value="yam_7dof_right"),
+            gripper_type=Obj(value="linear_4310"),
+            joint_limits=p.axes,
+            gripper_index=7,
+            limit_gripper_effort=2.0,
+            enable_auto_recovery=False,
+        )
+        obs = dict(joint_pos=[0] * 7, joint_vel=[0] * 7, joint_eff=[0] * 7, gripper_pos=[1])
+        robot = Obj(num_dofs=lambda: 8, get_robot_info=lambda: info, get_observations=lambda: obs)
+        port = Yam(p, robot)
+        self.assertEqual(len(port.read().pose.q), 7)
+        for k, v in (
+            ("arm_type", Obj(value="yam_7dof_left")),
+            ("gripper_type", Obj(value="linear_3507")),
+            ("enable_auto_recovery", True),
+            ("limit_gripper_effort", -1),
+            ("joint_limits", p.axes[:-1]),
+            ("joint_limits", ((0, 0.01), *p.axes[1:])),
+            ("joint_limits", ((0, float("nan")), *p.axes[1:])),
+        ):
+            with self.subTest(field=k):
+                robot.get_robot_info = lambda k=k, v=v: {**info, k: v}
+                with self.assertRaises(Hold):
+                    port.read()
 
     def test_yam_encoder_and_missing_feedback(self):
         p, _ = fixture("yam")
         obs = dict(joint_pos=[0] * 6, joint_eff=[0] * 6, joint_vel=[0] * 6, gripper_pos=[0.75])
         robot = Obj(
             num_dofs=lambda: 7,
-            get_robot_info=lambda: {"gripper_index": 6, "sim": True},
+            xml_path="i2rt_yam_linear_4310_fixture.xml",
+            get_robot_info=lambda: {"gripper_index": 6, "sim": True, "joint_limits": p.axes},
             get_observations=lambda: obs,
         )
         port = Yam(p, robot)

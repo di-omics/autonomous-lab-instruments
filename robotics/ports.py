@@ -1,8 +1,9 @@
 """Thin SDK translations, no discovery or setup. Use through Drive, never from perception."""
 
 import math
+from pathlib import Path
 
-from .core import Pose, Sample, finite, require
+from .core import YAM_DOF, Pose, Sample, finite, require
 
 # Host attestation must match a reviewed binding. These are software versions,
 # not controller revisions or a statement of physical compatibility.
@@ -80,14 +81,18 @@ def _series(port, step, authorize, clock, sleep, period, send):
         send(prior)
 
 
+YAM_TOOLS = {"linear4310": "linear_4310", "linear3507": "linear_3507"}
+
+
 class Yam:
     """I2RT YAM with a calibrated linear gripper. A teaching handle is not supported."""
 
     def __init__(self, profile, robot):
         binding(profile, "yam")
         require(
-            profile.identity.model == "yam"
-            and profile.identity.tool == "linear4310"
+            profile.identity.model in YAM_DOF
+            and profile.identity.tool in YAM_TOOLS
+            and profile.gap[1] - profile.gap[0] <= 0.096
             and profile.rail is None,
             "yam-layout",
         )
@@ -95,18 +100,33 @@ class Yam:
 
     def read(self):
         info = self.robot.get_robot_info()
-        require(self.robot.num_dofs() == 7 and info["gripper_index"] == 6, "yam-tool")
-        if info.get("sim") is not True:
+        model = self.profile.identity.model
+        tool = YAM_TOOLS[self.profile.identity.tool]
+        n = YAM_DOF[model]
+        require(self.robot.num_dofs() == n + 1 and info["gripper_index"] == n, "yam-tool")
+        if info.get("sim") is True:
+            # SimRobot omits both enumerations. Its pinned factory names the merged XML.
             require(
-                info["arm_type"].value == "yam"
-                and info["gripper_type"].value == "linear_4310"
-                and info["enable_auto_recovery"] is False,
+                Path(self.robot.xml_path).name.startswith(f"i2rt_{model}_{tool}_"), "yam-sim-model"
+            )
+        else:
+            require(
+                info["arm_type"].value == model
+                and info["gripper_type"].value == tool
+                and info["enable_auto_recovery"] is False
+                and number(info["limit_gripper_effort"]) > 0,
                 "yam-config",
             )
+        # The motor-chain driver clips to its own limits. Reject a wider host envelope.
+        limits = info["joint_limits"]
+        require(len(limits) == n, "yam-limits")
+        for (a, b), native in zip(self.profile.axes, limits):
+            lo, hi = vector(native, 2)
+            require(lo <= a < b <= hi, "yam-limits")
         obs = self.robot.get_observations()
-        q = vector(obs["joint_pos"], 6)
-        vector(obs["joint_vel"], 6)
-        vector(obs["joint_eff"], 6)
+        q = vector(obs["joint_pos"], n)
+        vector(obs["joint_vel"], n)
+        vector(obs["joint_eff"], n)
         (g,) = vector(obs["gripper_pos"], 1)
         require(0 <= g <= 1, "yam-gripper")
         lo, hi = self.profile.gap
