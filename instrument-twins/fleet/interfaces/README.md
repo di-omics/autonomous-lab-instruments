@@ -6,6 +6,37 @@ The register covers 775 instrument identities in the OpenRSI build. It joins 553
 - [Driver development roadmap](driver_roadmap.tsv) gives one plan per instrument. It names a starting reference, model-specific prerequisite, first adapter, reference artifact and bench acceptance check. Filter `standalone_device_api_unresolved` for the 481 models requiring evidence of an independently callable device-level method. Use `interface_status` to select readbacks, stored results, commercial integrations or other work.
 - [Machine-readable catalog](catalog.json) keys each record by the same instrument ID used in the simulation fleet. Each record retains its original source-row IDs and discovery references, including competing leads. The local adapter field points to checkout code. The supporting route describes its implemented scope.
 
+## Repeatability and recovery
+
+[Replay results](../results/readback_recovery.tsv) include all 85 original
+leads, the seven follow-ups and every supplemental reader with paired fixtures.
+The [offline runner](../../tools/check_readback_recovery.py) calls each supported
+function five times on separate in-memory handles. Two matching replies establish
+a comparison for this exercise. A negative control must fail at the reader.
+An old simulated ticket must not clear the hold. Only two fresh, matching replies
+on new handles can restore the virtual session.
+
+The replay checks that explicitly reported UTC timestamps are valid and do not
+move backwards. It compares all non-clock fields, including exact JSON types.
+It does not test physical repeatability, authenticity or the age of vendor caches.
+The harness supplies the ticket, which is distinct from device firmware or a
+wire-level identifier. The negative controls are specific to each reader and
+can include a simulated unit mismatch, bad value or malformed reply. A successful
+repeat can reproduce a systematic error. A missing device reader gets zero attempts
+and a hold, even if file or scheduler evidence exists.
+
+From `instrument-twins`, run
+
+```sh
+python3 -B -I tools/check_readback_recovery.py
+python3 -B -I tools/check_readback_recovery.py --id analytik-jena-biometra-trobot
+python3 -B -I tools/check_readback_recovery.py --id agilent-el405
+```
+
+The seven follow-ups use lead numbers 86 through 92. A blank lead number
+denotes another paired reader. Inventory-only and legacy catalog tests run
+separately through `tools/check_driver_sim.py`. These are overlapping suites.
+
 ## Scheduler reports
 
 [Cellario](../../notes/cellario.md) adds a separate status check for 105

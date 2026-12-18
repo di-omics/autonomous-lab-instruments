@@ -85,6 +85,16 @@ function description(row){
  if(row.coverage==='observation_only')evidence.push('The shared importer accepted the matching record and rejected the wrong instrument ID.');
  if(!evidence.length)evidence.push('This entry is outside the supplemental readback checks. The shared importer passed both ID checks.');
  line('Offline evidence',evidence.join(' '));
+ if(row.recovery){
+   const r=row.recovery;
+   if(r.result==='repeat_confirmed'){
+     line('Repeatability · simulated','Two reads matched. A bad reply and an old ticket both kept the twin on hold. Two fresh matching reads cleared it.');
+   }else{
+     line('Repeatability · held',r.result==='held_file_only'?
+       'A file reader cannot confirm a device session. No device read was attempted.':
+       'No supported device readback. The twin stayed on hold.');
+   }
+ }
  if(row.trace)sessionReplay(p,row.trace);
  const sim=row.sim;
  line('Simulated operation',task(sim));
@@ -122,6 +132,7 @@ function description(row){
    link(links,'Scheduler check ↗',base+'notes/cellario.md');
    link(links,'Driver listing ↗',row.scheduler.reference);
  }
+ if(row.recovery)link(links,'Repeatability ↗',base+'fleet/results/readback_recovery.tsv');
  if(row.change)link(links,'Version test ↗',base+'tools/check_readback_changes.py');
  if(row.readback_notes)link(links,'Scope notes ↗',base+row.readback_notes);
  if(row.readback_notes==='notes/gen5_connector.md')link(links,'Connector API ↗','https://docs.unitelabs.io/devices/biotek-gen5/');
@@ -155,11 +166,11 @@ function hint(g){
 function render(){
  const s=$('scope').value, a=$('aisle').value, terms=$('query').value.split(/\s+/).map(plain);
  state.filtered=state.rows.filter(r=>{
-  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace)||(s==='scheduler'&&!!r.scheduler);
+  const group=!s||r.coverage===s||(s==='route'&&route(r))||(s==='ready'&&r.coverage!=='observation_only')||(s==='sessions'&&!!r.trace)||(s==='scheduler'&&!!r.scheduler)||(s==='leads'&&r.recovery?.lead>0&&r.recovery.lead<=85);
   const hit=group&&(a===''||r.aisle===Number(a))&&terms.every(t=>r.search.includes(t));
   r.square.classList.toggle('faded',!hit);return hit;
  });
- state.hint=s==='scheduler'?'Cellario software checks overlap the primary categories. No hardware verification.':a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
+ state.hint=s==='leads'?'The first 85 candidates. Open a model to see the repeatability check or the reason for a hold.':s==='scheduler'?'Cellario software checks overlap the primary categories. No hardware verification.':a===''?'Choose an aisle or a coverage group to filter the directory.':hint(state.groups[Number(a)]);
  $('hint').textContent=state.hint;
  document.querySelectorAll('.key button,.aisle').forEach(btn=>{
   const on=btn.dataset.kind?s===btn.dataset.kind:a===btn.dataset.aisle;
@@ -202,7 +213,7 @@ async function load(){
   }
   return byId;
  };
- const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources]=await Promise.all([
+ const [tsv,meta,sim,lab,worlds,versions,reviews,changes,scheduler,sources,recovery]=await Promise.all([
   get(results+'adapter_coverage.tsv').then(x=>x.text()),get('aisles.json').then(x=>x.json()),
   get(results+'instrument_results.tsv').then(x=>x.text()),
   get(results+'readback_lab.json').then(x=>x.json()).catch(()=>null),
@@ -211,7 +222,8 @@ async function load(){
   optionalTable('../instrument-twins/fleet/interfaces/route_review.tsv'),
   optionalTable(results+'readback_changes.tsv'),
   optionalTable(results+'scheduler_checks.tsv'),
-  optionalTable('../instrument-twins/fleet/interfaces/cellario.tsv')
+  optionalTable('../instrument-twins/fleet/interfaces/cellario.tsv'),
+  optionalTable(results+'readback_recovery.tsv')
  ]);
  const types=new Map(worlds.split(/\r?\n/).map(s=>s.split('\t')).map(c=>[c[0],c[4]||'']));
  const [fields,...records]=sim.trimEnd().split(/\r?\n/).map(s=>s.split('\t'));
@@ -242,6 +254,10 @@ async function load(){
   const change=changes.get(r.hall_id);
   if(r.coverage==='device_facing' && ['reader_rejected','version_changed'].includes(change?.change_observed) &&
      ['virtual_profile_updated','held'].includes(change.virtual_outcome))r.change=change;
+  const trial=recovery.get(r.hall_id);
+  const recoveryScope={device_facing:['repeat_confirmed','5'],data_only:['held_file_only','0'],observation_only:['held_no_reader','0']};
+  if(trial && trial.primary_coverage===r.coverage && trial.result===recoveryScope[r.coverage][0] &&
+     trial.synthetic_reads===recoveryScope[r.coverage][1])r.recovery=trial;
   const review=reviews.get(r.hall_id);
   if(review?.coverage===r.coverage)r.review=review;
   const trace=lab?.traces?.[r.hall_id];
@@ -266,6 +282,8 @@ async function load(){
  const mapped=state.rows.filter(r=>r.scheduler).length;
  if(mapped)option.textContent+=' ('+mapped+')';
  else option.disabled=true;
+ const initial=state.rows.filter(r=>r.recovery?.lead>0&&r.recovery.lead<=85);
+ $('scope').querySelector('option[value="leads"]').disabled=initial.length!==85;
  const q=new URLSearchParams(location.search);$('query').value=q.get('q')||'';
  if(q.has('scope'))$('scope').value=q.get('scope');
  render();
