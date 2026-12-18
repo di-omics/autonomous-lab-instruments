@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from drivers.readbacks import binding_for, supported_ids, gen5_connector
+from drivers.readbacks import binding_for, supported_ids, gen5_connector, empower_status
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +16,7 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(binding_for("missing"))
         self.assertIsNone(binding_for("opentrons-magnetic-block-gen1"))
         self.assertEqual(Counter(binding_for(k).kind for k in supported_ids()),
-                         {"sdk_readback": 176, "serial_readback": 29, "tcp_readback": 9,
+                         {"sdk_readback": 192, "serial_readback": 29, "tcp_readback": 9,
                           "export_identity": 79, "captured_result": 1})
         # Preserve the original access census. A hosted Gen5 connector is
         # separate from a published standalone device interface.
@@ -43,6 +43,13 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
                                                                   "ziath-datapaq-express-dp5-express",
                                                                   "sartorius-cubis-ii-mca6202s")
                                 else "device_route_listed")
+                    if key in empower_status.MODELS:
+                        if key in ("agilent-7100-ce", "shimadzu-lc-2070", "shimadzu-lc-2070c-3d"):
+                            expected = "interface_unverified"
+                        elif key not in ("agilent-1260-infinity-ii-lc", "thermo-fisher-scientific-vanquish-horizon-uhplc"):
+                            expected = "vendor_software_only"
+                    if key == "hamilton-microlab-vantage-2-0":
+                        expected = "vendor_software_only"
                     # The MPA100 manual was found after the frozen interface census.
                     if key == "stanford-research-systems-mpa100-optimelt":
                         expected = "contract_unpublished"
@@ -54,10 +61,10 @@ class Bindings(unittest.IsolatedAsyncioTestCase):
 
     def test_metadata_routes_keep_their_own_evidence(self):
         from drivers.readbacks import component_firmware, device_metadata, reader_session, session_identity, tempo_identity
-        from drivers.readbacks import controller_identity, host_monitor, sdk_inventory, station_identity
+        from drivers.readbacks import controller_identity, empower_status, host_monitor, sdk_inventory, station_identity
         from fleet.backends import BackendRegistry
         registry = BackendRegistry()
-        for module in (controller_identity, host_monitor, sdk_inventory, station_identity,
+        for module in (controller_identity, empower_status, host_monitor, sdk_inventory, station_identity,
                        component_firmware, device_metadata, reader_session, session_identity, tempo_identity):
             for key, route in module.ROUTES.items():
                 with self.subTest(key=key):

@@ -9,7 +9,7 @@ from core import ProtocolError
 from drivers.readbacks import DEVICE_KINDS, gen5_identity, inventory_for, supported_ids
 from fleet.backends import BackendRegistry
 
-from tests import test_controller_identity, test_host_monitor, test_sdk_inventory, test_station_identity
+from tests import test_controller_identity, test_empower_status, test_host_monitor, test_sdk_inventory, test_station_identity
 from tests import test_component_firmware, test_device_metadata
 from tests import test_reader_session, test_session_identity, test_tempo_identity
 from tests import test_buchi_status, test_harvard_identity, test_luxendo_status, test_session_status
@@ -28,7 +28,7 @@ from tests import test_bench_sessions as bench, test_sbi_weight as balances, tes
 def fixtures(executor, fault):
     """Supply a fresh handle per ID. Only the simulated reply changes in the fault case."""
     yield hig.HALL_ID, *hig.fixture(hig.HALL_ID, fault=fault)
-    for module in (test_controller_identity, test_host_monitor, test_sdk_inventory, test_station_identity,
+    for module in (test_controller_identity, test_empower_status, test_host_monitor, test_sdk_inventory, test_station_identity,
                    test_reader_session, test_session_identity, test_tempo_identity,
                    test_component_firmware, test_device_metadata, robots, optics, rail, modules,
                    ziath, bench, balances, shakers,
@@ -125,7 +125,7 @@ class DeviceBindings(unittest.IsolatedAsyncioTestCase):
     async def test_every_supplemental_device_binding(self):
         registry = BackendRegistry()
         expected = paired_ids(registry)
-        self.assertEqual(len(expected), 195)
+        self.assertEqual(len(expected), 211)
         with ThreadPoolExecutor(max_workers=1) as executor:
             for fault in (False, True):
                 seen = set()

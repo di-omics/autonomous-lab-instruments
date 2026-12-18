@@ -14,6 +14,7 @@ class Query(NamedTuple):
 
 STAR = "hamilton-microlab-ngs-star"
 VANTAGE = "hamilton-microlab-vantage-1-3"
+VANTAGE_20 = "hamilton-microlab-vantage-2-0"
 NIMBUS = "hamilton-microlab-nimbus"
 HHC = "hamilton-hamilton-heater-cooler-hhc"
 HHS = "hamilton-hamilton-heater-shaker"
@@ -28,6 +29,8 @@ MODELS = {
                 "Host-confirmed NGS STAR. Report only a positive SDK initialization flag. No identity match."),
     VANTAGE: Query(_HAM + "vantage_backend.VantageBackend", "arm_request_instrument_initialization_status",
                    "Vantage 1.3 arm initialization flag. A negative flag is inconclusive."),
+    VANTAGE_20: Query(_HAM + "vantage_backend.VantageBackend", "arm_request_instrument_initialization_status",
+                      "Host-confirmed Vantage 2.0 arm status interface only. No deck model or motion support."),
     NIMBUS: Query(_HAM + "nimbus_backend.NimbusBackend", "is_door_locked",
                   "NIMBUS with a door lock. SDK flag only, never a safety clearance."),
     HHC: Query(_HAM + "STAR_backend.STARBackend", "get_temperature_at_hhc",
@@ -82,7 +85,7 @@ def _decode(key, value, tips):
     if key == NIMBUS and type(value) is bool:
         return {"sdk_lock_flag": value}
     # In this SDK a missing or unexpected reply can collapse to False.
-    if key == VANTAGE and value is True:
+    if key in (VANTAGE, VANTAGE_20) and value is True:
         return {"arm_initialized": True}
     if key == HERAEUS and value is True:
         return {"transfer_sensor_positive": True}
@@ -90,11 +93,16 @@ def _decode(key, value, tips):
 
 
 async def read_status(handle, *, hall_id, host_confirmed_hall_id, expected_serial=None,
-                      module_index=None, expected_count=None):
+                      module_index=None, expected_count=None, arm_status_confirmed=None):
     """No setup, retries, motion, fault clearing or readiness decision."""
     if (type(hall_id) is not str or hall_id not in MODELS
             or type(host_confirmed_hall_id) is not str or host_confirmed_hall_id != hall_id):
         raise ValueError("verify the instrument and session first")
+    if hall_id == VANTAGE_20:
+        if arm_status_confirmed is not True:
+            raise ValueError("confirm support for this arm status query on the installed controller")
+    elif arm_status_confirmed is not None:
+        raise ValueError("unexpected arm option")
     q = MODELS[hall_id]
     if _class_name(handle) != "pylabrobot." + q.cls:
         raise ValueError("wrong SDK handle")

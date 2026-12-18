@@ -1,4 +1,4 @@
-"""Run a sequence of synthetic status replies through nine actual pinned SDK methods.
+"""Run a sequence of synthetic status replies through pinned SDK methods for ten profiles.
 
 No device initialization, ports, network, samples or real run records. Only the
 transport stub has state. The command parser below the SDK hook is out of scope.
@@ -53,9 +53,12 @@ def scenario(key):
     q = ss.MODELS[key]
     device = blank(q.cls)
     kw = dict(host_confirmed_hall_id=key)
+    if key == ss.VANTAGE_20:
+        kw["arm_status_confirmed"] = True
     field, value, normal, fault = {
         ss.STAR: ("sdk_initialized", True, {"qw": 1}, None),
         ss.VANTAGE: ("arm_initialized", True, {"qw": 1}, None),
+        ss.VANTAGE_20: ("arm_initialized", True, {"qw": 1}, {"qw": 0}),
         ss.NIMBUS: ("sdk_lock_flag", False, {"locked": False}, {}),
         ss.HHC: ("edge_c", 3.0, "+0020+0030", "invalid"),
         ss.HHS: ("middle_c", 2.0, "rt+0020 +0030", "rt+nan +0030"),

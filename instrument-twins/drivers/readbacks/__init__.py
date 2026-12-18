@@ -14,7 +14,7 @@ from . import highres_identity, inheco_status, serial_identity, softmax_status
 from . import ufactory_identity, vantastar_status
 from . import bmg_status, palmsens_identity, preciseflex_identity
 from . import component_firmware, device_metadata, ot2_modules, ziath_identity
-from . import controller_identity, host_monitor, sdk_inventory, station_identity
+from . import controller_identity, empower_status, host_monitor, sdk_inventory, station_identity
 from . import reader_session, session_identity, tempo_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
@@ -65,7 +65,13 @@ for _key in potentiostat_identity.MODELS:
               "PyPalmSens serial and device-family check on an existing host-confirmed unit or channel.",
               inventory=True)
 for _key, _q in session_status.MODELS.items():
-    _register(_key, "sdk_readback", session_status.read_status, _q.scope)
+    if _key == session_status.VANTAGE_20:
+        _register(_key, "sdk_readback", session_status.read_status, _q.scope,
+                  source="https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/"
+                         "pylabrobot/legacy/liquid_handling/backends/hamilton/vantage_backend.py#L1513-L1526",
+                  next_evidence="Check arm status support against the installed 2.0 controller and a same-unit report.")
+    else:
+        _register(_key, "sdk_readback", session_status.read_status, _q.scope)
 for _key, _scope in buchi_status.MODELS.items():
     _register(_key, "sdk_readback", buchi_status.read_status, _scope)
 for _key, _scope in harvard_identity.MODELS.items():
@@ -138,7 +144,7 @@ for _models, _fn, _scope in (
         _register(_key, "export_identity", _fn,
                   f"Conditional {_scope} check. Requires a matching host export. No device access.")
 for _module in (device_metadata, component_firmware, reader_session, session_identity, tempo_identity,
-                controller_identity, host_monitor, sdk_inventory, station_identity):
+                controller_identity, empower_status, host_monitor, sdk_inventory, station_identity):
     for _key, _route in _module.ROUTES.items():
         _register(_key, _route.kind, _route.operation, _route.scope,
                   source=_route.source, next_evidence=_route.next_evidence)

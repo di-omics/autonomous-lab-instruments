@@ -18,6 +18,8 @@ def _object(name):
 def fixture(key, fault=False):
     args = {"host_confirmed_hall_id": key}
     handle = _object(MODELS[key].cls)
+    if key == ss.VANTAGE_20:
+        args["arm_status_confirmed"] = True
     if key == ss.EVO:
         handle.backend = _object(ss._EVO + "EVOBackend")
         handle.backend.liha = handle
@@ -37,6 +39,7 @@ def fixture(key, fault=False):
                     SimpleNamespace(status="Idle", error_code=5, error_text="private")),
         ss.GRINDER: ("Standby", "Not Standby"),
         ss.VANTAGE: (True, False),
+        ss.VANTAGE_20: (True, False),
         ss.HERAEUS: (True, False),
         ss.NIMBUS: (False, "False"),
     }
@@ -76,6 +79,13 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ValueError):
                 await ss.read_status(obj, hall_id=key, **dict(kw, **change))
             getattr(obj, MODELS[key].method).assert_not_called()
+
+    async def test_vantage_20_requires_explicit_support(self):
+        obj, kw = fixture(ss.VANTAGE_20)
+        for flag in (None, False, 1, "yes"):
+            with self.assertRaises(ValueError):
+                await ss.read_status(obj, hall_id=ss.VANTAGE_20, **dict(kw, arm_status_confirmed=flag))
+        obj.arm_request_instrument_initialization_status.assert_not_called()
 
     async def test_fault_is_observed_not_cleared(self):
         obj, kw = fixture(ss.PRESTO)
