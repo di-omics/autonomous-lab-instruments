@@ -14,7 +14,7 @@ These eight bindings accept a caller-owned SDK handle. Each requires the operato
 
 The UFACTORY binding requires both successful SDK reads and agreement between the embedded arm serial, the dedicated serial response and the provided label. It accepts a conservative subset of the SDK's identity layouts, specifically a five-field version with a three-component numeric firmware revision. Firmware-only, extended, cached-on-error and unrecognized layouts fail closed. The type and model restrictions do not prove a particular hardware revision will work.
 
-The synthetic doubles exercise successful reads, malformed identities, mismatches, unavailable methods, nonzero return codes, partial disconnection and timeout handling. No vendor software or physical robot was exercised. Run the offline suite from the repository root with `python3 -B -m unittest tests.test_robot_identity`.
+The synthetic doubles exercise successful reads, malformed identities, mismatches, unavailable methods, nonzero return codes, partial disconnection and timeout handling. No vendor software or physical robot was exercised. Run the offline suite from the `instrument-twins` folder with `python3 -B -m unittest tests.test_robot_identity`.
 
 ## Source references
 

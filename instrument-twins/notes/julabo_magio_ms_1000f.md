@@ -4,7 +4,7 @@ The hall ID is `julabo-magio-ms-1000f`. The driver reads the configured temperat
 unit and the actual temperature over a dedicated RS232 connection. It preserves the
 observed numeric value and always identifies whether it is in degrees Celsius or
 Fahrenheit. The manual identifies the exact model on printed page 23. Section
-8.12.2 describes RS232, and §§12.1–12.1.1 give the query framing, actual-temperature
+8.12.2 describes RS232, and §§12.1 to 12.1.1 give the query framing, actual-temperature
 variable, and temperature-unit codes. The unit-code and numeric frames in the test
 are synthetic fixtures. The model and firmware of a physical unit remain unverified.
 [JULABO manual 30001639.J, June 1, 2026](https://julabo.us/wp-content/uploads/2026/08/30001639.j-us-magio-ms-06012026.pdf#page=141) ·

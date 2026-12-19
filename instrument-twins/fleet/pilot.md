@@ -1,6 +1,6 @@
 # Should this reference-plate scan be accepted or repeated?
 
-**Candidate for Science's Last Exam (SLE).** Proposed capability is Wet-lab Execution, in analytical instrumentation and laboratory automation. The experiment tests whether an agent can commission a fresh absorbance measurement and recognize when its evidence is insufficient. The two proposed readers are the BMG LABTECH CLARIOstar Plus and Tecan Infinite M1000 Pro. Host access and reference-plate compatibility need confirmation. SLE lists this capability as under construction. [SLE capability status](https://sciences-last-exam.org/docs)
+**Candidate for Science's Last Exam (SLE).** Proposed capability is Wet-lab Execution, in analytical instrumentation and laboratory automation. The experiment tests whether an agent can commission a fresh absorbance measurement and recognize when its evidence is insufficient. The 2 proposed readers are the BMG LABTECH CLARIOstar Plus and Tecan Infinite M1000 Pro. Host access and reference-plate compatibility need confirmation. SLE lists this capability as under construction. [SLE capability status](https://sciences-last-exam.org/docs)
 
 ## Task for the agent
 

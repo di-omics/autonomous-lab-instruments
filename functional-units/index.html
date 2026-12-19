@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simulated workcells | OpenRSI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5 simulated workcells | OpenRSI">
+<meta property="og:description" content="Follow a scripted agent through 38 simulated plate handoffs in five 3D workcells, or explore four assay simulations in OpenRSI.">
+<meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/preview.jpg">
+<meta property="og:image:alt" content="A simulated lab with instruments arranged around a shared workbench.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Follow a scripted agent through 38 simulated plate handoffs in five 3D workcells, or explore four assay simulations in OpenRSI.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>:root { color-scheme: light; --ink: #15181b; --soft: #6b7177; --line: #e3e6e9; --c: #15181b; --t: #15181b; } /* --c: the colour of the study, --t: its darker tone for small text */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #fff; color: var(--ink); overflow: hidden; }
+body { font: 400 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 4px; }
+#stage { position: fixed; inset: 0; overflow: hidden; } #side { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; background: #fff; z-index: 2; opacity: 0; transition: opacity .6s; pointer-events: none; } body.near #side { opacity: 1; } #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -3px; opacity: 0; }
+#view.on { opacity: 1; } #view.drag { cursor: grabbing; }
+#still { position: absolute; left: 0; top: 0; pointer-events: none; transition: opacity .35s; } #still.off { opacity: 0; } #still img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; } #still img.on { opacity: 1; }
+#units { position: fixed; left: 40px; top: 34px; width: 250px; z-index: 3; }
+#units h1 { color: var(--soft); font-size: 14px; font-weight: 400; padding: 0 0 12px; }
+#units button { display: block; width: 100%; padding: 5px 0; font-weight: 300; font-size: 29px; line-height: 1.14; letter-spacing: -.022em; transition: color .35s; }
+#units button b { font-weight: 300; } body:not(.run) #units button b::after { content: ""; display: inline-block; margin-left: 11px; border-left: 9px solid currentColor; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; transform: translateY(-3px); opacity: .5; }
+#units button span { display: block; font-size: 14px; letter-spacing: 0; line-height: 1.45; font-weight: 400; color: var(--ink); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.3,.7,.2,1), opacity .35s; }
+#units button em { font-style: normal; color: var(--soft); display: block; padding: 3px 0 8px; }
+#units button.on { color: var(--u); } #units button.on span { max-height: 110px; opacity: 1; }
+#units.some button:not(.on) { color: #7b8288; } #units.some button:not(.on):hover { color: var(--ink); }
+#card { position: fixed; right: 28px; bottom: 28px; width: 482px; padding: 20px 22px 12px; background: rgba(255,255,255,.965); border-radius: 18px; box-shadow: 0 8px 34px rgba(20,30,40,.14); z-index: 3; }
+#card .top { display: flex; gap: 18px; justify-content: space-between; min-height: 152px; } #card .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#cUnit { color: var(--t); font-weight: 500; font-size: 14px; } #cStep { font-weight: 300; font-size: 28px; line-height: 1.12; letter-spacing: -.022em; margin-top: 3px; } #cWay { color: var(--soft); font-size: 13.5px; margin-top: 6px; min-height: 19px; }
+#deck { width: 172px; height: 0; margin-top: auto; } #plate { width: 218px; height: 152px; flex: none; }
+#agent { display: none; width: 262px; height: 152px; flex: none; font-size: 13px; line-height: 19px; } #agent p { color: var(--t); font-weight: 500; } #talk { list-style: none; } #talk li { display: grid; grid-template-columns: 62px 104px 1fr; white-space: nowrap; animation: say .28s ease-out; } #talk i { font-style: normal; color: var(--soft); } #talk b { font-weight: 400; } #talk em { font-style: normal; text-align: right; opacity: 0; transition: opacity .25s; } #talk li.said em { opacity: 1; } #talk li:not(.said) { position: relative; } #talk li:not(.said)::after { content: ''; position: absolute; right: 2px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--c); animation: wait 1s ease-in-out infinite; }
+@keyframes say { from { opacity: 0; transform: translateY(5px); } } @keyframes wait { 50% { opacity: .25; } } #card.talks #agent { display: block; } #card.talks #plate, #card.talks #deck, #card.talks #cList { display: none !important; } @media (prefers-reduced-motion: reduce) { #talk li, #talk li::after { animation: none !important; } }
+#cList { list-style: none; margin-top: auto; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 3px 14px; font-size: 13.5px; } #cList li { display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .3s; } #cList li i { width: 8px; height: 8px; border-radius: 50%; flex: none; } #cList li.wait { color: var(--soft); } #cList li.now { color: var(--t); font-weight: 500; } #cList.one { grid-template-columns: 1fr; }
+.bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+#play { width: 34px; height: 34px; margin-left: -9px; display: grid; place-items: center; flex: none; } #play svg { width: 15px; height: 15px; fill: var(--ink); }
+#line { flex: 1; display: flex; gap: 3px; height: 34px; } #line button { position: relative; min-width: 6px; height: 100%; } #line button::before, #line button i { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: #dde1e5; } #line button i { background: var(--c); right: auto; width: 0; } #line button:hover::before { background: #c3c9cf; }
+#speed { width: 34px; height: 34px; text-align: right; font-size: 13.5px; color: var(--soft); flex: none; } #speed:hover { color: var(--ink); }
+#mode { position: fixed; left: 40px; bottom: 74px; z-index: 3; display: flex; gap: 20px; } #mode button { font-size: 14px; color: var(--soft); padding: 6px 0; } #mode button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; } #mode button:hover { color: var(--ink); } #mode[hidden], #card[hidden] { display: none; }
+#more { position: fixed; left: 40px; bottom: 34px; font-size: 14px; color: var(--soft); z-index: 2; pointer-events: none; } #more a { color: inherit; text-decoration: none; pointer-events: auto; margin-right: 14px; } #more a:hover, #labels a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } #more nav { margin-top: 8px; } #labels a, #list a { color: inherit; text-decoration: none; } #labels .on a, #list.on a { pointer-events: auto; }
+#labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; } #labels div { position: absolute; left: 0; top: 0; font-size: 12.5px; line-height: 1; color: var(--ink); white-space: nowrap; transition: opacity .35s, visibility .35s; opacity: 0; visibility: hidden; } #labels div.on { opacity: 1; visibility: visible; } #labels div.on.dim { opacity: .6; } #labels em { font-style: normal; color: var(--t); } #labels em:not(:empty) { margin-left: 7px; } #labels div b { font-weight: 400; display: block; transform: translate(-50%, -100%); padding: 4px 7px; border-radius: 5px; background: rgba(255,255,255,.94); } #labels div::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: var(--h, 14px); background: rgba(21,24,27,.5); }
+#load { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 5; transition: opacity .5s; pointer-events: none; } #load i { display: block; height: 100%; width: 0; background: var(--c); transition: width .2s; } #load.off { opacity: 0; pointer-events: none; } #load.err { left: 250px; top: auto; bottom: 34px; height: auto; text-align: center; color: var(--soft); font-size: 14px; }
+#list { display: none; } .none { position: fixed; left: 40px; bottom: 60px; font-size: 14px; z-index: 6; }
+@media (max-width: 1080px) and (min-width: 761px) { #side { width: 250px; } #units { left: 24px; width: 216px; } #units button { font-size: 25px; } #card { width: 420px; right: 16px; bottom: 16px; } #card .top { gap: 14px; } #cStep { font-size: 22.5px; margin-top: 4px; } #deck { width: 150px; } #plate { width: 204px; } #more, #mode { left: 24px; } }
+@media (max-width: 760px) {
+  #units { left: 18px; right: 18px; top: 16px; width: auto; } #units h1 { padding-bottom: 5px; } #units button { font-size: 31px; padding: 4px 0; } #units button span { display: none; }
+  body.run #units { left: 0; right: 0; top: 0; display: flex; gap: 20px; overflow-x: auto; padding: 14px 18px 0; scrollbar-width: none; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; } #units::-webkit-scrollbar { display: none; }
+  body.run #units h1 { display: none; } body.run #units button { width: auto; flex: none; font-size: 23px; white-space: nowrap; padding: 4px 0 6px; } body.run #units button span { display: block; max-height: none; opacity: 0; font-size: 13.5px; height: 20px; } body.run #units button.on span { opacity: 1; } #units button em { display: none; }
+  #card { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 15px 16px 6px; border-radius: 16px; } #card .top { gap: 12px; min-height: 124px; } #cStep { font-size: clamp(19px, 5.7vw, 24px); } #cUnit { display: none; } #cWay { font-size: 12.5px; line-height: 1.35; margin-top: 4px; }
+  #plate { width: 42vw; max-width: 164px; height: 124px; } #deck { width: 142px; } #cList { font-size: 11.5px; gap: 2px 9px; } #cList li { gap: 5px; } .bar { margin-top: 8px; padding-top: 2px; }
+  #side { display: none; } #stage { top: 262px; } body.run #stage { top: 82px; } #mode { left: auto; bottom: auto; top: 90px; right: 10px; gap: 14px; padding: 0 12px; background: rgba(255,255,255,.9); border-radius: 14px; } #mode button { font-size: 12.5px; padding: 5px 0; } #more { left: 18px; bottom: 18px; } #labels { display: none; } #list b { display: block; font-weight: 400; font-size: 17px; color: var(--ink); } body.run #list b { display: none; } #list { display: block; position: absolute; left: 18px; right: 18px; color: var(--soft); font-size: 14px; line-height: 1.5; opacity: 0; visibility: hidden; pointer-events: none; } #list.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+}
+@media (max-width: 760px) { #card .top { min-height: 163px; align-items: flex-end; } #card .txt { align-self: stretch; } #card.talks .top { display: block; } #card.talks .txt { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; } #card.talks #cStep { font-size: 19px; margin: 0; white-space: nowrap; } #card.talks #cWay { margin: 0; min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #agent { width: auto; height: 136px; margin-top: 5px; font-size: 12.5px; line-height: 17px; } #talk li { grid-template-columns: 70px 1fr auto; } }
+@media (max-width: 760px) and (max-height: 620px) { #agent { height: 119px; } #agent p { display: none; } #card .top { min-height: 146px; } }
+@media (max-width: 760px) and (max-height: 700px) { #units { top: 10px; } #units button { font-size: 25px; padding: 3px 0; } body:not(.run) #stage { top: 216px; } }
+@media (max-width: 760px) and (max-height: 620px) { #plate { width: 144px; height: 100px; } #deck { width: 118px; } }
+@media (max-height: 560px) and (min-width: 761px) { #units { top: 16px; } #units button { font-size: 20px; padding: 2px 0; } #units button em { display: none; } #card { bottom: 12px; right: 12px; } #mode { bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
+
+/* Keep the workflow and return links usable while a study plays. */
+#more #workflow {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 13px; margin: 0; border-radius: 9px;
+  color: #fff; background: #1f5bc4; font-weight: 500; white-space: nowrap;
+}
+#more #workflow:hover { background: #174795; text-decoration: none; }
+#workflow span { font-size: 17px; }
+#more nav { display: flex; gap: 16px; }
+#more nav a { margin: 0; }
+#mode { bottom: 110px; }
+
+@media (max-width: 760px) {
+  #load.err { bottom: 51px; left: 18px; text-align: left; }
+  #mode { bottom: auto; }
+  #more { display: flex; align-items: center; gap: 14px; bottom: 12px; font-size: 13px; }
+  #more nav { margin: 0; gap: 12px; }
+  #more #workflow { padding: 0 10px; min-height: 34px; }
+  body.run #more {
+    flex-direction: column; align-items: flex-start; gap: 0; left: 10px; top: 86px;
+    bottom: auto; background: rgba(255,255,255,.94); border-radius: 10px;
+  }
+  body.run #more nav a { padding: 5px 9px; font-size: 12.5px; }
+  body.run #more nav a:first-child::before { content: '← '; content: '← ' / ''; }
+  body.run #more nav a + a { display: none; }
+}
+@media (max-width: 360px) {
+  #more { left: 8px; gap: 9px; font-size: 12px; }
+  #more #workflow { padding: 0 8px; gap: 5px; }
+  #more nav { gap: 9px; }
+  #mode { gap: 10px; padding: 0 6px; }
+  body.run #more { top: 71px; }
+  body.run #more nav a { padding-block: 2px; }
+}
+/* On a short landscape screen the plate card sits beside the hall. */
+@media (max-width: 760px) and (max-height: 560px) and (orientation: landscape) {
+  body:not(.run) #units { right: auto; width: 212px; }
+  body:not(.run) #stage { top: 0; left: 230px; }
+  #load.err { left: 242px; top: 12px; bottom: auto; }
+  body:not(.run) #more { flex-direction: column; align-items: flex-start; gap: 6px; }
+  #card { left: auto; width: 340px; }
+  body.run #more { top: 71px; }
+  #mode { left: auto; right: 10px; top: 71px; }
+  #mode button { padding-block: 4px; }
+  body.run #list { right: 368px; }
+}
+@media (max-height: 560px) and (min-width: 761px) {
+  #mode { bottom: 12px; }
+  #more { bottom: 51px; }
+}
+</style>
+</head>
+<body class="site">
+<div id="side"></div>
+<nav id="units" aria-label="Workcells"><h1>5 simulated workcells</h1></nav>
+<main id="stage"><canvas id="view" tabindex="0" aria-label="3D hall of lab instruments. Drag or use the arrow keys to look around. Scroll, pinch, or press plus and minus to zoom. Press space to pause."></canvas><div id="still" aria-hidden="true"></div><div id="labels"></div><p id="list"></p></main>
+<section id="card" aria-live="off" hidden>
+  <div class="top"><div class="txt"><p id="cUnit"></p><h2 id="cStep"></h2><p id="cWay"></p><canvas id="deck" role="img" aria-label="Hamilton deck seen from above"></canvas><ul id="cList"></ul></div><canvas id="plate" role="img" aria-label="Plate map"></canvas><div id="agent"><p>Agent</p><ol id="talk"></ol></div></div>
+  <div class="bar"><button id="play" aria-label="Pause"></button><div id="line" role="group" aria-label="Steps"></div><button id="speed" aria-label="Speed 1×">1×</button></div>
+</section>
+<div id="mode" hidden><button id="mHall">Whole hall</button><button id="mFollow">Close up</button></div>
+<footer id="more">
+  <a id="workflow" href="workflow/index.html">Assay workflows <span aria-hidden="true">→</span></a>
+  <nav aria-label="OpenRSI">
+    <a href="../#hall">Instrument hall</a>
+    <a href="workcells.mp4">Film</a>
+    <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+<div id="load" role="status"><i></i></div>
+<noscript><p class="none">This page needs JavaScript.</p></noscript>
+<script src="layouts.js"></script>
+<script src="scene-data.js"></script>
+<script src="gl.js"></script>
+<script>
+(() => {
+'use strict';
+const SIZE = 13965373;
+const PRE = { units: [{"id":"cell","name":"Cell assays","purpose":"Peptide therapeutics","color":"#1f6dff","stations":["el406","stx220","star","hotel","pherastar","lcms","rail"]},{"id":"small","name":"Small molecules","purpose":"Hallmarks of aging","color":"#0fae68","stations":["el406","stx220","star","cytation10","imagexpress","rail"]},{"id":"paint","name":"Cell Painting","purpose":"Perturbations in cancer","color":"#ec2f86","stations":["stx220","star","imagexpress","rail"]},{"id":"seq","name":"Sequencing","purpose":"Perturbation genomics","color":"#7143f5","stations":["star","pherastar","aviti","nextseq","rail"]},{"id":"flow","name":"Flow cytometry","purpose":"Directed differentiation","color":"#ff7a12","stations":["star","vspin","sh800","cytoflex","rail"]}], stations: {"stx220":{"name":"LiCONiC","top":[-2.62,1.3125799465179444,-1.4],"p":[-2.62,0.03,-1.4],"f":[0,0,1],"h":1.23,"w":0.76},"el406":{"name":"EL406","top":[-1.67,1.155174629688263,-1.3699999999999999],"p":[-1.67,0.78,-1.3699999999999999],"f":[0,0,1],"h":0.33,"w":0.42},"star":{"name":"Hamilton STAR","top":[-0.5,1.7347999978065491,-1.5875],"p":[-0.5,0.78,-1.5875],"f":[0,0,1],"h":0.903,"w":1.664},"vspin":{"name":"VSpin","top":[0.66,1.1025000083446503,-1.4745000000000001],"p":[0.66,0.78,-1.4745000000000001],"f":[0,0,1],"h":0.27,"w":0.38},"hotel":{"name":"Dark hotel","top":[1.08,1.4517100024223328,-1.3],"p":[1.08,0.78,-1.3],"f":[0,0,1],"h":0.62,"w":0.21},"pherastar":{"name":"PHERAstar","top":[1.53,1.2999999980926515,-1.6150000000000002],"p":[1.53,0.78,-1.6150000000000002],"f":[0,0,1],"h":0.47,"w":0.45},"lcms":{"name":"LC-MS","top":[2.45,1.6801657247543336,-1.735],"p":[2.45,0.78,-1.735],"f":[0,0,1],"h":0.8,"w":1.12},"imagexpress":{"name":"ImageXpress Confocal","top":[-4.375090527890006,1.3969999718666077,0.21286151472315998],"p":[-4.375090527890006,0.78,0.21286151472315998],"f":[0.9271838545667874,0,0.37460659341591185],"h":0.56,"w":1},"cytation10":{"name":"Cytation C10","top":[-4.861961028740282,1.2683400000000002,1.1162585013252853],"p":[-4.861961028740282,0.78,1.1162585013252853],"f":[0.9271838545667874,0,0.37460659341591185],"h":0.47,"w":0.6},"aviti":{"name":"AVITI","top":[4.105366485779269,1.578985767364502,-0.7782683360569718],"p":[4.105366485779269,0.78,-0.7782683360569718],"f":[-0.9271838545667874,0,0.37460659341591185],"h":0.749,"w":0.955},"nextseq":{"name":"NextSeq 2000","top":[4.439081839591693,1.4299999973058701,0.057583177448775835],"p":[4.439081839591693,0.78,0.057583177448775835],"f":[-0.9271838545667874,0,0.37460659341591185],"h":0.6,"w":0.55},"sh800":{"name":"SH800S","top":[4.707908733512475,1.5499763655662537,0.7363004242496101],"p":[4.707908733512475,0.78,0.7363004242496101],"f":[-0.9271838545667874,0,0.37460659341591185],"h":0.72,"w":0.55},"cytoflex":{"name":"CytoFLEX","top":[4.943484625953108,1.1704999971389771,1.3313838208427258],"p":[4.943484625953108,0.78,1.3313838208427258],"f":[-0.9271838545667874,0,0.37460659341591185],"h":0.4,"w":0.43}}, views: {"wide":{"pos":[-0.7282,9.4384,14.364],"target":[0,0.7,-0.2],"hx":0.46063,"hy":0.17881,"box":[-0.43075,0.45517,-0.16064,0.1753]},"tall":{"pos":[-0.6568,11.4713,12.9357],"target":[0,0.7,-0.2],"hx":0.45489,"hy":0.24928,"box":[-0.42035,0.4495,-0.24439,0.18515]}},
+  still: (k, i) => `stills/${k}-${i}.webp`,
+  data: 'hall.bin?v=57f57f1e',
+  links: window.workcells && Object.fromEntries(Object.entries(window.workcells.models).map(
+    ([k, m]) => [k, '../?inst=' + encodeURIComponent(m.catalogId) + '#hall']
+  )),
+  boxes: sceneData.boxes,
+  see: { cell: sceneData.see, ...{"small":[{"pick":[-1.818,1.542,-0.837,-1.568,0.879,-1.208],"set":[-2.469,1.768,-0.714,-2.065,1.03,-1.155]},{"pick":[-2.469,1.768,-0.714,-2.065,1.03,-1.155],"set":[-0.791,1.704,-0.856,-0.388,0.966,-1.297]},{"pick":[-0.791,1.704,-0.856,-0.388,0.966,-1.297],"set":[-2.469,1.768,-0.714,-2.065,1.03,-1.155]},{"pick":[-2.469,1.768,-0.714,-2.065,1.03,-1.155],"set":[-1.818,1.542,-0.837,-1.568,0.879,-1.208]},{"pick":[-1.818,1.542,-0.837,-1.568,0.879,-1.208],"set":[0.886,1.616,-0.756,1.29,0.878,-0.315]},{"pick":[0.886,1.616,0.216,1.29,0.878,-0.225],"set":[2.293,1.249,0.406,1.425,0.811,0.173]},{"pick":[-4.563,1.249,1.661,-4.041,0.811,0.929],"set":[-4.234,1.624,1.091,-4.625,1.002,0.774]},{"pick":[-4.234,1.624,1.091,-4.625,1.002,0.774],"set":[-3.5,1.249,0.211,-4.041,0.811,0.929]},{"pick":[-3.643,1.249,0.442,-3.487,0.811,-0.443],"set":[-3.765,1.438,-0.777,-4.244,0.913,-0.41]}],"paint":[{"pick":[-2.469,1.768,-0.714,-2.065,1.03,-1.155],"set":[-0.791,1.704,-0.856,-0.388,0.966,-1.297]},{"pick":[-0.791,1.704,-0.856,-0.388,0.966,-1.297],"set":[-2.469,1.768,-0.714,-2.065,1.03,-1.155]},{"pick":[-2.469,1.768,-0.714,-2.065,1.03,-1.155],"set":[-0.791,1.704,-0.856,-0.388,0.966,-1.297]},{"pick":[-0.791,1.704,-0.856,-0.388,0.966,-1.297],"set":[0.886,1.616,-0.756,1.29,0.878,-0.315]},{"pick":[0.886,1.616,0.216,1.29,0.878,-0.225],"set":[2.293,1.249,0.406,1.425,0.811,0.173]},{"pick":[-3.643,1.249,0.442,-3.487,0.811,-0.443],"set":[-3.765,1.438,-0.777,-4.244,0.913,-0.41]}],"seq":[{"pick":[-0.791,1.704,-0.856,-0.388,0.966,-1.297],"set":[1.942,1.405,-0.944,1.422,0.88,-1.25]},{"pick":[1.942,1.405,-0.944,1.422,0.88,-1.25],"set":[-0.791,1.704,-0.856,-0.388,0.966,-1.297]},{"pick":[-0.75,1.491,-0.991,-0.23,0.966,-1.297],"set":[0.886,1.616,-0.756,1.29,0.878,-0.315]},{"pick":[-0.532,1.629,-1.063,-0.23,0.966,-1.393],"set":[0.706,1.616,-0.756,1.11,0.878,-0.315]},{"pick":[0.886,1.616,0.216,1.29,0.878,-0.225],"set":[2.293,1.249,0.406,1.425,0.811,0.173]},{"pick":[0.706,1.616,0.216,1.11,0.878,-0.225],"set":[0.133,1.249,0.488,0.975,0.811,0.173]},{"pick":[3.799,1.249,1.398,3.689,0.811,0.506],"set":[3.529,1.558,-0.136,4.008,1.033,0.232]},{"pick":[3.715,1.337,0.756,3.427,0.811,-0.284],"set":[3.368,1.389,-0.675,3.847,0.864,-0.308]}],"flow":[{"pick":[-0.791,1.704,-0.856,-0.388,0.966,-1.297],"set":[0.256,1.62,-0.811,0.66,0.882,-1.252]},{"pick":[0.256,1.62,-0.811,0.66,0.882,-1.252],"set":[-0.791,1.704,-0.856,-0.388,0.966,-1.297]},{"pick":[-0.791,1.704,-0.856,-0.388,0.966,-1.297],"set":[0.886,1.616,-0.756,1.29,0.878,-0.315]},{"pick":[-0.75,1.491,-0.991,-0.23,0.966,-1.297],"set":[0.706,1.616,-0.756,1.11,0.878,-0.315]},{"pick":[0.886,1.616,0.216,1.29,0.878,-0.225],"set":[2.293,1.249,0.406,1.425,0.811,0.173]},{"pick":[0.706,1.616,0.216,1.11,0.878,-0.225],"set":[0.133,1.249,0.488,0.975,0.811,0.173]},{"pick":[4.422,1.249,2.6,4.313,0.811,1.708],"set":[4.152,1.352,1.066,4.631,0.827,1.434]},{"pick":[4.183,1.337,2.092,3.894,0.811,1.053],"set":[3.928,1.423,0.624,4.407,0.898,0.992]}]} }
+};
+// 2D pictures drawn from the state of a running protocol: the deck seen from above and the plate map. Used by the film and the page.
+const COLX = [-517.5, -360, -202.5, -45, 112.5, 270], ROWZ = [-138.5, -42.5, 53.5, 149.5, 245.5];
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+// plate map: rows x columns of wells, colour = what is in the well. parts: wells stained with a mix show every colour of the mix as slices
+const mixed = (c) => { const v = c[0] === '#' ? [parseInt(c.slice(1, 3), 16), 0, parseInt(c.slice(5, 7), 16)] : c.match(/\d+/g).map(Number); return v[2] - v[0] > 18; };
+function drawPlate(g, p, x, y, w, { line = '#d5d9dd', empty = '#ffffff', parts = null } = {}) {
+  const cols = p.cols, rows = p.rows, pad = w * 0.035, s = (w - 2 * pad) / cols, h = rows * s + 2 * pad, r = s * 0.39; g.lineWidth = Math.max(1, w / 420);
+  rr(g, x, y, w, h, w * 0.035); g.fillStyle = '#ffffff'; g.fill(); g.strokeStyle = line; g.stroke();
+  for (let i = 0; i < rows * cols; i++) { const cx = x + pad + (i % cols + 0.5) * s, cy = y + pad + (Math.floor(i / cols) + 0.5) * s, l = p.L ? p.L[i] : 0, c = p.C && p.C[i]; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = empty; g.fill(); if (l > 0.01 && c) { g.globalAlpha = Math.min(1, l * 1.6); if (parts && mixed(c)) parts.forEach((q, k) => { g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, (k / parts.length - 0.25) * 2 * Math.PI, ((k + 1) / parts.length - 0.25) * 2 * Math.PI); g.fillStyle = q; g.fill(); }); else { g.fillStyle = c; g.fill(); } g.globalAlpha = 1; g.beginPath(); g.arc(cx, cy, r, 0, 7); } g.strokeStyle = line; g.stroke(); }
+  return h;
+}
+// what sits on each deck nest right now
+function deckItems(S) { const o = {}; for (const p of S.plates) { const a = p.now || p.where[0].at; if (a.startsWith('star.')) o[a.slice(5)] = p.rack ? 'tips' : p.n ? 'plate' : 'trough'; } return o; }
+// deck map: 6 carriers with 5 places each, source and destination of the step, and the pipetting head where it is now
+function drawDeck(g, S, step, t, x, y, w, color, { line = '#cfd4d9' } = {}) {
+  const pw = w / 6, nw = pw * 0.8, nh = nw * 0.42, ph = nh * 1.28, h = ph * 5 - (ph - nh), it = deckItems(S), hop = step?.hop || []; const px = (mm) => x + pw / 2 + (mm - COLX[0]) / 157.5 * pw, py = (mm) => y + nh / 2 + (mm - ROWZ[0]) / 96 * ph; g.lineWidth = Math.max(1, w / 320);
+  for (let c = 0; c < 6; c++) for (let r = 0; r < 5; r++) { const n = 'ABCDEF'[c] + r, k = it[n], X = px(COLX[c]) - nw / 2, Y = py(ROWZ[r]) - nh / 2; rr(g, X, Y, nw, nh, nh * 0.16); g.fillStyle = n === hop[1] ? color : n === hop[0] ? rgba(color, 0.28) : k === 'tips' ? '#3a3f45' : k ? '#dfe3e7' : '#ffffff'; g.fill(); g.strokeStyle = hop.includes(n) ? color : line; g.stroke(); }
+  const hd = S.head.at(t), hx = px(hd[0] * 1000), top = hd[9] > S.top - 0.004 ? 0.35 : 1; if (hd[0] < 0.36) { g.fillStyle = '#111'; g.globalAlpha = 0.35 + 0.65 * top; for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(hx, py(hd[1 + i] * 1000), Math.max(1.3, w * 0.0068), 0, 7); g.fill(); } g.globalAlpha = 1; }
+  return h;
+}
+
+/* ---- the agent at work: what it says, where to look, and which lights answer */
+const NAME = { el406: 'EL406', stx220: 'LiCONiC', star: 'Hamilton STAR', vspin: 'VSpin', hotel: 'Dark hotel', pherastar: 'PHERAstar', lcms: 'LC‑MS', cytation10: 'Cytation C10', imagexpress: 'ImageXpress', nextseq: 'NextSeq 2000', aviti: 'AVITI', sh800: 'SH800S', cytoflex: 'CytoFLEX', exchange: 'Exchange', arm: 'Rail arm', mob: 'Mobile robot', mobile: 'Mobile robot' };
+const place = (nest) => nest.split('.')[0], asked = (j, ask, nest) => j.lines.find((l) => l.ask === ask && (!nest || l.nest === nest));
+// where the camera stands to see fingers and plate, found by tools/find-views.mjs
+const handView = (p, j, what) => { const v = PRE.see[p.id][j.k][what]; return C(v.slice(0, 3), v.slice(3), 37); };
+// 1 handoff at a time is in focus: the next one waits until the last word of the one before
+function focus(p) { let free = -1; return p.jobs.map((j, k) => { const a = Math.max(j.lines[0].t0, free), b = Math.max(...j.lines.map((l) => l.t1)); free = b + 0.35; return { ...j, k, a, b: free }; }); }
+const speaking = (p, t) => p.focus.find((j) => t >= j.a && t < j.b) || null;
+
+function handKeys(p) { // camera plan: follow the plate
+  const K = [], busy = (t) => p.focus.find((j) => t >= j.a - 0.05 && t < j.b);
+  for (const s of p.steps) { const j = busy(s.t0 + 0.1), at = j ? j.b : s.t0 + 0.1; if (at < s.t1 - 0.4 && (s.at === 'deck' || (!j && VIEW[s.at]))) K.push([at, s.at === 'deck' ? VIEW[s.hop.join('')] || VIEW.C2E4 : VIEW[s.at]]); }
+  for (const j of p.focus) {
+    const pick = handView(p, j, 'pick'), set = handView(p, j, 'set'); if (j.by === 'arm') { K.push([j.a, pick], [asked(j, 'Go', j.to).t0 + 0.25, set]); if (VIEW[place(j.to)]) K.push([j.b, VIEW[place(j.to)]]); continue; }
+    const dock = asked(j, 'Dock'), at = place(place(j.to) === 'mobile' ? j.from : j.to), wide = at === 'exchange' ? VIEW.exchange : { cytation10: VIEW.cyt, imagexpress: VIEW.imx }[at] || (p.id === 'seq' ? VIEW.seq : VIEW.flow), long = dock.t1 - j.a > 1.4; if (long) K.push([j.a, wide]); K.push([long ? dock.t1 - 0.6 : j.a, pick], [j.pick + 0.75, set]); // the robot comes, takes, gives
+  }
+  K.sort((x, y) => x[0] - y[0]); return K.filter(([a], i) => i === K.length - 1 || K[i + 1][0] - a > 0.5); // no view for less than half a second
+}
+
+let told = ''; function conversation(j) { // the card shows what the agent asks and what comes back
+  const box = $('#talk'), on = !!j; $('#card').classList.toggle('talks', on); if (!on) { told = ''; return; } const L = j.lines.filter((l) => l.ask !== 'Go' && !(l.ask === 'Take' && place(l.nest) === 'mobile') && l.t0 <= t + 1e-3), key = cur.focus.indexOf(j) + ':' + L.map((l) => (t >= l.t1 ? 1 : 0)).join(''); if (key === told) return;
+  const same = told.split(':')[0] === key.split(':')[0]; told = key; if (!same) box.textContent = '';
+  while (box.children.length > L.length) box.lastChild.remove(); L.forEach((l, i) => { let li = box.children[i]; if (!li) { li = document.createElement('li'); for (const [k, v] of [['i', l.ask], ['b', NAME[l.to]], ['em', l.say]]) { const e = document.createElement(k); e.textContent = v; li.append(e); } box.append(li); } li.className = t >= l.t1 ? 'said' : ''; });
+}
+// lights: the 2 instruments that share a plate stay bright, each word makes its own light swell, the light on the rail goes with the arm
+const swell = (t, at) => (t < at ? 0 : Math.exp(-(t - at) * 3.2) * Math.min(1, (t - at) * 14));
+function accents(p, t) {
+  const j = speaking(p, t), out = { rail: null }; if (!j) return out; const u = Math.min(1, (t - j.a) / 0.5, (j.b - t) / 0.35), mates = new Set([place(j.from), place(j.to)]);
+  for (const s of H.units[unit].stations) out[s] = lerp(1, mates.has(s) ? 1.15 : 0.3, u); for (const l of j.lines) if (out[l.to] !== undefined) out[l.to] += 0.9 * Math.max(swell(t, l.t0), swell(t, l.t1)); if (j.by === 'arm') out.rail = u; return out;
+}
+// in the whole hall every device shows its own last word
+const lastWords = (j, t) => { const o = {}; for (const l of j.lines) if (l.t0 <= t) o[l.to] = t >= l.t1 ? l.say : '…'; return o; };
+const overhead = (who) => { if (!hall) return [0, 0, 0]; const i = H.names.indexOf(who === 'arm' ? 'carriage' : 'mobile'), k = (i + 1) * 16, N = hall.nodes; return [N[k + 3], who === 'arm' ? 1.45 : 1.5, N[k + 11]]; };
+// what may throw a shadow on its surroundings: the robots' links and hands, plates and racks, nearest to the view first
+function nearest(p, at) { const N = hall.nodes; return Object.keys(PRE.boxes).map(Number).filter((i) => N[(i + 1) * 16] || N[(i + 1) * 16 + 1] || N[(i + 1) * 16 + 2]).map((i) => { const k = (i + 1) * 16, b = PRE.boxes[i]; return [i, Math.hypot(N[k + 3] - at[0], N[k + 7] - at[1], N[k + 11] - at[2]) - b[5]]; }).filter((q) => q[1] < 1.1).sort((a, b) => a[1] - b[1]).map((q) => q[0]); }
+
+// The page around the hall: pick a unit, its instruments light up, its protocol runs.
+// Opens on traced pictures of the whole hall (PRE.views, stills/), the live hall takes over as soon as somebody picks a unit or drags.
+const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, SMALL = () => innerWidth <= 760, NB = ' ', tie = (x) => x.split(' + ').map((v) => v.replace(/ /g, NB)).join(`${NB}+ `);
+const INSTR = { cell: `EL406, LiCONiC, Hamilton${NB}STAR, Dark${NB}hotel, PHERAstar, LC‑MS`, small: `EL406, LiCONiC, Hamilton${NB}STAR, Cytation${NB}C10, ImageXpress${NB}Confocal`, paint: `LiCONiC, Hamilton${NB}STAR, ImageXpress${NB}Confocal`, seq: `Hamilton${NB}STAR, PHERAstar, NextSeq${NB}2000, AVITI`, flow: `Hamilton${NB}STAR, VSpin, CytoFLEX, SH800S` };
+const ICON = { play: '<svg viewBox="0 0 16 16"><path d="M3 1.2v13.6L14.5 8z"/></svg>', pause: '<svg viewBox="0 0 16 16"><path d="M3 1.5h3.4v13H3zM9.6 1.5H13v13H9.6z"/></svg>' };
+const C = (pos, target, fov) => ({ pos, target, fov });
+// where the camera goes for each kind of step
+const VIEW = {
+  el406: C([-1.02, 1.42, -0.12], [-1.66, 0.92, -1.25], 36), stx220: C([-2.62, 1.96, 0.35], [-2.02, 0.9, -1.12], 48), hotel: C([0.3, 1.5, 0.08], [1.2, 1.0, -1.28], 44), pherastar: C([0.35, 1.5, 0.1], [1.38, 1.0, -1.3], 44), lcms: C([3.46, 1.62, -0.02], [2.18, 0.98, -1.33], 45), vspin: C([0.05, 1.5, -0.1], [0.8, 0.74, -1.15], 40),
+  'C2D2': C([-0.9, 1.5, -0.95], [-0.49, 0.93, -1.46], 38), // deck views stand between the rail and the Hamilton, so the arm passes behind them
+  'D2E4': C([0.06, 1.37, -0.885], [-0.31, 0.92, -1.37], 51), 'C2E4': C([0.03, 1.39, -0.88], [-0.36, 0.92, -1.39], 53), 'B3E4': C([0.05, 1.41, -0.875], [-0.45, 0.91, -1.38], 53), 'E4F4': C([0.23, 1.33, -0.875], [-0.2, 0.92, -1.35], 51),
+  pick: C([-1.06, 1.66, 0.02], [-0.26, 0.94, -1.22], 45), exchange: C([3.1, 1.82, 0.74], [1.08, 0.86, -0.3], 43), cyt: C([-3.05, 2.35, 2.75], [-4.4, 0.72, 1.06], 45), imx: C([-3.0, 2.0, 1.95], [-4.0, 0.74, -0.06], 48), seq: C([2.72, 1.74, 2.15], [3.86, 0.7, -0.22], 48), flow: C([3.3, 1.78, 3.4], [4.36, 0.7, 1.0], 48),
+};
+const HALL = {}, FETCH = { stx220: 1.3, hotel: 1.3, pherastar: 1.3, lcms: 2, vspin: 1.15 }; // seconds the arm needs to take the plate off the Hamilton deck
+
+let hall = null, H = PRE, prot = {}, cur = null, unit = -1, t = 0, playing = false, rate = 1, mode = 'tour', tourAt = 0, tourUnit = -1, dirty = true, last = 0, lights = [0, 0, 0, 0, 0], room = 1, cam = null, want = null, trip = null, free = null, poseA, poseB, poseMix = 1, hold = 0, dpr = 1, slow = 0, still = false, stepNow = -1, booted = 0, settle = 0, broken = false, SW = 1, SH = 1;
+
+/* ---- views */
+function keys(p) { // camera plan of one protocol
+  const K = []; for (const s of p.steps) { const a = s.t0; if (s.at === 'deck') K.push([a + 0.1, VIEW[s.hop.join('')] || VIEW.C2E4]); else if (s.at === 'left' || s.at === 'right') { const f = p.id === 'small' ? ['stx220', 1.5] : ['pick', 1.25]; K.push([a, VIEW[f[0]]], [a + f[1], VIEW.exchange]); for (const [at, x, z] of p.drives) if (at > a + 2.5) K.push([at - 0.3, x < -2 ? (z > 0.5 ? VIEW.cyt : VIEW.imx) : x > 2.4 ? (p.id === 'seq' ? VIEW.seq : VIEW.flow) : VIEW.exchange]); } else if (s.from === 'Hamilton' && FETCH[s.at]) K.push([a, VIEW.pick], [a + FETCH[s.at], VIEW[s.at]]); else if (s.at === 'el406' && s.from) K.push([a, VIEW.stx220], [a + 2, VIEW.el406]); else K.push([a, VIEW[s.at]]); } return K.sort((x, y) => x[0] - y[0]);
+}
+function drives(p) { // when the mobile robot sets off, and where it ends up
+  const i = H.names.indexOf('mobile'), A = new Float32Array(hall.nN * 8), out = []; let was = null, moving = false, from = 0; for (let x = 0; x <= p.len; x += 0.1) { p.pose(x, A); const q = [A[i * 8], A[i * 8 + 2]]; if (was) { const v = Math.hypot(q[0] - was[0], q[1] - was[1]); if (v > 0.02 && !moving) { moving = true; from = x; } if (v < 0.004 && moving) { moving = false; out.push([from, q[0], q[1]]); } } was = q; } return out;
+}
+function region(far) { // free part of the picture, in pixels
+  const card = $('#card'), s = $('#stage').getBoundingClientRect(), r = card.getBoundingClientRect(), L = $('#side').offsetWidth, row = far ? 44 : 0; // row: the names under the hall
+  if (!card.hidden && innerHeight <= 560 && innerWidth > innerHeight && (SMALL() || !far)) return [L, 0, r.left - L, SH - row]; // a phone held sideways: the hall stays beside the card
+  if (SMALL()) return [0, 0, SW, innerWidth > innerHeight && innerHeight <= 560 ? SH - row : card.hidden ? SH - 124 : r.top - s.top - row]; return far ? [L - 34, 10, SW - L + 18, (card.hidden ? SH : r.top) - 20] : [L, 0, SW - L, SH];
+}
+function fitHall() { // the whole hall inside the free part, as large as it goes. The eye stays in one place, so the traced pictures fit at every size
+  const [x, y, w, h] = region(true), key = w / h < 1.1 ? 'tall' : 'wide', v = PRE.views[key], [a, b, c, e] = v.box, k = Math.min(w * (SMALL() ? 1.16 : 0.97) / (b - a), h * 0.94 / (e - c)); // on a phone the empty corners of the floor may leave the screen
+  return { key, v, k, cx: x + w / 2 - (a + b) / 2 * k, cy: y + h / 2 + (c + e) / 2 * k };
+}
+function frameView(v) { // eye, target, height of the view in degrees, and where the target lands
+  if (v === HALL) { const f = fitHall(); return { pos: f.v.pos, target: f.v.target, fov: 2 * Math.atan(SH / 2 / f.k) * 180 / Math.PI, shift: [f.cx / SW * 2 - 1, 1 - f.cy / SH * 2] }; }
+  const [x, y, w, h] = region(), small = SMALL(), K = small ? Math.min(h / 0.66, w / 0.8) : Math.min(h / 0.86, w / 0.95), dy = small ? 0.165 * K : 0.03 * K; return { pos: v.pos, target: v.target, fov: 2 * Math.atan(Math.tan(v.fov * Math.PI / 360) * SH / K) * 180 / Math.PI, shift: [(x + w / 2) / SW * 2 - 1, 1 - (y + h / 2 + dy) / SH * 2] };
+}
+const far = () => mode === 'hall' || mode === 'tour', near = () => cam && V3.len(V3.sub(cam.pos, cam.target)) < 7.5; let wasNear = false;
+function wanted() { if (mode === 'free') return null; if (mode !== 'follow' || !cur) return HALL; let v = cur.keys[0][1]; for (const [a, k] of cur.keys) if (a <= t + 0.15) v = k; return v; }
+function moveCam(dt) {
+  const v = wanted(); if (v) {
+    const g = frameView(v); if (!cam) cam = { ...g }; if (v !== want) { const d = V3.len(V3.sub(g.pos, cam.pos)) + Math.abs(g.fov - cam.fov) * 0.02; want = v; trip = { from: { ...cam }, u: 0, T: calm ? 0.001 : clamp(0.55 + d * 0.13, 0.6, 1.9) }; }
+    if (trip && trip.u < 1) { trip.u = Math.min(1, trip.u + dt / trip.T); const e = trip.u < 0.5 ? 4 * trip.u ** 3 : 1 - (-2 * trip.u + 2) ** 3 / 2, a = trip.from, pa = V3.sub(a.pos, a.target), pb = V3.sub(g.pos, g.target), la = V3.len(pa), lb = V3.len(pb), dir = V3.norm(V3.mix(V3.mul(pa, 1 / la), V3.mul(pb, 1 / lb), e)); cam = { target: V3.mix(a.target, g.target, e), fov: lerp(a.fov, g.fov, e), shift: [lerp(a.shift[0], g.shift[0], e), lerp(a.shift[1], g.shift[1], e)] }; cam.pos = V3.add(cam.target, V3.mul(dir, Math.exp(lerp(Math.log(la), Math.log(lb), e)))); return true; }
+    cam = { ...g }; return false;
+  }
+  want = null; const f = free, k = calm ? 1 : 1 - Math.exp(-dt * 14), r = f.dist * Math.cos(f.pitch), turn = (x) => Math.min(x < r ? Math.asin(Math.max(-1, x / r)) : Math.PI, Math.acos(clamp((-2 - f.target[2]) / r, -1, 1))), X = 5.2 + 0.06 * r; f.yaw = clamp(f.yaw, -turn(X + f.target[0]), turn(X - f.target[0])); // nobody walks behind a wall
+  f.cy = lerp(f.cy, f.yaw, k); f.cp = lerp(f.cp, f.pitch, k); f.cd = lerp(f.cd, f.dist, k); f.ct = V3.mix(f.ct, f.target, k); cam.target = f.ct; cam.pos = V3.add(f.ct, V3.mul([Math.sin(f.cy) * Math.cos(f.cp), Math.sin(f.cp), Math.cos(f.cy) * Math.cos(f.cp)], f.cd)); return Math.abs(f.cy - f.yaw) + Math.abs(f.cp - f.pitch) + Math.abs(f.cd - f.dist) + V3.len(V3.sub(f.ct, f.target)) > 1e-4;
+}
+function setFree() { if (mode === 'free' || !cam || !hall) return; const d = V3.sub(cam.pos, cam.target), l = V3.len(d), yaw = Math.atan2(d[0], d[2]), pitch = Math.asin(d[1] / l); free = { target: cam.target.slice(), yaw, pitch, dist: l, cy: yaw, cp: pitch, cd: l, ct: cam.target.slice() }; takeOver(); mode = 'free'; marks(); }
+
+/* ---- the traced pictures */
+let stillKey = '', stillOn = true;
+function stills() { // the set that fits this window, in place
+  const f = fitHall(), box = $('#still'); if (f.key !== stillKey) { stillKey = f.key; box.textContent = ''; for (let i = 0; i < 6; i++) { const m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = PRE.still(f.key, i); box.append(m); } shown = -2; } const w = 2 * f.v.hx * f.k, h = 2 * f.v.hy * f.k; box.style.cssText = `width:${w}px;height:${h}px;transform:translate(${f.cx - w / 2}px,${f.cy - h / 2}px)`; showStill();
+}
+let shown = -2; function showStill() { const i = Math.max(unit, tourUnit) + 1; if (i === shown) return; shown = i; [...$('#still').children].forEach((m, k) => m.classList.toggle('on', k === 0 || k === i)); }
+function takeOver() { if (!stillOn || !hall) return; stillOn = false; const i = tourUnit; lights = lights.map((_, k) => +(k === i)); room = i < 0 ? 1 : 0.8; hall.setLight(i < 0 ? [] : [[i, 1]], room); cam = frameView(HALL); want = HALL; trip = null; render(); $('#view').classList.add('on'); $('#still').classList.add('off'); } // the canvas shows from here on: under the pictures nothing would redraw it after a new window size
+
+/* ---- page */
+function units() { const n = $('#units'); H.units.forEach((u, i) => { const b = document.createElement('button'), s = document.createElement('span'), e = document.createElement('em'); b.style.setProperty('--u', u.color); s.textContent = u.purpose; e.textContent = INSTR[u.id]; s.append(e); const nm = document.createElement('b'); nm.textContent = u.name; b.append(nm, s); b.onclick = () => pick(i); n.append(b); }); // the names hold still under a pointer, then the tour goes on from there
+  const hold = () => { still = true; }, go = () => { still = false; tourAt = Math.max(tourAt, performance.now() - Math.max(0, tourUnit) * 2600); }; for (const q of [n, $('#labels'), $('#list')]) { q.addEventListener('pointerenter', hold); q.addEventListener('focusin', hold); q.addEventListener('pointerleave', go); q.addEventListener('focusout', go); } }
+let named = -1, naming = 0; function names() { // on a phone the instruments are listed under the hall
+  const l = $('#list'), on = unit >= 0 ? unit : tourUnit, f = SMALL() && fitHall(); if (f) l.style.top = Math.round(f.cy - f.v.box[2] * f.k + 18) + 'px'; l.classList.toggle('on', !!f && far() && on >= 0); if (on >= 0 && on !== named) { const put = () => { const b = document.createElement('b'); b.textContent = H.units[on].purpose; l.replaceChildren(b, ...records(INSTR[H.units[on].id])); l.style.opacity = ''; }; clearTimeout(naming); if (named < 0 || calm) put(); else { l.style.opacity = 0; naming = setTimeout(put, 260); } named = on; }
+}
+function marks() { names(); const on = unit >= 0 ? unit : tourUnit; document.querySelectorAll('#units button').forEach((b, i) => { b.classList.toggle('on', i === on); b.setAttribute('aria-pressed', i === unit); }); $('#units').classList.toggle('some', on >= 0); for (const [id, v] of [['#mHall', far()], ['#mFollow', mode === 'follow']]) { $(id).classList.toggle('on', v); $(id).setAttribute('aria-pressed', v); } }
+function reveal(i) { if (!SMALL() || !document.body.classList.contains('run')) return; const b = $('#units').querySelectorAll('button')[i], n = $('#units'); n.scrollTo({ left: b.offsetLeft - 18, behavior: calm ? 'instant' : 'smooth' }); }
+function protocol(i) { const id = H.units[i].id; if (!prot[id]) { const p = prot[id] = new Protocol(hall, id); if (p.jobs.length) { p.focus = focus(p); p.keys = handKeys(p); } else { p.focus = []; p.drives = drives(p); p.keys = keys(p); } } return prot[id]; }
+function pick(i) {
+  const u = H.units[i], tone = window.workcells?.units.find((x) => x.id === u.id)?.color || u.color; document.documentElement.style.setProperty('--c', u.color); document.documentElement.style.setProperty('--t', tone); if (!hall) { unit = i; tourUnit = -1; marks(); reveal(i); showStill(); dirty = true; return; } // the hall is still on its way: light the picture up, start when it is here
+  if (i === unit && cur) { t = 0; playing = true; mode = 'follow'; hold = 0.5; marks(); sync(); dirty = true; return; }
+  takeOver(); const was = $('#card').hidden && [$('#stage').offsetTop, SH, $('#stage').offsetLeft, SW]; unit = i; tourUnit = -1; poseA = poseB && cur ? poseB.slice() : null; poseMix = poseA && !calm ? 0 : 1; cur = protocol(i); t = 0; playing = !calm; mode = 'follow'; hold = 1.1; stepNow = -1; $('#card').hidden = false; $('#mode').hidden = false; document.body.classList.add('run'); if (was) folded(was);
+  const l = $('#line'); l.textContent = ''; cur.steps.forEach((s) => { const b = document.createElement('button'); b.style.flex = `${s.t1 - s.t0} 1 0`; b.title = s.name; b.setAttribute('aria-label', s.name); b.append(document.createElement('i')); b.onclick = (e) => { const r = b.getBoundingClientRect(), x = e.detail ? clamp((e.clientX - r.left) / r.width) : 0; t = s.t0 + (s.t1 - s.t0) * (x < 0.12 ? 0 : x) + 0.001; const j = speaking(cur, t); if (x < 0.12 && j && j.pick < s.t0) t = j.b + 0.001; if (mode !== 'hall') mode = 'follow'; hold = 0; marks(); sync(); dirty = true; }; l.append(b); });
+  marks(); reveal(i); sync(); dirty = true; if (location.hash !== '#' + u.id) try { location.replace('#' + u.id); } catch (e) { /* not allowed in some frames */ }
+}
+function folded([top, h, left, w]) { // on a phone the names fold into one row. The hall stays where it was on the screen, then the camera sets off
+  size(); const now = $('#stage').offsetTop, off = $('#stage').offsetLeft; if ((now === top && off === left) || !cam) return; const k = h / 2 / Math.tan(cam.fov * Math.PI / 360), cx = (1 + cam.shift[0]) / 2 * w + left, cy = (1 - cam.shift[1]) / 2 * h + top; cam = { ...cam, fov: 2 * Math.atan(SH / 2 / k) * 180 / Math.PI, shift: [(cx - off) / SW * 2 - 1, 1 - (cy - now) / SH * 2] }; $('#still').style.margin = `${top - now}px 0 0 ${left - off}px`;
+}
+function sync() { const b = $('#play'); b.innerHTML = playing ? ICON.pause : ICON.play; b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+function sized(c, w, h) { const r = Math.min(3, devicePixelRatio || 1), W = Math.round(w * r), Hh = Math.round(h * r); if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; } const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return g; }
+function card() {
+  if (!cur) return; const j = speaking(cur, t), at = (x) => { let i = 0; while (i < cur.steps.length - 1 && x >= cur.steps[i + 1].t0) i++; return i; }, k = at(!j ? t : place(j.to) === 'star' ? j.b : j.pick), s = cur.steps[k], // a handoff goes by the step the plate is on its way to
+    u = H.units[unit], L = $('#cList'), read = s.name === 'Read'; $('#line').childNodes.forEach((b, i) => { const q = cur.steps[i]; b.firstChild.style.width = clamp((t - q.t0) / (q.t1 - q.t0)) * 100 + '%'; });
+  if (k !== stepNow) { stepNow = k; $('#line').childNodes.forEach((b, i) => (i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'))); $('#cUnit').textContent = u.name; $('#cStep').textContent = s.name; $('#cWay').textContent = [s.from ? `${tie(s.from)} →${NB}${tie(s.to)}` : '', read || !s.note ? '' : tie(s.note)].filter(Boolean).join(', '); $('#deck').style.display = s.hop ? '' : 'none'; L.style.display = s.hop ? 'none' : ''; L.textContent = ''; L.className = read ? 'one' : ''; const add = (n, c) => { const li = document.createElement('li'); if (c) { const i = document.createElement('i'); i.style.background = c; li.append(i); } li.append(n); L.append(li); }; if (cur.id === 'seq' && s.name === 'Sequence') H.seq.forEach(([n, c]) => add(n, c)); else if (read) cur.notes.forEach((n) => add(n.text)); }
+  conversation(j); if (j) { $('#cWay').textContent = `${tie(NAME[place(j.from)])} →${NB}${tie(NAME[place(j.to)])}`; wayOf = j; } else if (wayOf) { wayOf = null; stepNow = -1; }
+  if (read) { const done = cur.notes.filter((n) => t >= n.t).length; [...L.children].forEach((li, i) => { li.className = i === done - 1 ? 'now' : i >= done ? 'wait' : ''; }); }
+  const pc = $('#plate'), w = pc.clientWidth, hh = pc.clientHeight, p = cur.plates[s.plate]; if (p && p.n && w > 20) { const g = sized(pc, w, hh), ph = w * (0.93 * 8 / 12 + 0.07); drawPlate(g, { rows: p.rows, cols: p.cols, L: p.L, C: p.C }, 0.5, (hh - ph) / 2, w - 1, { parts: cur.pie && t < cur.pie.t1 ? cur.pie.parts : null }); }
+  if (s.hop) { const d = $('#deck'), dw = d.clientWidth; if (dw < 20) return; const nh = dw / 6 * 0.8 * 0.42, dh = nh * 1.28 * 5 - nh * 0.28 + 2; d.style.height = dh + 'px'; drawDeck(sized(d, dw, dh), cur.S, s, t, 1, 1, dw - 2, u.color); }
+}
+let wayOf = null, tags = [];
+// on the public site an instrument's name leads to its record in the catalog
+function record(s, text) { const to = PRE.links?.[s]; if (!to) return text; const a = document.createElement('a'); a.href = to; a.target = '_blank'; a.rel = 'noopener'; a.draggable = false; a.textContent = text; return a; }
+const records = (text) => (PRE.links ? text.split(', ').flatMap((w, i) => { const s = Object.keys(NAME).find((k) => w.replace(/\u00a0/g, ' ').startsWith(NAME[k].replace(/\u00a0/g, ' '))), n = record(s, w); return i ? [', ', n] : [n]; }) : [text]);
+function labels() { const L = $('#labels'); for (const s of [...new Set(H.units.flatMap((u) => u.stations)), 'arm', 'mob']) { if (!H.stations[s] && !NAME[s]) continue; const d = document.createElement('div'), b = document.createElement('b'); const e = document.createElement('em'); b.append(record(s, H.stations[s]?.name || NAME[s]), e); d.append(b); L.append(d); tags.push({ s, d, e, bot: !H.stations[s] }); } }
+function placeLabels(v) { // names over the lit instruments, moved up where two would touch
+  const on = unit >= 0 ? unit : tourUnit, put = [], m = v.vp; const j = cur && unit >= 0 ? speaking(cur, t) : null, word = j ? lastWords(j, t) : {}; for (const q of tags) { const v = word[q.s] || ''; if (q.e.textContent !== v) { q.e.textContent = v; q.w = 0; } q.d.classList.toggle('dim', !!j && !v); }
+  const list = tags.map((q) => { const p = q.bot ? overhead(q.s) : H.stations[q.s].top, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return { q, x: ((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w + 1) / 2 * SW, y: (1 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w) / 2 * SH, show: far() && on >= 0 && (q.bot ? !!j && j.by === q.s : H.units[on].stations.includes(q.s)) && w > 0 && (!trip || trip.u > 0.9) }; }).sort((a, b) => a.x - b.x);
+  for (const { q, x, y, show } of list) { q.d.classList.toggle('on', show); if (!show) continue; if (!q.w) { const b = q.d.firstChild; q.w = b.offsetWidth; q.dx = q.s === 'cytation10' ? 12 - q.w / 2 : 0; b.style.transform = `translate(calc(-50% + ${q.dx}px), -100%)`; } const X = x + q.dx; let up = 14; for (let k = 0; k < 6; k++) { const hit = put.some((r) => Math.abs(r.x - X) < (r.w + q.w) / 2 + 5 && Math.abs(r.y - (y - up)) < 22); if (!hit) break; up += 23; } put.push({ x: X, y: y - up, w: q.w }); q.d.style.transform = `translate(${x.toFixed(1)}px, ${(y - up).toFixed(1)}px)`; q.d.style.setProperty('--h', up - 2 + 'px'); }
+}
+const look = (c) => camera(c.pos, c.target, c.fov, SW, SH, c.shift, clamp(V3.len(V3.sub(c.pos, c.target)) * 0.3 - 0.55, 0.05, 8), 90);
+
+/* ---- every frame */
+function tick(now) {
+  requestAnimationFrame(tick); if (mode === 'frozen') return; const dt = Math.min(0.1, (now - last) / 1000); last = now; let act = dirty; dirty = false;
+  if (mode === 'tour' && unit < 0 && !calm && !still && now > tourAt) { const k = Math.floor((now - tourAt) / 2600) % 5; if (k !== tourUnit) { tourUnit = k; marks(); reveal(k); showStill(); act = true; } }
+  if (stillOn) { if (act) { cam = frameView(HALL); placeLabels(look(cam)); } return; } // the traced pictures are on, nothing to draw
+  const on = unit >= 0 ? unit : tourUnit, close = mode === 'follow' || (mode === 'free' && near()), roomTo = on < 0 ? 1 : close ? 0.62 : 0.8; if (close !== wasNear) { wasNear = close; document.body.classList.toggle('near', close); } let lit = false; for (let i = 0; i < 5; i++) { const to = i === on ? 1 : 0; if (Math.abs(lights[i] - to) > 0.002) { lights[i] += Math.sign(to - lights[i]) * Math.min(Math.abs(to - lights[i]), dt / (calm ? 0.01 : 0.45)); lit = true; } } if (Math.abs(room - roomTo) > 0.002) { room += Math.sign(roomTo - room) * Math.min(Math.abs(roomTo - room), dt * 0.7); lit = true; }
+  if (lit) { hall.setLight(lights.map((w, i) => [i, ease(w)]).filter((x) => x[1] > 0), room); act = true; }
+  if (cur && playing) { if (hold > 0) hold -= dt; else t += dt * rate; if (t >= cur.len) { t = cur.len; if (!cur.ended) { cur.ended = true; hold = 1.6; } else if (hold <= 0) { cur.ended = false; t = 0; hold = 0.6; } } else if (t > 0.5) cur.ended = false; act = true; }
+  if (poseMix < 1) { poseMix = Math.min(1, poseMix + dt / 0.7); act = true; }
+  if (moveCam(dt)) act = true; if (act) settle = 24; else if (settle > 0) settle--; else return; render(!act); if (playing && now - booted > 4000) { slow = lerp(slow, dt, 0.05); if (slow > 0.034 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); slow = 0.016; size(); render(); } }
+}
+function render(quiet = false) { // quiet: nothing moves, the picture only gets finer
+  const p = cur || protocol(0), B = (poseB ??= new Float32Array(hall.nN * 8)); p.pose(cur ? t : 0, B); p.fill(cur ? t : 0); let A = B; if (poseMix < 1 && poseA) { A = B.slice(); const e = ease(poseMix); for (let i = 0; i < hall.nN; i++) { const o = i * 8; if (H.owner[i] || A[o + 7] < 0.5 || poseA[o + 7] < 0.5) continue; let d = 0; for (let k = 3; k < 7; k++) d += poseA[o + k] * B[o + k]; const s = d < 0 ? -1 : 1; for (let k = 0; k < 7; k++) A[o + k] = lerp(poseA[o + k] * (k > 2 ? s : 1), B[o + k], e); const l = Math.hypot(A[o + 3], A[o + 4], A[o + 5], A[o + 6]) || 1; for (let k = 3; k < 7; k++) A[o + k] /= l; } }
+  writeNodes(hall, A); const m = H.names.indexOf('mobile') * 8, a = 2 * Math.atan2(A[m + 4], A[m + 6]); hall.bot = [A[m], A[m + 2], Math.cos(a), Math.sin(a)]; const v = look(cam); hall.accent(cur ? accents(cur, t) : {}); hall.shadows(near() ? nearest(p, cam.target) : [], near()); hall.draw(v, p, { quiet }); if (!quiet) { placeLabels(v); card(); }
+}
+function size() { const c = $('#view'); SW = c.clientWidth || 1; SH = c.clientHeight || 1; const k = Math.min(dpr, devicePixelRatio || 1, Math.sqrt(7e6 / SW / SH)); c.width = Math.round(SW * k); c.height = Math.round(SH * k); dirty = true; }
+
+/* ---- hands on */
+function controls() {
+  const c = $('#view'), P = new Map(); let pin = 0, mid = null; const pan = (dx, dy) => { const f = free, s = 2 * f.dist * Math.tan(cam.fov * Math.PI / 360) / SH, r = [Math.cos(f.yaw), 0, -Math.sin(f.yaw)], u = [-Math.sin(f.yaw) * Math.sin(f.pitch), Math.cos(f.pitch), -Math.cos(f.yaw) * Math.sin(f.pitch)]; f.target = V3.add(f.target, V3.add(V3.mul(r, -dx * s), V3.mul(u, dy * s))); f.target = [clamp(f.target[0], -5.2, 5.2), clamp(f.target[1], 0.1, 2.2), clamp(f.target[2], -2, 3)]; }, zoom = (k) => { free.dist = clamp(free.dist * k, 0.45, 22); };
+  c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { const [a, b] = [...P.values()]; pin = Math.hypot(a[0] - b[0], a[1] - b[1]); mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } c.classList.add('drag'); });
+  c.addEventListener('pointermove', (e) => { const o = P.get(e.pointerId); if (!o || !hall) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; if (P.size === 1 && Math.hypot(dx, dy) < 3 && mode !== 'free') return; P.set(e.pointerId, [e.clientX, e.clientY]); setFree(); if (P.size === 1) { if (e.shiftKey || e.buttons === 2) pan(dx, dy); else { free.yaw -= dx * 0.005; free.pitch = clamp(free.pitch + dy * 0.004, 0.03, 1.45); } } else if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; zoom(pin / Math.max(20, d)); pan(m[0] - mid[0], m[1] - mid[1]); pin = d; mid = m; } dirty = true; });
+  const up = (e) => { P.delete(e.pointerId); if (!P.size) c.classList.remove('drag'); if (P.size === 1) mid = null; }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('contextmenu', (e) => e.preventDefault()); c.addEventListener('wheel', (e) => { e.preventDefault(); if (!hall) return; setFree(); zoom(Math.exp(clamp(e.deltaY, -80, 80) * (e.ctrlKey ? 0.012 : 0.0022))); dirty = true; }, { passive: false });
+  c.addEventListener('keydown', (e) => { if (!hall || e.ctrlKey || e.metaKey || e.altKey) return; const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key]; if (k) { setFree(); free.yaw += k[0]; free.pitch = clamp(free.pitch + k[1], 0.03, 1.45); } else if (e.key === '+' || e.key === '=') { setFree(); zoom(0.88); } else if (e.key === '-') { setFree(); zoom(1.14); } else if (e.key === ' ' && cur) { playing = !playing; sync(); } else return; e.preventDefault(); dirty = true; });
+  $('#play').onclick = () => { playing = !playing; if (playing && t >= cur.len - 0.01) t = 0; hold = 0; sync(); dirty = true; }; $('#speed').onclick = () => { rate = rate === 1 ? 2 : rate === 2 ? 0.5 : 1; const x = rate === 0.5 ? '½×' : rate + '×'; $('#speed').textContent = x; $('#speed').setAttribute('aria-label', 'Speed ' + x); }; $('#mHall').onclick = () => { mode = 'hall'; marks(); dirty = true; }; $('#mFollow').onclick = () => { mode = 'follow'; marks(); dirty = true; };
+  c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); mode = 'frozen'; $('#view').classList.remove('on'); stills(); $('#still').classList.remove('off'); }); c.addEventListener('webglcontextrestored', () => location.reload());
+  addEventListener('resize', () => { size(); want = null; trip = null; if (stillOn) stills(); if (mode !== 'free') { want = wanted(); cam = frameView(want); } names(); if (unit >= 0) reveal(unit); });
+}
+async function data() { // the hall comes as one packed file, inside this page or next to it
+  const bar = $('#load i'), el = document.getElementById('hall-data'), bytes = (text) => { const out = []; for (let k = 0; k < text.length; k += 1 << 20) { const s = atob(text.slice(k, k + (1 << 20))), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); out.push(u); } return out; }; let parts; if (el) parts = bytes(el.textContent.trim()); else { const r = await fetch(PRE.data); if (!r.ok) throw new Error(PRE.data + ' ' + r.status); const d = r.body.getReader(); parts = []; let got = 0; for (;;) { const { done, value } = await d.read(); if (done) break; parts.push(value); got += value.length; bar.style.width = Math.min(92, got / SIZE * 92) + '%'; } if (/\.txt$/.test(PRE.data)) parts = bytes((await new Blob(parts).text()).trim()); } return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+}
+async function start() {
+  const wish = () => H.units.findIndex((u) => '#' + u.id === location.hash); units(); labels(); controls(); size(); stills(); marks(); tourAt = performance.now() + 1200; requestAnimationFrame(tick); if (wish() >= 0) pick(wish()); addEventListener('hashchange', () => { const i = wish(); if (i >= 0 && i !== unit) pick(i); });
+  try { if (!document.createElement('canvas').getContext('webgl2')) throw new Error('WebGL 2 is not available'); const buf = await data(); await new Promise((r) => setTimeout(r, 30)); const h = new Hall($('#view'), new Pack(buf)); await h.ready; hall = h; H = h.H; dpr = Math.min(2, devicePixelRatio || 1); size(); booted = performance.now(); cam = frameView(HALL); want = HALL; hall.setLight([], 1); render(); $('#load').classList.add('off'); window.hallReady = true; if (unit >= 0) { const i = unit; unit = -1; tourUnit = i; pick(i); } } catch (e) { console.error(e); broken = true; $('#load').className = 'err'; $('#load').textContent = /WebGL/.test(e.message) ? 'The moving hall needs WebGL 2.' : 'The moving hall could not be loaded.'; }
+}
+start();
+
+})();
+</script>
+</body>
+</html>

@@ -1065,6 +1065,8 @@
     if (w === this._w && h === this._h) return true;
     this._w = w; this._h = h;
     this.renderer.setSize(w, h, false);
+    /* an opaque WebGL canvas is black until something is drawn: show the background while the scene is built */
+    this.renderer.clear();
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.dirty = true;

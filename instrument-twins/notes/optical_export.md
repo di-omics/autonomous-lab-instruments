@@ -10,7 +10,7 @@ The sources below document FCS 3.1 output. They do not guarantee that any partic
 
 | Catalog ID | Exact accepted `$CYT` values | Format evidence |
 | --- | --- | --- |
-| `sony-biotechnology-sh800s` | `SH800S` | [Sony SH800S brochure, PDF page 2](https://stagingv2.sonybiotechnology.com/wordpress/wp-content/uploads/2017/08/April_SH800S_Cell_Sorter_4rsweb.pdf#page=2) |
+| `sony-biotechnology-sh800s` | `SH800S` | [Sony SH800S product page](https://www.sonybiotechnology.com/instruments/sh800s-cell-sorter) |
 | `sony-biotechnology-id7000` | `ID7000` | [Sony ID7000 output formats](https://www.sony.co.jp/Products/LifeScience/lineup/products/id7000/) |
 | `thermo-fisher-scientific-attune-cytpix` | `Attune CytPix Flow Cytometer` | [Thermo Fisher system specifications, page 4](https://assets.thermofisher.com/TFS-Assets/BID/Reference-Materials/attune-flow-cytometer-systems-specifications.pdf#page=4) |
 | `sony-biotechnology-ma900` | `MA900`, `LE-MA900`, `LE-MA900FP` | [Sony MA900 operator guide, page 86](https://www.rockefeller.edu/fcrc/uploads/www.rockefeller.edu/sites/147/2021/01/Sony_MA900_Operators_Guide_EN_Rev02.pdf#page=86) |

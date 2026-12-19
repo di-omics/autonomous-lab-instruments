@@ -13,7 +13,7 @@ from . import plr_status, sevenexcellence, spectrum_metadata, trios_identity
 from . import highres_identity, inheco_status, serial_identity, softmax_status
 from . import ufactory_identity, vantastar_status
 from . import bmg_status, palmsens_identity, preciseflex_identity
-from . import ot2_modules, ziath_identity
+from . import component_firmware, device_metadata, ot2_modules, ziath_identity
 from . import bench_sessions, gen5_connector, result_tables, sbi_weight, shaker_serial
 
 
@@ -26,6 +26,8 @@ class Binding:
     operation: Callable
     scope: str
     source_function: Callable
+    source: str = ""
+    next_evidence: str = ""
 
     def describe(self):
         fn = self.source_function
@@ -38,7 +40,7 @@ _BINDINGS = {}
 _INVENTORY = {}
 
 
-def _register(key, kind, fn, scope, bind=True, *, inventory=False):
+def _register(key, kind, fn, scope, bind=True, *, inventory=False, source="", next_evidence=""):
     table = _INVENTORY if inventory else _BINDINGS
     if key in table:
         raise ValueError(f"duplicate readback for {key}")
@@ -50,7 +52,7 @@ def _register(key, kind, fn, scope, bind=True, *, inventory=False):
     else:
         def operation(*args, **kwargs):
             return fn(*args, hall_id=key, **kwargs)
-    table[key] = Binding(kind, operation, scope, fn)
+    table[key] = Binding(kind, operation, scope, fn, source, next_evidence)
 
 
 for _module in (extra_identity, hettich_identity, fleet_identity, module_identity, reader_identity, robot_identity):
@@ -133,6 +135,10 @@ for _models, _fn, _scope in (
     for _key in _models:
         _register(_key, "export_identity", _fn,
                   f"Conditional {_scope} check. Requires a matching host export. No device access.")
+for _module in (device_metadata, component_firmware):
+    for _key, _route in _module.ROUTES.items():
+        _register(_key, _route.kind, _route.operation, _route.scope,
+                  source=_route.source, next_evidence=_route.next_evidence)
 for _key, _q in bench_sessions.MODELS.items():
     _register(_key, "sdk_readback", bench_sessions.read_session, _q.scope)
 for _key, _q in sbi_weight.MODELS.items():

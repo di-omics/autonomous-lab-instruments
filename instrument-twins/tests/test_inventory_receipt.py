@@ -32,8 +32,8 @@ class PortableReleaseTests(unittest.TestCase):
         self.assertEqual([r["hall_id"] for r in rows], sorted(reg.entries))
         self.assertEqual({r["hall_id"] for r in rows if r["batch_synthetic_matches"]}, set(checks))
         self.assertTrue(all(not r["adapter_scope"] for r in rows if r["coverage"] == "observation_only"))
-        self.assertEqual(sum(int(r["adapter_checks"]) for r in rows), 871)
-        self.assertEqual(sum(int(r["adapter_checks"]) > 0 for r in rows), 287)
+        self.assertEqual(sum(int(r["adapter_checks"]) for r in rows), 881)
+        self.assertEqual(sum(int(r["adapter_checks"]) > 0 for r in rows), 292)
         self.assertTrue(all((int(r["adapter_checks"]) == 0) == (r["coverage"] == "observation_only") for r in rows))
         key = next(iter(checks))
         with self.assertRaises(ValueError):
@@ -47,3 +47,7 @@ class PortableReleaseTests(unittest.TestCase):
                         dict(episodes_jsonl_sha256="bad"), dict(by_instrument={})):
             with self.assertRaises(ValueError):
                 compare_replay(card, dict(card, **changes))
+        # Another math library may change the raw log's last digits, never an outcome.
+        compare_replay(card, dict(card, episodes_jsonl_sha256="other digits"), same_math=False)
+        with self.assertRaises(ValueError):
+            compare_replay(card, dict(card, inspections=0), same_math=False)

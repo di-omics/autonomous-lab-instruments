@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workcells:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the published page, recorded handoffs and 3D plate layouts
+        run: |
+          node tools/workcells/build.mjs --check
+          node tools/workcells/check-handoffs.mjs
+          node tools/workcells/check-geometry.mjs
+          node tools/workcells/check-plates.mjs
+          node tools/workcells/check-workflow.mjs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Compare dispatch, virtual custody and review across all four assays
+        run: |
+          python -m pip install pylabrobot==0.2.2
+          node tools/workcells/check-protocol.mjs
+          node tools/workcells/check-suite.mjs
+
+  offline-checks:
+    runs-on: ubuntu-24.04  # the last image with Python 3.9
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+    defaults:
+      run:
+        working-directory: instrument-twins
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Front page matches its data
+        run: python -B -I tools/check_front_page.py
+      - name: Let the browser test use Chromium's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Unit tests
+        run: python -B -I run.py test
+      - name: Browser twins match the Python twins
+        run: python -B -I tools/check_twin_js.py
+      - name: Identity readers
+        run: python -B -I tools/check_identity.py --demo
+      - name: Equipment profiles
+        run: python -B -I tools/check_core_lab.py
+      - name: Release check
+        run: python -B -I tools/check_release.py
+      - name: Timing challenge
+        run: python -B -I tools/check_timing.py

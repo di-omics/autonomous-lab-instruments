@@ -582,7 +582,7 @@
         var b = el('button', 'lw-tab', w.title);
         b.type = 'button'; b.setAttribute('role', 'tab');
         b.setAttribute('aria-selected', S.world && S.world.key === w.key ? 'true' : 'false');
-        b.addEventListener('click', function () { handle.setWorld(w.key); });
+        b.addEventListener('click', function () { handle.setWorld(w.key); var on = tabs.querySelector('[aria-selected="true"]'); if (on) on.focus({ preventScroll: true }); });
         tabs.appendChild(b);
       });
     }

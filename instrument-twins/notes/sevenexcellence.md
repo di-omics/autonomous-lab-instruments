@@ -14,4 +14,4 @@ record = read_result(
 )
 ```
 
-The reader returns the digest, local time, group-derived quantity and three decimal strings. Preserve the host's unit declarations separately. The XML subset establishes neither the unit's identity nor the measurement units. Exact S470 compatibility and accuracy require a real capture and independent check. The offline tests use manufactured XML only. Run `python3 -B -m unittest tests.test_sevenexcellence` from the repository root.
+The reader returns the digest, local time, group-derived quantity and 3 decimal strings. Preserve the host's unit declarations separately. The XML subset establishes neither the unit's identity nor the measurement units. Exact S470 compatibility and accuracy require a real capture and independent check. The offline tests use manufactured XML only. Run `python3 -B -m unittest tests.test_sevenexcellence` from the `instrument-twins` folder.

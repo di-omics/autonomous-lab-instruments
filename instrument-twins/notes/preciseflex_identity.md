@@ -4,11 +4,11 @@ This [readback](../drivers/readbacks/preciseflex_identity.py) reports the versio
 
 | Hall ID | Required host model | Source for the TCS route |
 | --- | --- | --- |
-| `brooks-automation-preciseflex-100` | PreciseFlex 100 | [Brooks 100 manual, p. 19](https://www.brooks.com/getmedia/f57867c8-e0c3-44da-b097-189a7b76fccd/PreciseFlex_100.pdf#page=19) |
+| `brooks-automation-preciseflex-100` | PreciseFlex 100 | [Brooks 100 manual, p. 19](https://web.archive.org/web/20240406064227/https://www.brooks.com/getmedia/f57867c8-e0c3-44da-b097-189a7b76fccd/PreciseFlex_100.pdf#page=19) |
 | `brooks-automation-preciseflex-3400` | PreciseFlex 3400 | [PyLabRobot 3400 class](https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/arms/precise_flex/pf_3400.py#L4-L8) and [inherited TCS version request](https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/legacy/arms/precise_flex/precise_flex_backend.py#L870-L876) |
 | `brooks-automation-preciseflex-400` | PreciseFlex 400 | [PyLabRobot 400 driver](https://github.com/PyLabRobot/pylabrobot/blob/757081535b9897dc0de94cd946c90e6ee9ab6d18/pylabrobot/brooks/precise_flex/driver/master.py#L1019-L1051) |
-| `brooks-automation-preciseflex-dd-pfdd` | PreciseFlex DD6 | [Brooks DD6 appendix, p. 62](https://www.brooks.com/getmedia/90ef6903-ad41-4d41-9c60-28b7fd4f67c9/PreciseFlex_DD_ServiceManual.pdf#page=62) |
-| `brooks-automation-preciseflex-dd4` | PreciseFlex DD4 | [Brooks DD4 appendix, p. 64](https://www.brooks.com/getmedia/90ef6903-ad41-4d41-9c60-28b7fd4f67c9/PreciseFlex_DD_ServiceManual.pdf#page=64) |
+| `brooks-automation-preciseflex-dd-pfdd` | PreciseFlex DD6 | [Brooks DD6 appendix, p. 61](https://manuals.brooks.com/getmedia/90ef6903-ad41-4d41-9c60-28b7fd4f67c9/PreciseFlex_DD_ServiceManual.pdf#page=61) |
+| `brooks-automation-preciseflex-dd4` | PreciseFlex DD4 | [Brooks DD4 appendix, p. 63](https://manuals.brooks.com/getmedia/90ef6903-ad41-4d41-9c60-28b7fd4f67c9/PreciseFlex_DD_ServiceManual.pdf#page=63) |
 
 For the broad DD family entry the adapter accepts DD6 only, keeping it separate from the DD4 entry. A generic DD label, a standalone rail, shared connections, serial mode and Telnet mode are outside this scope. Host confirmation of a compatible TCS installation is necessary for each model. The sources establish a route, with exact unit compatibility still unverified.
 

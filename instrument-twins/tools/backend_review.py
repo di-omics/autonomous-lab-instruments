@@ -1,4 +1,4 @@
-"""Reconcile local Hall, Claude and Codex by model and render a private offline review."""
+"""Reconcile local Hall, Claude and Codex by model and render an offline review."""
 import argparse
 import csv
 import hashlib

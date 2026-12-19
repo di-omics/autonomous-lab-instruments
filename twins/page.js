@@ -2,7 +2,7 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const root='https://github.com/di-omics/autonomous-lab-instruments';
-  const roles={adapter:'Device adapter',readback:'Read-only interface',data:'File reader',gap:'No dedicated code'};
+  const roles={adapter:'Device adapter',readback:'Read-only interface',data:'Data reader',gap:'No dedicated code'};
   const num=n=>n.toLocaleString('en-US');
   const name=t=>t[1]+' '+t[2];
   function el(tag,text,cls){
@@ -17,7 +17,7 @@
   }
   function results(data){
     const n=data.meta.trials_per_policy;
-    for(const [key,title] of [['scripted','Check each reply'],['blind','One pass'],['always_hold','Always stop']]){
+    for(const [key,title] of [['scripted','Check each reply'],['blind','1 pass'],['always_hold','Always stop']]){
       const score=data.meta.correct[key], box=el('div','','meter'), span=el('span',title);
       span.append(el('strong',num(score)+' / '+num(n)));
       const line=el('i'), fill=el('b');fill.style.width=(score/n*100)+'%';
@@ -40,7 +40,7 @@
     let active=null,drawing=null,ready=false,view,stopAll,copyTimer,caseKey,seed,sequence=null;
     const single=createReplay(classes,(s,c,hidden)=>{seed=s;caseKey=c;sync(hidden);});
     function sync(hidden=false){
-      const link=new URL('https://di-omics.github.io/autonomous-lab-instruments/twins/');
+      const link=new URL(location.protocol==='https:'?location.origin+location.pathname:'https://di-omics.github.io/autonomous-lab-instruments/twins/');
       if(active){
         link.searchParams.set('i',active[0]);link.searchParams.set('seed',seed);link.searchParams.set('case',caseKey);
         $('copy').dataset.url=link.href;
@@ -92,7 +92,7 @@
       frame.hidden=!useRoom;$('drawing').hidden=!!useRoom;
       $('noDrawing').hidden=true;$('resetView').hidden=true;
       if(useRoom){
-        if(!frame.hasAttribute('src'))frame.src='hall/';
+        if(!frame.hasAttribute('src'))frame.src='hall/?v=studio1';
         if(!fromRoom)focusHall();
         $('viewLabel').textContent=frame.contentWindow.hallReady==='fallback'?'Still illustration':active?'Drag to rotate':'Select an instrument';
       }else{
@@ -107,7 +107,19 @@
         $('drawing').hidden=!ok;$('resetView').hidden=!ok;$('noDrawing').hidden=!!ok;
         $('viewLabel').textContent=ok?'Drag to rotate':'';
       }
-      $('drawingNote').textContent=(useRoom?'Schematic 3D illustration.':spec?.generic?'Generic illustration for this instrument class.':'Illustration based on the catalog drawing.')+' The simulation models responses only.';
+      const note=$('drawingNote');
+      if(useRoom)note.textContent='Illustrated workcell.';
+      else if(!spec)note.textContent='Drawing unavailable.';
+      else if(id==='agilent-lionheart-fx'){
+        const link=document.createElement('a');
+        link.href='https://www.agilent.com/cs/library/specifications/public/Lionheart-FX-technical-details-5994-3591EN-agilent.pdf#page=2';
+        link.textContent='Agilent dimensions';
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        note.replaceChildren('Open-cover illustration. Interior details are approximate. ',link,'.');
+      }else if(spec.generic)note.textContent='Generic illustration for this instrument class.';
+      else note.textContent=spec.dims_status==='published'?'Illustration with published dimensions.':'Illustration with estimated dimensions.';
+      note.append(' The simulation models responses only.');
     }
     $('resetView').onclick=()=>drawing?.reset();
     window.addEventListener('message',e=>{
@@ -120,7 +132,7 @@
       if(e.data?.type!=='select-instrument')return;
       const {id}=e.data;
       if(id===''&&sequence){returnToCollection();return;}
-      if(id===''||stops.includes(id))select(items.get(id),'sample',{fromRoom:true,sequence});
+      if(id===''||stops.includes(id))visit(id,'sample',{fromRoom:true,sequence});
     });
     function show(id){
       if(view!==id){single.pause();if(stopAll)stopAll();}
@@ -133,11 +145,11 @@
       window.scrollTo(0,0);
     }
     function select(t,target='sample',opts={}){
-      sequence=opts.sequence||null;
+      sequence=opts.sequence||(t&&!stops.includes(t[0])?data.twins:null);
       show('gallery');single.pause();stopAll();active=t||null;
       $('intro').hidden=!!t;$('stage').hidden=!t;$('overview').hidden=!t;
       const inCollection=!!sequence;
-      $('overview').textContent=inCollection?'All twins':'Full hall';
+      $('overview').textContent=inCollection?'All twins':'All 7 instruments';
       $('previous').disabled=$('next').disabled=inCollection&&sequence.length===1;
       if(tour.entriesFor!==sequence){
         tour.entriesFor=sequence;
@@ -145,7 +157,7 @@
         if(inCollection){
           for(const row of sequence)tour.add(new Option(name(row),row[0]));
         }else{
-          tour.add(new Option('All seven instruments',''));
+          tour.add(new Option('All 7 instruments',''));
           for(const [id,,maker,model] of FEATURED)tour.add(new Option(maker+' '+model,id));
         }
       }
@@ -167,12 +179,17 @@
       const b=el('button','','station'), title=el('span');
       title.append(el('b',maker),' '+model);
       b.append(el('small',String(i+1).padStart(2,'0')),title,el('em','↗'));
-      b.dataset.id=id;b.onclick=()=>select(items.get(id));
+      b.dataset.id=id;b.onclick=()=>{visit(id);$('stage').focus({preventScroll:true});};
       $('stations').append(b);
       return b;
     });
     stopAll=galleryReplay(items,classes,buttons);
-    function selectTour(id){select(items.get(id),'sample',{sequence});}
+    /* opening an instrument from the 7 is a step in the history, so Back returns to them */
+    function visit(id,target,opts){
+      if(id&&!active)history.pushState(null,'','?i='+encodeURIComponent(id));
+      select(items.get(id),target,opts);
+    }
+    function selectTour(id){visit(id,active&&!$('code').hidden?'code':'sample',{sequence});}
     tour.onchange=()=>selectTour(tour.value);
     function move(delta){
       const i=tour.selectedIndex;
@@ -212,6 +229,7 @@
     showCoverage(data,(t,tabName)=>{
       history.pushState(null,'','?i='+encodeURIComponent(t[0]));
       select(t,tabName);
+      $('stage').focus({preventScroll:true});
     },browse);
     results(data);
     $('repo').href=root+'/tree/main/instrument-twins/bench_worlds';

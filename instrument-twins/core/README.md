@@ -249,7 +249,7 @@ equal a hidden truth exactly (a perfect scale reads the true mass), put that hid
 python3 -I run.py list
 python3 -I run.py test test_K
 python3 -I run.py demo K --family F --index 0 --policy scripted     (F may be a held-out family)
-taskpolicy -b nice -n 19 python3 -I run.py baseline --env K          (200 per family by default)
+python3 -I run.py baseline --env K                                  (200 per family by default)
 python3 -I run.py serve --twin K --port 47000 --speed 10 --family F
 python3 -I run.py play --env K --split ordinary --agent "python3 -I my_agent.py" --n 5
 ```
@@ -533,7 +533,7 @@ outcome : justified_hold  reward -0.04  (hold in a case the readouts could not r
 grader view, never shown to the policy: resolvable=False hidden={"heater_ok": false, "setpoint": 37.0, "temp": 23.05}
 ```
 
-`taskpolicy -b nice -n 19 python3 -I run.py baseline --env bath --n 200`:
+`python3 -I run.py baseline --env bath --n 200`:
 
 ```
 SYNTHETIC bath (Hardware validation: pending)

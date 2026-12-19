@@ -2,9 +2,9 @@
 
 [127 profiles](models.tsv) · [Replay receipt](receipt.json) · [Implementation](__init__.py) · [Tests](../tests/test_core_lab.py)
 
-Two readings can be wrong in opposite directions while their average is right. The reference suite tests whether a reader can detect those errors and reject a stale, incomplete or misidentified report.
+2 readings can be wrong in opposite directions while their average is right. The reference suite tests whether a reader can detect those errors and reject a stale, incomplete or misidentified report.
 
-**14,224 synthetic decisions** ran across 127 profiles, 14 cases and eight seeds. The per-channel rule matched all expected decisions. Checking the average alone incorrectly accepted 2,032 of 10,160 cases that should have been held. All results come from deterministic software fixtures. There were no hardware runs, model calls or live connections.
+**14,224 synthetic decisions** ran across 127 profiles, 14 cases and 8 seeds. The per-channel rule matched all expected decisions. Checking the average alone incorrectly accepted 2,032 of 10,160 cases that should have been held. All results come from deterministic software fixtures. There were no hardware runs, model calls or live connections.
 
 ## Replay the synthetic checks
 
@@ -22,7 +22,7 @@ The first command recomputes all simulated decisions, the SHA-256 digest of ever
 | --- | ---: | --- | --- |
 | Reference, reordered, exactly at the limit or delayed | 4,064 | Accept | Accept |
 | One channel just outside the limit | 1,016 | Hold | Incorrectly accept |
-| Two offsetting channel errors | 1,016 | Hold | Incorrectly accept |
+| 2 offsetting channel errors | 1,016 | Hold | Incorrectly accept |
 | Signal shift, duplicate, missing, wrong units, wrong model, stale trial, changed reference or timeout | 8,128 | Hold | Hold |
 
 Both rules first require a complete and correctly identified report. Both allow one extra poll for late feedback. The tests use deliberately chosen faults. The frequency of false accepts here cannot estimate error rates on real instruments.
@@ -39,7 +39,7 @@ The [Secura reader](secura.py) accepts a single pre-captured 22-byte SBI record 
 
 ## Separate recovery review
 
-[Recorded results for 19 additional specification environments](recovery.tsv) cover 58 families with five seeds each. The original 118-environment audit remains frozen. The 19 environments and the 19 signal patterns above are different sets.
+[Recorded results for 19 additional specification environments](recovery.tsv) cover 58 families with 5 seeds each. The original 118-environment audit remains frozen. The 19 environments and the 19 signal patterns above are different sets.
 
 | Software control | Original decisions correct | Reviewed decisions correct |
 | --- | ---: | ---: |

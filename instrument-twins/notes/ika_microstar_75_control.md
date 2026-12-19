@@ -7,7 +7,7 @@ manual gives the request and terminator bytes. The exact-model reply payload sti
 needs a physical capture. The parser and synthetic fixtures cover untagged and
 channel-4-tagged readings, including the reply style seen in related IKA NAMUR
 implementations. The instrument variant and port settings are selected by the host.
-[Operating instructions, pp. 32–35](https://chemglass.com/download/GetManual/1837#page=17) ·
+[Operating instructions, pp. 32 to 35](https://web.archive.org/web/20250906041233/https://chemglass.com/download/GetManual/1837#page=17) ·
 [IKA technical data](https://www.ika.com/en/Products-LabEq/Overhead-Stirrers-pg187/MICROSTAR-75-control-25001984/Technical-Data-cptd.html)
 
 ```sh

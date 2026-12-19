@@ -26,4 +26,4 @@ The Hall-pinned SDK documents [the report prerequisites](https://github.com/xArm
 
 ## Offline verification
 
-Run `python3 -B -m unittest -v tests.test_ufactory_identity` from the repository root. Synthetic responses exercise all five models, including mismatched labels, sibling types, error statuses with cached serials, disconnects and timeouts. The tests require no vendor runtime or physical arm. Hardware review still needs an independent comparison with the arm label and the active SDK report on each supported variant.
+Run `python3 -B -m unittest -v tests.test_ufactory_identity` from the `instrument-twins` folder. Synthetic responses exercise all 5 models, including mismatched labels, sibling types, error statuses with cached serials, disconnects and timeouts. The tests require no vendor runtime or physical arm. Hardware review still needs an independent comparison with the arm label and the active SDK report on each supported variant.

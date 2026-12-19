@@ -9,7 +9,7 @@ so a late reply cannot be reused as evidence for a subsequent query.
 [Model manual](https://www.huber-online.com/fileadmin/user_upload/huber-online.com/download_center/Betriebsanleitungen/BAL_Petite_Fleur_EN.pdf#page=67) ·
 [PB manual example](https://www.huber-online.com/fileadmin/user_upload/huber-online.com/download_center/Betriebsanleitungen/Handbuch_Datenkommunikation_PB_en.pdf#page=34)
 
-Run the synthetic checks from the repository root.
+Run the synthetic checks from the `instrument-twins` folder.
 
 ```sh
 python3 -I run.py test test_huber_petite_fleur

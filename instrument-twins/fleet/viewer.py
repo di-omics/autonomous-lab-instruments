@@ -16,8 +16,15 @@ RESULT_FIELDS = (
 COUNTS = ("seeded_episodes", "passed", "false_accepts", "unnecessary_holds")
 
 
+# Retain the original evidence addresses in the pinned catalog and restore
+# working links when rendering the viewer. An empty value means withdrawn.
+SOURCE_LINKS = json.loads(Path(__file__).with_name("source_links.json").read_text(encoding="utf-8"))
+
+
 def public_link(value):
     """Return only explicit HTTP(S) links, without embedded credentials."""
+    if isinstance(value, str):
+        value = SOURCE_LINKS.get(value, value)
     if not isinstance(value, str) or any(ord(char) < 32 or char in "\\ " for char in value):
         return ""
     try:
@@ -52,7 +59,14 @@ def load_records(results, catalog):
             item.update({field: entry[field] for field in (
                 "device_type", "scope", "exact_external_contract_unresolved", "local_adapter", "gaps", "plan",
             )})
-            item["routes"] = [dict(route, url=public_link(route["url"])) for route in entry["routes"]]
+            item["routes"] = []
+            for original in entry["routes"]:
+                route = dict(original, url=public_link(original["url"]))
+                if original["url"] in SOURCE_LINKS and not route["url"]:
+                    route["access"] = "The cited repository is no longer public."
+                item["routes"].append(route)
+            if "starting_url" in item["plan"]:
+                item["plan"]["starting_url"] = public_link(item["plan"]["starting_url"])
             item["evidence_source"] = public_link(item["evidence_source"])
             records[key] = item
     if records.keys() != interfaces.keys():
@@ -70,7 +84,7 @@ PAGE = r"""<!doctype html>
 :root {font-family:system-ui,-apple-system,sans-serif;color:#1d2c29;background:#f6f7f4;line-height:1.5}
 body {margin:0} header {background:#183832;color:#fff;padding:1.6rem clamp(1rem,4vw,4rem)}
 h1 {font-size:clamp(1.7rem,4vw,2.4rem);margin:0;letter-spacing:-.045em;font-weight:650}
-header p {font-variant-numeric:tabular-nums;margin:.25rem 0 0;color:#d2e8df}
+header p {font-variant-numeric:tabular-nums;margin:.25rem 0 0;color:#d2e8df} header a {color:inherit}
 main {max-width:96rem;margin:auto;padding:1rem clamp(1rem,4vw,4rem) 3rem}
 .filters {display:grid;grid-template-columns:2fr repeat(3,minmax(9rem,1fr));gap:.8rem;margin:.55rem 0 1.4rem}
 label {display:grid;gap:.3rem;font-size:.85rem;font-weight:650}
@@ -102,7 +116,7 @@ summary {font-weight:600;color:#195f4e} noscript {display:block;background:white
 article dl:not(.stats){grid-template-columns:1fr;gap:0}article dd{margin-bottom:.4rem}}
 @media(max-width:420px){.filters{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>OpenRSI instrument simulations</h1><p id="overview"></p></header>
+<header><h1>OpenRSI instrument simulations</h1><p id="overview"></p><p><a href="https://di-omics.github.io/autonomous-lab-instruments/#hall">Instrument Hall</a></p></header>
 <noscript>Enable JavaScript in this local file to search the instrument records.</noscript>
 <main>
 <form class="filters" aria-label="Filter instruments">
@@ -176,7 +190,7 @@ function renderDetail(r) {
   const gaps=element('ul');for(const gap of r.gaps)gaps.append(element('li',gap));d.append(gaps);
   facts(d,[['Track',r.plan.track],['Prerequisite',r.plan.prerequisite],['First adapter',r.plan.first_adapter],
     ['Reference artifact',r.plan.reference_artifact],['Bench acceptance',r.plan.bench_acceptance]]);
-  d.append(element('h3','Replay from the repository'),element('code','python3 run.py fleet demo '+r.id+' --scenario transient'));
+  d.append(element('h3','Replay from the instrument-twins folder'),element('code','python3 run.py fleet demo '+r.id+' --scenario transient'));
 }
 function render() {
   const choices=el('choices');choices.replaceChildren();

@@ -19,7 +19,7 @@ python3 -B -I tools/check_identity.py --demo
 | [Cary 60](notes/cary_export.md) | Model field in selected Cary Scan files | No unit serial |
 | [Amersham Typhoon and iBright FL1500](notes/imager_export.md) | Model and software tags for Typhoon or a family tag for iBright | Host confirms the exact iBright model |
 | [AVITI and AVITI24](notes/element_inventory.md) | Saved inventory JSON with an exact model string | Independent serial |
-| [Zetasizer Ultra](notes/metrology_export.md) | Redacted schema 3 metadata JSON only | Host confirms model and independent nine-digit serial |
+| [Zetasizer Ultra](notes/metrology_export.md) | Redacted schema 3 metadata JSON only | Host confirms model and independent 9-digit serial |
 | [MA900, SH800S, ID7000 and Attune CytPix](notes/optical_export.md) | FCS 3.1 header and primary TEXT | Independent serial |
 
 For an existing local file, replace `ID` and `FILE` below. Use the flag only if the host independently confirmed the exact catalog entry and approved the file. The checker prompts privately for a unit identifier when required. It omits paths, serials and raw fields from the report. A mismatch or unsupported format is inconclusive.
@@ -36,7 +36,7 @@ A matching record cannot establish hardware identity, measurement accuracy, or p
 
 ## Complete instrument fleet
 
-[Browse the 775 instrument entries](fleet/results/index.html) or [run their environments and compare the policies](fleet/README.md). Each entry pairs a modeled reference operation with its interface evidence, open driver work and simulation result.
+[Browse the 775 instrument entries](https://di-omics.github.io/autonomous-lab-instruments/instrument-twins/fleet/results/index.html) or [run their environments and compare the policies](fleet/README.md). Each entry pairs a modeled reference operation with its interface evidence, open driver work and simulation result.
 
 ## A twin for every instrument
 
@@ -48,8 +48,8 @@ A matching record cannot establish hardware identity, measurement accuracy, or p
 
 ## Original multi-step environments
 
-Eight instrument classes have drivers and simulation models. Each has its own task for
-an agent. The `plate_chain` task uses three instruments to track one plate.
+18 instrument classes have a driver and a simulation model. 16 of them have their own task for
+an agent. The `plate_chain` task uses 3 instruments to track 1 plate.
 Each task compares a scripted policy, a blind policy and a policy that always asks for
 a person. The scorecards distinguish ordinary and held-out cases, completed tasks,
 false reports and justified holds.
@@ -68,8 +68,8 @@ for all 775 entries. Run `python3 -B -I run.py fleet backend check` from this di
 to verify the local bindings offline. For one entry, use `python3 -B -I run.py fleet backend show opentrons-flex`.
 Each record distinguishes device access, saved results, host observations and synthetic tasks.
 
-The [coverage table](fleet/results/adapter_coverage.tsv) lists **200** entries with device-facing
-code, **87** with data readers only and **488** with the shared observation importer only.
+The [coverage table](fleet/results/adapter_coverage.tsv) lists **205** entries with device-facing
+code, **87** with data readers only and **483** with the shared observation importer only.
 Some entries are family labels or overlapping variants. A status or serial check does
 not demonstrate instrument control.
 
@@ -82,24 +82,27 @@ python3 -B -I tools/check_release.py
 ```
 
 Both commands check matching and wrong-ID observations for all 775 entries and run
-871 synthetic checks across 287 entries with dedicated code. Of these, 689 checks
+881 synthetic checks across 292 entries with dedicated code. Of these, 699 checks
 exercise device adapters and 182 exercise data readers. Some checks cover only a serial
 guard or a shared family implementation. See the [scope by ID](fleet/results/adapter_coverage.tsv).
 The full replay checks 23,250 [shared imports](bench_worlds/README.md#can-the-shared-importer-preserve-a-report-and-a-stop) across all 775 entries. These checks use simulated outputs in JSON, CSV and TSV.
 The full replay also checks the 37,200 scripted [reference trials](fleet/README.md).
 These trials evaluate how a policy handles simulated discrepancies. Hardware validation
-requires independent observations on a matching unit.
+requires independent observations on a matching unit. Every outcome must match on any
+computer. The fingerprint of the raw log is only compared on an Apple silicon Mac, because
+other math libraries can round the last digit of a reading differently.
 
 [Release check results](fleet/results/release-check.json) were reproduced from the exported source.
-The Python 3.9 suite ran 1,055 tests, with 1,052 passes and three skips. Two optional
-checks need additional Git history for the frozen policies and the 118-spec index. The
-third requires the optional pySerial package for a synthetic pseudoterminal. No hardware or hosted model was used.
+The unit tests run on [every push](https://github.com/di-omics/autonomous-lab-instruments/actions/workflows/ci.yml)
+with Python 3.9 and 3.13. 3 of them are skipped there. 2 need additional Git history for the frozen
+policies and the 118-spec index. The third requires the optional pySerial package for a synthetic
+pseudoterminal. No hardware or hosted model is used.
 
-The [timing challenge](fleet/README.md#what-if-feedback-arrives-late) replays the reference with a matched fixed-wait script. It also compares four scripts against the same 49,600 synthetic conditions, including delayed updates. Reproduce the [timing results](fleet/results/timing.json) with `python3 -B -I tools/check_timing.py`.
+The [timing challenge](fleet/README.md#what-if-feedback-arrives-late) replays the reference with a matched fixed-wait script. It also compares 4 scripts against the same 49,600 synthetic conditions, including delayed updates. Reproduce the [timing results](fleet/results/timing.json) with `python3 -B -I tools/check_timing.py`.
 
 The historical [driver queue](drivers/queue.tsv) lists 274 IDs from the original 553-entry hall.
-It preserves the two original public classifications, 71 with no interface found and 203 with
-vendor software only. The queue flags one passive item and two entries described as
+It preserves the 2 original public classifications, 71 with no interface found and 203 with
+vendor software only. The queue flags 1 passive item and 2 entries described as
 having no computer interface. It lists exact local operations separately, so the Metrohm
 status query stays visible as partial coverage.
 
@@ -109,7 +112,7 @@ For parallel builds, claim an exact hall ID before editing, keep the device-spec
 driver and fixtures under that ID's slice key, and run its simulation and tests before
 combining branches.
 
-Two examples from this build:
+2 examples from this build:
 
 ```sh
 python3 -I run.py demo metrohm_899 --family operator_message
@@ -162,7 +165,8 @@ shown.
 Operations = public methods of the Backend. Evidence = traceable examples in evidence/K.json
 after review, by status: document (a maker page), open_driver (a line of an open-source driver),
 recording (a frame an open driver's test file says it exchanged with a unit). Counts are computed
-in scorecard/summary.json.
+in scorecard/summary.json. The table covers the first 7 instruments. `python3 -I run.py list` lists
+all 18.
 
 | slice | instrument | hall ids | backend | operations | document | open_driver | recording | most important unknown |
 |---|---|---|---|---|---|---|---|---|
@@ -215,7 +219,7 @@ plate_chain is graded with the custody and gate layer on (section "Sample tracki
 QC gates" below). Its counts per family are in scorecard_custody/plate_chain.md, not in
 scorecard/SUMMARY.md. It has no version 1 row: it was added after judge version 2.
 
-Across the original five single-instrument tasks, the scripted policy resolves 0.840 to 1.000 of the ordinary cases and 0.200 to 0.500 of the
+Across the original 5 single-instrument tasks, the scripted policy resolves 0.840 to 1.000 of the ordinary cases and 0.200 to 0.500 of the
 held-out ones. always_hold resolves none. blind resolves only cases where the value it reports
 was in fact read: bmg_clariostar right_plate (200 passes) and mettler_mtsics clean and
 leftover_tare (15 and 18 passes, where the reading it took happened to equal the value it reports).
@@ -261,9 +265,7 @@ first judge scored out of budget, now count as harm.
 
 ## Sample tracking, provenance and QC gates
 
-[Driver coverage](https://di-omics.github.io/autonomous-lab-instruments/drivers/) · [Instrument Hall](https://di-omics.github.io/autonomous-lab-instruments/#hall)
-
-**Simulation only.** This release includes offline software checks and reference simulations. Hardware validation is pending. Run commands in this guide from the `instrument-twins` directory. Optional checks that refer to separate Git snapshots require the corresponding developer checkout. The portable release check uses only the tracked files. Nothing in this section was run on an instrument.
+**Simulation only.** Nothing in this section was run on an instrument.
 
 What the layer is. A task can turn on a custody and gate layer (core/custody.py, core/gates.py;
 the rules are in notes/custody_and_gates.md). With it on, every call and world event gets a
@@ -416,13 +418,15 @@ gate states at the end: station_clear stale, identity stale, controls open (r001
 ## Real-record check: plate reader twin
 
 - The twin's per-well readout is a published endpoint read of 1 plate (PyLabRobot test data, MIT); it was compared with the 600 nm values of a spectrum read from the same source, on 48 test wells.
-- Git shows the order of commits, not when values were opened: the rules (records/PROTOCOL.md) are in commit 58da45e and both record files in the later commit 9e23bbe. The protocol says 1 well pair (A1) was already known when the rules were written. 1 rule, what counts as over-range, had no number; it was given one after the freeze (OD_MAX in records/fidelity.py, the range the open driver's simulator gives; see "Changes after the freeze" in records/PROTOCOL.md and scorecard/bmg_clariostar_fidelity.md). The largest value in either record is 2.967, so it moved no result: 0 wells excluded.
+- The development history, which is not in this repository, shows the order of commits, not when values were opened: the rules (records/PROTOCOL.md) are in commit 58da45e and both record files in the later commit 9e23bbe. The protocol says 1 well pair (A1) was already known when the rules were written. 1 rule, what counts as over-range, had no number; it was given one after the freeze (OD_MAX in records/fidelity.py, the range the open driver's simulator gives; see "Changes after the freeze" in records/PROTOCOL.md and scorecard/bmg_clariostar_fidelity.md). The largest value in either record is 2.967, so it moved no result: 0 wells excluded.
 - As shipped (k = 0): 32 of 48 wells within the task tolerance, 0.6667 [0.5254, 0.7832]; 19 of 48 within the tight tolerance; mean absolute error 0.0717 OD, largest 0.2170 OD.
 - A line fitted on 2 to 48 spectrum-read wells (slope 0.9420 to 0.9473) puts all 48 within the task tolerance; the twin does not apply it.
 - Limits: 1 plate; 2 different read modes; whether it was the same plate on the same unit is not stated; repeat-read variation was not measured; the intervals treat wells of 1 plate as independent, so they are too narrow for another plate or unit.
 - It checks 1 twin prediction against real records; it is not a hardware validation of anything here (scorecard/bmg_clariostar_fidelity.md).
 
 ## How the freeze works
+
+The commits named below are in the development history, which is not in this repository.
 
 - The scripted policies and the ordinary cases are those of commit 9e23bbe (make_policies and the
   ordinary family generators in envs/).
@@ -455,17 +459,23 @@ gate states at the end: station_clear stale, identity stale, controls open (r001
 
 ```
 python3 -I run.py list                                                  # every env, twin, driver
-taskpolicy -b nice -n 19 python3 -I run.py test                         # all unit tests
+python3 -I run.py test                                                  # all unit tests
 python3 -I run.py demo K --family F --policy scripted                    # 1 episode, step by step
 python3 -I run.py demo K --family F --ledger                            # also the custody ledger and gates
-taskpolicy -b nice -n 19 python3 -I run.py baseline                     # writes scorecard/K.json, K.md
+python3 -I run.py baseline                                              # writes scorecard/K.json, K.md
                                                                         # (plate_chain: scorecard_custody/)
-taskpolicy -b nice -n 19 python3 -I tools/custody_report.py             # derived gate counts of the 5 tasks
+python3 -I tools/custody_report.py                                      # derived gate counts of the 5 tasks
 python3 -I records/fidelity.py                                          # the real-record check
-python3 -I tools/summary.py                                             # scorecard/summary.json, SUMMARY.md
-python3 -I tools/summary.py --check-readme                              # README numbers vs summary.json
-python3 -I tools/freeze_check.py 9e23bbe --heldout be17ce7              # policies and cases unchanged
 ```
+
+`run.py baseline` writes over the saved scorecards and plays 200 episodes per family unless you pass
+`--n`. Most saved scorecards used 200. Those of agilent_minihub, huber_petite_fleur,
+ika_microstar_75_control, julabo_magio_ms_1000f, opentrons_temp_gen2, sartorius_entris_ii and
+yolink_ys8003 used 32, and those of ika_rv10_digital and keyence_bl_1300 used 16. To repeat one
+exactly, run for example `python3 -I run.py baseline --env yolink_ys8003 --n 32`.
+
+3 more checks need the development history, which is not in this repository: `tools/summary.py`,
+`tools/summary.py --check-readme` and `tools/freeze_check.py`.
 
 Connect a driver to a twin over a local socket (wire twins only; the plate reader twin is a method
 twin and is not served):
@@ -474,7 +484,7 @@ twin and is not served):
 python3 -I run.py serve --twin ika_rct_digital --port 47000 --speed 10 --family normal
 ```
 
-Then, from the repository folder, the same Backend talks to the twin over TCP on 127.0.0.1:
+Then, from the `instrument-twins` folder, the same Backend talks to the twin over TCP on 127.0.0.1:
 
 ```python
 from core import SocketTransport
@@ -515,12 +525,12 @@ shown one.
 
 Nothing here should touch an instrument until its owner says yes in writing. Then:
 
-- Each notes/K.md has a section "First check on a real unit": read-only commands, in order, with the
-  reply the sources lead us to expect. Start there; any other reply is recorded and the session
+- For the 7 instruments in the driver table above, notes/K.md has a section "First check on a real
+  unit": read-only commands, in order, with the reply the sources lead us to expect. Start there; any other reply is recorded and the session
   stops.
 - drivers/UNLOCK.md (and drivers/unlock.json) lists, for 12 hall instruments with no documented
   driver, what is known, what is not, the evidence to collect in order, and what must not be done.
-- Each notes/K.md "Unknown" list names the evidence that would settle each open question.
+- An "Unknown" list in a note names the evidence that would settle each open question.
 
 ## Limits
 

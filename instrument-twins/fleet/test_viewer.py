@@ -59,6 +59,19 @@ class ViewerTests(unittest.TestCase):
                     "https://user:password@example.com", "https://host\\@example.com", "http://[", "\t"):
             self.assertEqual(public_link(url), "")
 
+    def test_archived_and_withdrawn_sources(self):
+        from fleet.viewer import SOURCE_LINKS, load_records
+        old = next(k for k, v in SOURCE_LINKS.items() if v.endswith("#page=59"))
+        withdrawn = next(k for k, v in SOURCE_LINKS.items() if not v)
+        self.assertEqual(public_link(old), SOURCE_LINKS[old])
+        self.assertEqual(public_link(withdrawn), "")
+        data = json.loads(self.catalog.read_text())
+        data["instruments"]["fixture-00"]["routes"][0]["url"] = withdrawn
+        self.catalog.write_text(json.dumps(data))
+        route = load_records(self.results, self.catalog)[0]["routes"][0]
+        self.assertEqual(route["url"], "")
+        self.assertIn("no longer public", route["access"])
+
     def test_search_filters_and_details_in_chrome(self):
         chrome = (shutil.which("chromium") or shutil.which("google-chrome")
                   or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")

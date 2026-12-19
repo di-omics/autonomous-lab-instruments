@@ -55,7 +55,7 @@ footer{overflow-wrap:anywhere;font-size:13px;margin-top:20px;color:#5d6b7a}#resu
 #recovery nav button{padding:10px}
 }
 </style>
-<header><span>OpenRSI &nbsp; / &nbsp; Autolab</span><span>Private review &nbsp; · &nbsp; 12 Dec 2026</span></header>
+<header><span>OpenRSI &nbsp; / &nbsp; Autolab</span><span>Coverage review &nbsp; · &nbsp; 12 Dec 2026</span></header>
 <div id="views" hidden><a href="#coverage" id="coverageTab">Instrument coverage</a><a href="#recovery" id="recoveryTab">Recovery review</a></div>
 <div id="coverage">
 <h1>Which instruments can we query?</h1>
@@ -75,12 +75,12 @@ footer{overflow-wrap:anywhere;font-size:13px;margin-top:20px;color:#5d6b7a}#resu
 <option value="local">Local hardware log</option>
 <option value="external">Published record with ambiguous model</option>
 </select>
-<select id="ledger" aria-label="Filter by Claude ledger status"><option value="">All ledger categories</option></select>
+<select id="ledger" aria-label="Filter by ledger status"><option value="">All ledger categories</option></select>
 </div>
 <div class="toolbar">
 <input type="search" id="search" aria-label="Search instruments" placeholder="Search manufacturer, model, ID or method">
 <div id="filters">
-<select id="owner" aria-label="Filter assigned owner"><option value="">Both teams</option><option>Codex</option><option>Claude</option></select>
+<select id="owner" aria-label="Filter assigned owner"><option value="">All owners</option><option>Codex</option><option>Claude</option></select>
 <select id="route" aria-label="Filter interface"><option value="">All interface types</option><option value="hold">Source review gaps</option><option value="unresolved">Unresolved standalone interface</option></select>
 <select id="spec" aria-label="Filter simulation specifications"><option value="">Any spec status</option><option value="pinned">Pinned spec</option><option value="draft">Draft only</option><option value="none">No spec</option></select><select id="sdk" aria-label="Filter SDK source check"><option value="">All PyLabRobot checks</option><option value="reviewed">Reviewed match</option><option value="hold">Imported, review needed</option><option value="unresolved">Unresolved import</option></select></div></div>
 <div class="pair"><span id="status" aria-live="polite"></span><button id="clear">Clear filters</button></div>

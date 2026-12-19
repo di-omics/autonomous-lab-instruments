@@ -24,43 +24,44 @@
 #clearFilters{font-size:14px}
 #order{margin-left:auto;max-width:145px;padding:5px 0 5px 5px;border:0;font-size:14px}
 #noResults{padding:60px 0;text-align:center;color:var(--muted)}
-#twinGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--line);gap:0 24px}
-#twinGrid li{min-width:0;border-bottom:1px solid var(--quiet)}
-.twinLink{color:var(--ink);display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 0 20px;position:relative}
-.twinLink:hover,.twinLink:focus-visible{color:var(--accent);text-decoration:none}
-.twinLink::after{position:absolute;content:'';left:0;right:0;height:1px;bottom:-1px;background:var(--accent);opacity:0}
-.twinLink:hover::after,.twinLink:focus-visible::after{opacity:1}
-.thumbnail{width:100%;aspect-ratio:14/9;display:block;background-repeat:no-repeat;margin-bottom:9px;transition:transform .22s ease}
+#twinGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#twinGrid li{min-width:0;border-bottom:1px solid #e1e6eb;position:relative}
+#twinGrid:not(.compact) li:not(:last-child)::after{content:"";position:absolute;inset:21px 0 21px auto;width:1px;background:#e7ebef;pointer-events:none}
+@media(min-width:1051px){#twinGrid li:nth-child(4n)::after{display:none}}
+@media(min-width:651px) and (max-width:1050px){#twinGrid li:nth-child(3n)::after{display:none}}
+@media(max-width:650px){#twinGrid li:nth-child(2n)::after{display:none}}
+.twinLink{color:var(--ink);display:flex;flex-direction:column;gap:5px;height:100%;padding:clamp(18px,1.6vw,30px) clamp(14px,1.65vw,32px) clamp(21px,1.9vw,36px);position:relative}
+.twinLink:hover,.twinLink:focus-visible{color:var(--accent);text-decoration:none;box-shadow:0 1px #9cb2c7}
+.twinLink:focus-visible{outline-offset:-2px}
+.thumbnail{width:100%;aspect-ratio:14/9;display:block;background-repeat:no-repeat;margin-bottom:clamp(7px,1vw,16px);transition:transform .22s ease}
 @media (prefers-reduced-motion:no-preference) and (hover:hover){
  .twinLink:hover .thumbnail{transform:translateY(-3px)}
 }
-.twinMaker,.twinModel,.twinKind,.twinRole{overflow-wrap:anywhere;line-height:1.3}
-.twinMaker{font-size:12px;font-weight:400;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}
-.twinModel{font-size:clamp(17px,1.35vw,22px);font-weight:350;letter-spacing:-.02em}
-.twinKind,.twinRole{font-size:14px;color:var(--muted)}
-.twinRole{display:none}
-.twinKind{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.twinKind::after{content:'↗';font-size:14px;color:var(--accent);margin-right:3px}
-.generic .twinKind::after{content:'Generic drawing';font-size:11px;color:var(--muted);text-align:right;max-width:8ch}
+.twinMaker,.twinModel,.twinKind,.twinRole{overflow-wrap:anywhere;line-height:1.25}
+.twinMaker{color:#546579;font-size:14px}
+.twinModel{position:relative;font-size:clamp(18px,1.52vw,24px);font-weight:350;line-height:1.17;letter-spacing:-.027em}
+#twinGrid:not(.compact) .twinModel{padding-right:21px}
+#twinGrid:not(.compact) .twinModel::after{content:"↗";position:absolute;right:0;bottom:1px;color:#678099;font-size:19px;line-height:1.2}
+.twinKind,.twinRole{display:none;font-size:14px;color:var(--muted)}
+#twinGrid:not(.compact) .generic .twinModel::before{content:"Class illustration";position:absolute;top:calc(100% + 10px);left:0;font-size:12.5px;line-height:1.35;letter-spacing:0;color:#62748a}
+#twinGrid:not(.compact) .generic .twinModel{margin-bottom:29px}
+.compact .twinKind{display:block}
 #twinGrid.compact{display:block}
 #twinGrid.compact .generic .twinRole::after{content:" · Generic drawing";color:var(--muted);font-size:12px}
 #twinGrid.compact .twinLink{display:grid;align-items:center;grid-template-columns:95px 1.1fr 1.6fr 1.15fr 1fr;gap:20px;padding:9px 0}
 .compact .thumbnail{margin:0}
-.compact .twinKind::after{display:none}
 .compact .twinRole{display:block}
 .compact .twinModel{font-size:16px}
 .compact .twinMaker{font-size:14px;text-transform:none;letter-spacing:0}
 #endCollection{font-size:14px;margin-top:24px;color:var(--muted)}
 #endCollection a{white-space:nowrap}
 [data-view=collection] #browse{display:none}
-@media(min-width:1530px){#twinGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1050px){#twinGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1120px){
- #twinGrid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}
  .findTools{gap:8px}.findTools select{font-size:14px}
  .twinSearch kbd{display:none}
 }
 @media(max-width:940px){
- #twinGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .findTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto}
  .twinSearch{grid-column:1/-1}
  .findTools select{width:100%}
@@ -93,13 +94,14 @@
  .findTools select{min-width:0;font-size:13px;padding:7px 5px;height:40px}
  .resultBar{min-height:50px;gap:7px;flex-wrap:wrap}
  #clearFilters,#order,.resultBar{font-size:13px}
- #twinGrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:15px}
- .twinLink{padding:13px 0 16px;gap:3px}
+ #twinGrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}
+ .twinLink{padding:14px 10px 18px;gap:4px}
  .thumbnail{margin:0 0 8px}
- .twinMaker{font-size:10px}
+ .twinMaker{font-size:12px}
  .twinModel{font-size:16px}
  .twinRole,.twinKind{font-size:12px}
- .generic .twinKind::after{font-size:10px}
+ #twinGrid:not(.compact) .generic .twinModel::before{font-size:11px}
+ #twinGrid:not(.compact) .twinModel::after{font-size:16px}
  #twinGrid.compact .twinLink{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto auto;gap:2px 12px}
  .compact .thumbnail{grid-area:1/1/4/2}
  .compact .twinMaker{font-size:12px}

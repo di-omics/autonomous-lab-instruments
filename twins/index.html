@@ -7,34 +7,35 @@
 <title>Digital twins | OpenRSI</title>
 <meta name="description" content="Explore all 775 digital twin entries, compare software coverage and replay synthetic scenarios.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="OpenRSI | Digital twins">
-<meta property="og:description" content="Browse 775 entries across 52 shared simulation classes. Open any twin or tour seven instruments in 3D.">
-<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/twins/card.png?v=white1">
+<meta property="og:title" content="Digital twins | OpenRSI">
+<meta property="og:description" content="Browse 775 entries across 52 shared simulation classes. Open any twin or tour 7 instruments in 3D.">
+<meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/twins/card.png?v=twins2">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Seven schematic instruments on three white laboratory benches">
+<meta property="og:image:alt" content="7 schematic instruments on 3 white laboratory benches">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/twins/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="style.css?v=all1">
-<link rel="stylesheet" href="collection.css?v=all1">
-<script src="catalog.js?v=records1" defer></script>
+<link rel="stylesheet" href="collection.css?v=studio2">
+<script src="catalog.js?v=dec16" defer></script>
 <script src="engine.js?v=verified-replies" defer></script>
-<script src="instrument-view.js" defer></script>
-<script src="showcase.js?v=white1" defer></script>
-<script src="coverage.js?v=white1" defer></script>
-<script src="replay.js" defer></script>
-<script src="collection.js?v=all1" defer></script>
-<script src="page.js?v=records1" defer></script>
+<script src="instrument-view.js?v=studio1" defer></script>
+<script src="showcase.js?v=dec16" defer></script>
+<script src="coverage.js?v=dec16" defer></script>
+<script src="replay.js?v=dec16" defer></script>
+<script src="collection.js?v=studio1" defer></script>
+<script src="page.js?v=dec16" defer></script>
 </head>
 <body>
 <a class="skip" href="#bench">Skip to instrument search</a>
 <header>
- <a href="#twins" class="brand" aria-label="OpenRSI digital twins home">
- <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
-  <path d="M2 9 16 2l14 7v14L16 30 2 23Z M2 9l14 7 14-7M16 16v14M2 16l14 7 14-7M9 5.5l14 7v14M23 5.5l-14 7v14"/>
+ <a href="../#hall" class="brand" aria-label="OpenRSI Instrument Hall">
+ <!-- Official OpenRSI Foundation mark from https://openrsi.foundation/brand-mark.svg -->
+ <svg width="28" height="28" viewBox="269.5 178.9 264 264" aria-hidden="true">
+  <path fill="#171717" d="M495.986 311.192C497.04 309.836 499.231 310.974 498.639 312.587C482.458 356.71 452.435 395.512 403.923 425.563C403.484 425.834 402.93 425.862 402.468 425.631C381.774 415.283 364.497 401.644 350.186 386.152C349.304 385.198 350.01 383.66 351.309 383.646C419.504 382.865 467.394 347.977 495.986 311.192ZM331.52 209.529C332.798 209.15 333.889 210.52 333.28 211.706C313.2 250.824 315.716 309.208 327.904 351.492C328.391 353.181 326.078 354.269 325.167 352.767C299.069 309.756 289.372 261.3 289.213 229.361C289.21 228.856 289.463 228.396 289.886 228.122C301.965 220.273 316.132 214.081 331.52 209.529ZM370.312 204.746C368.498 204.611 368.339 201.977 370.146 201.766C420.911 195.855 476.548 204.811 513.106 228.149C513.547 228.43 513.802 228.921 513.787 229.443C513.317 245.547 511.659 261.299 508.651 276.577C508.378 277.964 506.49 278.23 505.788 277.002C487.09 244.281 439.705 209.929 370.312 204.746Z"/>
  </svg>OpenRSI</a>
- <nav aria-label="Main"><a id="twinsLink" href="#twins">All twins</a><a id="hallLink" href="#gallery">The hall</a><a id="mapLink" href="#coverage">Coverage</a><a id="methodLink" href="#results">Results</a></nav>
+ <nav aria-label="Main"><a id="twinsLink" href="#twins">All twins</a><a id="hallLink" href="#gallery">3D tour</a><a id="mapLink" href="#coverage">Coverage</a><a id="methodLink" href="#results">Results</a></nav>
  <button id="browse"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.35" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.9"/><path d="m13 13 5 5"/></svg> <span>Find an instrument</span><kbd>/</kbd></button>
 </header>
 <main>
@@ -45,7 +46,7 @@
    <h1 id="collectionTitle">Digital twins</h1>
    <p class="lede" id="collectionInfo"></p>
   </div>
-  <a class="tourLink" href="#gallery">Explore the 3D hall <span aria-hidden="true">→</span></a>
+  <a class="tourLink" href="#gallery">Tour 7 instruments in 3D <span aria-hidden="true">→</span></a>
  </div>
  <div class="findTools" role="search" aria-label="Filter all twins">
   <label class="twinSearch">
@@ -71,7 +72,7 @@
 <div id="gallery" hidden>
  <section id="exhibit" aria-label="Interactive hall">
   <div class="viewport" id="viewport">
-   <iframe id="room" name="openrsi-embed" title="Model of seven instruments in a laboratory" hidden></iframe>
+   <iframe id="room" name="openrsi-embed" title="Model of 7 instruments in a laboratory" hidden></iframe>
    <canvas id="drawing" aria-label="Rotate the instrument drawing by dragging" hidden></canvas>
    <div id="noDrawing" hidden>A 3D drawing is unavailable here. You can still explore the catalog and simulations.</div>
    <button id="resetView" class="glass" hidden>Reset view</button>
@@ -81,15 +82,15 @@
     <label><span class="sr">Selected instrument</span><select id="tour"></select></label>
     <button id="next" aria-label="Next instrument">→</button>
     <span id="viewLabel"></span>
-    <button id="overview" hidden>Full hall</button>
+    <button id="overview" hidden>All 7 instruments</button>
   </div>
  </section>
  <aside id="intro">
-   <span class="eyebrow">The hall</span>
-   <h1>Instrument worlds</h1>
-   <p class="lede">Explore seven instruments in 3D. Choose a station to inspect its software and simulation, or replay all seven scenarios.</p>
+   <span class="eyebrow">3D tour</span>
+   <h1>7 instruments in 3D</h1>
+   <p class="lede">Choose a station to inspect its software and simulation, or replay all 7 simulations.</p>
    <div id="stations" aria-label="Featured instruments"></div>
-   <div class="actions"><button id="runAll">Replay seven simulations</button><button class="textBtn" id="allEntries">Browse all 775 ↗</button></div>
+   <div class="actions"><button id="runAll">Replay 7 simulations</button><button class="textBtn" id="allEntries">Browse all 775 ↗</button></div>
    <p id="replayNote" role="status"></p>
  </aside>
  <aside id="stage" hidden tabindex="-1">
@@ -132,15 +133,15 @@
 <section id="results" hidden>
  <div class="eyebrow">Simulation results</div>
  <h1>What the scripts did</h1>
- <p class="lede">Six scenarios and four starting conditions for each of 775 entries. These runs use synthetic readings and timing.</p>
+ <p class="lede">6 scenarios and 4 starting conditions for each of 775 entries. These runs use synthetic readings and timing.</p>
  <div class="resultsGrid">
-  <article><h2>When to try again</h2><p>One script checked each reply and retried when needed. Another took one pass and reported the last reading. A third always stopped.</p><div id="comparisons"></div><p class="fine">A correct decision can mean reporting a verified reading or stopping when the evidence shows a persistent fault.</p><p class="fine">A <a href="https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/bench_worlds/CONTROLS.md">fourth script</a> ran every case twice and checked the final value. It also scored 18,600 out of 18,600. It used 37,200 simulated starts. Checking replies throughout took 21,700.</p></article>
+  <article><h2>When to try again</h2><p>One script checked each reply and retried when needed. Another took 1 pass and reported the last reading. A third always stopped.</p><div id="comparisons"></div><p class="fine">A correct decision can mean reporting a verified reading or stopping when the evidence shows a persistent fault.</p><p class="fine">A <a href="https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/bench_worlds/CONTROLS.md">fourth script</a> ran every case twice and checked the final value. It also scored 18,600 out of 18,600. It used 37,200 simulated starts. Checking replies throughout took 21,700.</p></article>
   <article><h2>What the tests cover</h2><div id="proofList"></div></article>
  </div>
  <div class="foot"><a id="scorecard" href="../instrument-twins/bench_worlds/results/scorecard.json">Scorecard ↗</a><a href="../instrument-twins/fleet/results/instrument_results.tsv">Reference trials ↗</a><a href="../instrument-twins/bench_worlds/results/world_records.tsv">Record checks ↗</a><a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/instrument-twins/bench_worlds#run-it">Run in Python ↗</a><a href="#coverage">See coverage →</a></div>
 </section>
 </main>
-<footer><span><a href="../#hall">Instrument library</a> &nbsp; / &nbsp; <a href="../drivers/">Drivers</a></span><span>Simulation only</span><a id="repo" href="https://github.com/di-omics/autonomous-lab-instruments">Source on GitHub ↗</a></footer>
+<footer><span><a href="../#hall">Instrument Hall</a> &nbsp; / &nbsp; <a href="../drivers/">Drivers</a> &nbsp; / &nbsp; <a href="../functional-units/">Workcells</a></span><span>Simulation only</span><a id="repo" href="https://github.com/di-omics/autonomous-lab-instruments">Source on GitHub ↗</a></footer>
 
 </body>
 </html>

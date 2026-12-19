@@ -72,8 +72,8 @@
      cls: c0 = the accent (strongest), c1 to c3 = lighter steps, n = none found (white, hairline), f = documented failure */
   /* share mode: the public report (set by the entry page) */
   var SHARE = W.SHARE === true || doc.documentElement.getAttribute('data-mode') === 'share';
-  var TINT = { c0: '#2f6f6a', c1: '#75a29e', c2: '#a8c5c2', c3: '#d0e0dd', n: '#ffffff', f: '#b0705a' };
-  var TINT_EDGE = { c0: '#2f6f6a', c1: '#5f8f8b', c2: '#8fb3af', c3: '#aac6c2', n: '#c6cdc9', f: '#b0705a' };
+  var TINT = { c0: '#2f6f6a', c1: '#75a29e', c2: '#a8c5c2', c3: '#d0e0dd', n: '#ffffff', f: '#a26753' };
+  var TINT_EDGE = { c0: '#2f6f6a', c1: '#5f8f8b', c2: '#8fb3af', c3: '#aac6c2', n: '#c6cdc9', f: '#a26753' };
   var MEASURES = [
     { key: 'plr', label: 'PyLabRobot support', col: 'PyLabRobot', levels: [
       ['full', 'full', 'c0'], ['mostly', 'mostly', 'c1'], ['basic', 'basic', 'c2'], ['wip', 'wip', 'c3'],
@@ -153,6 +153,8 @@
   function lowerFirst(t) { return str(t).replace(/^[A-Z](?=[a-z])/, function (x) { return x.toLowerCase(); }); }
   function aisleNo(k) { var i = catIndex[k]; return i === undefined ? '' : (i + 1 < 10 ? '0' : '') + (i + 1); }
 
+  /* some models already begin with the maker's name */
+  function fullName(x) { var mk = str(x.manufacturer), md = str(x.model); return lower(md).indexOf(lower(mk) + ' ') === 0 ? md : (mk + ' ' + md).trim(); }
   function prepare(inv, tw) {
     D = inv || {}; META = D.meta || {};
     INST = Array.isArray(D.instruments) ? D.instruments : [];
@@ -169,7 +171,7 @@
     INST.forEach(function (it) {
       instById[it.id] = it;
       it._rows = (it.rows || []).map(function (id) { return rowById[id]; }).filter(Boolean);
-      it._name = (str(it.manufacturer) + ' ' + str(it.model)).trim() || it.id;
+      it._name = fullName(it) || it.id;
       it.availability = accessGroup((it.access || {}).status);
       it._search = lower([it.manufacturer, it.model, it.model_family, it.device_type, it.id, catName(it.category),
         accessLabel((it.access || {}).status), (it.fixture || {}).operation].join(' '));
@@ -183,7 +185,7 @@
     ROWS.forEach(function (r, i) {
       var it = instById[r.inst];
       r._inst = it || null;
-      r._name = (str(r.manufacturer) + ' ' + str(r.model)).trim();
+      r._name = fullName(r);
       r._key = (it ? it._order : 1e6) * 1000 + (it ? it._rows.indexOf(r) : i % 1000);
       r._search = lower([it && it._search, r.manufacturer, r.model, r.model_family, r.device_type, r.operation, r.id, catName(r.category), r.rl.to_build].join(' '));
     });
@@ -265,11 +267,17 @@
     return out;
   }
 
-  /* selection: 1 instrument is always selected once the data is in */
+  /* The overview has no selection. Open the panel before fitting the camera to its new width. */
+  function setPanelVisible(visible) {
+    var panel = $('panel');
+    panel.hidden = !visible;
+    panel.parentNode.classList.toggle('overview', !visible);
+  }
   function select(id, o) {
     o = o || {};
     if (!instById[id]) return;
     var changed = S.sel !== id, row = (o.row && rowById[o.row] && rowById[o.row].inst === id) ? o.row : null;
+    setPanelVisible(true);
     S.sel = id; S.row = row;
     if (o.from && o.from !== 'history' && W.history.replaceState) {
       var url = new URL(W.location.href);
@@ -285,22 +293,10 @@
     S.measure = k;
     emit('measure', k);
   }
-  function defaultInstrument() {
-    var best = null, bs = -1;
-    INST.forEach(function (it) {
-      var b = lv('backend', it.backend), t = lv('twin', it.twin), h = lv('hardware', it.hardware), s = lv('s2r', it.s2r);
-      function sc(L, n) { return L.unknown ? 0 : (n - 1 - L.rank) / (n - 1); }
-      /* prefer one whose compared row shows both sides: what the simulator predicted and what the instrument did */
-      var both = it._rows.some(function (r) { return r._s2r !== 'none_found' && str(r.sim_to_real.sim_predicted) && str(r.sim_to_real.real_observed); }) ? 0.6 : 0;
-      var v = sc(b, 5) + sc(t, 5) + (it.hardware === 'documented_failure' ? 0.3 : sc(h, 5)) + sc(s, 3) + both + Math.min(it._rows.length, 9) * 0.001;
-      if (v > bs) { bs = v; best = it; }
-    });
-    return best;
-  }
 
   /* ------------------------------------------------------------------ header and funnel */
   function renderHeader() {
-    $('stamp').textContent = 'Di Hu · ' + num(INST.length) + ' entries · ' + num(CATS.length) + ' categories' +
+    $('stamp').textContent = 'Di Hu · ' + num(INST.length) + ' entries · ' + num(CATS.length) + ' aisles' +
       (META.generated ? ' · Updated ' + META.generated : '');
     var foot = clear($('foot'));
     add(foot, 'OpenRSI Instrument Hall · Di Hu · ', link(REPO, 'Source and data on GitHub'), ' · MIT license. 3D drawings use three.js r128.');
@@ -365,7 +361,7 @@
       var fd = $('funnelfold'), fb = el('div', 'foldbody');
       if (fd) fd.parentNode.removeChild(fd);
       fd = el('details', 'fold'); fd.id = 'funnelfold';
-      add(fb, el('p', 'fnote', 'Each catalog entry has one model-level access status. The four access groups add up to the catalog total. A documented route identifies an interface whose commands, licensing and supported models still need checking before bench use. Individual operation labels are available in each record.'));
+      add(fb, el('p', 'fnote', 'Each catalog entry has 1 model-level access status. The 4 access groups add up to the catalog total. A documented route identifies an interface whose commands, licensing and supported models still need checking before bench use. Individual operation labels are available in each record.'));
       add(fd, el('summary', null, 'How to read these numbers'), fb);
       note.parentNode.insertBefore(fd, note);
       note.hidden = true; W.__funnel = f.map(function (x) { return x.n; });
@@ -803,6 +799,7 @@
       sw.style.background = TINT[L.cls] || TINT.n; sw.style.borderColor = TINT_EDGE[L.cls] || TINT_EDGE.n;
       add(box, add(k, sw, L.word + ' ', el('b', null, num(n))));
       if (m.key === 'backend' && L.id === 'none_found' && count(INST, isPassive)) add(k, ' (' + num(count(INST, isPassive)) + ' passive)');
+      if (/^(twin|hardware|s2r)$/.test(m.key) && L.id === 'none_found') add(k, ' (' + num(count(INST, function (i) { return i.origin === 'catalog_addition'; })) + ' of them not assessed)');
       seen[L.id] = 1;
     }
     m.levels.forEach(function (l) { item(LV[m.key][l[0]]); });
@@ -1009,7 +1006,8 @@
     }
     if (sel && sel.min) place(sel, true);
     HALL.floorLabels.forEach(function (m) { var fb = floorBox(m, w, h); if (fb) placed.push(fb); });
-    if (HALL.ppm > LAB_PPM) {
+    /* A large screen can exceed the text threshold even at the overview scale. */
+    if (HALL.ppm > LAB_PPM && (sel || HALL.pressed || v.cur.dist < HALL.homeDist * 0.99)) {
       labCam.copy(cam.position);
       for (i = 0; i < HALL.items.length; i++) {
         o = HALL.items[i];
@@ -1115,8 +1113,8 @@
         if (t > 0 && t < 500) { p = ray.at(t, pickHit); v.goal.target.x += (p.x - v.goal.target.x) * (1 - k); v.goal.target.z += (p.z - v.goal.target.z) * (1 - k); }
       }
     }, true);
-    /* The first click in the hall only turns the wheel zoom on: it selects nothing. The zoom then stays on until the
-       page itself scrolls, so coming back to the hall does not cost another click. Touch needs no such step. */
+    /* The first click in the hall turns the wheel zoom on, and on an instrument it opens the record as well. The zoom
+       then stays on until the page itself scrolls. Touch needs no such step. */
     canvas.addEventListener('pointerdown', function (e) {
       armOnly = e.pointerType !== 'touch' && !engaged;
       if (e.pointerType !== 'touch') engaged = true;
@@ -1125,11 +1123,31 @@
     canvas.addEventListener('pointerleave', function () { hideTip(); });
     W.addEventListener('scroll', function () { engaged = false; }, { passive: true });
     function hideTip() { tip.style.display = 'none'; hoverId = null; canvas.classList.remove('pick'); }
+    function resetView() {
+      hideTip();
+      note.hidden = true;
+      $('find').value = '';
+      if (S.sel) {
+        S.sel = S.row = null;
+        setPanelVisible(false);
+        markSelection();
+        drawRows(true);
+        if (W.history.replaceState) {
+          var url = new URL(W.location.href);
+          url.searchParams.delete('inst');
+          url.searchParams.delete('row');
+          url.hash = 'hall';
+          W.history.replaceState(W.history.state, '', url);
+        }
+      }
+      goHome(true);
+    }
     canvas.addEventListener('pointerup', function (e) {
       canvas.classList.remove('drag');
       if (v.lastDragDistance > 6) { armOnly = false; return; }
-      if (armOnly) { armOnly = false; say('Scroll now zooms the hall. Click an instrument to select it.'); return; }
       var o = pickAt(e.clientX, e.clientY);
+      if (armOnly && !o) { armOnly = false; say('Scroll now zooms the hall. Click an instrument to select it.'); return; }
+      armOnly = false;
       note.hidden = true;
       if (o) select(o.inst.id, { from: 'hall' });
     });
@@ -1159,13 +1177,13 @@
       if (e.key === 'ArrowLeft') g.az += 0.14; else if (e.key === 'ArrowRight') g.az -= 0.14;
       else if (e.key === 'ArrowUp') g.el = clamp(g.el + 0.08, 0.07, 1.55); else if (e.key === 'ArrowDown') g.el = clamp(g.el - 0.08, 0.07, 1.55);
       else if (e.key === '+' || e.key === '=') g.dist *= 0.8; else if (e.key === '-' || e.key === '_') g.dist /= 0.8;
-      else if (e.key === 'Home' || e.key === '0') goHome(true); else if (e.key === 'Escape') { engaged = false; canvas.blur(); }
+      else if (e.key === 'Home' || e.key === '0') resetView(); else if (e.key === 'Escape') { engaged = false; canvas.blur(); }
       else used = false;
       if (used) { e.preventDefault(); v.dirty = true; if (e.key !== 'Home' && e.key !== '0') HALL.refit = null; }
     });
     $('zin').addEventListener('click', function () { v.goal.dist *= 0.72; v.dirty = true; HALL.refit = null; });
     $('zout').addEventListener('click', function () { v.goal.dist /= 0.72; v.dirty = true; HALL.refit = null; });
-    $('reset').addEventListener('click', function () { goHome(true); });
+    $('reset').addEventListener('click', resetView);
     W.addEventListener('resize', function () { v.dirty = true; });
     listeners.select.push(function (it, o) {
       markSelection();
@@ -1205,7 +1223,7 @@
       Array.prototype.forEach.call(list.querySelectorAll('li[role="option"]'), function (li, i) { li.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
       if (active >= 0) input.setAttribute('aria-activedescendant', 'find-o' + active); else input.removeAttribute('aria-activedescendant');
     }
-    function pick(it) { input.value = it._name; close(); select(it.id, { fly: true, from: 'find', open: true }); }
+    function pick(it) { input.value = it._name; close(); if (isNarrow()) input.blur(); select(it.id, { fly: true, from: 'find', open: true }); }
     input.addEventListener('input', show);
     input.addEventListener('focus', function () { if (input.value) show(); });
     input.addEventListener('blur', function () { W.setTimeout(close, 120); });
@@ -1225,7 +1243,7 @@
   function initMini() {
     var box = $('mini'), c = $('minic'), btn = $('mini-play'), base;
     if (!HALL.ok) { box.hidden = true; return; }
-    try { MINI.viewer = new TW.Viewer(c, { grid: false }); MINI.ok = true; }
+    try { MINI.viewer = new TW.Viewer(c, { grid: false, scrollSafe: true }); MINI.ok = true; }
     catch (e) { box.hidden = true; return; }
     /* when the small canvas changes size, fit the drawing again */
     base = MINI.viewer.render;
@@ -1515,16 +1533,23 @@
     if (d) add(b, gapEntry(d, { title: 'The closer read', panel: true }));
     return b;
   }
+  function digits(t) { return sentence(t).replace(/\b(one|two|three|four)\b/g, function (w) { return { one: 1, two: 2, three: 3, four: 4 }[w]; }); }
+  /* 106 of the added entries share a generic reference check, and their stored operation is the everyday use of the instrument: name the check that ran */
+  function taskLine(it) {
+    var f = it.fixture, use = it._rows.some(function (r) { return str(r.operation) === str(f.operation); });
+    return digits(use ? 'Check synthetic ' + str(f.family).split('/').pop().replace(/_/g, ' ') + ' readings against a reference.' : f.operation);
+  }
   function accessCard(it) {
-    var ac = it.access || {}, card = el('section', 'access-card'), routes = ac.routes || [];
-    add(card, el('h4', null, accessLabel(ac.status)), el('p', null, str(ac.scope)));
+    /* the register repeats some references word for word: each one is listed once */
+    var ac = it.access || {}, card = el('section', 'access-card'), seen = {}, routes = (ac.routes || []).filter(function (r) { var k = JSON.stringify(r), dup = seen[k]; seen[k] = 1; return !dup; });
+    add(card, el('h4', null, accessLabel(ac.status)), el('p', null, digits(ac.scope)));
     if (safeUrl(ac.source_url)) add(card, add(el('p'), link(ac.source_url, 'Instrument reference · ' + host(ac.source_url))));
     if (routes.length) {
       var fold = el('details', 'fold'), list = el('ul');
       routes.forEach(function (r) {
         var item = el('li');
         add(item, link(r.url, str(r.name) || 'Interface source'));
-        if (str(r.scope)) add(item, el('p', null, r.scope));
+        if (str(r.scope)) add(item, el('p', null, str(r.scope).replace(/^Reviewed driver model match: (\w+)$/, function (m, k) { return TARGETS[k] ? 'Reviewed driver: ' + TARGETS[k] + '.' : m; })));
         if (str(r.access)) add(item, el('p', 'grey', r.access));
         if (str(r.transport) || (str(r.license) && r.license !== 'Not stated in indexed source.')) {
           var info = el('dl', 'facts');
@@ -1542,7 +1567,7 @@
     var f = it.fixture;
     if (!f) return null;
     return add(el('section', 'fixture'), el('h4', null, 'Synthetic reference task'),
-      el('p', null, str(f.operation)),
+      el('p', null, taskLine(it)),
       el('p', 'grey', 'Fixture family · ' + str(f.family).split('/').pop().replace(/_/g, ' ')),
       el('p', null, num(f.passed) + ' of ' + num(f.seeded_episodes) + ' seeded episodes passed with the scripted reference. ' +
         plural(f.hardware_runs, 'hardware run') + ' in this test.'));
@@ -1707,6 +1732,7 @@
       else if ((o.from === 'table' || o.from === 'list') && !Q.shot) {
         $('hall').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
       }
+      if (o.open) $('panel-body').focus({ preventScroll: true });
     });
     if (Q.shot) panel.style.transition = 'none';
     if (Q.sheet === 'open' || (isNarrow() && Q.inst && instById[Q.inst])) setOpen(true);
@@ -1823,7 +1849,12 @@
     if (first > 0) spacer(first * rh);
     for (i = first; i < last; i++) add(frag, rowEl(TB.view[i]));
     if (last < n) spacer((n - last) * rh);
+    /* a row that held the keyboard focus gets it back after the rows are drawn again */
+    var at = doc.activeElement, keep;
+    while (at && at !== body && !at._row) at = at.parentNode;
+    keep = at && at._row;
     clear(body); body.appendChild(frag);
+    if (keep) Array.prototype.forEach.call(body.children, function (x) { if (x._row === keep) x.querySelector('.rowbtn').focus({ preventScroll: true }); });
   }
 
   function renderTable() {
@@ -2364,7 +2395,7 @@
       return [catName(c)].concat(numbers);
     });
     add(box, smallTable([['Category','Category'],['All entries','All'],['Device routes','Routes'],['Limited readbacks','Read'],['Unresolved','Open'],['No native interface','Passive']], rows, ['All'].concat(totals)));
-    add(box, el('p', 'fnote', 'Counts are catalog entries. An operation row can carry a different label when its source covers only one instrument function.'));
+    add(box, el('p', 'fnote', 'Counts are catalog entries. An operation row can carry a different label when its source covers only 1 instrument function.'));
   }
   /* the benchmark draft in the proposal format of the OpenRSI Index (D.real.benchmark) */
   function renderBenchmark() {
@@ -2383,7 +2414,7 @@
     });
     add(box, el('p', null, 'The scripted reference passed ' + num(passed) + ' of ' + num(runs) + ' seeded episodes across ' +
       num(tested.length) + ' catalog entries. These entries share ' + plural(families.size, 'fixture family', 'fixture families') + '. The tests used synthetic data and recorded ' + plural(hardware, 'hardware run') + '.'));
-    add(box, add(el('p'), 'A separate Studio 45 case study records nine dye-and-water starts on one physical Flex. Six finished and three stopped. ',
+    add(box, add(el('p'), 'A separate case study records 9 dye-and-water starts on 1 physical Flex. 6 finished and 3 stopped. ',
       link('https://di-omics.github.io/flex-assay-bench/sim-to-real/', 'Replay the physical Flex runs')));
     bRoot = foldInto(box, 'Original benchmark proposal and task pool');
     box = bRoot;
@@ -2457,7 +2488,7 @@
       turned = count(INST, function (it) { var s = specFor(it); return s.dims_corrected === true && str(s.dims_status) !== 'published' && str((it.physical || {}).dims_status) === 'published'; });
     $('limits').hidden = false;
     function li(t) { add(ul, el('li', null, t)); }
-    li('The model-level access register cites source documentation. The original operation review recorded evidence from code and documents. The synthetic task results use separate shared fixtures, with zero hardware runs in that evaluation.');
+    li('The model-level access register cites source documentation. The original operation review recorded evidence from code and documents. The synthetic task results use separate shared fixtures, with 0 hardware runs in that evaluation.');
     li('The readers were AI agents working under the author\'s rules. The closer read used the prompt shown under Gap to real, and each second reader was a separate agent that went back to the sources.');
     if (ch.rows > 0) li('A second, independent reader rechecked ' + (checked === ch.rows ? 'all ' + num(ch.rows) + ' rows' : num(checked) + ' of the ' + num(ch.rows) + ' rows') + ' against the sources: ' + num(ch.rows_confirmed || 0) +
       ' confirmed, ' + num(ch.rows_corrected || 0) + ' corrected and ' + num(ch.rows_unconfirmed || 0) + ' not confirmed. The table shows the corrected values, and a row that could not be confirmed says so.');
@@ -2476,7 +2507,7 @@
       li('The ' + gName(it) + ' was picked for the closer read but not read: ' + str(sk.why) + '.' + (alone ? ' No other instrument in its category, ' + catName(it.category) + ', was read closely.' : ''));
     });
     var generic = count(INST, function (it) { return it.origin === 'catalog_addition'; });
-    li('The original drawings include ' + num(pub) + ' with published dimensions. The ' + num(generic) + ' additions use generic class illustrations at illustrative scale. The hall and workflow animations visualize the catalog. The separate reference tasks run on synthetic data.');
+    li('The original drawings include ' + num(pub) + ' with published dimensions. The ' + num(generic) + ' additions use generic class illustrations at illustrative scale. They were not part of the original review, so "none found" on them means not assessed. The hall and workflow animations visualize the catalog. The separate reference tasks run on synthetic data.');
     if (own) li(plural(own, 'instrument cites', 'instruments cite') + ' the author\'s own public repositories. Those links are marked, since they are not independent of this report.');
     /* a family entry that sits next to its own models is counted twice at every step that it and 1 of its models both pass */
     fam = [['opentrons-magnetic-module', 'opentrons-magnetic-module-gen1', 'opentrons-magnetic-module-gen2'], ['inheco-mtc-stc-control-box', 'inheco-multi-tec-control-mtc', 'inheco-single-tec-control-stc'],
@@ -2490,6 +2521,8 @@
         (over[0] === over[1] ? 'the counts ' + num(s3[0]) + ' and ' + num(s3[1]) + ' each include ' + plural(over[0], 'extra entry', 'extra entries') :
           num(s3[0]) + ' includes ' + plural(over[0], 'extra entry', 'extra entries') + ' and ' + num(s3[1]) + ' includes ' + num(over[1])) + (over[2] ? ', and ' + num(s3[2]) + ' includes ' + num(over[2]) : '') + '.');
     }
+    if (['bio-techne-maurice', 'proteinsimple-maurice', 'micronic-cs700-screw-cap-recapper', 'micronic-screw-cap-recapper-cs700'].every(function (id) { return !!instById[id]; }))
+      li('2 instruments are listed twice, each in 2 categories: ProteinSimple Maurice and Micronic CS700. The counts ' + num(INST.length) + ' and ' + num(INST.length - generic) + ' include these 2 extra entries as well.');
     li('The original benchmark proposal is archived under Synthetic reference tasks. Its proposed operator evaluation is separate from the scripted fixture results.');
     add(box, ul);
     /* what each level means, folded away */
@@ -2550,17 +2583,33 @@
     hallMsg('');
     $('hall').hidden = true; $('inventory').hidden = true;
   }
+  /* the sections stay hidden or grow while the page builds itself, so a link to one of them is followed again until the visitor moves */
+  var LINK = { moved: false, at: null };
+  function followLink() {
+    var e = $(W.location.hash.slice(1)), ro;
+    if (!e || Q.scroll) return;
+    function go() {
+      if (LINK.moved || (LINK.at !== null && Math.abs(W.pageYOffset - LINK.at) > 2)) { if (ro) ro.disconnect(); return; }
+      if (!e.hidden) e.scrollIntoView({ behavior: 'auto', block: 'start' });
+      LINK.at = W.pageYOffset;
+    }
+    go();
+    if (W.ResizeObserver) { ro = new W.ResizeObserver(go); ro.observe(doc.body); }
+  }
   function start(inv, tw) {
     var def;
     prepare(inv, tw);
     if (!INST.length) { fail('The inventory file holds no instruments.'); return; }
     var hashId = W.location.hash.slice(1);
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (e) { W.addEventListener(e, function () { LINK.moved = true; }, { passive: true, once: true }); });
     if (!Q.inst && instById[hashId]) { Q.inst = hashId; if (!Q.scroll) Q.scroll = 'hall'; }
     if (MEASURE[Q.colour || Q.color]) S.measure = Q.colour || Q.color;
-    def = instById[Q.inst] || (rowById[Q.row] && instById[rowById[Q.row].inst]) || defaultInstrument() || INST[0];
-    S.sel = def.id;
+    def = instById[Q.inst] || (rowById[Q.row] && instById[rowById[Q.row].inst]);
+    if (def) S.sel = def.id;
+    setPanelVisible(!!def);
     renderHeader(); renderFunnel(); renderColourBy(); renderAisles(); wireFind();
-    wirePanel(); renderDetail(def);
+    wirePanel();
+    if (def) renderDetail(def);
     renderTable();
     renderAnswer(); renderBenchmark();
     renderReal();
@@ -2569,12 +2618,12 @@
     W.setTimeout(function () {
       initHall(function () {
         initMini();
-        if (MINI.ok) showMini(def);
-        if (HALL.ok && Q.inst && HALL.byId[def.id] && HALL.byId[def.id].min) flyToItem(HALL.byId[def.id]);
-        renderReal();
-        renderShareLimits();
+        var selected = instById[S.sel];
+        if (MINI.ok && selected) showMini(selected);
+        if (HALL.ok && selected && HALL.byId[S.sel] && HALL.byId[S.sel].min) flyToItem(HALL.byId[S.sel]);
         renderWorlds();
         applyTestParams();
+        followLink();
         W.__ready = true;
       });
     }, 0);

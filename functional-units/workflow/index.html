@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assay simulations | OpenRSI</title>
+<meta name="description" content="Review four synthetic workflows, instrument queues and Python simulations in OpenRSI.">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav><a class="brand" href="../../index.html#hall"><img src="../../brand-mark.svg" width="28" height="28" alt="">OpenRSI</a>
+  <span>/</span><a href="../index.html#cell">Workcells</a><span class="crumb">/</span><strong class="crumb">Assays</strong></nav>
+  <div class="exports"><button id="protocol" title="Download a printable simulation report for all plates">Protocol ↓</button>
+  <button id="download" title="Download the complete projected run"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Run JSON</button></div>
+</header>
+<main>
+  <div id="profiles" aria-label="Workflow">
+    <button data-workflow="ipone">IP-One</button>
+    <button data-workflow="arrestin">β-arrestin</button>
+    <button data-workflow="camp">cAMP</button>
+    <button data-workflow="plasma">Plasma stability</button>
+  </div>
+  <div class="setup">
+    <div><p class="kicker"><i></i> <span id="profileName"></span> · Simulation</p><h1 id="title"></h1></div>
+    <div class="options">
+      <label>Assay plate<select id="format"><option value="96">96 wells</option><option value="384" selected>384 wells</option><option value="quad">384 · 4 copies</option></select></label>
+      <label>Plates<select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Scenario<select id="scenario"><option value="normal">Standard run</option><option value="delay">Reader busy</option><option value="retry">Nest occupied</option></select></label>
+    </div>
+  </div>
+  <section class="bench">
+    <section class="world" aria-label="Digital twin">
+      <div class="viewport">
+        <div id="still" aria-hidden="true"></div>
+        <canvas id="scene" aria-label="3D cell assay workcell"></canvas>
+        <div id="plateSize"></div>
+        <div class="camera"><span id="custody"></span><button id="camera" aria-pressed="true">Follow plate</button></div>
+        <div id="load" role="status">Loading the 3D workcell…</div>
+      </div>
+      <div id="stations" role="group" aria-label="Jump to an instrument"></div>
+      <div class="player">
+        <div class="caption"><div><p class="kicker" id="instrument"></p><h2 id="action"></h2></div><span id="clock"></span></div>
+        <p id="detail"></p>
+        <div class="flow" aria-label="Follow this step in Python">
+          <button id="goQueue">Queue</button> → <button id="goDispatcher">Dispatcher</button> → <button id="goHandler"></button>
+        </div>
+        <div class="controls">
+          <button id="play" aria-label="Play simulation"><svg viewBox="0 0 20 20"><path d="M5 2.8v14.4L17 10z"/></svg><span>Play</span></button>
+          <button id="next" aria-label="Next step" title="Next step"><svg viewBox="0 0 20 20"><path d="m4 4 8 6-8 6zm11 0v12"/></svg></button>
+          <input type="range" id="scrub" min="0" step="any" value="0" aria-label="Compressed timeline">
+          <button id="speed" title="Playback speed">1×</button>
+          <button id="finish" title="Jump to primary results">Skip to QC</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel" aria-label="Run details">
+      <div class="tabs">
+        <button data-tab="schedule" aria-pressed="true">Schedule</button>
+        <button data-tab="map" aria-pressed="false">Plate map</button>
+        <button data-tab="results" aria-pressed="false">Results</button>
+        <button data-tab="code" aria-pressed="false">Code</button>
+      </div>
+      <div id="body">
+        <section id="schedule"><div class="head"><strong id="schedTitle"></strong><span>Elapsed</span></div><div id="steps"></div></section>
+        <section id="map" hidden>
+          <h3 id="mapTitle"></h3><p id="mapInfo"></p>
+          <div id="volumes"></div>
+          <svg id="wells" viewBox="0 0 360 248" aria-label="Assay plate map" role="img"></svg>
+          <div class="legend"><span>First</span><i></i><span>Last</span><span class="ref">Reserved</span></div>
+          <label>Source to assay plate<select id="lane"></select></label><p id="wellInfo"></p>
+          <div class="wellNav"><label>Well<select id="wellSelect"></select></label><strong id="wellVolume"></strong></div>
+          <p id="wellDetail"></p>
+          <button class="jump" id="seeWell">See simulated result →</button>
+          <p>Volumes use one fictional value for every occupied well. They illustrate plate totals only.</p>
+          <button id="wellsCSV">Download map CSV ↓</button>
+        </section>
+        <section id="results" hidden></section>
+        <section id="code" hidden>
+          <div class="codehead">
+            <div><h3>Workcell code</h3><small>PyLabRobot · Simulation only</small></div>
+            <button class="python" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .py</button>
+          </div>
+          <select id="codeStep" aria-label="Jump to protocol step"></select>
+          <div class="modes" id="views" aria-label="Python views">
+            <button data-view="handler" aria-pressed="true">Handler</button>
+            <button data-view="dispatcher" aria-pressed="false">Dispatcher</button>
+            <button data-view="queue" aria-pressed="false">Queue</button>
+            <button data-view="agent" aria-pressed="false">Agent</button>
+          </div>
+          <div id="route" class="mono"></div>
+          <div id="queue" hidden></div>
+          <div id="sourceView">
+          <div id="policy" class="modes" hidden>
+            <button data-rule="propose">Propose</button><button data-rule="assess">Check evidence</button><button data-rule="authorize">Authorize</button>
+          </div>
+          <div id="functions" class="modes" hidden>
+            <button data-fn="run">Loop</button><button data-fn="check_ready">Check</button><button data-fn="start">Start</button><button data-fn="finish">Finish</button>
+          </div>
+          <div class="modes" id="phases" aria-label="Virtual PF400 handoff"></div>
+          <div class="editor">
+            <div><span id="lineRef"></span><button id="expand" disabled>Full file ↗</button></div>
+            <pre tabindex="0" aria-label="Selected Python method" id="snippet">Loading Python…</pre>
+          </div>
+          <dl id="dispatchInfo"></dl>
+          </div>
+          <details id="points">
+            <summary>PF400 teach points <span id="coverage"></span></summary>
+            <p>These names come from the 3D recording. No calibrated PF400 positions are available here. The rail arm is a visual proxy.</p>
+            <ul id="anchors"></ul>
+            <p id="slotInfo">The incubator and hotel use a separate virtual slot per plate. The recording shows one representative slot.</p>
+          </details>
+          <p id="instructions">With <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> installed, run <code>uv run openrsi.py</code> in the download folder. OpenRSI simulates station calls and replies. PyLabRobot tracks virtual plates. No hardware is connected.</p>
+          <p id="sourceError" hidden role="alert">Python source unavailable. <button id="retrySource">Try again</button></p>
+        </section>
+      </div>
+    </section>
+  </section>
+  <section id="agent" aria-labelledby="agentTitle">
+    <div class="agentBody">
+      <p class="kicker">Review agent · Local rules</p>
+      <h2 id="agentTitle"></h2>
+      <p id="agentInfo"></p>
+    </div>
+    <div id="agentActions"></div>
+    <details id="evidence" hidden>
+      <summary>Decision record</summary>
+      <dl id="evidenceData"></dl>
+    </details>
+  </section>
+  <section class="timeline">
+    <div class="linehead"><h2>Plate schedule</h2><span id="duration"></span></div>
+    <div id="lanes"></div>
+    <div id="legend"><span>Plate work</span><span>Hold</span><span>Transfer</span><span>Delay</span><span>Read &amp; QC</span></div>
+    <p id="summary"></p>
+    <p id="equipment"></p>
+  </section>
+  <details>
+    <summary>Instrument log · <span id="logCount">0 replies</span></summary>
+    <p>Simulated replies across all plates, newest first. Choose Run JSON for the full projected log.</p>
+    <ol id="log"></ol>
+  </details>
+  <details>
+    <summary>Model assumptions and sources</summary>
+    <p>This is a synthetic run. No device connections, calibrated timing or measured potency. The schedule models a shared rail arm, one port per station and separate waiting slots. Each row tracks one plate. Long holds are compressed for playback and the schedule bars. The clock shows elapsed simulated time.</p>
+    <p>All four workflows use fictional volume totals for layout review. The three additional workflows use fictional signals and arbitrary clock intervals. The 3D recordings illustrate scheduling and plate identity. The preview makes no claim of hardware readiness or pharmaceutical qualification.</p>
+    <p>The tracked plate and map use the selected format, 8 × 12 or 16 × 24. The four-copy layout interleaves four copies on one 384-well plate. Background deck props keep their original shapes. All formats reuse the same recorded path. The rail arm illustrates the virtual PF400 dispatcher. Its movements do not represent calibrated PF400 kinematics. The map shows the selected well format. Station steps without separate motion recordings use camera views of the recorded pose.</p>
+    <p class="ipOnly">The 24-hour overnight hold, PBS wash and one-hour stimulation are example assumptions. The <a href="https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf" target="_blank" rel="noopener">Revvity IP-One Gq manual</a> describes an inverse signal and a one-hour detection hold at room temperature. The example’s proposed 37 °C detection hold is excluded.</p>
+    <p class="ipOnly">Each series has 11 synthetic levels and a reserved position. The normalized 665/620 ratios use arbitrary endpoints. Lower fitted midpoints within the same window rank first. Three initial hits enter a mock stability queue. Out-of-range curves get a new simulated run on a shifted scale, while flat traces stay under review. No stability experiment is performed.</p>
+    <a href="../assay-tour.mp4" id="watch">Watch the four assays ↗</a> · <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units/workflow" target="_blank" rel="noopener">All four workflows on GitHub ↗</a>
+  </details>
+</main>
+<dialog id="file" aria-labelledby="fileName">
+  <div class="codehead">
+    <div><h3 id="fileName">openrsi.py</h3><small>PyLabRobot · Simulation only</small></div>
+    <button class="python" disabled>Download .py</button>
+    <button id="closeFile" aria-label="Close file">✕</button>
+  </div>
+  <div class="jumpbar"><button id="jumpMethod">Method</button><button id="jumpStep">Step data</button><button id="jumpRun">Dispatcher</button><button id="jumpRoutes">Routes</button><button id="jumpTransfer">PyLabRobot</button></div>
+  <pre id="fullCode" tabindex="0" aria-label="Complete Python file"></pre>
+</dialog>
+<noscript>Enable JavaScript to run this synthetic workflow.</noscript>
+<script src="../layouts.js"></script>
+<script src="../scene-data.js"></script>
+<script src="../gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

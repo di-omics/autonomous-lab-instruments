@@ -19,7 +19,7 @@
     "source": {
       "title": "PyLabware RV10Rotovap",
       "revision": "fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9",
-      "where": "Lines 19, 44 and 117–120, default identity, speed parser and framing",
+      "where": "Lines 19, 44 and 117 to 120, default identity, speed parser and framing",
       "url": "https://github.com/croningp/pylabware/blob/fbf287c7866ad3ac1e1a3bc44845035b8ae4a7b9/PyLabware/devices/ika_rv10.py#L19-L120"
     },
     "status": "open_driver"
@@ -27,7 +27,7 @@
   {
     "id": "rated_range",
     "kind": "specification",
-    "meaning": "The RV 10 digital V-C product lists RS 232 and a rated running speed of 5–280 RPM.",
+    "meaning": "The RV 10 digital V-C product lists RS 232 and a rated running speed of 5 to 280 RPM.",
     "source": {
       "title": "IKA RV 10 digital V-C technical data",
       "where": "Speed range and RS 232 interface",

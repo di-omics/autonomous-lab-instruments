@@ -30,7 +30,7 @@ async function render() {
     footer>a{display:none}
     footer span:last-of-type{font-size:17px;color:#536a80}
     `});
-    await p.evaluate(()=>{const stats=document.querySelectorAll('#proofList b');document.querySelector('#intro .lede').replaceChildren(stats[0].textContent+' catalog entries',document.createElement('br'),stats[1].textContent+' simulation classes');document.querySelector('footer span').textContent='di-omics.github.io/autonomous-lab-instruments/twins/';document.querySelector('footer span:last-of-type').textContent='Simulation only';});
+    await p.evaluate(()=>{document.querySelector('#intro h1').textContent='Digital twins';const stats=document.querySelectorAll('#proofList b');document.querySelector('#intro .lede').replaceChildren(stats[0].textContent+' catalog entries',document.createElement('br'),stats[1].textContent+' simulation classes');document.querySelector('footer span').textContent='di-omics.github.io/autonomous-lab-instruments/twins/';document.querySelector('footer span:last-of-type').textContent='Simulation only';});
     await h.addStyleTag({content:'#tags{display:none}'});
     await p.waitForTimeout(340);
     await p.screenshot({path:path.resolve(__dirname,'../../twins/card.png')});
