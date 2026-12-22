@@ -2,6 +2,8 @@
 
 [Watch the four assays](assay-tour.mp4) · [Explore the 3D hall](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) · [Browse the instrument catalog](https://di-omics.github.io/autonomous-lab-instruments/#hall)
 
+Inspect simulated genomics, flow cytometry and optical comparison records, then decide which findings qualify for release in the [review bench](review/index.html).
+
 ## Pick an assay
 
 Each simulation has a 3D workcell, a shared schedule, a plate map, synthetic results and a downloadable Python program. The counts below describe one primary plate in **Standard run**. Steps include instrument calls, transfers and the final software review.
@@ -166,6 +168,7 @@ node tools/workcells/check-handoffs.mjs
 node tools/workcells/check-geometry.mjs
 node tools/workcells/check-plates.mjs
 node tools/workcells/check-workflow.mjs
+node functional-units/review/check.cjs
 uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-protocol.mjs
 uv run --python 3.12 --with pylabrobot==0.2.2 node tools/workcells/check-suite.mjs
 (cd instrument-twins && python3 -BI tools/check_front_page.py)

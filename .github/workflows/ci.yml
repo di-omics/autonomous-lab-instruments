@@ -24,6 +24,7 @@ jobs:
           node tools/workcells/check-geometry.mjs
           node tools/workcells/check-plates.mjs
           node tools/workcells/check-workflow.mjs
+          node functional-units/review/check.cjs
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

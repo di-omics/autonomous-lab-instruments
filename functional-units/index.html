@@ -87,7 +87,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   body.run #more nav a { padding: 5px 9px; font-size: 12.5px; }
   body.run #more nav a:first-child::before { content: '← '; content: '← ' / ''; }
-  body.run #more nav a + a { display: none; }
+  body.run #more nav { flex-direction: column; gap: 0; }
+  body.run #more nav a:nth-child(n+3) { display: none; }
+}
+@media (max-width: 440px) {
+  body:not(.run) #more { flex-direction: column; align-items: flex-start; gap: 4px; }
+  body:not(.run) #load.err { bottom: 76px; }
 }
 @media (max-width: 360px) {
   #more { left: 8px; gap: 9px; font-size: 12px; }
@@ -128,6 +133,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <a id="workflow" href="workflow/index.html">Assay workflows <span aria-hidden="true">→</span></a>
   <nav aria-label="OpenRSI">
     <a href="../#hall">Instrument hall</a>
+    <a href="review/index.html">Review bench</a>
     <a href="workcells.mp4">Film</a>
     <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units" target="_blank" rel="noopener">GitHub</a>
   </nav>

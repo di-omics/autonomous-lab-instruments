@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18382f">
+  <title>Functional workcells · OpenRSI</title>
+  <link rel="icon" href="../../favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#desk">Skip to workcell</a>
+  <header class="mast"><div class="bar">
+    <a class="brand" href="../../index.html"><img src="../../brand-mark.svg" alt="">OpenRSI</a>
+    <span class="divider"></span><a class="hall" href="../index.html">Instrument hall</a>
+    <nav aria-label="Workspace"><button id="desk-tab" aria-pressed="true">Review bench</button><button id="history-tab" aria-pressed="false">Run history <span id="history-count">0</span></button></nav>
+  </div></header>
+  <main>
+    <div class="intro"><div><h1>Functional workcells</h1><p>Inspect the source records and decide which findings can be reported.</p></div><span class="mode"><i></i> Offline simulation</span></div>
+    <div id="stations" class="stations" role="group" aria-label="Select workcell"></div>
+    <section id="desk" aria-label="Review bench" tabindex="-1"></section>
+    <section id="history" aria-label="Run history" hidden></section>
+    <p id="announcement" class="sr-only" aria-live="polite"></p>
+    <p class="storage" id="storage" role="status"></p>
+    <noscript>Enable JavaScript to open the simulated workcells.</noscript>
+  </main>
+  <script src="genomics.js"></script><script src="flow.js"></script><script src="screen.js"></script><script src="cases.js"></script><script src="readouts.js"></script><script src="engine.js"></script><script src="instruments.js"></script><script src="app.js"></script>
+</body>
+</html>
