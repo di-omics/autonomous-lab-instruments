@@ -40,6 +40,11 @@ function platformDisplay(){
 function pickPlatform(n,anchor=true){
  if(!layouts.includes(n))return
  pause();transport=n;platformDisplay()
+ if(window.displayReplay?.active){
+   if(anchor){try{historyForLayout(n)}catch{}}
+   window.displayReplay.resize()
+   return
+ }
  if(available)renderCamera(selected)
  if(anchor){try{historyForLayout(n)}catch(_){/* Optional URL fragment. */}}
 }
@@ -55,7 +60,7 @@ $('chapters').innerHTML=chapterButtons.join('')
 $('views').innerHTML=cams.map(([key,name])=>'<button data-lens="'+key+'">'+name+'</button>').join('')
 $('stage').insertAdjacentHTML('beforeend','<div id="lamps" hidden><div id="lamptype" role="group" aria-label="Illustrative indicator"><button data-lens="light">YAM</button><button data-lens="lamp">Reader</button></div><div id="lightset" role="group" aria-label="Light example">'+values.map((v,i)=>'<button data-state="'+i+'">'+v+'</button>').join('')+'</div></div>')
 function renderCamera(name,detail){
- if(!available)return
+ if(!available||window.displayReplay?.active)return
  selected=name
  const lamp=name==='lamp'||name==='light'
  const dual=['pair','arm','chassis'].includes(name)
@@ -102,6 +107,7 @@ function showDecision(){
     '<div class="variants"><small>Change the source record</small><div role="group" aria-label="Alternative source records">'+alt+'</div></div></div>'
  }
  $('copy').innerHTML=lead+s
+ $('startFilm').hidden=at!==0
  $('back').disabled=at===0
  $('advance').innerHTML='<span>'+next[at]+'</span><b aria-hidden="true">'+(at===4?'↺':'→')+'</b>'
  els('[data-step]').forEach((b,i)=>{b.classList.toggle('past',i<at);if(i===at)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
@@ -119,7 +125,7 @@ const playIcon='<svg width="15" height="15" viewBox="0 0 16 16" fill="currentCol
 const pauseIcon='<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>'
 function player(){
  $('play').innerHTML=playing?pauseIcon:playIcon
- $('play').title=playing?'Pause replay':'Play replay'
+ $('play').title=playing?'Pause case review':'Play case review'
  $('play').setAttribute('aria-label',$('play').title)
 }
 function pause(){clearTimeout(timeout);playing=false;player()}
@@ -155,7 +161,7 @@ document.addEventListener('click',event=>{
  if(d.zoom!==undefined){pause();chamber.zoom(Number(d.zoom))}
 })
 document.addEventListener('keydown',e=>{
- if($('drawer').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('select,textarea,input'))return
+ if(window.displayReplay?.active||$('drawer').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('select,textarea,input'))return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goto(at+(e.key==='ArrowRight'?1:-1))}
  else if(e.code==='Space'&&!e.target.closest('button,summary')){e.preventDefault();toggle()}
 })
@@ -194,9 +200,13 @@ function fallback(){
  $('flat').hidden=false;$('studio').hidden=true
  $('glhint').hidden=false;$('glhint').textContent='Still image · 3D unavailable'
  $('settings').hidden=true;$('camera').hidden=true;$('hint').hidden=true;$('lamps').hidden=true;$('detailView').hidden=true
- $('vnum').textContent='';platformDisplay()
+ $('vnum').textContent='';platformDisplay();window.displayReplay?.resize()
 }
 window.workcell={
+ scene(){return {available,transport,look}},
+ suspend(){pause()},
+ restoreView(){if(available)window.chamber.restoreStudio();platformDisplay();if(available)renderCamera(selected)},
+ review(){goto(1)},
  loaded(){
    available=true
    $('flat').hidden=true
@@ -207,9 +217,10 @@ window.workcell={
    platformDisplay()
    renderCamera(active>=0?instruments[active]:layouts.includes(externalView())?'pair':cameraByStep[at])
    document.body.dataset.ready='yes'
+   window.displayReplay?.resize()
  },
  noGL:fallback,
- pick(k){pause();const name=link[k];if(name)renderCamera(name);if(at===0&&instruments.includes(name))inspect(instruments.indexOf(name),false)}
+ pick(k){if(window.displayReplay?.active)return;pause();const name=link[k];if(name)renderCamera(name);if(at===0&&instruments.includes(name))inspect(instruments.indexOf(name),false)}
 }
 platformDisplay();player();frame(0)
 setTimeout(()=>{if(!document.body.dataset.ready)fallback()},12000)

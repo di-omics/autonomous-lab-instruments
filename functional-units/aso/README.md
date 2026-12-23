@@ -6,6 +6,20 @@
 
 ![The illustrated room with two YAM arms on a rail](rail.jpg)
 
+## Follow the empty carrier
+
+Choose **Play handoff** on the room view. The first YAM takes orange carrier 07 from the deck to a shared dock. The second YAM collects it only if the scripted identity check passes. Choose a step to pause there, switch between rail and mobile, or use **Records** to see the evidence available so far.
+
+| Replay | What happens at the dock |
+| --- | --- |
+| [Matched](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1#rail) | One dock entry and a current image record both identify 07. The empty carrier reaches the reader tray. |
+| [Lost reply](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1&scenario=silent#mobile) | The same two records agree despite a missing arm reply. The first transfer happens once. |
+| [ID conflict](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1&scenario=conflict#rail) | The entry says 07 and the image record says 09. The carrier stays at the dock. |
+
+**Your call** pauses just before the scripted decision. Compare choosing to hold with proposing an unsupported action that a safeguard blocks. Both can end in a hold. **Reconsider** lets you keep or change your choice after the explanation. **Save decision** records both calls if you made two. The film follows its own script regardless of the viewer's choice.
+
+Times are positions in a silent 22-second animation. The conflict ends at 11.8 seconds. The image IDs and receipts are fictional records, independent of the rendered pixels. No camera inference or equipment control takes place. A successful transfer alone says nothing about the two reports.
+
 ## Try the review
 
 1. Select a readout to see its instrument and the limits of the record. The five views cover qPCR, ddPCR, RNA sequencing, flow cytometry and a functional readout.
@@ -28,11 +42,13 @@ The source includes all four endings. The exported trace shows only the selected
 
 ## Run locally
 
-From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local viewer](http://127.0.0.1:8000/functional-units/aso/). Use a current browser with WebGL 2 for the interactive scene. If 3D is unavailable, the evidence review remains available with still images. All assets load from this site.
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local viewer](http://127.0.0.1:8000/functional-units/aso/). Use a current browser with WebGL 2 for the interactive scene. If 3D is unavailable, the evidence review uses still images and the handoff uses a 2D diagram. With reduced motion enabled, playback starts paused. All assets load from this site.
 
 Run `node functional-units/aso/check.cjs` with Node.js 20 or newer for the offline evidence and asset checks. No package installation or model key is required.
 
 - [evidence.js](evidence.js) defines the fictional records and the scope of each decision.
 - [case.js](case.js) displays the review and exports snapshots.
+- [playback.js](playback.js) defines the scripted events, evidence cutoffs, viewer choices and explanations.
+- [timeline.js](timeline.js) presents the controls and records. [theatre.js](theatre.js) animates the illustrated arms, trays and carrier.
 - [room.js](room.js) and [visual/](visual/) render the scene. [shapes.json.gz](shapes.json.gz) contains a gzipped Three.js object graph of the display geometry.
 - [NOTICES.txt](NOTICES.txt) contains the third-party licenses.

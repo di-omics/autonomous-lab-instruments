@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {studio} from 'studio'
+import {createTheatre} from 'theatre'
 import {OrbitControls} from 'orbit'
 import {RoomEnvironment} from 'env'
 import {group,put,M,paint,glow,label} from 'kit'
@@ -137,6 +138,7 @@ for(const set of rigs)for(const arm of set){simplify(arm.base);arm.base.userData
 tag('rail',V(0,.676,-.583))
 const rigPos={whelix:[-.347,.056,-.122],liconic:[-.292,.215,-.07],el406:[-.372,.16,.1],king:[-.323,-.1,.04],star:[-.184,-.02,.2],fire:[.045,-.21,.16],tape:[.27,.15,.28],a24:[.377,.16,.16],qx:[-.27,.23,.03],q7:[-.25,-.18,.24],sh800:[.31,-.22,-.372],vario:[.32,-.25,.1],rail:[.03,.04,-.1]}
 const exhibit=studio({stage,stations,rigs,floor,wall,trim,key,fill,shadow})
+const theatre=createTheatre({stage,rail:rigs[0][0].base,mobile:exhibit.mobile,stations,camera,ctl,renderer,draw,shadow,exhibit})
 pickable.push(exhibit.mobile)
 let lens=null
 function inspectSet(name,look=1,u=.5){
@@ -258,6 +260,7 @@ function size(){
  if(!host.clientWidth||!host.clientHeight)return
  renderer.setSize(host.clientWidth,host.clientHeight,false)
  camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix()
+ if(theatre.active)return window.displayReplay?.resize()
  if(lens)return inspectSet(lens.name,lens.look,lens.u)
  frame(view==='free'?'whole':view,keySel,true)
 }
@@ -267,7 +270,7 @@ const ray=new T.Raycaster()
 let down=null
 canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY])
 canvas.addEventListener('pointerup',e=>{
- if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
+ if(theatre.active||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
  const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)*2/r.width-1,1-(e.clientY-r.top)*2/r.height),camera)
  const all=ray.intersectObjects(pickable,true)
  for(const hit of all){
@@ -278,7 +281,7 @@ canvas.addEventListener('pointerup',e=>{
 })
 new ResizeObserver(size).observe(host)
 size()
-window.chamber={transport(key){exhibit.transport(key);if(lens)inspectSet(lens.name,lens.look,lens.u)},signal(k){exhibit.signal(k);draw(performance.now())},inspectSet,normalView,views:exhibit.names,refresh,frame,resize:size,zoom(dir){
+window.chamber={theatre,restoreStudio(){lens=null},transport(key){exhibit.transport(key);if(lens)inspectSet(lens.name,lens.look,lens.u)},signal(k){exhibit.signal(k);draw(performance.now())},inspectSet,normalView,views:exhibit.names,refresh,frame,resize:size,zoom(dir){
  moving=null;camera.position.sub(ctl.target).multiplyScalar(dir>0?.80:1.24).add(ctl.target);ctl.update();if(view!=='detail')view='free';redraw()
 }}
 canvas.addEventListener('webglcontextlost',()=>{window.workcell.noGL()})
