@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {studio} from 'studio'
+import {handoff} from 'handoff'
 import {OrbitControls} from 'orbit'
 import {RoomEnvironment} from 'env'
 import {group,put,M,paint,glow,label} from 'kit'
@@ -278,7 +279,8 @@ canvas.addEventListener('pointerup',e=>{
 })
 new ResizeObserver(size).observe(host)
 size()
-window.chamber={transport(key){exhibit.transport(key);if(lens)inspectSet(lens.name,lens.look,lens.u)},signal(k){exhibit.signal(k);draw(performance.now())},inspectSet,normalView,views:exhibit.names,refresh,frame,resize:size,zoom(dir){
+const demo=handoff({stage,rail:rigs[0][0].base,mobile:exhibit.mobile,stations,camera,ctl,renderer,draw,shadow})
+window.chamber={demo,transport(key){exhibit.transport(key);if(lens)inspectSet(lens.name,lens.look,lens.u)},signal(k){exhibit.signal(k);draw(performance.now())},inspectSet,normalView,views:exhibit.names,refresh,frame,resize:size,zoom(dir){
  moving=null;camera.position.sub(ctl.target).multiplyScalar(dir>0?.80:1.24).add(ctl.target);ctl.update();if(view!=='detail')view='free';redraw()
 }}
 canvas.addEventListener('webglcontextlost',()=>{window.workcell.noGL()})

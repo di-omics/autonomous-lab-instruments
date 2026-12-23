@@ -1,6 +1,6 @@
-// Original static artwork based on the FLOW base and LinearBot silhouette.
+// Original artwork based on the FLOW base and LinearBot silhouette.
 // The arm visuals reuse the licensed YAM shells already present in the room.
-// This is an illustration. It has no physics, travel, control surface, or collision model.
+// This is an illustration. It has no physics, hardware controls, or collision model.
 import * as T from 'three'
 import {group,put,paint,cyl,label} from 'kit'
 import {block} from 'models'

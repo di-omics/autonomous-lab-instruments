@@ -1,10 +1,16 @@
 # ASO workcell
 
-[Open the simulation](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/) · [Linear rail](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/#rail) · [Mobile concept](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/#mobile)
+[Open the simulation](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/) · [Play the rail handoff](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1#rail) · [Play the mobile handoff](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1#mobile)
 
 **Two reports agree. Do they count as two observations?** This interactive illustration follows a fictional evidence review for an antisense oligonucleotide (ASO) program. A scripted agent counts two files. A reviewer asks where each came from.
 
 ![The illustrated room with two YAM arms on a rail](rail.jpg)
+
+## Watch the two arms
+
+The 18-second handoff follows a blue carrier from A to C. Pause near eight seconds to see it resting on B between grips. Switch between rail and mobile to compare the layouts at the same point in the animation. Drag the time slider to replay the handoff. Close the player to explore the room and choose **Play handoff** to return.
+
+The animation is scripted separately from the evidence review. The stands and blue carrier are illustrative props. The front bench is hidden in the mobile shot so the stand stays visible. The rail and mobile scenes share one story. Neither is a hardware or physics test.
 
 ## Try the review
 
@@ -34,5 +40,6 @@ Run `node functional-units/aso/check.cjs` with Node.js 20 or newer for the offli
 
 - [evidence.js](evidence.js) defines the fictional records and the scope of each decision.
 - [case.js](case.js) displays the review and exports snapshots.
+- [handoff.js](handoff.js) animates the arms, transfer stands and carrier.
 - [room.js](room.js) and [visual/](visual/) render the scene. [shapes.json.gz](shapes.json.gz) contains a gzipped Three.js object graph of the display geometry.
 - [NOTICES.txt](NOTICES.txt) contains the third-party licenses.
