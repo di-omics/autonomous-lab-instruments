@@ -1,6 +1,10 @@
 # Third-party code
 
-The web pages include 1 library that the author did not write. Records and facts that `instrument-twins` takes from PyLabRobot (MIT) are listed in [instrument-twins/THIRD_PARTY.md](instrument-twins/THIRD_PARTY.md).
+Records and facts that `instrument-twins` takes from PyLabRobot (MIT) are listed in [instrument-twins/THIRD_PARTY.md](instrument-twins/THIRD_PARTY.md).
+
+## N-of-1 ASO workcell
+
+The [ASO viewer](functional-units/aso/README.md) bundles [three.js r180](https://github.com/mrdoob/three.js/tree/r180) and adapted [I2RT YAM](https://github.com/i2rt-robotics/i2rt) arm visuals. Their MIT notices are in [NOTICES.txt](functional-units/aso/NOTICES.txt).
 
 ## three.js r128
 
