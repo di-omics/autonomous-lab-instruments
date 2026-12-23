@@ -111,12 +111,3 @@ summary::-webkit-details-marker{display:none}summary::after{content:'+';margin-l
 @media(min-width:1600px){.readouts [role=group]{display:flex;flex-wrap:wrap}.readouts button{flex:1 0 auto;padding-inline:8px}}
 @media(max-width:900px){.endline span+span{display:inline-block}}
 @media(max-width:620px){.endline{height:auto;display:flex;justify-content:center;flex-wrap:wrap;text-align:center;gap:6px;padding-block:12px}.readouts button{min-height:38px}}
-#watch,#motion{position:absolute;bottom:17px;z-index:3;background:#12171df0;color:white;border:1px solid #ffffff40;box-shadow:0 4px 20px #10171918;border-radius:8px;font-size:13px;backdrop-filter:blur(12px)}
-#watch{right:18px;gap:9px;padding:11px 15px}#watch span{font-size:11px}#watch:hover{background:#0c1117}
-#motion{display:flex;align-items:center;gap:6px;left:50%;transform:translateX(-50%);width:min(91%,428px);padding:6px}
-#motionBar{min-width:0;flex:1}#motionBar>div{display:flex;justify-content:space-between;gap:5px;align-items:center;padding-top:4px}
-#motion button{height:40px;width:39px;color:white;flex-shrink:0}#motion button:hover{background:#fff2;border-radius:6px}
-#clock{color:#d8dde2;font:var(--mono);font-size:10px}#cue{font-weight:500}#exitMotion{font-size:22px;font-weight:300}
-#seekMotion{width:100%;margin:0;display:block;cursor:pointer;accent-color:#80bdff;height:19px}
-.inFilm #camera,#stage:has(#lamps:not([hidden])) #watch{display:none}
-@media(max-width:620px){#motion{bottom:8px;padding:2px;gap:1px;font-size:12px}#motion button{width:34px}#watch{bottom:10px;right:12px}#hint{display:none}}

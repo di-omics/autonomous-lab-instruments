@@ -9,7 +9,6 @@ const cameraByStep=['room','reader','deck','pair','across']
 const values=['Idle','Running','Attention','Fault']
 const next=['Compare reports','See the first call','Read the critique','Check the source','Start again']
 const pad=n=>String(n).padStart(2,'0')
-let film=false, running=false, tick=0, progress=0, start=0, lastFrame=-1
 let at=0,choice=2,look=1,selected='room',state=1,playing=false,timeout=0,available=false
 let data=story.snapshot(0)
 let active=-1
@@ -40,21 +39,12 @@ function platformDisplay(){
 }
 function pickPlatform(n,anchor=true){
  if(!layouts.includes(n))return
- if(film){
-   const resume=running
-   stopFilm()
-   transport=n;platformDisplay()
-   paintFilm(progress)
-   if(resume)runFilm()
-   if(anchor)historyForLayout(n)
-   return
- }
  pause();transport=n;platformDisplay()
  if(available)renderCamera(selected)
  if(anchor){try{historyForLayout(n)}catch(_){/* Optional URL fragment. */}}
 }
 function historyForLayout(n){window.history.replaceState(null,'','#'+n)}
-window.addEventListener('hashchange',()=>{if(layouts.includes(externalView())){pickPlatform(externalView(),false);if(!film)renderCamera('pair')}})
+window.addEventListener('hashchange',()=>{if(layouts.includes(externalView())){pickPlatform(externalView(),false);renderCamera('pair')}})
 const row=(label,value)=>'<div class="fact"><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>'
 const mono=s=>'<span class="mono">'+esc(s)+'</span>'
 const block=(title,text)=>'<h2>'+esc(title)+'</h2><p>'+esc(text)+'</p>'
@@ -66,7 +56,6 @@ $('views').innerHTML=cams.map(([key,name])=>'<button data-lens="'+key+'">'+name+
 $('stage').insertAdjacentHTML('beforeend','<div id="lamps" hidden><div id="lamptype" role="group" aria-label="Illustrative indicator"><button data-lens="light">YAM</button><button data-lens="lamp">Reader</button></div><div id="lightset" role="group" aria-label="Light example">'+values.map((v,i)=>'<button data-state="'+i+'">'+v+'</button>').join('')+'</div></div>')
 function renderCamera(name,detail){
  if(!available)return
- if(film)closeFilm(false)
  selected=name
  const lamp=name==='lamp'||name==='light'
  const dual=['pair','arm','chassis'].includes(name)
@@ -133,70 +122,12 @@ function player(){
  $('play').title=playing?'Pause replay':'Play replay'
  $('play').setAttribute('aria-label',$('play').title)
 }
-function pause(){
- clearTimeout(timeout);playing=false;player()
- if(film)stopFilm()
-}
-function controls(){
- $('runMotion').innerHTML=running?pauseIcon:playIcon
- $('runMotion').title=running?'Pause handoff':progress>=18?'Replay handoff':'Play handoff'
- $('runMotion').setAttribute('aria-label',$('runMotion').title)
-}
-function paintFilm(t){
- progress=Math.max(0,Math.min(18,t))
- const frame=window.chamber.demo.seek(progress,transport)
- $('motion').dataset.owner=frame.owner
- $('cue').textContent=frame.cue
- $('clock').textContent=pad(Math.floor(progress))+' / 18 s'
- $('seekMotion').value=String(progress)
-}
-function stopFilm(){
- cancelAnimationFrame(tick);tick=0;running=false;controls()
-}
-function advanceFilm(now){
- if(!film||!running)return
- if(now-lastFrame>=1000/32){
-   lastFrame=now
-   paintFilm((now-start)/1000)
- }
- if(progress>=18){stopFilm();return}
- tick=requestAnimationFrame(advanceFilm)
-}
-function runFilm(){
- if(progress>=18)progress=0
- cancelAnimationFrame(tick)
- running=true;start=performance.now()-progress*1000;lastFrame=-1000
- controls();tick=requestAnimationFrame(advanceFilm)
-}
-function openFilm(){
- if(!available)return
- pause()
- if(film){runFilm();return}
- renderCamera('room');film=true
- $('stage').classList.add('inFilm')
- $('watch').hidden=true;$('motion').hidden=false
- $('hint').hidden=true
- $('vnum').textContent='SIM  /  '
- $('vname').textContent='Handoff'
- paintFilm(0);runFilm()
-}
-function closeFilm(back=true){
- stopFilm();film=false
- window.chamber.demo.exit()
- $('stage').classList.remove('inFilm')
- $('motion').hidden=true;$('watch').hidden=!available
- if(back)renderCamera('room')
-}
-$('watch').onclick=openFilm
-$('runMotion').onclick=()=>running?stopFilm():runFilm()
-$('exitMotion').onclick=()=>closeFilm()
-$('seekMotion').addEventListener('input',event=>{stopFilm();paintFilm(+event.target.value)})
-new ResizeObserver(()=>{if(film&&!running)requestAnimationFrame(()=>{if(film)paintFilm(progress)})}).observe($('stage'))
+function pause(){clearTimeout(timeout);playing=false;player()}
 function animate(){
  if(!playing||at===4){pause();return}
  timeout=setTimeout(()=>{if(playing){frame(at+1);animate()}},[5100,6600,7100,5900][at])
 }
-function toggle(){if(film){closeFilm();frame(0)}if(playing)return pause();if(at===4)frame(0);playing=true;player();animate()}
+function toggle(){if(playing)return pause();if(at===4)frame(0);playing=true;player();animate()}
 function goto(i){pause();frame(i)}
 $('play').onclick=toggle
 $('rewind').onclick=()=>goto(0)
@@ -224,7 +155,6 @@ document.addEventListener('click',event=>{
  if(d.zoom!==undefined){pause();chamber.zoom(Number(d.zoom))}
 })
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&film&&!$('drawer').open){closeFilm();return}
  if($('drawer').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('select,textarea,input'))return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goto(at+(e.key==='ArrowRight'?1:-1))}
  else if(e.code==='Space'&&!e.target.closest('button,summary')){e.preventDefault();toggle()}
@@ -260,8 +190,6 @@ $('save').onclick=()=>{
  a.click();setTimeout(()=>URL.revokeObjectURL(uri),2000)
 }
 function fallback(){
- if(film)closeFilm(false)
- $('watch').hidden=true
  available=false;document.body.dataset.ready='fallback'
  $('flat').hidden=false;$('studio').hidden=true
  $('glhint').hidden=false;$('glhint').textContent='Still image · 3D unavailable'
@@ -278,10 +206,7 @@ window.workcell={
    $('glhint').hidden=true
    platformDisplay()
    renderCamera(active>=0?instruments[active]:layouts.includes(externalView())?'pair':cameraByStep[at])
-   $('watch').hidden=false
    document.body.dataset.ready='yes'
-   const direct=new URLSearchParams(location.search).get('play')
-   if(!at&&active<0&&!playing&&(direct==='1'||(direct!=='0'&&!externalView()&&!matchMedia('(prefers-reduced-motion: reduce)').matches)))openFilm()
  },
  noGL:fallback,
  pick(k){pause();const name=link[k];if(name)renderCamera(name);if(at===0&&instruments.includes(name))inspect(instruments.indexOf(name),false)}

@@ -68,10 +68,7 @@ assert.throws(() => story.snapshot(4, 3), RangeError)
 
 const page = read('index.html').toString()
 const map = JSON.parse(page.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1])
-assert(map.imports.handoff.startsWith('./handoff.js'))
-for (const id of ['watch','motion','runMotion','seekMotion','exitMotion']) assert(page.includes('id="'+id+'"'))
-for (const entry of Object.values(map.imports)) {
-  const asset = entry.split('?')[0]
+for (const asset of Object.values(map.imports)) {
   assert(asset.startsWith('./') && !asset.includes('..'))
   assert(read(asset).length > 0)
 }
