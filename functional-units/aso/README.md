@@ -6,17 +6,19 @@
 
 ![The illustrated room with two YAM arms on a rail](rail.jpg)
 
-## Follow the empty carrier
+## Follow the empty SBS plate
 
-Choose **Play handoff** on the room view. The first YAM takes orange carrier 07 from the deck to a shared dock. The second YAM collects it only if the scripted identity check passes. Choose a step to pause there, switch between rail and mobile, or use **Records** to see the evidence available so far.
+Choose **Play handoff** on the room view. The first YAM takes the empty 96-well SBS plate labeled 07 from the deck to a shared dock. The second YAM collects it only if the scripted identity check passes. Choose a step to pause there, switch between rail and mobile, or use **Records** to see the evidence available so far.
 
 | Replay | What happens at the dock |
 | --- | --- |
-| [Matched](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1#rail) | One dock entry and a current image record both identify 07. The empty carrier reaches the reader tray. |
+| [Matched](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1#rail) | One dock entry and a current image record both identify 07. The empty plate reaches the reader tray. |
 | [Lost reply](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1&scenario=silent#mobile) | The same two records agree despite a missing arm reply. The first transfer happens once. |
-| [ID conflict](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1&scenario=conflict#rail) | The entry says 07 and the image record says 09. The carrier stays at the dock. |
+| [ID conflict](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/?play=1&scenario=conflict#rail) | The entry says 07 and the image record says 09. The plate stays at the dock. |
 
 **Your call** pauses just before the scripted decision. Compare choosing to hold with proposing an unsupported action that a safeguard blocks. Both can end in a hold. **Reconsider** lets you keep or change your choice after the explanation. **Save decision** records both calls if you made two. The film follows its own script regardless of the viewer's choice.
+
+The white plate has an 8 × 12 array in a 127.8 × 85.5 × 44 mm illustrated body. Both arms grip the long sides. The plate rests on the black dock between carries. The jaw pads, contacts and movements are keyframed artwork. Physical fit, grip forces and clearance have not been validated.
 
 Times are positions in a silent 22-second animation. The conflict ends at 11.8 seconds. The image IDs and receipts are fictional records, independent of the rendered pixels. No camera inference or equipment control takes place. A successful transfer alone says nothing about the two reports.
 
@@ -49,6 +51,6 @@ Run `node functional-units/aso/check.cjs` with Node.js 20 or newer for the offli
 - [evidence.js](evidence.js) defines the fictional records and the scope of each decision.
 - [case.js](case.js) displays the review and exports snapshots.
 - [playback.js](playback.js) defines the scripted events, evidence cutoffs, viewer choices and explanations.
-- [timeline.js](timeline.js) presents the controls and records. [theatre.js](theatre.js) animates the illustrated arms, trays and carrier.
+- [timeline.js](timeline.js) presents the controls and records. [theatre.js](theatre.js) animates the illustrated arms, trays and plate.
 - [room.js](room.js) and [visual/](visual/) render the scene. [shapes.json.gz](shapes.json.gz) contains a gzipped Three.js object graph of the display geometry.
 - [NOTICES.txt](NOTICES.txt) contains the third-party licenses.

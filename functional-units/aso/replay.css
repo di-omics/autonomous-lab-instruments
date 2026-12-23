@@ -107,7 +107,7 @@
 #flatTrack {position:absolute;bottom:64px;left:12%;right:12%;padding:8px 22px 6px;background:#fffffff0;border-radius:7px;text-align:center;backdrop-filter:blur(8px)}
 .railLine {position:relative;background:#d8dee4;height:3px;margin:17px 13px}
 #pathBar {height:100%;background:#175a98}
-#piece {position:absolute;top:50%;width:32px;transform:translate(-50%,-50%);font:var(--mono);background:#eb621e;color:#1c1714;border:2px solid white;border-radius:6px;padding:4px 0;font-weight:bold}
+#piece {position:absolute;top:50%;width:32px;transform:translate(-50%,-50%);font:var(--mono);background:#17437f;color:#fff;border:2px solid white;border-radius:6px;padding:4px 0;font-weight:bold}
 .railLabels {display:flex;justify-content:space-between;font-size:12px}
 @media(min-width:901px) and (max-height:729px){
  .filming .bar {height:56px}

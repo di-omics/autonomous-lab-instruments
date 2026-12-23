@@ -61,7 +61,7 @@ function records(v){
 function review(){
   const info=book.question(selection)
   const [item,reply,receipt,image]=info.records
-  let html='<div class="checkpoint"><small>Dock review &nbsp; / &nbsp; 00:11.1</small><h3>Is this the right carrier?</h3>'+
+  let html='<div class="checkpoint"><small>Dock review &nbsp; / &nbsp; 00:11.1</small><h3>Is this the right plate?</h3>'+
     badge(item.expected,'Expected ID')+badge(reply.reply?'Received':'Missing','Arm reply')+
     badge(receipt.carrier+' · one entry','Dock receipt')+badge(image.carrier,'Current camera ID')
   const label=id=>info.options.find(a=>a[0]===id)[1]
@@ -130,7 +130,7 @@ function redrawPanel(v){
 function schematic(v){
   const root=$('flatTrack')
   if(!root.childElementCount){
-    root.innerHTML='<small>2D replay</small><div class="railLine"><div id="pathBar"></div><div id="piece">07</div></div><div class="railLabels"><b>Deck</b><b>Dock</b><b>Reader</b></div>'
+    root.innerHTML='<small>Empty SBS plate · 96 wells · 2D replay</small><div class="railLine"><div id="pathBar"></div><div id="piece">07</div></div><div class="railLabels"><b>Deck</b><b>Dock</b><b>Reader</b></div>'
   }
   const stopsAt=(start,end)=>Math.min(1,Math.max(0,(v.t-start)/(end-start)))
   const pos=pct(.5*(stopsAt(5.4,7.7)+stopsAt(15.4,18)))

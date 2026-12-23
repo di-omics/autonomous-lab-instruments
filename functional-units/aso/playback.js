@@ -15,7 +15,7 @@ const playback = (() => {
     {id:'conflict', name:'ID conflict'}
   ])
   const stops = freeze([
-    {t:0, name:'Carrier presented', part:'Deck tray'},
+    {t:0, name:'SBS plate presented', part:'Deck tray'},
     {t:2.6, name:'First lift', part:'YAM 01'},
     {t:5.4, name:'Across the workcell', part:'YAM 01 → shared dock'},
     {t:7.7, name:'Set down and release', part:'Shared dock'},
@@ -46,17 +46,17 @@ const playback = (() => {
     function event(time,ref,source,detail,fields={}){
       if(time<=t) events.push({time,ref,source,detail,...fields})
     }
-    event(0,'E01','Case file','Empty display carrier 07 assigned to Case 07.',{expected:'07'})
-    event(2.6,'E02','Deck tray','Carrier 07 is visible in the open tray.')
-    event(cue.pick,'E03','YAM 01','The first arm takes the carrier.')
-    event(cue.dock,'E04','Shared dock','The carrier rests on the dock.')
+    event(0,'E01','Case file','Empty 96-well SBS plate 07 assigned to Case 07.',{expected:'07'})
+    event(2.6,'E02','Deck tray','Plate 07 is visible in the open tray.')
+    event(cue.pick,'E03','YAM 01','The first arm takes the plate.')
+    event(cue.dock,'E04','Shared dock','The plate rests on the dock.')
     event(cue.release,'E05','YAM 01',id==='silent'?'No release reply was logged.':'Release reply logged.',{reply:id!=='silent'})
-    event(10.2,'E06','Dock receipt','One entry for carrier 07 at the shared dock.',{carrier:'07',entries:1})
+    event(10.2,'E06','Dock receipt','One entry for plate 07 at the shared dock.',{carrier:'07',entries:1})
     const seen=id==='conflict'?'09':'07'
     event(11.1,'E07','Camera record','The current image record says '+seen+'.',{carrier:seen,current:true})
     event(cue.check,'E08','Scripted check',held?'IDs disagree. Review stays open.':id==='silent'?'Image and receipt agree despite the missing reply.':'The receipt and image both identify 07.',{verdict:held?'hold':'accept'})
-    event(cue.collect,'E09','YAM 02','The second arm takes carrier 07.')
-    event(cue.arrive,'E10','Reader tray','Carrier 07 rests on the reader tray.')
+    event(cue.collect,'E09','YAM 02','The second arm takes plate 07.')
+    event(cue.arrive,'E10','Reader tray','Plate 07 rests on the reader tray.')
     event(20.15,'E11','Tray receipt','One arrival recorded for 07.')
     event(cue.done,'E12','Review desk','The transfer is complete. Evidence review is a separate decision.')
     const support=t<cue.pick?'Deck tray':t<cue.dock?'YAM 01':t<cue.collect?'Shared dock':t<cue.arrive?'YAM 02':'Reader tray'

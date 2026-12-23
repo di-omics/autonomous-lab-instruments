@@ -1,4 +1,4 @@
-// Original art direction for an empty exhibition carrier. These deformations
+// Original art direction for an empty 96-well SBS plate. These deformations
 // are keyed to film time and the decorative meshes, with no device interface.
 import * as T from 'three'
 import {group,put,paint,label} from 'kit'
@@ -9,7 +9,7 @@ const turn=(axis,r)=>new T.Quaternion().setFromAxisAngle(axis,r)
 const ease=(v)=>{const x=Math.min(1,Math.max(0,v));return x*x*x*(x*(x*6-15)+10)}
 const tag=(name,size,color='#242630')=>label(name,{size,weight:600,px:20,color})
 const pickX=-.836, parkX=.612, endX=1.929
-const liftOff=.04
+const liftOff=.055
 const up=V(0,0,1)
 const remember=o=>[o,o.position.clone(),o.quaternion.clone(),o.visible]
 function restore(list){
@@ -17,10 +17,31 @@ function restore(list){
 }
 
 // Keep the illustrated shells attached to their original pivots as the
-// shoulder unfolds. The jaws approach the orange tab from opposite sides.
+// shoulder unfolds. Illustrated pads meet opposite long sides of the empty plate.
 function articulated(shell,reverse){
   const parts=shell.children
   const rest=parts.map(remember)
+  // Display-only side pads. Both shells use the same art, mirrored on the cart.
+  const bridge=put(parts[6],group('Jaw slide'))
+  const frame=paint('#252b31',{m:.29,r:.38}),accent=paint('#9ca6ad',{m:.62,r:.31})
+  block(bridge,frame,0,0,-.050,.164,.038,.017,.002)
+  for(const side of [-1,1]){
+    block(bridge,accent,0,side*.019,-.050,.155,.0012,.004,.0004)
+    block(bridge,frame,side*.079,0,-.054,.009,.041,.016,.0014)
+  }
+  bridge.visible=false
+  const shoes=[bridge]
+  for(const [n,sgn] of [[7,-1],[8,1]]){
+    const shoe=put(parts[n],group('Plate shoe'))
+    const rubber=paint('#1b2128',{r:.74}),alloy=paint('#414952',{r:.4,m:.22})
+    block(shoe,alloy,0,sgn*.0018,.0205,.031,.010,.044,.0018)
+    const pad=block(shoe,rubber,0,sgn*.009,.027,.031,.0045,.024,.00065)
+    pad.name='Sidewall contact'
+    block(shoe,alloy,0,sgn*.003,.009,.029,.011,.021,.001)
+    for(const x of [-.009,.009])block(shoe,rubber,x,-sgn*.00335,.030,.003,.0009,.011,.0003)
+    shoe.visible=false
+    shoes.push(shoe)
+  }
   const [,,arm,fore,wrist,,palm,jawA,jawB]=rest.map(x=>x[1])
   const radial=V(1,0,0).applyQuaternion(rest[0][2])
   const theta=Math.atan2(radial.y,radial.x)
@@ -30,6 +51,7 @@ function articulated(shell,reverse){
   const upright=turn(axis,.1508)
   const mid=jawA.clone().lerp(jawB,.5).sub(palm).applyQuaternion(upright).add(palm)
   function pose(low,resting,grip){
+    for(const shoe of shoes)shoe.visible=true
     const upAngle=lerp(.64,.705,low)-.42*resting
     const outAngle=lerp(-.78,-.322,low)-.05*resting
     const a=turn(axis,upAngle),b=turn(axis,outAngle)
@@ -47,18 +69,18 @@ function articulated(shell,reverse){
         part.position.sub(dw).sub(palm).applyQuaternion(upright).add(palm).add(dw)
         part.quaternion.premultiply(upright)
       }
-      if(i>6)part.position.addScaledVector(radial,(i===7?1:-1)*(.015*(1-grip)+.0014))
+      if(i>6)part.position.addScaledVector(radial,(i===7?1:-1)*(.019*(1-grip)+.031))
     }
     return shell.localToWorld(mid.clone().add(dw))
   }
-  return {pose,reset:()=>restore([basic,...rest])}
+  return {pose,reset:()=>{for(const shoe of shoes)shoe.visible=false;restore([basic,...rest])}}
 }
 
 export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,draw,shadow,exhibit}){
   const art=put(stage,group('Display transfer'))
   const silver=paint('#aab2b7',{m:.6,r:.29}), ceramic=paint('#e6e9e9',{r:.42})
   const dark=paint('#262d37',{r:.4}), edge=paint('#505966',{m:.4,r:.33})
-  const orange=paint('#ff5d18',{r:.26}),white=paint('#f6f7f6',{r:.42})
+  const white=paint('#f6f7f6',{r:.42})
   const ink=paint('#13344f',{r:.3}),gold=paint('#ee983a',{r:.4})
   const signal=['#b3c0cc','#4de7a1','#f8b344','#fd5c46'].map(color=>new T.MeshBasicMaterial({color,toneMapped:false}))
   const leds=[]
@@ -72,30 +94,60 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
   // The existing still model has a placeholder in its drawer. It comes
   // back unchanged when the user leaves playback.
   const originalDrawer=drawer.children.slice(1,6)
-  const grip=put(art,group('Carrier 07'))
-  block(grip,dark,0,.003,0,.147,.006,.098,.002)
-  block(grip,orange,0,.014,0,.154,.02,.104,.003)
-  block(grip,white,0,.025,0,.143,.004,.093,.002)
-  block(grip,ink,0,.027,0,.13,.002,.079,.0009)
-  block(grip,orange,0,.04,0,.068,.026,.021,.002)
-  block(grip,ceramic,0,.0536,0,.064,.0016,.019,.0006)
-  put(grip,tag('07',.022,'#ffffff'),.049,.029,.003,-Math.PI/2)
-  for(let j=0;j<6;j++)block(grip,white,-.061+j*.0036,.029,-.003,j%3===0?.0022:.0014,.001,.037,.0002)
-  for(const sign of [-1,1]){
-    block(grip,dark,sign*.058,.014,.052,.026,.012,.001,.0003)
-    block(grip,white,sign*.058,.014,.053,.01,.003,.0008,.0003)
+  const grip=put(art,group('SBS plate 07'))
+  // Empty, lidless, 8 by 12. A single perforated top keeps the walls
+  // legible at grazing angles without 96 separate draw calls.
+  const porcelain=paint('#fbfbf8',{r:.37}),inside=paint('#a5afb3',{r:.61})
+  const black=paint('#202429',{r:.48}),blue=paint('#164480',{r:.4})
+  const w=.1278,d=.0855
+  block(grip,porcelain,0,.0025,0,w,.005,d,.0017)
+  block(grip,white,0,.018,0,w-.0001,.028,d,.0013)
+  block(grip,inside,0,.032,0,.111,.0006,.075,.0001)
+  const shape=new T.Shape()
+  function rect(path,x,y,dx,dy,r){
+    const l=x-dx/2,h=x+dx/2,m=y-dy/2,n=y+dy/2
+    path.moveTo(l+r,m);path.lineTo(h-r,m);path.quadraticCurveTo(h,m,h,m+r)
+    path.lineTo(h,n-r);path.quadraticCurveTo(h,n,h-r,n)
+    path.lineTo(l+r,n);path.quadraticCurveTo(l,n,l,n-r)
+    path.lineTo(l,m+r);path.quadraticCurveTo(l,m,l+r,m)
   }
-  put(grip,tag('C  /  0 7',.012,'#1b2026'),0,.014,.0527)
+  rect(shape,0,0,w,d,.0023)
+  for(let row=0;row<8;row++)for(let col=0;col<12;col++){
+    const hole=new T.Path()
+    rect(hole,(col-5.5)*.009,(3.5-row)*.009,.0072,.0072,.0012)
+    shape.holes.push(hole)
+  }
+  const deck=new T.ExtrudeGeometry(shape,{bevelEnabled:false,depth:.012,curveSegments:3})
+  deck.rotateX(-Math.PI/2)
+  const top=put(grip,new T.Mesh(deck,[porcelain,inside]),0,.032,0)
+  top.name='96 open wells'
+  top.castShadow=top.receiveShadow=true
+  for(const sign of [-1,1]){
+    block(grip,white,0,.038,sign*(d/2-.0004),.123,.012,.00086,.00025)
+    block(grip,white,sign*(w/2-.0004),.038,0,.00086,.012,.081,.00025)
+    const end=put(grip,group('Plate identity'),sign*(w/2+.00012),.0215,0,0,sign*Math.PI/2)
+    block(end,blue,.014,0,0,.029,.021,.00045,.00015)
+    put(end,tag('07',.014,'#fff'),.014,0,.00032)
+    for(let j=0;j<11;j++)block(end,black,-.029+j*.00227,0,.00015,j%3===1?.0015:.00078,.015,.0003,.00008)
+    const side=put(grip,group('Long side label'),0,.020,sign*(d/2+.00015),0,sign===1?0:Math.PI)
+    put(side,tag('SBS   96',.0066,'#29405b'),-.039,0,.00012)
+    put(side,tag('07',.012,'#143f78'),.043,0,.00012)
+  }
+  block(grip,blue,-.058,.04412,-.035,.004,.00023,.006,.0001)
+  put(grip,tag('A1',.0038,'#17437f'),-.058,.0442,-.026,-Math.PI/2)
   const port=(x,name,kind)=>{
     const s=put(art,group(name),x)
     const shelf=put(s,group('Exhibit drawer'))
     block(shelf,dark,0,-.029,0,.245,.026,.197,.005)
     block(shelf,silver,0,-.015,0,.231,.012,.183,.004)
-    block(shelf,ink,0,-.005,0,.176,.01,.123,.002)
+    block(shelf,black,0,-.005,0,.150,.01,.108,.002)
+    for(const i of [-1,1])for(const j of [-1,1]){
+      block(shelf,dark,i*.0709,.005,j*.04175,.008,.010,.024,.001)
+      block(shelf,dark,i*.0629,.005,j*.04975,.024,.010,.008,.001)
+    }
     for(const side of [-1,1]){
       block(shelf,edge,side*.096,-.003,0,.01,.015,.138,.002)
       block(shelf,silver,side*.103,-.038,-.06,.011,.017,.28,.002)
-      for(const b of [-1,1])block(shelf,white,side*.083,.001,b*.048,.008,.014,.019,.001)
     }
     block(shelf,ceramic,0,-.03,.099,.252,.046,.009,.004)
     block(shelf,dark,.078,-.03,.104,.05,.012,.002,.0006)
@@ -157,7 +209,7 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
     exhibit.set('room',look)
     for(const item of originalDrawer)item.visible=false
     ctl.enabled=false
-    renderer.setPixelRatio(Math.min(originalRatio,1.28))
+    renderer.setPixelRatio(Math.min(originalRatio,1.5))
     // Both illustrations put the same prop at the same three display trays.
     // Set complete rotations so changing rigs repeatedly cannot retain a
     // previous Euler representation in the illustrated shoulders.
@@ -187,12 +239,17 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
       const direction=cart?-1:1
       const dockYaw=cart?-.93:1.04
       const yaw=lerp(direction*1.04,dockYaw,cut)
-      target.y+=.102+.071*transit+.02*swap
-      target.z+=.086+.053*transit
-      target.x+=(.085*(1-cut)-.057*cut)*direction
-      const reach=1.07+.42*swap+.94*transit+(cart?.18:0)
-      offset.set(yaw*reach, (.53+.29*swap)*reach, (.59+.30*transit)*reach)
+      target.y+=.061+.056*transit-.022*swap
+      target.z+=.028+.049*transit
+      target.x+=(.022*(1-cut)-.018*cut)*direction
+      const reach=.485-.080*swap+.49*transit+(cart?.036:0)
+      offset.set(yaw*reach, (.57+.68*swap)*reach, (.59+.30*transit)*reach)
       if(cart)offset.z=.48*reach
+      // The dock needs a clear sight line as the other wrist approaches.
+      const dockView=ramp(9.5,10.42)-ramp(12.06,12.98)
+      offset.z=lerp(offset.z,-.067,dockView)
+      offset.x=lerp(offset.x,.392*direction,dockView)
+      offset.y=lerp(offset.y,.363,dockView)
       const center=V(.51,1.01,-.96)
       target.lerp(center,opening*.95+finish*.72)
       offset.lerp(V(cart?-2.9:2.93,2.25,3.53),opening+finish*.92)
@@ -226,8 +283,8 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
       mobile.position.x=x1+.344-contact.dx-.688*a(10.15,12.55)+(x2-parkX)
       crossbar.position.y=.654+.028*(a(4.03,5.18)-a(7.6,8.5)+a(14.12,15.23)-a(17.87,18.8))
     }else{
-      carriages[0].position.x=x1-contact.dx-.94*a(10.12,12.51)
-      carriages[1].position.x=x2-contact.dx+1.21*(1-a(10.15,12.58))
+      carriages[0].position.x=x1-contact.dx-.94*a(10.08,11.78)
+      carriages[1].position.x=x2-contact.dx+1.21*(1-a(11.35,12.59))
     }
     const left=arms[0].pose(low1,rest1,g1),right=arms[1].pose(low2,rest2,g2)
     const source=docks[0].children[0],receiver=docks[2].children[0]
