@@ -15,7 +15,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let active=false, running=false, speed=1, time=0, request=0, last=0
 let shot=reduced?'wide':'follow',mode='steps',selection='match',prior='',answer=null
 let rethinking=false,revision=null
-let liveFrame,shownWebgl=false,initialFocus=null,waitingForScene=false
+let shownWebgl=false,initialFocus=null,waitingForScene=false
 const lenses=['follow','wide','top','front']
 const ids=book.options.map(o=>o.id)
 const modes=['steps','records','review']
@@ -159,7 +159,7 @@ function paint(){
   $('filmTime').style.setProperty('--time',pct(time/v.end))
   $('filmTime').setAttribute('aria-valuetext',book.format(time)+' of '+book.format(v.end))
   write('filmClock',book.format(time))
-  const label=v.held?'ID conflict':end?'Arrived':mode==='review'?'Your call':running?'Playing':'Paused'
+  const label=v.held?'ID conflict':end?'Arrived':mode==='review'?'Your call':running?'Playing':waitingForScene&&!document.body.dataset.ready?'Loading':'Paused'
   write('mediaLabel',label)
   const mediaState=v.held?'held':end?'done':running?'playing':'paused'
   if(document.body.dataset.mediaState!==mediaState)document.body.dataset.mediaState=mediaState
@@ -170,8 +170,13 @@ function paint(){
   write('dockTag',receipt?.carrier??'…')
   write('cameraTag',image?.carrier??'…')
   $('handoffProof').classList.toggle('mismatch',!!image&&receipt.carrier!==image.carrier)
-  if(!liveFrame||liveFrame.step!==v.step||v.state!==liveFrame.state)$('announcement').textContent=stops[v.step].name+' · '+v.support+' · '+label
-  liveFrame=v
+  // A different case can have the same timestamp and step. Never leave
+  // an earlier verdict in the accessibility tree after a switch or seek.
+  const announcement=mode==='review'
+    ? answer&&!rethinking ? book.assess(selection,revision||answer).reason
+      : 'Dock review. Receipt '+receipt.carrier+'. Current camera ID '+image.carrier+'.'
+    : stops[v.step].name+' · '+v.support+' · '+label
+  write('announcement',announcement)
   redrawPanel(v)
   artwork(v)
   setButton()
@@ -231,7 +236,7 @@ function show(){
   active=true
   document.body.classList.add('filming')
   for(const id of ['motionView','timeBar','leaveFilm','filmPanel','disclaimer'])$(id).hidden=false
-  mode='steps';prior='';time=0;liveFrame=null;clearReview();shareView();press('shot',shot)
+  mode='steps';prior='';time=0;clearReview();shareView();press('shot',shot)
   $('filmPlay').focus({preventScroll:true})
   window.scrollTo({top:0,behavior:'instant'})
   if(!document.body.dataset.ready){
@@ -286,8 +291,6 @@ document.addEventListener('click',e=>{
     else answer=d.answer
     rethinking=false
     paint()
-    const grade=book.assess(selection,d.answer)
-    $('announcement').textContent=grade.reason
   }
   if(d.next==='question')changeMode('review')
   if(d.next==='continue'){mode='steps';run()}
