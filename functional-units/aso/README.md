@@ -1,8 +1,8 @@
-# N-of-1 ASO workcell
+# ASO workcell
 
 [Open the simulation](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/) · [Linear rail](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/#rail) · [Mobile concept](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/#mobile)
 
-**Two reports agree. Do they count as two observations?** This interactive illustration follows a fictional evidence review for an individual antisense oligonucleotide (ASO) program. A scripted agent counts two files. A reviewer asks where each came from.
+**Two reports agree. Do they count as two observations?** This interactive illustration follows a fictional evidence review for an antisense oligonucleotide (ASO) program. A scripted agent counts two files. A reviewer asks where each came from.
 
 ![The illustrated room with two YAM arms on a rail](rail.jpg)
 

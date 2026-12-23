@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>N-of-1 ASO workcell · OpenRSI Autolab</title>
+<title>ASO workcell · OpenRSI Autolab</title>
 <meta name="author" content="Di Hu">
-<meta name="description" content="Explore five simulated readouts for a fictional N-of-1 antisense oligonucleotide case. Can the reviewer tell if two reports share one source?">
-<meta property="og:title" content="N-of-1 ASO workcell · OpenRSI Autolab">
+<meta name="description" content="Explore five simulated readouts for a fictional antisense oligonucleotide case. Can the reviewer tell if two reports share one source?">
+<meta property="og:title" content="ASO workcell · OpenRSI Autolab">
 <meta property="og:description" content="Two reports agree. How many observations do they represent? Explore a scripted evidence review with two YAM layouts.">
 <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/rail.jpg">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/">
@@ -40,7 +40,7 @@
 <header class="bar"><div class="identity"><b><img src="../../brand-mark.svg" alt="">OpenRSI</b><span>/</span><h1>ASO workcell</h1></div>
 <div id="platform" role="group" aria-label="YAM platform">
 <button data-platform="rail" title="Two YAMs on a fixed rail">Linear rail</button><button data-platform="mobile" title="Illustrative mobile base and lift with two YAM arms">I2RT mobile</button></div>
-<div class="barEnd"><small class="tagline">N-of-1 &nbsp; / &nbsp; Simulation</small><button id="log" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 4v12m5-12h8M10 10h8m-8 6h8"/><path fill="white" d="M3 2h4v4H3zM3 8h4v4H3zM3 14h4v4H3z"/></svg>View trace</button></div></header>
+<div class="barEnd"><small class="tagline">Simulation</small><button id="log" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 4v12m5-12h8M10 10h8m-8 6h8"/><path fill="white" d="M3 2h4v4H3zM3 8h4v4H3zM3 14h4v4H3z"/></svg>View trace</button></div></header>
 <main>
 <div id="viewer">
 <section id="stage"><canvas id="studio" aria-label="Illustration of an ASO workcell with two YAM arms on a shared rail"></canvas><div id="pins" hidden></div><span id="glhint" hidden></span><img id="flat" src="./rail.jpg" data-mobile="./mobile.jpg" alt="ASO workcell, graphite benches, proposed YAM rail" hidden>
@@ -75,8 +75,8 @@
 <div class="history" id="history"></div>
 <div class="saveRow"><span>Fictional records only</span><button id="save">Save trace ↓</button></div>
 </dialog>
-<script src="./evidence.js"></script>
-<script src="./case.js"></script>
+<script src="./evidence.js?v=2"></script>
+<script src="./case.js?v=2"></script>
 <script type="module">
 import('room').catch(()=>window.workcell.noGL())
 </script></body></html>

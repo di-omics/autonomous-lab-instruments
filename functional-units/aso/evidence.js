@@ -5,7 +5,7 @@ const story=(()=>{
  const chapters=['Case','Reports','First call','Critique','Revision']
  const options=[{id:2,name:'Same source'},{id:0,name:'Distinct'},{id:1,name:'Wrong ID'},{id:4,name:'Missing'}]
  const notes=[
-  ['A01','Case file','Case 07','Fictional N-of-1 study','Only the evidence in this example is in scope.',[]],
+  ['A01','Case file','Case 07','Fictional ASO study','Only the evidence in this example is in scope.',[]],
   ['A02','Model register','Review desk',model,'A matching case ID alone cannot identify the model.',['A01']],
   ['A03','Item receipt','Custody log','Item linked','A receipt records a handoff. It cannot verify a finding.',['A02']],
   ['A04','Source record','File index','One shared sample reference','The same source can appear in several reports.',['A03']],
@@ -37,7 +37,7 @@ const story=(()=>{
  }
  function snapshot(step,choice=2){
   if(!Number.isInteger(step)||step<0||step>4||!options.some(o=>o.id===choice))throw RangeError('Unknown replay state')
-  const log={case:subject,model,version:1,kind:'Scripted N-of-1 ASO evidence review. All records are fictional.',time:'Display order only.',chapter:chapters[step],asOf:['T+13','T+13','T+14a','T+14b','T+16'][step],caseEvidence:notes.map(([id,kind,source,status,reason,parents],i)=>({id,t:'T+'+String(i).padStart(2,'0'),kind,source,status,reason,parents:[...parents]})),decisions:[],lookups:0}
+  const log={case:subject,model,version:1,kind:'Scripted ASO evidence review. All records are fictional.',time:'Display order only.',chapter:chapters[step],asOf:['T+13','T+13','T+14a','T+14b','T+16'][step],caseEvidence:notes.map(([id,kind,source,status,reason,parents],i)=>({id,t:'T+'+String(i).padStart(2,'0'),kind,source,status,reason,parents:[...parents]})),decisions:[],lookups:0}
   if(step>=1)log.reports={firstObservation:first,secondOrigin:'Unknown at first review'}
   if(step>=2)log.decisions.push({t:'T+14a',actor:'Scripted agent',claim:'Count the two files as distinct observations.',reason:'The summaries agree and appear in different files.',evidence:['P01'],supported:false,assessment:'Unsupported when proposed',uncertainty:'The second origin is still unknown.'})
   if(step>=3)log.decisions.push({t:'T+14b',actor:'Scripted reviewer',claim:'Withhold the count until the source is checked.',reason:'Two files can describe a single observation.',evidence:['P01'],request:'Inspect the original observation ID and check the case and model.'})

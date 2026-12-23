@@ -78,7 +78,7 @@ function showDecision(){
  let s=''
  if(at===0){
   const chips=story.readouts.map((r,k)=>'<button data-review="'+k+'" aria-pressed="false" aria-label="Inspect '+r.name+'">'+['qPCR','ddPCR','RNA-seq','Flow cytometry','Function'][k]+'</button>').join('')
-  s=block('One case. Five readouts.','In this fictional N-of-1 study of an antisense oligonucleotide (ASO), two reports agree. Do they count as two observations?')+
+  s=block('One case. Five readouts.','Two reports agree in this fictional antisense oligonucleotide (ASO) study. Do they count as two observations?')+
     '<div class="readouts"><small>Inspect a readout</small><div role="group" aria-label="Five simulated readouts">'+chips+'</div></div>'+
     '<div aria-live="polite" id="focuscopy">'+note('Scripted review','See what the agent knew when it made its first call. Then change one record and see what the evidence supports.')+'</div>'
  }else if(at===1){
