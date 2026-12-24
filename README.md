@@ -55,6 +55,14 @@ The original hall tour shows five studies sharing one lab. A scripted agent asks
 
 These are proposed layouts in a simulation. They do not establish device compatibility, real plate transfers or experimental results.
 
+## Can one bad record block a batch?
+
+[Explore the offline benchmark](workflow-review/) · [View the scores](workflow-review/scores.json)
+
+Across 775 entries, grouping records by ticket preserved all 12,400 synthetic decisions and their reasons. Groups of 16 reduced simulated requests from 27,125 to 1,696 while fetching the same number of records. Matching by position let one conflicting record through.
+
+Open `workflow-review/index.html` from a local copy and choose **Split and recheck** to see which records can be cleared.
+
 ## What has been checked
 
 | Part | Result | What it does not show |
