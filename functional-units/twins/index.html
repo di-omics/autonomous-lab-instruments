@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>Workflow twins | OpenRSI</title>
+  <link rel="icon" href="../../favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#workflow-title">Skip to workflow</a>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="../../index.html"><img src="../../brand-mark.svg" width="26" height="26" alt="">OpenRSI</a>
+    <span class="slash">/</span><a href="../index.html">Functional units</a><span class="slash last">/</span><strong class="last">Workflow twins</strong>
+    <span class="sim"><i></i> Simulation</span>
+  </div></header>
+  <main class="workspace">
+    <aside class="library">
+      <h2>Workflows</h2>
+      <nav id="profiles" aria-label="Workflow library"></nav>
+      <label class="mobile-picker">Workflow <select id="mobile-profile"></select></label>
+      <div class="related">
+        <details class="assays"><summary>Assay workflows</summary>
+          <a href="../workflow/index.html?workflow=ipone">IP-One <span>↗</span></a>
+          <a href="../workflow/index.html?workflow=arrestin">β-arrestin <span>↗</span></a>
+          <a href="../workflow/index.html?workflow=camp">cAMP <span>↗</span></a>
+          <a href="../workflow/index.html?workflow=plasma">Plasma stability <span>↗</span></a>
+        </details>
+        <a href="../aso/index.html">ASO handoff twin <span>↗</span></a>
+        <a href="../review/index.html" id="review-link">Evidence review <span>↗</span></a>
+      </div>
+    </aside>
+    <section class="studio" aria-label="Workflow twin">
+      <div class="heading">
+        <div><h1 id="workflow-title" tabindex="-1">Small-molecule screen</h1><p id="description"></p></div>
+        <label class="scenario">Scenario <select id="scenario"><option value="standard">Standard run</option><option value="busy">Destination busy</option><option value="conflict">Conflicting receipt</option><option value="readout">Changed reading</option></select></label>
+      </div>
+      <div class="stage-layout">
+        <section class="stage-card" aria-label="Workcell playback">
+          <div class="view" id="view">
+            <canvas id="scene" aria-label="Recorded 3D workcell. Use arrow keys to orbit in Room view." tabindex="0"></canvas>
+            <button type="button" id="expand" title="Full-screen workcell" aria-label="Full-screen workcell" hidden>⛶</button>
+            <div class="camera" role="group" aria-label="Camera">
+              <button id="room" aria-pressed="true">Room</button><button id="follow" aria-pressed="false">Follow carrier</button>
+            </div>
+            <div class="scene-status" id="scene-status" role="status"><span id="scene-message">Loading 3D workcell…</span><label id="scene-file-control" hidden>Open hall.bin<input id="scene-file" type="file" accept=".bin"></label></div>
+          </div>
+          <div class="transport">
+            <button id="play" type="button" aria-label="Play run"><span aria-hidden="true">▶</span></button>
+            <span class="clock" id="clock"></span>
+            <input type="range" id="seek" aria-label="Simulation playhead" min="0" step="0.01" value="0">
+            <button class="speed" id="speed" type="button" aria-label="Change playback speed">2×</button>
+          </div>
+        </section>
+        <aside class="run-card" aria-label="Current run state">
+          <div class="run-label"><span class="overline">Run state</span><span class="chip" id="run-badge">Ready</span></div>
+          <h2 id="stage-name"></h2><p id="stage-text"></p>
+          <div class="state-progress"><div><span>Handoffs</span><b id="handoff-count"></b></div><progress id="progress" value="0" max="1"></progress></div>
+          <h3>Carrier custody</h3><dl id="carriers"></dl>
+          <p id="activity" hidden></p>
+          <div class="run-actions"><button class="soft" id="next">Next handoff</button><button class="soft" id="to-review">Go to review</button></div>
+        </aside>
+      </div>
+      <section class="records" aria-label="Run records">
+        <div class="record-head">
+          <div class="tabs" role="group" aria-label="Run record views">
+            <button data-panel="route" aria-pressed="true">Route</button>
+            <button data-panel="stations" aria-pressed="false">Instruments</button>
+            <button data-panel="measure" aria-pressed="false">Measurements</button>
+            <button data-panel="log" aria-pressed="false">Event log</button>
+          </div>
+          <button class="download" id="download" aria-label="Download visible trace as JSON">Export trace ↓</button>
+        </div>
+        <div id="route-panel" class="panel"></div>
+        <div id="stations-panel" class="panel" hidden></div>
+        <div id="measure-panel" class="panel" hidden></div>
+        <div id="log-panel" class="panel" hidden></div>
+      </section>
+      <p class="legend">Recorded robot motion · Synthetic measurements · Simulated time</p>
+      <p class="sr-only" id="notice" aria-live="polite"></p>
+      <noscript>Enable JavaScript to run these workcell twins.</noscript>
+    </section>
+  </main>
+  <script src="../gl.js"></script><script src="../scene-data.js"></script><script src="routes.js"></script><script src="profiles.js"></script><script src="model.js"></script><script src="world.js"></script><script src="app.js"></script>
+</body>
+</html>

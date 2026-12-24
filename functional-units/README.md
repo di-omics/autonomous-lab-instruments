@@ -4,6 +4,29 @@
 
 Inspect simulated genomics, flow cytometry and optical comparison records, then decide which findings qualify for release in the [review bench](review/index.html).
 
+## Run a workflow twin
+
+[Open the small-molecule workflow](twins/index.html?workflow=small). The twin uses the original instrument meshes, moving robot and recorded carriers. Each instrument starts and finishes its simulated record operation while the carrier is at its station. The measurements table uses the raw values that have become available at the playhead.
+
+| Workflow | Recorded handoffs | Measurement |
+| --- | ---: | --- |
+| [Small-molecule reference screen](twins/index.html?workflow=small) | 9 | Normalize two optical acquisitions against their dark and bright references, then compare the same three wells. |
+| [Cell Painting image review](twins/index.html?workflow=paint) | 6 | Count distinct objects in archived label masks and compare each field with its manifest. |
+| [Genomics matrix reconciliation](twins/index.html?workflow=seq) | 8 | Match features by ID across the two export carriers arriving at NextSeq and AVITI. |
+| [Flow cytometry bead classification](twins/index.html?workflow=flow) | 8 | Calculate the amber fraction within the singlet parent in each instrument’s archived event list. |
+| [Peptide plate readback](twins/index.html?workflow=cell) | 7 | Compare blank-corrected reader signals on one carrier with the separate LC-MS witness by sample label. |
+| [Optical method comparison](twins/index.html?workflow=screen) | 9 | Score the two methods against printed reference labels in two acquisitions. This uses the same small-molecule room and carrier route. |
+
+**Room** shows the complete 3D layout. Press **Play**, choose **Follow carrier** or select a row in **Route** to see the transfer. **Instruments** shows reservations, current custody and the record operations observed so far. Expand a completed operation to inspect its raw data. **Measurements** shows the calculated finding. **Go to review** seeks to the final transfer, where the reviewer can release or hold the finding.
+
+**Destination busy** delays the first reservation by eight simulated seconds and then resumes the same move. **Conflicting receipt** gives the final transfer service and simulated nest sensor different carrier IDs. Try releasing the finding, reconcile the receipt against the nest observation, then release again. The event log retains the original proposal, the safeguard intervention and the correction. **Changed reading** alters one synthetic input and recalculates the result while preserving the recorded robot motion.
+
+A JSON trace contains the custody, reservations, completed readings and decisions visible at the chosen instant. Rewinding also rewinds the exported evidence. The timing and measurement data exercise the simulator. Physical instrument behavior requires independent qualification.
+
+To run from a checkout, start `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and visit `http://127.0.0.1:8000/functional-units/twins/` in a WebGL 2 browser. Opening `twins/index.html` directly also supports selecting the adjacent `functional-units/hall.bin`. For a single-file offline copy with the 3D recording embedded, run `node tools/workcells/build-twin-offline.mjs /path/to/workflow-twins.html`.
+
+Run `node tools/workcells/build-twin-routes.mjs --check` and `node tools/workcells/check-twin-runs.cjs` to verify the extracted routes and all workflow scenarios against the original recording.
+
 ## Pick an assay
 
 Each simulation has a 3D workcell, a shared schedule, a plate map, synthetic results and a downloadable Python program. The counts below describe one primary plate in **Standard run**. Steps include instrument calls, transfers and the final software review.

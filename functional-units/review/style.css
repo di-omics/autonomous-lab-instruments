@@ -23,6 +23,7 @@ nav span{font:11px var(--mono);background:#e5eade;border-radius:4px;padding:2px 
 h1,h2,h3,p{margin:0}
 h1{font:500 clamp(36px,4.5vw,59px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
 .intro p{color:var(--muted);margin-top:5px}
+.twin-link{display:inline-flex;align-items:center;gap:6px;padding:5px 0;font-size:13px;font-weight:600;text-underline-offset:3px}
 .mode{border:1px solid var(--hair);border-radius:100px;padding:5px 10px;white-space:nowrap;font:11px/1.5 var(--mono);color:var(--muted);display:flex;align-items:center;gap:7px}
 .mode i{width:6px;height:6px;background:#537853;border-radius:50%}
 .stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

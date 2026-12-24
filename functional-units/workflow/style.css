@@ -323,3 +323,5 @@ body:has(dialog[open]){overflow:hidden}
 #ranking small{font-size:12px}
 .reviewChoices{display:flex;gap:6px;margin:9px 0}
 .reviewChoices button{font-size:12px;padding:6px 8px;color:var(--blue)}
+
+.workflow-twin{display:inline-flex;align-items:center;gap:6px;margin-top:7px;font-size:13px;font-weight:550;text-underline-offset:3px}

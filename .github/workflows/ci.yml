@@ -25,6 +25,15 @@ jobs:
           node tools/workcells/check-plates.mjs
           node tools/workcells/check-workflow.mjs
           node functional-units/review/check.cjs
+          node tools/workcells/build-twin-routes.mjs --check
+          node tools/workcells/check-twin-runs.cjs
+      - name: Build the standalone 3D workcells
+        run: node tools/workcells/build-twin-offline.mjs "$RUNNER_TEMP/OpenRSI-workflow-twins.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: functional-unit-workflow-twins
+          path: ${{ runner.temp }}/OpenRSI-workflow-twins.html
+          if-no-files-found: error
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

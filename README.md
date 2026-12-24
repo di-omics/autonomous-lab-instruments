@@ -43,6 +43,8 @@ Open [**Code**](https://di-omics.github.io/autonomous-lab-instruments/functional
 
 ## 5 simulated workcells
 
+[**Open the workflow twins**](functional-units/twins/index.html). Six workflows use the recorded 3D hall, timed station operations and calculated synthetic measurements. Follow a carrier, inspect the occupied instruments, and compare the final readout with its transfer receipt. [Workflow guide](functional-units/README.md#run-a-workflow-twin)
+
 The original hall tour shows five studies sharing one lab. A scripted agent asks each simulated instrument for a reply before moving the plate. [Open the live 3D lab](https://di-omics.github.io/autonomous-lab-instruments/functional-units/) / [Watch the hall tour](https://di-omics.github.io/autonomous-lab-instruments/functional-units/workcells.mp4) / [Source files](functional-units/)
 
 | Study | Research focus | Instruments in the layout |

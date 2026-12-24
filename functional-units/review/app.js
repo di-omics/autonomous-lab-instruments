@@ -70,6 +70,8 @@
   function choose(cell, id, fresh = false) {
     const record = findPacket(cell, id) || cells[cell].records[0];
     activeCell = cell;
+    const twin = { genomics: "seq", flow: "flow", screen: "screen" }[cell];
+    $("twin-link").href = "../twins/index.html?workflow=" + twin;
     selectedPackets[cell] = record.id;
     const previous = latest().find(run => run.cell === cell && run.packet === record.id);
     if (previous && !fresh) {
