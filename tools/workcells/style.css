@@ -47,46 +47,41 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-height: 560px) and (min-width: 761px) { #units { top: 16px; } #units button { font-size: 20px; padding: 2px 0; } #units button em { display: none; } #card { bottom: 12px; right: 12px; } #mode { bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
 
-/* Keep the workflow and return links usable while a study plays. */
-#more #workflow {
+/* The twin follows the selected study. The assay explorer is always available. */
+#more .workflow-links { display: flex; align-items: center; gap: 13px; }
+#more .workflow-links a, #more nav a { margin: 0; }
+#more #twin {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 36px; padding: 0 13px; margin: 0; border-radius: 9px;
+  min-height: 36px; padding: 0 13px; border-radius: 9px;
   color: #fff; background: #1f5bc4; font-weight: 500; white-space: nowrap;
 }
-#more #workflow:hover { background: #174795; text-decoration: none; }
-#workflow span { font-size: 17px; }
-#more nav { display: flex; gap: 16px; }
-#more nav a { margin: 0; }
+#more #twin:hover { background: #174795; text-decoration: none; }
+#twin span { font-size: 17px; }
+#more #workflow { color: var(--ink); white-space: nowrap; }
+#more nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 #mode { bottom: 110px; }
 
 @media (max-width: 760px) {
-  #load.err { bottom: 51px; left: 18px; text-align: left; }
-  #mode { bottom: auto; }
-  #more { display: flex; align-items: center; gap: 14px; bottom: 12px; font-size: 13px; }
-  #more nav { margin: 0; gap: 12px; }
-  #more #workflow { padding: 0 10px; min-height: 34px; }
-  body.run #more {
-    flex-direction: column; align-items: flex-start; gap: 0; left: 10px; top: 86px;
-    bottom: auto; background: rgba(255,255,255,.94); border-radius: 10px;
-  }
-  body.run #more nav a { padding: 5px 9px; font-size: 12.5px; }
-  body.run #more nav a:first-child::before { content: '← '; content: '← ' / ''; }
-  body.run #more nav a + a { display: none; }
+  #load.err { left: 18px; bottom: 83px; text-align: left; }
+  #more { bottom: 10px; font-size: 13px; }
+  #more nav { margin-top: 3px; gap: 0 13px; }
+  #more nav a { padding-block: 3px; }
+  #more #twin { min-height: 32px; padding: 0 10px; }
+  body.run #more { left: 10px; top: 81px; bottom: auto; background: rgba(255,255,255,.95); border-radius: 9px; }
+  body.run #more nav { padding-inline: 3px; }
+  #mode { bottom: auto; top: 146px; }
 }
 @media (max-width: 360px) {
-  #more { left: 8px; gap: 9px; font-size: 12px; }
-  #more #workflow { padding: 0 8px; gap: 5px; }
-  #more nav { gap: 9px; }
-  #mode { gap: 10px; padding: 0 6px; }
+  #more { left: 8px; font-size: 12px; }
+  #more nav { gap: 0 11px; }
   body.run #more { top: 71px; }
-  body.run #more nav a { padding-block: 2px; }
+  #mode { top: 134px; gap: 10px; padding: 0 6px; }
 }
 /* On a short landscape screen the plate card sits beside the hall. */
 @media (max-width: 760px) and (max-height: 560px) and (orientation: landscape) {
   body:not(.run) #units { right: auto; width: 212px; }
   body:not(.run) #stage { top: 0; left: 230px; }
-  #load.err { left: 242px; top: 12px; bottom: auto; }
-  body:not(.run) #more { flex-direction: column; align-items: flex-start; gap: 6px; }
+  #load.err { left: 265px; top: 12px; bottom: auto; }
   #card { left: auto; width: 340px; }
   body.run #more { top: 71px; }
   #mode { left: auto; right: 10px; top: 71px; }

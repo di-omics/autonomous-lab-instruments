@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="5 simulated workcells | OpenRSI">
-<meta property="og:description" content="Follow a scripted agent through 38 simulated plate handoffs in five 3D workcells, or explore four assay simulations in OpenRSI.">
+<meta property="og:description" content="Explore six interactive workflow twins, five recorded 3D workcells and four assay simulations in OpenRSI.">
 <meta property="og:url" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/">
 <meta property="og:image" content="https://di-omics.github.io/autonomous-lab-instruments/functional-units/preview.jpg">
 <meta property="og:image:alt" content="A simulated lab with instruments arranged around a shared workbench.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Follow a scripted agent through 38 simulated plate handoffs in five 3D workcells, or explore four assay simulations in OpenRSI.">
+<meta name="description" content="Explore six interactive workflow twins, five recorded 3D workcells and four assay simulations in OpenRSI.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>:root { color-scheme: light; --ink: #15181b; --soft: #6b7177; --line: #e3e6e9; --c: #15181b; --t: #15181b; } /* --c: the colour of the study, --t: its darker tone for small text */
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,46 +63,41 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-height: 560px) and (min-width: 761px) { #units { top: 16px; } #units button { font-size: 20px; padding: 2px 0; } #units button em { display: none; } #card { bottom: 12px; right: 12px; } #mode { bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
 
-/* Keep the workflow and return links usable while a study plays. */
-#more #workflow {
+/* The twin follows the selected study. The assay explorer is always available. */
+#more .workflow-links { display: flex; align-items: center; gap: 13px; }
+#more .workflow-links a, #more nav a { margin: 0; }
+#more #twin {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 36px; padding: 0 13px; margin: 0; border-radius: 9px;
+  min-height: 36px; padding: 0 13px; border-radius: 9px;
   color: #fff; background: #1f5bc4; font-weight: 500; white-space: nowrap;
 }
-#more #workflow:hover { background: #174795; text-decoration: none; }
-#workflow span { font-size: 17px; }
-#more nav { display: flex; gap: 16px; }
-#more nav a { margin: 0; }
+#more #twin:hover { background: #174795; text-decoration: none; }
+#twin span { font-size: 17px; }
+#more #workflow { color: var(--ink); white-space: nowrap; }
+#more nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 #mode { bottom: 110px; }
 
 @media (max-width: 760px) {
-  #load.err { bottom: 51px; left: 18px; text-align: left; }
-  #mode { bottom: auto; }
-  #more { display: flex; align-items: center; gap: 14px; bottom: 12px; font-size: 13px; }
-  #more nav { margin: 0; gap: 12px; }
-  #more #workflow { padding: 0 10px; min-height: 34px; }
-  body.run #more {
-    flex-direction: column; align-items: flex-start; gap: 0; left: 10px; top: 86px;
-    bottom: auto; background: rgba(255,255,255,.94); border-radius: 10px;
-  }
-  body.run #more nav a { padding: 5px 9px; font-size: 12.5px; }
-  body.run #more nav a:first-child::before { content: '← '; content: '← ' / ''; }
-  body.run #more nav a + a { display: none; }
+  #load.err { left: 18px; bottom: 83px; text-align: left; }
+  #more { bottom: 10px; font-size: 13px; }
+  #more nav { margin-top: 3px; gap: 0 13px; }
+  #more nav a { padding-block: 3px; }
+  #more #twin { min-height: 32px; padding: 0 10px; }
+  body.run #more { left: 10px; top: 81px; bottom: auto; background: rgba(255,255,255,.95); border-radius: 9px; }
+  body.run #more nav { padding-inline: 3px; }
+  #mode { bottom: auto; top: 146px; }
 }
 @media (max-width: 360px) {
-  #more { left: 8px; gap: 9px; font-size: 12px; }
-  #more #workflow { padding: 0 8px; gap: 5px; }
-  #more nav { gap: 9px; }
-  #mode { gap: 10px; padding: 0 6px; }
+  #more { left: 8px; font-size: 12px; }
+  #more nav { gap: 0 11px; }
   body.run #more { top: 71px; }
-  body.run #more nav a { padding-block: 2px; }
+  #mode { top: 134px; gap: 10px; padding: 0 6px; }
 }
 /* On a short landscape screen the plate card sits beside the hall. */
 @media (max-width: 760px) and (max-height: 560px) and (orientation: landscape) {
   body:not(.run) #units { right: auto; width: 212px; }
   body:not(.run) #stage { top: 0; left: 230px; }
-  #load.err { left: 242px; top: 12px; bottom: auto; }
-  body:not(.run) #more { flex-direction: column; align-items: flex-start; gap: 6px; }
+  #load.err { left: 265px; top: 12px; bottom: auto; }
   #card { left: auto; width: 340px; }
   body.run #more { top: 71px; }
   #mode { left: auto; right: 10px; top: 71px; }
@@ -125,9 +120,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 </section>
 <div id="mode" hidden><button id="mHall">Whole hall</button><button id="mFollow">Close up</button></div>
 <footer id="more">
-  <a id="workflow" href="workflow/index.html">Assay workflows <span aria-hidden="true">→</span></a>
+  <div class="workflow-links">
+    <a id="twin" href="twins/index.html?workflow=small">Open workflow twin <span aria-hidden="true">→</span></a>
+    <a id="workflow" href="workflow/index.html">Assay workflows</a>
+  </div>
   <nav aria-label="OpenRSI">
     <a href="../#hall">Instrument hall</a>
+    <a href="review/index.html">Review bench</a>
     <a href="workcells.mp4">Film</a>
     <a href="https://github.com/di-omics/autonomous-lab-instruments/tree/main/functional-units" target="_blank" rel="noopener">GitHub</a>
   </nav>
@@ -277,7 +276,9 @@ function marks() { names(); const on = unit >= 0 ? unit : tourUnit; document.que
 function reveal(i) { if (!SMALL() || !document.body.classList.contains('run')) return; const b = $('#units').querySelectorAll('button')[i], n = $('#units'); n.scrollTo({ left: b.offsetLeft - 18, behavior: calm ? 'instant' : 'smooth' }); }
 function protocol(i) { const id = H.units[i].id; if (!prot[id]) { const p = prot[id] = new Protocol(hall, id); if (p.jobs.length) { p.focus = focus(p); p.keys = handKeys(p); } else { p.focus = []; p.drives = drives(p); p.keys = keys(p); } } return prot[id]; }
 function pick(i) {
-  const u = H.units[i], tone = window.workcells?.units.find((x) => x.id === u.id)?.color || u.color; document.documentElement.style.setProperty('--c', u.color); document.documentElement.style.setProperty('--t', tone); if (!hall) { unit = i; tourUnit = -1; marks(); reveal(i); showStill(); dirty = true; return; } // the hall is still on its way: light the picture up, start when it is here
+  const u = H.units[i];
+  $('#twin').href = 'twins/index.html?workflow=' + encodeURIComponent(u.id);
+  const tone = window.workcells?.units.find((x) => x.id === u.id)?.color || u.color; document.documentElement.style.setProperty('--c', u.color); document.documentElement.style.setProperty('--t', tone); if (!hall) { unit = i; tourUnit = -1; marks(); reveal(i); showStill(); dirty = true; return; } // the hall is still on its way: light the picture up, start when it is here
   if (i === unit && cur) { t = 0; playing = true; mode = 'follow'; hold = 0.5; marks(); sync(); dirty = true; return; }
   takeOver(); const was = $('#card').hidden && [$('#stage').offsetTop, SH, $('#stage').offsetLeft, SW]; unit = i; tourUnit = -1; poseA = poseB && cur ? poseB.slice() : null; poseMix = poseA && !calm ? 0 : 1; cur = protocol(i); t = 0; playing = !calm; mode = 'follow'; hold = 1.1; stepNow = -1; $('#card').hidden = false; $('#mode').hidden = false; document.body.classList.add('run'); if (was) folded(was);
   const l = $('#line'); l.textContent = ''; cur.steps.forEach((s) => { const b = document.createElement('button'); b.style.flex = `${s.t1 - s.t0} 1 0`; b.title = s.name; b.setAttribute('aria-label', s.name); b.append(document.createElement('i')); b.onclick = (e) => { const r = b.getBoundingClientRect(), x = e.detail ? clamp((e.clientX - r.left) / r.width) : 0; t = s.t0 + (s.t1 - s.t0) * (x < 0.12 ? 0 : x) + 0.001; const j = speaking(cur, t); if (x < 0.12 && j && j.pick < s.t0) t = j.b + 0.001; if (mode !== 'hall') mode = 'follow'; hold = 0; marks(); sync(); dirty = true; }; l.append(b); });
