@@ -4,6 +4,8 @@
 
 **775 catalog entries in a searchable 3D hall of lab instruments, a simulated twin for every entry, and 5 simulated workcells that use 13 of them.** Pick an instrument to see which software interfaces are documented for it, which operations they cover, and where the evidence ends.
 
+**[ASO workcell](https://di-omics.github.io/autonomous-lab-instruments/functional-units/aso/)** · Two reports agree. Do they count as two observations? Explore five fictional readouts, inspect the original decision and switch between two YAM layouts in this [scripted review](functional-units/aso/README.md).
+
 <table>
 <tr>
 <td width="50%" valign="top">
