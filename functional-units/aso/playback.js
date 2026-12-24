@@ -15,7 +15,7 @@ const playback = (() => {
     {id:'conflict', name:'ID conflict'}
   ])
   const stops = freeze([
-    {t:0, name:'SBS plate presented', part:'Deck tray'},
+    {t:0, name:'384-well plate', part:'Deck tray'},
     {t:2.6, name:'First lift', part:'YAM 01'},
     {t:5.4, name:'Across the workcell', part:'YAM 01 → shared dock'},
     {t:7.7, name:'Set down and release', part:'Shared dock'},
@@ -46,7 +46,7 @@ const playback = (() => {
     function event(time,ref,source,detail,fields={}){
       if(time<=t) events.push({time,ref,source,detail,...fields})
     }
-    event(0,'E01','Case file','Empty 96-well SBS plate 07 assigned to Case 07.',{expected:'07'})
+    event(0,'E01','Case file','Empty, shallow 384-well screening plate 07 assigned to Case 07.',{expected:'07',labware:{format:'SBS',type:'shallow screening',wells:384,rows:16,columns:24}})
     event(2.6,'E02','Deck tray','Plate 07 is visible in the open tray.')
     event(cue.pick,'E03','YAM 01','The first arm takes the plate.')
     event(cue.dock,'E04','Shared dock','The plate rests on the dock.')

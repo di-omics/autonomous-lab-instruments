@@ -6,9 +6,9 @@
 
 ![The illustrated room with two YAM arms on a rail](rail.jpg)
 
-## Follow the empty SBS plate
+## Follow the 384-well screening plate
 
-Choose **Play handoff** on the room view. The first YAM takes the empty 96-well SBS plate labeled 07 from the deck to a shared dock. The second YAM collects it only if the scripted identity check passes. Choose a step to pause there, switch between rail and mobile, or use **Records** to see the evidence available so far.
+Choose **Play handoff** on the room view. The first YAM takes the shallow 384-well SBS screening plate labeled 07 from the deck to a shared dock. The second YAM collects it only if the scripted identity check passes. Choose a step to pause there, switch between rail and mobile, or use **Records** to see the evidence available so far.
 
 | Replay | What happens at the dock |
 | --- | --- |
@@ -18,7 +18,7 @@ Choose **Play handoff** on the room view. The first YAM takes the empty 96-well 
 
 **Your call** pauses just before the scripted decision. Compare choosing to hold with proposing an unsupported action that a safeguard blocks. Both can end in a hold. **Reconsider** lets you keep or change your choice after the explanation. **Save decision** records both calls if you made two. The film follows its own script regardless of the viewer's choice.
 
-The white plate has an 8 × 12 array in a 127.8 × 85.5 × 44 mm illustrated body. Both arms grip the long sides. The plate rests on the black dock between carries. The jaw pads, contacts and movements are keyframed artwork. Physical fit, grip forces and clearance have not been validated.
+The empty white plate uses the hall’s 16 × 24 grid and shallow 127.76 × 85.48 × 14.35 mm body. Select **Your call** for a close-up of rows A to P and columns 1 to 24. Both arms grip the long sides. The plate rests on the black dock between carries. The jaw pads, contacts and movements are keyframed artwork. Physical fit, grip forces and clearance have not been validated.
 
 Times are positions in a silent 22-second animation. The conflict ends at 11.8 seconds. The image IDs and receipts are fictional records, independent of the rendered pixels. No camera inference or equipment control takes place. A successful transfer alone says nothing about the two reports.
 

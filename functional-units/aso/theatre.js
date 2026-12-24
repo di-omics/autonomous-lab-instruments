@@ -1,7 +1,8 @@
-// Original art direction for an empty 96-well SBS plate. These deformations
+// Original art direction for an empty, shallow 384-well screening plate. These deformations
 // are keyed to film time and the decorative meshes, with no device interface.
 import * as T from 'three'
-import {group,put,paint,label} from 'kit'
+import {group,put,paint,label,decal} from 'kit'
+import {PLATE,plate,wellXZ} from 'labware'
 import {block} from 'models'
 const V=(...a)=>new T.Vector3(...a)
 const lerp=(a,b,p)=>a+(b-a)*p
@@ -9,7 +10,9 @@ const turn=(axis,r)=>new T.Quaternion().setFromAxisAngle(axis,r)
 const ease=(v)=>{const x=Math.min(1,Math.max(0,v));return x*x*x*(x*(x*6-15)+10)}
 const tag=(name,size,color='#242630')=>label(name,{size,weight:600,px:20,color})
 const pickX=-.836, parkX=.612, endX=1.929
-const liftOff=.055
+// The lower skirt is wider than the white sidewall on the hall plate.
+const wallInset=.0016, wallSide=PLATE.d/2-wallInset
+const liftOff=.0355
 const up=V(0,0,1)
 const remember=o=>[o,o.position.clone(),o.quaternion.clone(),o.visible]
 function restore(list){
@@ -34,11 +37,11 @@ function articulated(shell,reverse){
   for(const [n,sgn] of [[7,-1],[8,1]]){
     const shoe=put(parts[n],group('Plate shoe'))
     const rubber=paint('#1b2128',{r:.74}),alloy=paint('#414952',{r:.4,m:.22})
-    block(shoe,alloy,0,sgn*.0018,.0205,.031,.010,.044,.0018)
-    const pad=block(shoe,rubber,0,sgn*.009,.027,.031,.0045,.024,.00065)
+    block(shoe,alloy,0,sgn*.0018,.0149,.031,.010,.0338,.0018)
+    const pad=block(shoe,rubber,0,sgn*.009,.027,.031,.0045,.008,.00065)
     pad.name='Sidewall contact'
     block(shoe,alloy,0,sgn*.003,.009,.029,.011,.021,.001)
-    for(const x of [-.009,.009])block(shoe,rubber,x,-sgn*.00335,.030,.003,.0009,.011,.0003)
+    for(const x of [-.009,.009])block(shoe,rubber,x,-sgn*.00335,.025,.003,.0009,.006,.0003)
     shoe.visible=false
     shoes.push(shoe)
   }
@@ -69,7 +72,7 @@ function articulated(shell,reverse){
         part.position.sub(dw).sub(palm).applyQuaternion(upright).add(palm).add(dw)
         part.quaternion.premultiply(upright)
       }
-      if(i>6)part.position.addScaledVector(radial,(i===7?1:-1)*(.019*(1-grip)+.031))
+      if(i>6)part.position.addScaledVector(radial,(i===7?1:-1)*(.019*(1-grip)+wallSide-.01175))
     }
     return shell.localToWorld(mid.clone().add(dw))
   }
@@ -80,8 +83,7 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
   const art=put(stage,group('Display transfer'))
   const silver=paint('#aab2b7',{m:.6,r:.29}), ceramic=paint('#e6e9e9',{r:.42})
   const dark=paint('#262d37',{r:.4}), edge=paint('#505966',{m:.4,r:.33})
-  const white=paint('#f6f7f6',{r:.42})
-  const ink=paint('#13344f',{r:.3}),gold=paint('#ee983a',{r:.4})
+  const gold=paint('#ee983a',{r:.4})
   const signal=['#b3c0cc','#4de7a1','#f8b344','#fd5c46'].map(color=>new T.MeshBasicMaterial({color,toneMapped:false}))
   const leds=[]
   const carriages=rail.children.filter(o=>o.name==='YAM carriage')
@@ -94,47 +96,54 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
   // The existing still model has a placeholder in its drawer. It comes
   // back unchanged when the user leaves playback.
   const originalDrawer=drawer.children.slice(1,6)
-  const grip=put(art,group('SBS plate 07'))
-  // Empty, lidless, 8 by 12. A single perforated top keeps the walls
-  // legible at grazing angles without 96 separate draw calls.
-  const porcelain=paint('#fbfbf8',{r:.37}),inside=paint('#a5afb3',{r:.61})
+  // Use the hall's molded 16 × 24 plate. wells:false omits the liquid mesh.
+  const grip=put(art,plate({n:384,wells:false,lid:false,mat:paint('#fbfbf8',{r:.37})}))
+  grip.name='SBS plate 07'
+  Object.assign(grip.userData,{n:384,rows:16,cols:24})
+  const {w,d,h}=PLATE
   const black=paint('#202429',{r:.48}),blue=paint('#164480',{r:.4})
-  const w=.1278,d=.0855
-  block(grip,porcelain,0,.0025,0,w,.005,d,.0017)
-  block(grip,white,0,.018,0,w-.0001,.028,d,.0013)
-  block(grip,inside,0,.032,0,.111,.0006,.075,.0001)
-  const shape=new T.Shape()
-  function rect(path,x,y,dx,dy,r){
-    const l=x-dx/2,h=x+dx/2,m=y-dy/2,n=y+dy/2
-    path.moveTo(l+r,m);path.lineTo(h-r,m);path.quadraticCurveTo(h,m,h,m+r)
-    path.lineTo(h,n-r);path.quadraticCurveTo(h,n,h-r,n)
-    path.lineTo(l+r,n);path.quadraticCurveTo(l,n,l,n-r)
-    path.lineTo(l,m+r);path.quadraticCurveTo(l,m,l+r,m)
+  // Tint the recesses locally so the open grid reads under the soft room light.
+  const [,body,deck,bottom]=grip.children
+  deck.name='384 open wells'
+  bottom.material=paint('#747f8c',{r:.58})
+  for(const part of [body,deck]){
+    part.geometry=part.geometry.clone()
+    const {position,normal}=part.geometry.attributes
+    const colors=new Float32Array(position.count*3).fill(1)
+    for(let i=0;i<position.count;i++){
+      const inner=Math.abs(position.getX(i))<.054 && Math.abs(position.getZ(i))<.036
+      if(!inner||normal.getY(i)>.8)continue
+      const y=(part.position.y+position.getY(i))/h
+      const shade=.10+.33*y*y
+      colors[3*i]=shade*.85
+      colors[3*i+1]=shade
+      colors[3*i+2]=shade*1.15
+    }
+    part.geometry.setAttribute('color',new T.BufferAttribute(colors,3))
+    part.material=part.material.clone()
+    part.material.vertexColors=true
   }
-  rect(shape,0,0,w,d,.0023)
-  for(let row=0;row<8;row++)for(let col=0;col<12;col++){
-    const hole=new T.Path()
-    rect(hole,(col-5.5)*.009,(3.5-row)*.009,.0072,.0072,.0012)
-    shape.holes.push(hole)
-  }
-  const deck=new T.ExtrudeGeometry(shape,{bevelEnabled:false,depth:.012,curveSegments:3})
-  deck.rotateX(-Math.PI/2)
-  const top=put(grip,new T.Mesh(deck,[porcelain,inside]),0,.032,0)
-  top.name='96 open wells'
-  top.castShadow=top.receiveShadow=true
+  // Registration marks sit on the rim, leaving every well open.
+  const rim=decal(w,d,(ctx,W,D)=>{
+    ctx.fillStyle='#29405b'
+    ctx.font='bold 2.3px Helvetica, Arial, sans-serif'
+    ctx.textAlign='center'
+    for(let c=0;c<24;c++)ctx.fillText(String(c+1),W/2+1000*wellXZ(384,0,c)[0],4.7)
+    for(let r=0;r<16;r++)ctx.fillText(String.fromCharCode(65+r),6.2,D/2+1000*wellXZ(384,r,0)[1])
+    ctx.fillStyle='#164480'
+    ctx.beginPath()
+    ctx.moveTo(5,4);ctx.lineTo(9,4);ctx.lineTo(9,7.5);ctx.fill()
+  },{px:9})
+  put(grip,rim,0,h+.00005,0,-Math.PI/2)
   for(const sign of [-1,1]){
-    block(grip,white,0,.038,sign*(d/2-.0004),.123,.012,.00086,.00025)
-    block(grip,white,sign*(w/2-.0004),.038,0,.00086,.012,.081,.00025)
-    const end=put(grip,group('Plate identity'),sign*(w/2+.00012),.0215,0,0,sign*Math.PI/2)
-    block(end,blue,.014,0,0,.029,.021,.00045,.00015)
-    put(end,tag('07',.014,'#fff'),.014,0,.00032)
-    for(let j=0;j<11;j++)block(end,black,-.029+j*.00227,0,.00015,j%3===1?.0015:.00078,.015,.0003,.00008)
-    const side=put(grip,group('Long side label'),0,.020,sign*(d/2+.00015),0,sign===1?0:Math.PI)
-    put(side,tag('SBS   96',.0066,'#29405b'),-.039,0,.00012)
-    put(side,tag('07',.012,'#143f78'),.043,0,.00012)
+    const end=put(grip,group('Plate identity'),sign*(w/2-wallInset+.0001),.0081,0,0,sign*Math.PI/2)
+    block(end,blue,.014,0,0,.027,.008,.0003,.0001)
+    put(end,tag('07',.0067,'#fff'),.014,0,.00028)
+    for(let j=0;j<11;j++)block(end,black,-.029+j*.00227,0,.0001,j%3===1?.0015:.00078,.0066,.0002,.00006)
+    const side=put(grip,group('Long side label'),0,.0081,sign*(wallSide+.0001),0,sign===1?0:Math.PI)
+    put(side,tag('SBS   384',.0049,'#29405b'),-.039,0,.00012)
+    put(side,tag('07',.0067,'#143f78'),.043,0,.00012)
   }
-  block(grip,blue,-.058,.04412,-.035,.004,.00023,.006,.0001)
-  put(grip,tag('A1',.0038,'#17437f'),-.058,.0442,-.026,-Math.PI/2)
   const port=(x,name,kind)=>{
     const s=put(art,group(name),x)
     const shelf=put(s,group('Exhibit drawer'))
@@ -142,8 +151,8 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
     block(shelf,silver,0,-.015,0,.231,.012,.183,.004)
     block(shelf,black,0,-.005,0,.150,.01,.108,.002)
     for(const i of [-1,1])for(const j of [-1,1]){
-      block(shelf,dark,i*.0709,.005,j*.04175,.008,.010,.024,.001)
-      block(shelf,dark,i*.0629,.005,j*.04975,.024,.010,.008,.001)
+      block(shelf,dark,i*.0709,.0027,j*.04175,.008,.0054,.024,.001)
+      block(shelf,dark,i*.0629,.0027,j*.04975,.024,.0054,.008,.001)
     }
     for(const side of [-1,1]){
       block(shelf,edge,side*.096,-.003,0,.01,.015,.138,.002)
@@ -184,7 +193,7 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
   const docks=[port(pickX,'DECK',0),port(parkX,'RELAY',1),port(endX,'READER',2)]
   const scan=put(art,group('Identity check'))
   const line=new T.MeshBasicMaterial({color:'#66e7cf',transparent:true,opacity:.85,toneMapped:false})
-  block(scan,line,0,.059,0,.174,.0014,.002,.0004)
+  block(scan,line,0,.024,0,.174,.0014,.002,.0004)
   const originalRatio=renderer.getPixelRatio()
   let visible=false,layout=null,contact,theme
   art.visible=false
@@ -239,7 +248,7 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
       const direction=cart?-1:1
       const dockYaw=cart?-.93:1.04
       const yaw=lerp(direction*1.04,dockYaw,cut)
-      target.y+=.061+.056*transit-.022*swap
+      target.y+=.044+.056*transit-.022*swap
       target.z+=.028+.049*transit
       target.x+=(.022*(1-cut)-.018*cut)*direction
       const reach=.485-.080*swap+.49*transit+(cart?.036:0)
@@ -247,9 +256,11 @@ export function createTheatre({stage,rail,mobile,stations,camera,ctl,renderer,dr
       if(cart)offset.z=.48*reach
       // The dock needs a clear sight line as the other wrist approaches.
       const dockView=ramp(9.5,10.42)-ramp(12.06,12.98)
-      offset.z=lerp(offset.z,-.067,dockView)
-      offset.x=lerp(offset.x,.392*direction,dockView)
-      offset.y=lerp(offset.y,.363,dockView)
+      target.lerp(focus,dockView)
+      target.y+=.008*dockView
+      offset.z=lerp(offset.z,.125,dockView)
+      offset.x=lerp(offset.x,.139*direction,dockView)
+      offset.y=lerp(offset.y,.315,dockView)
       const center=V(.51,1.01,-.96)
       target.lerp(center,opening*.95+finish*.72)
       offset.lerp(V(cart?-2.9:2.93,2.25,3.53),opening+finish*.92)

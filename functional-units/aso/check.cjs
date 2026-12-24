@@ -69,7 +69,7 @@ assert.throws(() => story.snapshot(4, 3), RangeError)
 // A playhead is a strict evidence cutoff, even after a viewer has seen
 // the ending. The viewer's call and the scripted ending are independent.
 const film = require('./playback.js')
-assert.match(film.frame('match', 0).events[0].detail, /Empty 96-well SBS plate 07/)
+assert.match(film.frame('match', 0).events[0].detail, /Empty, shallow 384-well screening plate 07/)
 const checkpoint = 11.1
 const scenes = ['match', 'silent', 'conflict']
 assert.deepEqual(film.options.map(o => o.id), scenes)
@@ -85,6 +85,7 @@ for (const scene of scenes) {
   assert.deepEqual(film.frame(scene, 99), final)
   assert.deepEqual(film.frame(scene, -1), film.frame(scene, 0))
   assert.equal(final.events.length, conflict ? 8 : 12)
+  assert.deepEqual(final.events[0].labware, {format:'SBS',type:'shallow screening',wells:384,rows:16,columns:24})
   assert.deepEqual(final.events.map(e => e.ref), final.events.map((_, i) => 'E' + String(i + 1).padStart(2, '0')))
   assert.equal(final.events.at(7).verdict, conflict ? 'hold' : 'accept')
   assert.equal(final.events.filter(e => e.source === 'YAM 02').length, conflict ? 0 : 1)

@@ -130,7 +130,7 @@ function redrawPanel(v){
 function schematic(v){
   const root=$('flatTrack')
   if(!root.childElementCount){
-    root.innerHTML='<small>Empty SBS plate · 96 wells · 2D replay</small><div class="railLine"><div id="pathBar"></div><div id="piece">07</div></div><div class="railLabels"><b>Deck</b><b>Dock</b><b>Reader</b></div>'
+    root.innerHTML='<small>Shallow SBS plate · 384 wells · 2D replay</small><div class="railLine"><div id="pathBar"></div><div id="piece">07</div></div><div class="railLabels"><b>Deck</b><b>Dock</b><b>Reader</b></div>'
   }
   const stopsAt=(start,end)=>Math.min(1,Math.max(0,(v.t-start)/(end-start)))
   const pos=pct(.5*(stopsAt(5.4,7.7)+stopsAt(15.4,18)))
